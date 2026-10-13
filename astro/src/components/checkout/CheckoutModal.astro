@@ -54,7 +54,7 @@ const isTableOrder = tableId !== null && tableId !== undefined && tableId !== ''
       <p class="text-center text-sm text-ink-muted">Pedido de mesa — solo confirma para enviar</p>
     )}
     <input type="text" name="user_secondary_email" class="absolute -left-[9999px]" tabindex="-1" autocomplete="off" />
-    <button type="submit"
+    <button type="submit" id="checkout-submit"
       class="btn-primary w-full rounded-xl py-3 text-sm font-semibold shadow-lg disabled:opacity-50"
     >
       Confirmar y pedir
@@ -71,10 +71,31 @@ const isTableOrder = tableId !== null && tableId !== undefined && tableId !== ''
   const tableId = tIdRaw ? (isNaN(parseInt(tIdRaw, 10)) ? tIdRaw : parseInt(tIdRaw, 10)) : null;
   const apiBase = checkoutModal?.getAttribute('data-api-base') || 'https://velzia.shop';
 
+  // ── Anti-bot RN-02: token de checkout (3 s mínimo) ──────────
+  // El token lo firma Flask en init-checkout y NO depende de la cookie de
+  // sesión: el menú se sirve desde otro origen (menu.velzia.shop), así que la
+  // sesión no puede llevar esta marca de tiempo. Ver app/utils/checkout_token.py.
+  let checkoutToken = '';
+  async function requestCheckoutToken(): Promise<void> {
+    try {
+      const res = await fetch(`${apiBase}/menu/api/init-checkout`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ restaurant_id: rId }),
+      });
+      if (!res.ok) return;
+      const data = await res.json();
+      checkoutToken = data.checkout_token || '';
+    } catch {
+      // Sin token el envío devolverá 429 con aviso de recargar; no bloqueamos el modal.
+    }
+  }
+
   document.addEventListener('open-checkout', () => {
     document.getElementById('checkout-modal')?.classList.remove('hidden', 'translate-y-8');
     document.getElementById('checkout-overlay')?.classList.remove('hidden');
     resetSubmitState();
+    void requestCheckoutToken();
   });
 
   // ── Idempotencia (v1.5) ─────────────────────────────────────
@@ -102,6 +123,8 @@ const isTableOrder = tableId !== null && tableId !== undefined && tableId !== ''
   document.addEventListener('order-success', () => {
     // Pedido confirmado: la clave se consumió.
     invalidateIdempotencyKey();
+    // El token se consumió con el pedido; el próximo checkout pide otro.
+    checkoutToken = '';
   });
 
   document.getElementById('checkout-close')?.addEventListener('click', closeCheckout);
@@ -138,6 +161,37 @@ const isTableOrder = tableId !== null && tableId !== undefined && tableId !== ''
     const form = document.getElementById('checkout-form') as HTMLFormElement | null;
     if (form) setSubmitState(form, false);
   }
+
+  // El cliente confirma sabiendo cuánto paga: el botón lleva el total
+  // ("Confirmar y pedir · $45.000"), igual que el carrito.
+  function calcularTotalCarrito(): number {
+    try {
+      const raw = localStorage.getItem(`velziaCart_${rId}`);
+      if (!raw) return 0;
+      const parsed = JSON.parse(raw);
+      return (parsed.items || []).reduce((suma: number, item: any) => {
+        const extras = item.selectedModifiers?.reduce((m: number, mod: any) => m + mod.extra_price, 0) || 0;
+        return suma + (item.product.price + extras) * item.quantity;
+      }, 0);
+    } catch {
+      return 0;
+    }
+  }
+
+  function pintarTotalEnBoton(): void {
+    const btn = document.getElementById('checkout-submit') as HTMLButtonElement | null;
+    if (!btn || btn.disabled) return;
+    const total = calcularTotalCarrito();
+    btn.dataset.label = total > 0
+      ? `Confirmar y pedir · $${total.toLocaleString('es-CO')}`
+      : 'Confirmar y pedir';
+    btn.textContent = btn.dataset.label;
+  }
+
+  pintarTotalEnBoton();
+  document.addEventListener('open-checkout', pintarTotalEnBoton);
+  document.addEventListener('cart-updated', pintarTotalEnBoton);
+
 
   document.getElementById('checkout-form')?.addEventListener('submit', async (e) => {
     e.preventDefault();
@@ -187,6 +241,8 @@ const isTableOrder = tableId !== null && tableId !== undefined && tableId !== ''
       // Idempotencia v1.5: en el body, no en header custom (evita preflight
       // CORS entre menu.velzia.shop y la API en velzia.shop).
       idempotency_key: getCurrentIdempotencyKey(),
+      // Anti-bot RN-02: firmado por Flask al abrir el checkout.
+      checkout_token: checkoutToken,
     };
 
     // Validación y armado del body completos: recién ahora bloqueamos.

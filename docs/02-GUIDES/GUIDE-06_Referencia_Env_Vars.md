@@ -46,6 +46,8 @@
 |----------|-------------|-------------------|
 | `SCANNER_IA_URL` | URL del servicio Scanner IA | `http://localhost:3000` |
 | `SERVICE_API_KEY` | API Key para comunicación server-to-server | Generar aleatoriamente |
+| `RATELIMIT_STORAGE_URL` | Storage compartido de Flask-Limiter. **Redis**: mismo límite con N workers y sobrevive reinicios; `/health` lo vigila. Local: `docker compose up -d redis` → `redis://localhost:6379/0`. Prod (Oracle): `apt install redis-server` (VLZ-16) | `memory://` |
+| `RATELIMIT_DEFAULT` | Límites globales por IP para tráfico anónimo | `200 per day;50 per hour` |
 
 ---
 
@@ -55,6 +57,8 @@
 |----------|-------------|---------|-------|
 | `BASE_URL` | URL base del dominio | — | Usar ngrok URL en dev, dominio real en prod. Necesario para QRs |
 | `FLASK_DEBUG` | Modo debug de Flask | `False` | `True` solo en desarrollo |
+| `SESSION_COOKIE_SECURE` | Cookie de sesión con marca `Secure` (solo HTTPS) | `not FLASK_DEBUG` | `True` en producción; anulable `true`/`false` en cualquier entorno (VLZ-11) |
+| `SESSION_COOKIE_SAMESITE` | Atributo SameSite de la cookie de sesión | `Lax` | `Lax` · `Strict` · `None`. No usar `Strict`: rompe retornos de pago y enlaces de correo/WhatsApp (VLZ-11) |
 | `SUPPORT_EMAIL` | Correo de soporte al cliente | `soporte@velzia.com` | Se muestra en páginas de error |
 | `SUPPORT_PHONE` | Teléfono de soporte | `+573000000000` | Se muestra en páginas de error |
 
@@ -87,6 +91,9 @@
 # Flask
 SECRET_KEY=tu-clave-secreta-aqui
 FLASK_DEBUG=False
+# Cookies de sesión (defaults: SECURE = not FLASK_DEBUG, SAMESITE = Lax)
+SESSION_COOKIE_SECURE=True
+SESSION_COOKIE_SAMESITE=Lax
 BASE_URL=https://tudominio.com
 
 # Base de Datos
@@ -144,4 +151,7 @@ for var in required:
 
 | Fecha | Versión | Cambio | Autor |
 |-------|---------|--------|-------|
+| 2026-10-02 | 1.3 | `RATELIMIT_STORAGE_URL` con Redis activo (local Docker / prod apt), `/health` lo vigila | Agente IA |
+| 2026-10-01 | 1.2 | `RATELIMIT_STORAGE_URL` y `RATELIMIT_DEFAULT` documentados; VIP exime solo de defaults (VLZ-16) | Agente IA |
+| 2026-10-01 | 1.1 | `SESSION_COOKIE_SECURE`/`SESSION_COOKIE_SAMESITE` configurables por entorno (VLZ-11) | Agente IA |
 | 2026-06-16 | 1.0 | Versión inicial | Auditoría Documental |

@@ -51,16 +51,16 @@ def get_metadata():
     return target_db.metadata
 
 
-def include_object(object_, name, type_, reflected, compare_to):
-    """Keep external Scanner IA tables out of Alembic autogenerate.
+# Prefijo de las tablas del Scanner IA (Prisma), un servicio externo que
+# comparte esta misma base de datos. Alembic no debe gestionarlas: una
+# migración autogenerada las detectaría como "removed tables" y las borraría.
+EXTERNAL_TABLE_PREFIXES = ('velzia_',)
 
-    The shared database contains tables owned by another service under the
-    ``velzia_`` namespace. They are intentionally not represented by
-    Orderfox's SQLAlchemy metadata and must never be proposed for removal.
-    """
-    if type_ == 'table' and name and name.startswith('velzia_'):
-        logger.info('Ignoring external table during autogenerate: %s', name)
-        return False
+
+def include_object(obj, name, type_, reflected, compare_to):
+    if type_ == 'table' and reflected and name:
+        if name.startswith(EXTERNAL_TABLE_PREFIXES):
+            return False
     return True
 
 
@@ -78,10 +78,8 @@ def run_migrations_offline():
     """
     url = config.get_main_option("sqlalchemy.url")
     context.configure(
-        url=url,
-        target_metadata=get_metadata(),
-        literal_binds=True,
-        include_object=include_object,
+        url=url, target_metadata=get_metadata(), literal_binds=True,
+        include_object=include_object
     )
 
     with context.begin_transaction():
@@ -106,10 +104,11 @@ def run_migrations_online():
                 directives[:] = []
                 logger.info('No changes in schema detected.')
 
-    conf_args = dict(current_app.extensions['migrate'].configure_args)
+    conf_args = current_app.extensions['migrate'].configure_args
     if conf_args.get("process_revision_directives") is None:
         conf_args["process_revision_directives"] = process_revision_directives
-    conf_args.setdefault("include_object", include_object)
+    if conf_args.get("include_object") is None:
+        conf_args["include_object"] = include_object
 
     connectable = get_engine()
 
