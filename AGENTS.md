@@ -33,13 +33,22 @@
 ## Quick Start
 
 ```bash
+# Windows (PowerShell)
 .\.venv\Scripts\Activate.ps1
+
+# Linux / macOS
+source .venv/bin/activate
+
 pip install -r requirements-dev.txt   # CI usa este, no requirements.txt
 npm install
 flask db upgrade                      # ejecutar siempre tras pull
 npm run build:css                     # Tailwind 4 (sin tailwind.config.js)
 python run.py                         # http://localhost:5000
 ```
+
+`FLASK_APP` debe apuntar a `run.py` (Linux/macOS: `export FLASK_APP=run.py`;
+PowerShell: `$env:FLASK_APP="run.py"`). Instalación completa para sistemas no
+Windows en `README.md` → *Sin Docker (Linux / macOS / Windows)*.
 
 Flask y Astro corren por separado. Astro (menú digital, `astro/`, puerto 4321) proxies `/menu/api` a Flask.
 
@@ -160,7 +169,9 @@ Model usa `AwareDateTime` (strips timezone al guardar, lo restaura al leer).
 
 ### Suscripción
 Única fuente de verdad: `get_subscription_status(restaurant)` en `app/utils/subscription.py`.
-Estados: `trial` → `active` → `grace_period` → `expired`. Frontend recibe objeto precalculado.
+Columna `restaurant.subscription_state` (persistida): `active` → `cancellation_pending` → `dormant`.
+`get_subscription_status()` deriva además estados calculados con fechas — `active`, `expiring_soon_*`,
+`grace_period` (gracia de `GRACE_PERIOD_DAYS` = 5 días), `expired` — y los devuelve precalculados al frontend.
 
 ### Tokens IA
 Cada usuario tiene `AITokenWallet`. Primer análisis profundo de cada conversación consume 1 token. Consultas rápidas (SQL) y seguimientos no consumen. DeepSeek corre por cuenta de Velzia.
@@ -195,7 +206,7 @@ Si tocas el menú público, editas `astro/src/`, no `app/template/`.
 
 ## Gotchas
 
-- Conexión local = **MariaDB XAMPP**: `mysql+pymysql://root:@localhost:3306/orderfox` (root sin password; encender **MySQL** en el XAMPP Control Panel). CI usa MySQL 8 en contenedor. Driver: `mysql+pymysql://user:pass@host/db`
+- **DB oficial: PostgreSQL** (decisión D-01, ver `docs/00-AS-IS/adr/ADR-0003-postgresql-como-motor-oficial.md`). Local: `postgresql+psycopg2://...` en `DATABASE_URL`; CI y prod también PostgreSQL (`postgres:14`). PyMySQL fue retirado de `requirements.txt`.
 - CSS: Tailwind 4 vía `@tailwindcss/cli`, no hay `tailwind.config.js`. Pre-build obligatorio en prod.
 - `settings.APP_VERSION` debe ir sincronizado con el último tag git (actualmente `v1.6.0`)
 - Rate limiter global (Flask-Limiter) usa **Redis** si `RATELIMIT_STORAGE_URL` está definido (local: `docker compose up -d redis`; prod: `apt install redis-server`). Sin Redis: `memory://` (límite N× con N workers, se pierde al reiniciar; fallback automático si Redis se cae). `/health` vigila Redis cuando está configurado.

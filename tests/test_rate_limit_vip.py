@@ -78,8 +78,9 @@ class TestVipDoesNotBypassRouteGuards:
         with client.session_transaction() as sess:
             sess['user_id'] = 1
 
-        # El token CSRF se toma UNA vez: cada GET también cuenta para el
-        # límite de 5/min de esta ruta (7 peticiones en total → 429 seguro).
+        # El token CSRF se toma UNA vez (VLZ-24: el GET tiene su propia
+        # cuota, así que no consume los 5/min del POST). 6 POST con PIN
+        # incorrecto → el límite de 5/min corta el sexto.
         page = client.get(f'/empleado/{sample_restaurant.slug}', headers=headers)
         token = re.search(
             r'name="csrf-token" content="([^"]+)"',
@@ -134,3 +135,22 @@ class TestStaticAssetsExemptFromDefaults:
         # endpoint 'static' contara, el 4.º request ya sería 429 (límite 3/día).
         for _ in range(6):
             assert client.get('/static/no-existe.css').status_code == 404
+
+
+class TestEmployeePortalSeparateQuotas:
+    """R-21 / VLZ-24: cargar la página (GET) no consume la cuota del PIN (POST).
+
+    Antes ambos métodos compartían el contador de 5/min: un empleado que
+    recargaba el portal podía quedarse sin intentos de PIN sin haber fallado
+    ninguno. Ahora el GET tiene su propia cuota.
+    """
+
+    def test_repeated_page_loads_do_not_exhaust_pin_quota(
+            self, client, sample_restaurant):
+        headers = {'X-Forwarded-For': '10.99.99.21'}
+        # 8 cargas de página: muy por encima de los 5/min del POST y por
+        # debajo de los 30/min del GET.
+        codes = [client.get(
+            f'/empleado/{sample_restaurant.slug}', headers=headers,
+        ).status_code for _ in range(8)]
+        assert 429 not in codes, f'El GET agotó una cuota que no le toca: {codes}'

@@ -11,7 +11,7 @@
     "build:css": "tailwindcss -i ./app/static/CSS/src/input.css -o ./app/static/CSS/output.css --minify",
     "watch:css": "tailwindcss -i ./app/static/CSS/src/input.css -o ./app/static/CSS/output.css --watch",
     "test": "echo \"Error: no test specified\" && exit 1",
-    "k6": "C:\\PROGRA~1\\k6\\k6.exe",
+    "k6": "k6",
     "stress": "npm run k6 -- run tests/k6/full_restaurant.js",
     "stress:runner": "npm run k6 -- run tests/k6/runner.js",
     "stress:login": "npm run k6 -- run tests/k6/login.js",
