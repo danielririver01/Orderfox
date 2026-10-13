@@ -64,10 +64,35 @@ en un clon limpio:
 docker compose --profile scanner up -d
 ```
 
-### Sin Docker
+### Sin Docker (Linux / macOS / Windows)
 
-Ver `AGENTS.md` → Quick Start (venv, `flask db upgrade`, `npm run build:css`,
-`python run.py`).
+Instalación nativa, verificada en Debian 12 con Python 3.11 (R-13 / VLZ-19).
+Se necesitan Python 3.12+, Node.js 20+ y una base **PostgreSQL** accesible
+(no hace falta Redis: sin `RATELIMIT_STORAGE_URL` el limiter usa memoria).
+
+```bash
+git clone https://github.com/danielririver01/Orderfox.git
+cd Orderfox
+
+python3 -m venv .venv                 # Windows: py -m venv .venv
+source .venv/bin/activate             # Windows: .\.venv\Scripts\Activate.ps1
+
+pip install -r requirements-dev.txt   # incluye requirements.txt (driver PostgreSQL)
+npm install
+cp .env.example .env                  # configura DATABASE_URL, SECRET_KEY, etc.
+
+export FLASK_APP=run.py               # Windows: $env:FLASK_APP="run.py"
+flask db upgrade                      # siempre tras un pull
+npm run build:css                     # Tailwind 4
+python run.py                         # http://localhost:5000
+```
+
+Comprobación rápida: `curl http://localhost:5000/health` → 200 con la BD viva.
+
+Las herramientas de estrés (`npm run stress*`) necesitan
+[k6](https://grafana.com/docs/k6/latest/set-up/install-k6/) **en el PATH**
+(en Windows: añadir `C:\Program Files\k6` al PATH; se instala con
+`winget install k6` o `choco install k6`).
 
 ## Licencia
 

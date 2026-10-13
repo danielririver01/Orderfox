@@ -61,7 +61,7 @@ class Config:
     BASE_URL = os.environ.get('BASE_URL') # URL base para QRs y links de Flask (ngrok o dominio)
     ASTRO_BASE_URL = os.environ.get('ASTRO_BASE_URL') # Origen del frontend Astro (menú público)
     # Landing pública (Astro en Vercel). La raíz '/' de Flask redirige aquí (301).
-    LANDING_URL = os.environ.get('LANDING_URL') or 'https://menu.velzia.shop/'
+    LANDING_URL = os.environ.get('LANDING_URL') or 'https://velzia.shop/'
 
     # Configuración de Archivos
     UPLOAD_FOLDER = os.path.join('app', 'static', 'uploads')

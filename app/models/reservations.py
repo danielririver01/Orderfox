@@ -34,7 +34,7 @@ class Reservation(db.Model):
     reservation_time = db.Column(db.Time, nullable=False)
     party_size = db.Column(db.Integer, nullable=False)
 
-    # pendiente | confirmada | rechazada | completada | no_show
+    # pending | confirmed | rejected | completed | no_show
     status = db.Column(db.String(20), default='pending', nullable=False, index=True)
     rejection_reason = db.Column(db.Text, nullable=True)
 

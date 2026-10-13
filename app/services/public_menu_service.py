@@ -15,6 +15,10 @@ from app.services.order_service import OrderService
 from app.utils.cover_bank import resolve_cover
 from app.utils.subscription import is_subscription_active, check_feature_access
 
+# Códigos de error de `create_order_from_cart` que son culpa del cliente
+# (payload con formato incorrecto o vacío) y deben responder 400, no 500.
+CLIENT_CART_ERROR_CODES = ('EMPTY_CART', 'INVALID_CART')
+
 
 class PublicMenuService:
     """Business logic for public-facing menu and ordering operations."""
@@ -163,7 +167,7 @@ class PublicMenuService:
 
     @staticmethod
     def create_order_from_cart(restaurant, cart, customer_name, customer_phone,
-                                notes, table_id, ip_address, order_number,
+                                notes, table_id, ip_address, order_number=None,
                                 idempotency_key=None):
         """
         Create an order and its items from a public cart payload.
@@ -174,15 +178,28 @@ class PublicMenuService:
         cliente. Si ya existe un pedido con esa clave para el restaurante, se
         devuelve ese pedido (created=False) sin volver a crear nada.
 
+        ``order_number`` es opcional: si llega ``None`` (llamador público) se
+        genera **después** de resolver la idempotencia, para que un reintento
+        no consuma un número del contador diario (R-19/VLZ-23). Los llamadores
+        internos que ya calculan su número pueden seguir pasándolo.
+
         Returns:
             (order, validated_items, total, created) on success,
             (None, None, error_dict, False) on failure.
             ``created=False`` con order válido = replay idempotente.
         """
         try:
+            if not isinstance(cart, dict):
+                return None, None, {'error_code': 'INVALID_CART',
+                                    'message': 'El carrito tiene un formato inválido.'}, False
+
             if not cart:
                 return None, None, {'error_code': 'EMPTY_CART',
                                     'message': 'El carrito está vacío.'}, False
+
+            if any(not isinstance(item, dict) for item in cart.values()):
+                return None, None, {'error_code': 'INVALID_CART',
+                                    'message': 'El carrito tiene un formato inválido.'}, False
 
             # Replay: reintento de un pedido ya creado (doble tap, respuesta
             # perdida en red). Devolver el original con sus items.
@@ -199,6 +216,11 @@ class PublicMenuService:
                         for it in existing.items
                     ]
                     return existing, validated, existing.total, False
+
+            # R-19/VLZ-23: el número se genera aquí, ya resuelta la
+            # idempotencia, para no gastar un número en un reintento.
+            if not order_number:
+                order_number = OrderService.generate_order_number(restaurant.id)
 
             order = Order(
                 restaurant_id=restaurant.id,

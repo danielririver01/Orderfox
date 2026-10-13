@@ -102,7 +102,8 @@ def is_subscription_active(restaurant, include_grace_period=False):
     
     Args:
         restaurant: Objeto Restaurant
-        include_grace_period (bool): Si es True, permite el acceso durante los 10 días post-expiración.
+        include_grace_period (bool): Si es True, permite el acceso durante la
+            gracia post-expiración: `GRACE_PERIOD_DAYS` días (hoy 5).
         
     Returns:
         bool: True si la suscripción es válida (o está en gracia si se solicita)

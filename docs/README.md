@@ -47,6 +47,7 @@ Documentos de implementación y referencia.
 | [GUIDE-05: Estrategia PWA](02-GUIDES/GUIDE-05_Estrategia_Offline_PWA.md) | Estrategia offline, carrito y service workers |
 | [GUIDE-06: Env Vars](02-GUIDES/GUIDE-06_Referencia_Env_Vars.md) | Referencia completa de variables de entorno |
 | [GUIDE-07: Copilot VZ](02-GUIDES/GUIDE-07_Copilot_VZ.md) | Analista de negocios IA — arquitectura, flujo, API y componentes |
+| [GUIDE-09: Better Stack](02-GUIDES/GUIDE-09_Better_Stack.md) | Error tracking con Better Stack (protocolo Sentry vía `sentry-sdk`) |
 
 ---
 
@@ -60,6 +61,8 @@ Runbooks y procesos paso a paso.
 | [PROC-02: Incident Response](03-PROCEDURES/PROC-02_Incident_Response.md) | Plan de respuesta a incidentes y post-mortem |
 | [PROC-04: Onboarding Dev](03-PROCEDURES/PROC-04_Onboarding_Dev.md) | Guía de onboarding para nuevos desarrolladores |
 | [PROC-05: Testing y QA](03-PROCEDURES/PROC-05_Testing_QA.md) | Estrategia de testing, fixtures y checklist de QA |
+
+> Nota: **PROC-03 no existe** — el número quedó reservado y nunca se escribió el documento; la numeración continúa en PROC-04 (C-07 / VLZ-17).
 
 ---
 

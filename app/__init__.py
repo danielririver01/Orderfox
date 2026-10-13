@@ -15,6 +15,7 @@ from flask_jwt_extended import JWTManager
 from .csrf import csrf
 from .routes.tokens import tokens_bp
 from .routes.api_docs import api_docs_bp
+from app.utils.logging_setup import configure_logging
 from app.utils.restaurant import get_current_restaurant
 from app.utils.subscription import can_perform_crud, get_subscription_status, PLAN_LIMITS
 
@@ -46,10 +47,8 @@ def create_app():
         )
     jwt = JWTManager(app)
 
-    # Logging configuration
-    log_level = getattr(logging, app.config.get('LOG_LEVEL', 'INFO'), logging.INFO)
-    logging.basicConfig(level=log_level)
-    app.logger.setLevel(log_level)
+    # Logging configuration (LOG_LEVEL + LOG_FORMAT reales; ver logging_setup)
+    configure_logging(app)
 
     # Sentry / Better Stack Error Tracking initialization
     sentry_dsn = app.config.get('SENTRY_DSN')
