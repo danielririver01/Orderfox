@@ -24,6 +24,11 @@ def app():
         'SQLALCHEMY_DATABASE_URI': 'sqlite:///:memory:',
         'WTF_CSRF_ENABLED': False,
         'MAIL_SUPPRESS_SEND': True,
+        # Neutraliza Web Search real (tavily-python sí está instalado en el
+        # venv): sin API key, web_search.search() lanza WebSearchError que el
+        # handler captura silenciosamente -> web_results=None determinista.
+        # Evita que la suite llame a Tavily (cuota real + tests no herméticos).
+        'TAVILY_API_KEY': '',
     })
     with app.app_context():
         _db.create_all()
