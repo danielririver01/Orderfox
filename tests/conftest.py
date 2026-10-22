@@ -33,6 +33,11 @@ def app():
         'MAIL_SUPPRESS_SEND': True,
         # La suite corre sobre http:// (VLZ-11): sin la marca Secure.
         'SESSION_COOKIE_SECURE': False,
+        # Neutraliza Web Search real (tavily-python sí está instalado en el
+        # venv): sin API key, web_search.search() lanza WebSearchError que el
+        # handler captura silenciosamente -> web_results=None determinista.
+        # Evita que la suite llame a Tavily (cuota real + tests no herméticos).
+        'TAVILY_API_KEY': '',
     })
     with app.app_context():
         _db.create_all()
