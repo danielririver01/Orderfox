@@ -1,7 +1,7 @@
 # Rediseño Warm-Dark Veylix — Handoff de estado
 
-**Rama:** `main` · **Estado:** 18 commits locales **sin pushear** (`ahead 18` vs `origin/main`)
-**Último commit:** `cdcee5d` — emojis de grupos reemplazados por Material Symbols
+**Rama:** `main` · **Estado:** commits locales (push pendiente a `origin/main`)
+**Último commit incluido:** `118ce0d` — handoff actualizado
 **Fecha:** 2026-10-26
 
 > Este documento es el punto de entrada para cualquier agente o persona que retome
@@ -87,7 +87,7 @@ Iconografía: **Material Symbols Outlined** (`<span class="material-symbols-outl
 
 ## 4. Pantallas terminadas
 
-### 4.1 Inicio — `app/template/dashboard/index.html` (509 líneas)
+### 4.1 Inicio — `app/template/dashboard/index.html` (482 líneas)
 
 - Hero con saludo (`narrative`) + veredicto comparativo (`comparative`), chips de rango Hoy/Este mes y toggle de tienda abierta/cerrada.
 - **KPI row de 4**: Has vendido hoy (ámbar) · Cobrado hoy (verde, con alerta "Falta cobrar $X" → Caja) · Por confirmar (ámbar, ancla `#atencion`) · Entregados hoy (azul → Pedidos).
@@ -117,7 +117,7 @@ Iconografía: **Material Symbols Outlined** (`<span class="material-symbols-outl
 
 ### 4.4 Shell global
 
-- `base.html` reducido de 569 → 380 líneas (`3e8254e`): CSS movido a `app/static/CSS/base.css`, viewport fix a `viewport-fix.js`. Hoy son 416 líneas (creció con los iconos del menú).
+- `base.html` reducido de 569 → 380 líneas (`3e8254e`): CSS movido a `app/static/CSS/base.css`, viewport fix a `viewport-fix.js`. Hoy son 380 líneas.
 - Sidebar flotante `rounded-2xl` con margen interno estilo Veylix; activo por `.nav-active` (desacoplado de clases Tailwind) en `sidebar.js`.
 - Navegación móvil warm-dark; grupos del menú con **Material Symbols** en vez de emojis (`cdcee5d`).
 
@@ -127,11 +127,11 @@ Iconografía: **Material Symbols Outlined** (`<span class="material-symbols-outl
 
 | Pantalla | Archivo | Por qué cuesta |
 |----------|---------|----------------|
-| **Productos** | `products.html` (536 líneas) + `products_category.html` (372) + `product_form.html` (318) + `CSS/dashboard/products.css` | Arrastra `bg-white dark:bg-[#141414]` (doble tema) y el naranja legacy en `products.css`; `product_form.html` aún tiene clases `orange-*`. **>500 líneas → pedir confirmación antes de tocar (regla AGENTS.md).** |
-| **Mesas / QR** | `tables.html` (255) | Doble tema claro/oscuro completo, tarjetas de mesa, visor QR, modal de creación. Aureola ámbar ya migrada, fondos no. |
-| **Categorías** | `categories.html` (241) + `category_form.html` (95) | Header sticky blanco, cards de categoría con drag/orden, panel lateral de detalle. |
-| **Suscripción** | `subscription.html` (408) | Depende de `plans.css` / `subscription.css`, todavía en naranja legacy. |
-| **Formularios de pedido** | `order_create.html` (235), `order_edit.html` (162), `order_detail.html` (289), `_order_detail_fragment.html` (196) | Siguen con `#0f0f10`/`#262626`. El fragmento alimenta el panel AJAX de Pedidos: si lo cambias, revisa `order-detail-panel.js`. |
+| **Productos** | `products.html` (502 líneas) + `products_category.html` (345) + `product_form.html` (289) + `CSS/dashboard/products.css` | Arrastra `bg-white dark:bg-[#141414]` (doble tema) y el naranja legacy en `products.css`; `product_form.html` aún tiene clases `orange-*`. **>500 líneas → pedir confirmación antes de tocar (regla AGENTS.md).** |
+| **Mesas / QR** | `tables.html` (233) | Doble tema claro/oscuro completo, tarjetas de mesa, visor QR, modal de creación. Aureola ámbar ya migrada, fondos no. |
+| **Categorías** | `categories.html` (221) + `category_form.html` (89) | Header sticky blanco, cards de categoría con drag/orden, panel lateral de detalle. |
+| **Suscripción** | `subscription.html` (384) | Depende de `plans.css` / `subscription.css`, todavía en naranja legacy. |
+| **Formularios de pedido** | `order_create.html` (222), `order_edit.html` (151), `order_detail.html` (271), `_order_detail_fragment.html` (189) | Siguen con `#0f0f10`/`#262626`. El fragmento alimenta el panel AJAX de Pedidos: si lo cambias, revisa `order-detail-panel.js`. |
 | **Ajustes / equipo / perfil** | `settings.html`, `settings_layout.html`, `team.html`, `profile_form.html`, `change_email.html`, `notifications.html`, `logros.html`, `qr_page.html` | Doble tema, inputs claros. |
 | **Público / auth / emails** | `app/template/auth/*`, `email/*`, `rewards/*`, `app/static/CSS/auth.css`, `plans.css`, `legal.css` | **Fuera del alcance del rediseño del dashboard.** Siguen con `#f97316` (naranja original). Tocarlos es un ticket aparte. |
 
@@ -179,11 +179,12 @@ del contenedor que refresca.
 
 ### 6.5 Archivos de 500+ líneas
 
-`products.html` (536) e `index.html` (509) superan el umbral. Antes de
-modificarlos: reportar tamaño, proponer división y **esperar confirmación**
+`products.html` (502) supera el umbral. Antes de
+modificarlo: reportar tamaño, proponer división y **esperar confirmación**
 (AGENTS.md, "⚠️ REGLA: Archivos de 500+ líneas"). En la práctica lo natural es
 extraer parciales `_products_*` siguiendo el patrón de `_orders_table.html` /
-`_cash_orders_table.html`.
+`_cash_orders_table.html`. `index.html` quedó en 482 (al filo: si crece ~20
+líneas, entra al umbral).
 
 ### 6.6 Comillas y em-dash en Jinja
 
@@ -228,5 +229,64 @@ clases nuevas en el navegador.
 | `ba094f9` | KPI row de Inicio, fuera contadores redundantes |
 | `7426287` | Rediseño warm-dark completo (13 commits agrupados) |
 | `1a721ce` | Order Book de Caja (KPI row, tabla, bento 8/4, modal) |
-| `1a721ce`→`6e1389e` | Diagnóstico + fix del `<tbody>` faltante en Caja |
+| `01d6f85`→`6e1389e` | Diagnóstico (logs) + fix del `<tbody>` faltante en Caja |
 | `cdcee5d` | Emojis de grupos del menú → Material Symbols |
+
+---
+
+## 9. Checklist de verificación (obligatorio por cada cambio)
+
+Siempre en la raíz del repo, con la venv activa:
+
+```powershell
+# 1. Sintaxis de los templates tocados (parsea Jinja, detecta includes rotos)
+.\.venv\Scripts\python.exe -c "from app import create_app; app=create_app(); [app.jinja_env.get_template(t) for t in ['dashboard/index.html']]; print('OK')"
+
+# 2. Sintaxis de JS tocados
+node --check app/static/js/mi-archivo.js
+
+# 3. CSS (Tailwind 4 escanea templates: obligatorio si hay clases nuevas)
+npm run build:css
+
+# 4. Secretos
+npm run audit:gitleaks
+
+# 5. Suite completa SOLO si se tocó models/services/routes/utils/auth (ver AGENTS.md)
+```
+
+Reglas de oro para no repetir bugs:
+
+- **Nunca** editar en lote con PowerShell `Get-Content`/`Set-Content` sin `-Encoding UTF8`
+  (añade BOM y/o mojibake). Usar el editor o scripts Python.
+- **Toda sección dentro de un bento grid 12-col necesita `lg:col-span-*`** (si falta → 1/12 de ancho).
+- **Si el JS llena una tabla, la tabla debe existir en el HTML sin `{% if %}` alrededor** (shell con `<tbody>`).
+- **No meter funciones JS dentro de Jinja** (`{{ formatCOP(...) }}` no existe).
+- **Nada de emojis en chrome de UI** (menú, botones, labels): Material Symbols.
+- Verificar en **móvil (< lg)** y **desktop (lg+)**: las tablas son `hidden lg:block`
+  y necesitan su alternativa móvil (`lg:hidden`).
+
+---
+
+## 10. Prompt listo para pegar en otra herramienta
+
+```
+Continúa el rediseño warm-dark (inspirado en Veylix) de Velzia/Orderfox.
+
+1. Lee AGENTS.md y docs/02-GUIDES/GUIDE-11_Rediseno_Warm_Dark_Velzia.md completos.
+2. Revisa los últimos commits de main (cdcee5d y anteriores) para ver el estilo
+   exacto ya aplicado.
+3. La próxima pantalla pendiente es Mesas (app/template/dashboard/tables.html,
+   233 líneas). Aplica la misma anatomía que Caja/Pedidos:
+   KPI row de 4 cards + bento grid 12-col + cards #1d1913 con radius 18px,
+   borde white/[0.06] y chips de estado translúcidos al 12%.
+   Mantén mobile-first: si agregas tabla en desktop, deja lista/tarjetas en móvil.
+4. No cambies IDs ni funciones que use el JS existente. Si el JS llena la tabla,
+   deja un <tbody> fijo en el HTML.
+5. Verifica con el checklist del §9 (parse Jinja, node --check, npm run build:css,
+   gitleaks) y haz commit separado por pantalla.
+6. Si un archivo supera las 500 líneas, repórtalo y espera confirmación antes de tocarlo.
+```
+
+Si la herramienta nueva no tiene acceso al historial de esta conversación, con
+esos dos archivos + el repo tiene todo lo necesario. Las decisiones de diseño
+(qué se replicó de Veylix y qué no) están en el §3 y §4 de este guide.
