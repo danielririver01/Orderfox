@@ -145,7 +145,9 @@ async function requestNotificationPermission() {
 async function refreshOrderList() {
     dismissNewOrdersToast();
 
-    const container = document.getElementById('orders-container');
+    // Apuntamos al wrapper de la lista, NO a #orders-container: asi el panel
+    // de detalle (que vive fuera del wrapper) sobrevive al refresh.
+    const container = document.getElementById('orders-list-wrapper');
     if (!container) {
         // Si no estamos en la pantalla de pedidos, redirigimos
         window.location.href = '/orders/';
@@ -167,8 +169,16 @@ async function refreshOrderList() {
 
         const countEl = document.getElementById('orders-count');
         if (countEl) {
-            const cards = container.querySelectorAll('[data-order-id]').length;
-            countEl.textContent = `${cards} pedidos`;
+            // La tabla (Order Book) tiene 1 fila por pedido; sin tabla, las listas movil.
+            let cards = container.querySelectorAll('#orders-book tbody tr[data-order-id]');
+            if (cards.length === 0) cards = container.querySelectorAll('[data-order-id]');
+            countEl.textContent = `${cards.length} pedidos`;
+        }
+
+        // Reaplicar el filtro del buscador si quedaba texto
+        const searchEl = document.getElementById('orders-search');
+        if (searchEl && searchEl.value && typeof window.filterOrdersTable === 'function') {
+            window.filterOrdersTable(searchEl.value);
         }
 
         if (typeof showToast === 'function') {
