@@ -1,10 +1,10 @@
 /**
  * cash-register.js — Centro de Caja (/cash-register)
  *
- * Carga resumen + desglose por método + pedidos pagados + pendientes + cierres
- * vía fetch. El "Registrar pago" de pendientes reutiliza payment-modal.js en
- * mode='register' (POST /orders/<id>/payment); al confirmar, recarga la página
- * para refrescar todo.
+ * Carga resumen + desglose por método + pedidos pagados (Order Book tabla) +
+ * pendientes + cierres vía fetch. El "Registrar pago" de pendientes reutiliza
+ * payment-modal.js en mode='register' (POST /orders/<id>/payment); al confirmar,
+ * recarga la página para refrescar todo.
  */
 
 let crState = {
@@ -99,6 +99,12 @@ async function loadSummary() {
             el.textContent = n + (n === 1 ? ' pedido' : ' pedidos');
         });
 
+        // Badge de pendientes en el resumen
+        const pendingBadge = crEl('stat-pending-badge');
+        if (pendingBadge && d.pending_count !== undefined) {
+            pendingBadge.textContent = d.pending_count;
+        }
+
         // Resumen del modal de cierre → SIEMPRE el total del periodo completo
         crEl('close-summary-sales').textContent = formatCOP(d.total_sales);
         crEl('close-summary-orders').textContent = d.total_orders;
@@ -112,8 +118,14 @@ async function loadOrders() {
         crShowCustomRangeError();
         return;
     }
-    const list = crEl('orders-list');
-    list.innerHTML = '<div class="text-center text-gray-600 text-sm py-8">Cargando pedidos…</div>';
+    const wrapper = crEl('orders-list-wrapper');
+    // Mostrar loading en el tbody si existe, sino en el wrapper
+    const tbody = wrapper.querySelector('#cash-orders-book tbody');
+    if (tbody) {
+        tbody.innerHTML = '<tr><td colspan="5" class="text-center py-8">Cargando pedidos…</td></tr>';
+    } else {
+        wrapper.innerHTML = '<div class="text-center text-gray-600 text-sm py-8">Cargando pedidos…</div>';
+    }
     try {
         const res = await fetch(crUrl('/cash-register/api/orders', {
             ...crRangeParams(),
@@ -123,15 +135,32 @@ async function loadOrders() {
         const body = await res.json();
         if (!res.ok || !body.success) throw new Error(body.error || 'Error al cargar pedidos');
 
-        renderOrders(list, body.data);
+        renderOrders(wrapper, body.data);
     } catch (err) {
-        list.innerHTML = '<div class="text-center text-red-400 text-sm py-8">No se pudieron cargar los pedidos</div>';
+        const tbody2 = wrapper.querySelector('#cash-orders-book tbody');
+        if (tbody2) {
+            tbody2.innerHTML = '<tr><td colspan="5" class="text-center text-red-400 text-sm py-8">No se pudieron cargar los pedidos</td></tr>';
+        } else {
+            wrapper.innerHTML = '<div class="text-center text-red-400 text-sm py-8">No se pudieron cargar los pedidos</div>';
+        }
     }
 }
 
 function renderOrders(list, orders) {
+    // El contenedor es #orders-list-wrapper; buscamos el tbody del Order Book
+    const tbody = list.querySelector('#cash-orders-book tbody');
+    const countEl = crEl('orders-count-book');
+
     if (!orders.length) {
-        list.innerHTML = '<div class="text-center text-gray-500 text-sm py-8 px-4">No hay pedidos cobrados en este periodo.<br><span class="text-xs text-gray-600">Prueba con otro rango de fechas, arriba.</span></div>';
+        if (tbody) tbody.innerHTML = `
+            <tr>
+                <td colspan="5" class="text-center py-12">
+                    <span class="material-symbols-outlined text-4xl text-gray-600 block mb-2">receipt_long</span>
+                    <p class="text-sm font-bold text-gray-400">No hay pedidos cobrados en este periodo</p>
+                    <p class="text-xs text-gray-500 mt-1">Prueba con otro rango de fechas o quita el filtro de método.</p>
+                </td>
+            </tr>`;
+        if (countEl) countEl.textContent = '0 pedidos';
         return;
     }
     const actorLine = (actor, prefix) => {
@@ -142,21 +171,31 @@ function renderOrders(list, orders) {
         const when = actor.time ? ` · ${localTime(actor.time)}` : '';
         return `<p class="text-[9px] text-gray-600 font-bold mt-0.5">${prefix}: ${who}${when}</p>`;
     };
-    list.innerHTML = orders.map((o) => `
-        <a href="/orders/${o.id}" class="flex items-center justify-between gap-3 p-3.5 rounded-xl bg-[#141414] border border-[#262626] hover:border-[#eebf4e]/40 transition-all">
-            <div class="flex-1 min-w-0">
-                <div class="flex items-center gap-2">
-                    <span class="text-sm font-black text-white tracking-tight">${o.order_number}</span>
-                    <span class="px-2 py-0.5 rounded-md text-[9px] font-black uppercase tracking-widest border ${methodBadgeClasses(o.payment_method)}">${methodLabel(o.payment_method)}</span>
-                </div>
-                ${o.customer_name ? `<p class="text-[11px] text-gray-500 font-medium mt-0.5 truncate">${escapeHtml(o.customer_name)}</p>` : ''}
-                ${actorLine(o.created_by, 'Creado por')}
-                ${actorLine(o.paid_by, 'Cobrado por')}
-                <p class="text-[9px] text-gray-600 font-bold mt-0.5">${o.paid_at ? localTime(o.paid_at) : ''}</p>
-            </div>
-            <span class="text-sm font-black text-[#eebf4e] tracking-tighter flex-shrink-0">${formatCOP(o.total)}</span>
-        </a>
-    `).join('');
+    if (tbody) {
+        tbody.innerHTML = orders.map((o) => `
+            <tr data-order-id="${o.id}"
+              data-search="${o.order_number.toLowerCase()} ${(o.customer_name || '').toLowerCase()} ${methodLabel(o.payment_method).toLowerCase()}"
+              onclick="window.location.href='/orders/${o.id}'"
+              class="border-b border-white/[0.04] hover:bg-white/[0.03] cursor-pointer transition-colors">
+                <td class="px-6 py-3.5">
+                    <span class="font-black text-white tracking-tight">${o.order_number}</span>
+                    <span class="block text-[11px] text-gray-500 font-bold mt-0.5">${o.paid_at ? localTime(o.paid_at) : ''}</span>
+                </td>
+                <td class="px-4 py-3.5 text-sm font-bold text-gray-300 max-w-[180px] truncate">
+                    ${o.customer_name ? escapeHtml(o.customer_name) : '—'}
+                </td>
+                <td class="px-4 py-3.5">
+                    <span class="px-2.5 py-1 rounded-full text-[10px] font-black uppercase tracking-wider border ${methodBadgeClasses(o.payment_method)}">${methodLabel(o.payment_method)}</span>
+                </td>
+                <td class="px-4 py-3.5 text-right font-black text-[#eebf4e] whitespace-nowrap">${formatCOP(o.total)}</td>
+                <td class="px-6 py-3.5 text-right whitespace-nowrap">
+                    <span class="text-[11px] text-gray-500 font-bold">Ver pedido</span>
+                    <span class="material-symbols-outlined text-[16px] text-gray-400 ml-1 align-middle">arrow_forward_ios</span>
+                </td>
+            </tr>
+        `).join('');
+    }
+    if (countEl) countEl.textContent = `${orders.length} pedido${orders.length !== 1 ? 's' : ''}`;
 }
 
 async function loadPending() {
@@ -167,7 +206,14 @@ async function loadPending() {
         const body = await res.json();
         if (!res.ok || !body.success) throw new Error(body.error || 'Error');
 
-        if (!body.data.length) {
+        // Actualizar KPI de pendientes
+        const pendingCount = body.data.length;
+        const pendingKpi = crEl('stat-pending');
+        if (pendingKpi) pendingKpi.textContent = pendingCount;
+        const pendingBadge = crEl('stat-pending-badge');
+        if (pendingBadge) pendingBadge.textContent = pendingCount;
+
+        if (!pendingCount) {
             list.innerHTML = '<div class="text-center text-gray-500 text-sm py-6 px-4">¡Todo cobrado! No queda nada pendiente 🎉</div>';
             return;
         }
