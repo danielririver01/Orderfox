@@ -4,7 +4,7 @@
 <head>
     <meta charset="utf-8" />
     <meta content="width=device-width, initial-scale=1.0" name="viewport" />
-    <title>{{ 'Velzia · Verifica tu email' if step == 'otp' else 'Velzia · Crea tu cuenta' }}</title>
+    <title>{{ 'Velzia Â· Verifica tu email' if step == 'otp' else 'Velzia Â· Crea tu cuenta' }}</title>
     <link rel="icon" href="{{ url_for('static', filename='img/velzia_robot_chef.png') }}" type="image/png">
     <link href="https://fonts.googleapis.com" rel="preconnect" />
     <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
@@ -31,22 +31,22 @@
 
     <div class="auth-split-screen">
 
-        <!-- LEFT — Robot chef hero (same as login) -->
+        <!-- LEFT â€” Robot chef hero (same as login) -->
         <div class="auth-hero">
             <svg class="auth-light-trails" viewBox="0 0 600 700" preserveAspectRatio="xMidYMid slice"
                 xmlns="http://www.w3.org/2000/svg">
                 <defs>
                     <linearGradient id="trailGrad1" x1="0%" y1="0%" x2="100%" y2="0%">
-                        <stop offset="0%" style="stop-color:#f97316;stop-opacity:0" />
-                        <stop offset="40%" style="stop-color:#f97316;stop-opacity:1" />
+                        <stop offset="0%" style="stop-color:#eebf4e;stop-opacity:0" />
+                        <stop offset="40%" style="stop-color:#eebf4e;stop-opacity:1" />
                         <stop offset="70%" style="stop-color:#fbbf24;stop-opacity:1" />
                         <stop offset="100%" style="stop-color:#fbbf24;stop-opacity:0" />
                     </linearGradient>
                     <linearGradient id="trailGrad2" x1="0%" y1="0%" x2="100%" y2="0%">
                         <stop offset="0%" style="stop-color:#fbbf24;stop-opacity:0" />
                         <stop offset="35%" style="stop-color:#fbbf24;stop-opacity:0.8" />
-                        <stop offset="65%" style="stop-color:#f97316;stop-opacity:0.8" />
-                        <stop offset="100%" style="stop-color:#f97316;stop-opacity:0" />
+                        <stop offset="65%" style="stop-color:#eebf4e;stop-opacity:0.8" />
+                        <stop offset="100%" style="stop-color:#eebf4e;stop-opacity:0" />
                     </linearGradient>
                 </defs>
                 <path class="auth-trail auth-trail--1"
@@ -63,7 +63,7 @@
             </div>
         </div>
 
-        <!-- RIGHT — Sign up form -->
+        <!-- RIGHT â€” Sign up form -->
         <div class="auth-form-panel">
             <main class="w-full max-w-[420px] mx-auto">
 
@@ -77,10 +77,10 @@
                         </div>
 
                         <h1 class="auth-card-title hidden md:block">
-                            {% if step == 'otp' %}Verifica tu <em>email</em>{% else %}Únete a <em>Velzia</em>{% endif %}
+                            {% if step == 'otp' %}Verifica tu <em>email</em>{% else %}Ãšnete a <em>Velzia</em>{% endif %}
                         </h1>
                         <p class="auth-card-sub hidden md:block">
-                            {% if step == 'otp' %}Hemos enviado un código de 6 dígitos a {{
+                            {% if step == 'otp' %}Hemos enviado un cÃ³digo de 6 dÃ­gitos a {{
                             session.get('register_email', '') }}{% else %}Crea tu cuenta y digitaliza tu restaurante.{%
                             endif %}
                         </p>
@@ -95,10 +95,10 @@
                         <!-- Plan badge (only on sign-up step) -->
                         {% if step != 'otp' %}
                         <div class="flex items-center gap-2.5 p-3 rounded-xl mb-4"
-                            style="background: rgba(249,115,22,0.08); border: 1px solid rgba(249,115,22,0.18);">
+                            style="background: rgba(238,191,78,0.08); border: 1px solid rgba(238,191,78,0.18);">
                             <div class="w-7 h-7 rounded-lg flex items-center justify-center flex-shrink-0"
-                                style="background: rgba(249,115,22,0.15);">
-                                <span class="material-symbols-outlined text-orange-400 text-[15px]">
+                                style="background: rgba(238,191,78,0.15);">
+                                <span class="material-symbols-outlined text-amber-400 text-[15px]">
                                     {% if plan == 'trial' %}rocket_launch
                                     {% elif plan == 'emprendedor' %}store
                                     {% elif plan == 'crecimiento' %}trending_up
@@ -107,15 +107,15 @@
                             </div>
                             <div class="flex-1 min-w-0">
                                 <p
-                                    class="text-[9px] font-bold uppercase tracking-widest text-orange-400/70 leading-none mb-0.5">
+                                    class="text-[9px] font-bold uppercase tracking-widest text-amber-400/70 leading-none mb-0.5">
                                     Plan</p>
-                                <p class="text-xs font-bold text-orange-300 capitalize leading-none">
+                                <p class="text-xs font-bold text-amber-300 capitalize leading-none">
                                     {{ plan }}
                                     <span class="text-gray-600 font-normal">
-                                        {% if plan == 'trial' %}· 60 días gratis
-                                        {% elif plan == 'emprendedor' %}· $30.000/mes
-                                        {% elif plan == 'crecimiento' %}· $40.000/mes
-                                        {% else %}· $50.000/mes{% endif %}
+                                        {% if plan == 'trial' %}Â· 60 dÃ­as gratis
+                                        {% elif plan == 'emprendedor' %}Â· $30.000/mes
+                                        {% elif plan == 'crecimiento' %}Â· $40.000/mes
+                                        {% else %}Â· $50.000/mes{% endif %}
                                     </span>
                                 </p>
                             </div>
@@ -130,16 +130,16 @@
                         <div class="mt-6 text-center border-t pt-5 w-full"
                             style="border-color: rgba(255,255,255,0.05);">
                             <span class="text-xs text-gray-600">
-                                ¿Problemas?
+                                Â¿Problemas?
                                 <a href="{{ url_for('auth.legal') }}#faq"
-                                    class="auth-link-soft font-bold ml-1" style="color: #f97316;">Contáctanos</a>
+                                    class="auth-link-soft font-bold ml-1" style="color: #eebf4e;">ContÃ¡ctanos</a>
                             </span>
                         </div>
                     </div>
 
                     <!-- Card footer -->
                     <div class="auth-card-footer">
-                        <span>© 2026 Velzia</span>
+                        <span>Â© 2026 Velzia</span>
                         <a href="{{ url_for('auth.legal') }}#faq"
                             class="auth-link-soft flex items-center gap-1 font-bold text-[10px] uppercase tracking-widest">
                             <span class="material-symbols-outlined text-[13px]">mail</span>

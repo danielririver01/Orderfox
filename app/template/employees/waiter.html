@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ restaurant.name }} · Pedidos</title>
+    <title>{{ restaurant.name }} Â· Pedidos</title>
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <link rel="icon" href="{{ url_for('static', filename='img/velzia_robot_chef.png') }}" type="image/png">
     <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
@@ -47,7 +47,7 @@
         <div class="max-w-3xl mx-auto px-4 py-3 flex items-center justify-between">
             <div class="flex items-center gap-3 min-w-0">
                 <div class="w-9 h-9 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center flex-shrink-0">
-                    <span class="material-symbols-outlined text-orange-500 text-[18px]">receipt_long</span>
+                    <span class="material-symbols-outlined text-amber-400 text-[18px]">receipt_long</span>
                 </div>
                 <div class="min-w-0">
                     <p class="font-display text-sm font-black text-white truncate">{{ restaurant.name }}</p>
@@ -136,7 +136,7 @@
             <!-- Fila 2: acciones (envuelven en pantallas angostas, nunca desbordan) -->
             <div class="flex items-center justify-end gap-2 flex-wrap pt-3 border-t border-white/5">
                 <a href="{{ url_for('employee_portal.order_detail', slug=restaurant.slug, order_id=order.id) }}"
-                        class="flex-shrink-0 flex items-center gap-1.5 px-3 py-2.5 rounded-xl text-[11px] font-black uppercase tracking-widest bg-white/5 border border-white/10 text-gray-300 hover:border-orange-500/40 hover:text-white transition-colors active:scale-95"
+                        class="flex-shrink-0 flex items-center gap-1.5 px-3 py-2.5 rounded-xl text-[11px] font-black uppercase tracking-widest bg-white/5 border border-white/10 text-gray-300 hover:border-amber-400/40 hover:text-white transition-colors active:scale-95"
                     title="Ver detalle del pedido" aria-label="Ver detalle del pedido {{ order.order_number }}">
                         <span class="material-symbols-outlined text-[15px]">visibility</span>
                         Ver
@@ -159,7 +159,7 @@
 
                 {% if order.status == 'pending' and not order.paid_at %}
                 <a href="{{ url_for('employee_portal.order_edit', slug=restaurant.slug, order_id=order.id) }}"
-                    class="flex-shrink-0 flex items-center gap-1.5 px-3 py-2.5 rounded-xl text-[11px] font-black uppercase tracking-widest transition-all active:scale-95 bg-white/5 border border-white/10 text-gray-300 hover:border-orange-500/40">
+                    class="flex-shrink-0 flex items-center gap-1.5 px-3 py-2.5 rounded-xl text-[11px] font-black uppercase tracking-widest transition-all active:scale-95 bg-white/5 border border-white/10 text-gray-300 hover:border-amber-400/40">
                     <span class="material-symbols-outlined text-[15px]">edit</span>
                     Editar
                 </a>
@@ -180,7 +180,7 @@
         <div class="bg-[#141414] rounded-2xl border border-dashed border-[#262626] p-10 text-center">
             <span class="material-symbols-outlined text-[32px] text-gray-700">inbox</span>
             <p class="text-sm font-bold text-gray-500 mt-3">No hay pedidos activos</p>
-            <p class="text-xs text-gray-600 mt-1">Los pedidos nuevos aparecerán aquí automáticamente.</p>
+            <p class="text-xs text-gray-600 mt-1">Los pedidos nuevos aparecerÃ¡n aquÃ­ automÃ¡ticamente.</p>
         </div>
         {% endif %}
     </main>
@@ -208,12 +208,12 @@
                     if (btn) { btn.disabled = false; btn.style.opacity = 1; }
                 }
             } catch (e) {
-                alert('Error de conexión. Inténtalo de nuevo.');
+                alert('Error de conexiÃ³n. IntÃ©ntalo de nuevo.');
                 if (btn) { btn.disabled = false; btn.style.opacity = 1; }
             }
         }
 
-        // Confirmación de doble toque para cancelar (sin alerts nativos).
+        // ConfirmaciÃ³n de doble toque para cancelar (sin alerts nativos).
         function confirmCancel(btn, formId) {
             if (btn.dataset.armed === '1') {
                 document.getElementById(formId).submit();
@@ -221,7 +221,7 @@
             }
             btn.dataset.armed = '1';
             const original = btn.innerHTML;
-            btn.innerHTML = '<span class="material-symbols-outlined text-[15px]">warning</span> ¿Seguro?';
+            btn.innerHTML = '<span class="material-symbols-outlined text-[15px]">warning</span> Â¿Seguro?';
             btn.classList.remove('bg-red-500/10', 'border-red-500/20', 'text-red-400');
             btn.classList.add('bg-red-500', 'border-red-500', 'text-white');
             setTimeout(function () {
@@ -232,7 +232,7 @@
             }, 3000);
         }
 
-        // Polling cada 30 segundos: si cambió la cantidad de pedidos, recargar.
+        // Polling cada 30 segundos: si cambiÃ³ la cantidad de pedidos, recargar.
         (function () {
             const body = document.body;
             const lastId = parseInt(body.dataset.lastId || '0', 10);
@@ -244,7 +244,7 @@
                     if (data && (data.pending_count !== pendingCount || (data.last_id || 0) !== lastId)) {
                         window.location.reload();
                     }
-                } catch (e) { /* sin conexión: reintenta en el siguiente tick */ }
+                } catch (e) { /* sin conexiÃ³n: reintenta en el siguiente tick */ }
             }, 30000);
         })();
     </script>

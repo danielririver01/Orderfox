@@ -9,9 +9,9 @@
   <div class="flex items-center gap-2">
    <form method="GET" action="{{ url_for('reservations.calendar') }}" class="flex items-center gap-2">
     <input type="date" name="fecha" value="{{ fecha }}"
-        class="bg-white dark:bg-[#1a1a1a] border border-gray-200 dark:border-[#333] rounded-xl py-2 px-3 text-sm text-gray-800 dark:text-white focus:border-[#f97316] focus:outline-none">
+        class="bg-white dark:bg-[#1a1a1a] border border-gray-200 dark:border-[#333] rounded-xl py-2 px-3 text-sm text-gray-800 dark:text-white focus:border-[#eebf4e] focus:outline-none">
     <button type="submit"
-        class="bg-white dark:bg-[#1a1a1a] border border-gray-200 dark:border-[#333] hover:border-[#f97316] text-gray-800 dark:text-white font-black py-2 px-4 rounded-xl text-xs uppercase tracking-widest transition-all active:scale-95">
+        class="bg-white dark:bg-[#1a1a1a] border border-gray-200 dark:border-[#333] hover:border-[#eebf4e] text-gray-800 dark:text-white font-black py-2 px-4 rounded-xl text-xs uppercase tracking-widest transition-all active:scale-95">
      Ver
     </button>
    </form>
@@ -30,7 +30,7 @@
    <div class="bg-white dark:bg-[#141414] rounded-3xl border border-gray-100 dark:border-[#262626] shadow-sm overflow-hidden mb-6">
     <div class="px-6 py-4 border-b border-gray-100 dark:border-[#262626] flex items-center justify-between">
      <p class="text-sm font-black text-gray-900 dark:text-white">
-      Ocupación del {{ calendar.date }}
+      OcupaciÃ³n del {{ calendar.date }}
      </p>
      <p class="text-[11px] font-bold text-gray-500 uppercase tracking-widest">
       Cada reserva usa la mesa {{ calendar.settings.service_duration_min }} min y luego {{ calendar.settings.cleanup_buffer_min }} min para limpiar
@@ -50,14 +50,14 @@
          {% if res.status == 'confirmed' %}bg-emerald-50 dark:bg-emerald-500/10 text-emerald-700 dark:text-emerald-400
          {% else %}bg-amber-50 dark:bg-amber-500/10 text-amber-700 dark:text-amber-400{% endif %}">
          <span class="w-1.5 h-1.5 rounded-full {% if res.status == 'confirmed' %}bg-emerald-500{% else %}bg-amber-500{% endif %}"></span>
-         {{ res.start }}–{{ res.end }} · {{ res.customer_name }} ({{ res.party_size }})
-         {% if res.status == 'pending' %}· pendiente{% endif %}
+         {{ res.start }}â€“{{ res.end }} Â· {{ res.customer_name }} ({{ res.party_size }})
+         {% if res.status == 'pending' %}Â· pendiente{% endif %}
         </span>
         {% endfor %}
        {% else %}
         <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-black bg-gray-50 dark:bg-[#1f1f1f] text-gray-400 dark:text-gray-500">
          <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
-         Libre todo el día
+         Libre todo el dÃ­a
         </span>
        {% endif %}
       </div>
@@ -69,29 +69,29 @@
    <div class="text-center py-24 bg-white dark:bg-[#141414] rounded-3xl border border-dashed border-gray-200 dark:border-[#262626]">
     <span class="material-symbols-outlined text-gray-300 dark:text-gray-600 text-[64px] mb-6">calendar_month</span>
     <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-2">Sin mesas configuradas</h3>
-    <p class="text-gray-500 dark:text-gray-400 max-w-sm mx-auto mb-8">Crea mesas en la gestión de Mesas para ver la ocupación del calendario.</p>
-    <a href="{{ url_for('tables.index') }}" class="inline-block bg-[#f97316] hover:bg-[#fb923c] text-[#0a0a0a] font-black py-3.5 px-8 rounded-xl shadow-xl transition-all">
+    <p class="text-gray-500 dark:text-gray-400 max-w-sm mx-auto mb-8">Crea mesas en la gestiÃ³n de Mesas para ver la ocupaciÃ³n del calendario.</p>
+    <a href="{{ url_for('tables.index') }}" class="inline-block bg-[#eebf4e] hover:bg-[#f2ca6b] text-[#1f1809] font-black py-3.5 px-8 rounded-xl shadow-xl transition-all">
      IR A MESAS
     </a>
    </div>
    {% endif %}
 
    <p class="text-center text-[11px] font-bold text-gray-400 uppercase tracking-widest">
-    🟡 Pendiente de confirmar · 🟢 Confirmada ·    Cada reserva usa la mesa {{ calendar.settings.service_duration_min if calendar else 90 }} min y luego hay unos minutos de limpieza
+    ðŸŸ¡ Pendiente de confirmar Â· ðŸŸ¢ Confirmada Â·    Cada reserva usa la mesa {{ calendar.settings.service_duration_min if calendar else 90 }} min y luego hay unos minutos de limpieza
    </p>
   </div>
 
   {% if not has_reservations_access %}
   <div class="absolute inset-x-0 top-1/2 -translate-y-1/2 z-20 flex justify-center px-4">
    <div class="bg-white/80 dark:bg-[#141414]/80 backdrop-blur-xl p-8 rounded-3xl border border-white/50 dark:border-[#262626] shadow-2xl max-w-sm text-center">
-    <div class="w-14 h-14 bg-orange-100 dark:bg-orange-500/10 rounded-2xl flex items-center justify-center mx-auto mb-6">
-     <span class="material-symbols-outlined text-[#f97316] text-[32px]">calendar_month</span>
+    <div class="w-14 h-14 bg-amber-100 dark:bg-amber-400/15 rounded-2xl flex items-center justify-center mx-auto mb-6">
+     <span class="material-symbols-outlined text-[#eebf4e] text-[32px]">calendar_month</span>
     </div>
-    <h3 class="text-xl font-black text-gray-900 dark:text-white mb-3">Calendario de ocupación</h3>
+    <h3 class="text-xl font-black text-gray-900 dark:text-white mb-3">Calendario de ocupaciÃ³n</h3>
     <p class="text-sm text-gray-600 dark:text-gray-400 mb-8 leading-relaxed">
-     Mira qué mesas están libres y cuáles reservadas, al instante.
+     Mira quÃ© mesas estÃ¡n libres y cuÃ¡les reservadas, al instante.
     </p>
-    <a href="{{ url_for('auth.renew', plan='crecimiento') }}" class="block w-full bg-[#f97316] hover:bg-[#fb923c] text-[#0a0a0a] font-black py-4 rounded-2xl shadow-lg transition-all active:scale-95 uppercase tracking-widest text-xs">
+    <a href="{{ url_for('auth.renew', plan='crecimiento') }}" class="block w-full bg-[#eebf4e] hover:bg-[#f2ca6b] text-[#1f1809] font-black py-4 rounded-2xl shadow-lg transition-all active:scale-95 uppercase tracking-widest text-xs">
      VER EL PLAN CRECIMIENTO
     </a>
    </div>

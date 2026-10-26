@@ -5,9 +5,9 @@
 {% block settings_content %}
 
 <div class="mb-8 p-6 bg-gradient-to-br from-gray-900 to-gray-800 dark:from-[#141414] dark:to-[#0a0a0a] rounded-[2rem] border border-gray-800 dark:border-[#262626] shadow-xl overflow-hidden relative group">
-  <div class="absolute -right-4 -top-4 w-24 h-24 bg-orange-500/10 rounded-full blur-2xl group-hover:bg-orange-500/20 transition-all duration-700"></div>
+  <div class="absolute -right-4 -top-4 w-24 h-24 bg-amber-400/15 rounded-full blur-2xl group-hover:bg-amber-400/25 transition-all duration-700"></div>
   <div class="relative z-10 flex items-center gap-4">
-    <div class="w-12 h-12 bg-orange-500/20 rounded-2xl flex items-center justify-center text-orange-500">
+    <div class="w-12 h-12 bg-amber-400/25 rounded-2xl flex items-center justify-center text-amber-400">
       <span class="material-symbols-outlined text-[28px]">mail</span>
     </div>
     <div>
@@ -37,15 +37,15 @@
 
     <div>
       <label class="block text-[11px] font-black text-gray-600 dark:text-gray-500 uppercase tracking-widest mb-2.5 ml-1">NUEVO CORREO</label>
-      <input type="email" id="new_email" name="new_email" placeholder="ejemplo@correo.com" class="w-full px-5 py-4 bg-[#f8f9fa] dark:bg-[#0a0a0a] rounded-2xl border border-gray-100 dark:border-[#262626] focus:ring-2 focus:ring-[#f97316]/20 focus:border-[#f97316] outline-none transition-all font-bold text-gray-900 dark:text-white" required>
+      <input type="email" id="new_email" name="new_email" placeholder="ejemplo@correo.com" class="w-full px-5 py-4 bg-[#f8f9fa] dark:bg-[#0a0a0a] rounded-2xl border border-gray-100 dark:border-[#262626] focus:ring-2 focus:ring-[#eebf4e]/20 focus:border-[#eebf4e] outline-none transition-all font-bold text-gray-900 dark:text-white" required>
     </div>
 
     <div>
       <label class="block text-[11px] font-black text-gray-600 dark:text-gray-500 uppercase tracking-widest mb-2.5 ml-1">CONFIRMAR NUEVO CORREO</label>
-      <input type="email" id="confirm_email" name="confirm_email" placeholder="Repite el nuevo correo" class="w-full px-5 py-4 bg-[#f8f9fa] dark:bg-[#0a0a0a] rounded-2xl border border-gray-100 dark:border-[#262626] focus:ring-2 focus:ring-[#f97316]/20 focus:border-[#f97316] outline-none transition-all font-bold text-gray-900 dark:text-white" required>
+      <input type="email" id="confirm_email" name="confirm_email" placeholder="Repite el nuevo correo" class="w-full px-5 py-4 bg-[#f8f9fa] dark:bg-[#0a0a0a] rounded-2xl border border-gray-100 dark:border-[#262626] focus:ring-2 focus:ring-[#eebf4e]/20 focus:border-[#eebf4e] outline-none transition-all font-bold text-gray-900 dark:text-white" required>
       <p class="text-[11px] text-gray-500 dark:text-gray-500 mt-3 ml-1 flex items-center gap-1.5 font-bold uppercase tracking-widest leading-relaxed">
         <span class="material-symbols-outlined text-[14px]">info</span>
-        Se enviará un enlace de confirmación a este correo
+        Se enviarÃ¡ un enlace de confirmaciÃ³n a este correo
       </p>
     </div>
 
@@ -55,10 +55,10 @@
 
     {% if not is_clerk_user %}
     <div>
-      <label class="block text-[11px] font-black text-gray-600 dark:text-gray-500 uppercase tracking-widest mb-2.5 ml-1">CONTRASEÑA ACTUAL</label>
+      <label class="block text-[11px] font-black text-gray-600 dark:text-gray-500 uppercase tracking-widest mb-2.5 ml-1">CONTRASEÃ‘A ACTUAL</label>
       <div class="relative flex items-center">
-        <input type="password" id="current_password" name="current_password" class="w-full px-5 py-4 bg-[#f8f9fa] dark:bg-[#0a0a0a] rounded-2xl border border-gray-100 dark:border-[#262626] focus:ring-2 focus:ring-[#f97316]/20 focus:border-[#f97316] outline-none transition-all font-bold text-gray-900 dark:text-white pr-14" required>
-        <button type="button" onclick="togglePass('current_password', this)" class="absolute right-2 w-10 h-10 flex items-center justify-center text-gray-400 dark:text-gray-600 hover:text-[#f97316] transition-all">
+        <input type="password" id="current_password" name="current_password" class="w-full px-5 py-4 bg-[#f8f9fa] dark:bg-[#0a0a0a] rounded-2xl border border-gray-100 dark:border-[#262626] focus:ring-2 focus:ring-[#eebf4e]/20 focus:border-[#eebf4e] outline-none transition-all font-bold text-gray-900 dark:text-white pr-14" required>
+        <button type="button" onclick="togglePass('current_password', this)" class="absolute right-2 w-10 h-10 flex items-center justify-center text-gray-400 dark:text-gray-600 hover:text-[#eebf4e] transition-all">
           <span class="material-symbols-outlined text-[20px]">visibility_off</span>
         </button>
       </div>
@@ -77,8 +77,8 @@
   </div>
 
   <div class="pt-6">
-    <button type="submit" id="submitBtn" class="w-full bg-[#f97316] hover:bg-[#fb923c] text-[#0a0a0a] font-black py-4 rounded-2xl shadow-xl active:scale-95 transition-all uppercase tracking-widest text-xs flex items-center justify-center gap-3">
-      <span id="btnText">Enviar Enlace de Confirmación</span>
+    <button type="submit" id="submitBtn" class="w-full bg-[#eebf4e] hover:bg-[#f2ca6b] text-[#1f1809] font-black py-4 rounded-2xl shadow-xl active:scale-95 transition-all uppercase tracking-widest text-xs flex items-center justify-center gap-3">
+      <span id="btnText">Enviar Enlace de ConfirmaciÃ³n</span>
       <span id="btnSpinner" class="hidden animate-spin material-symbols-outlined text-[20px]">progress_activity</span>
     </button>
   </div>
@@ -91,11 +91,11 @@
     if (input.type === 'password') {
       input.type = 'text';
       icon.textContent = 'visibility';
-      icon.classList.add('text-[#f97316]');
+      icon.classList.add('text-[#eebf4e]');
     } else {
       input.type = 'password';
       icon.textContent = 'visibility_off';
-      icon.classList.remove('text-[#f97316]');
+      icon.classList.remove('text-[#eebf4e]');
     }
   }
 
@@ -149,14 +149,14 @@
       } else {
         showToast(result.message || 'Error al procesar la solicitud', 'error');
         btn.disabled = false;
-        btnText.textContent = 'Enviar Enlace de Confirmación';
+        btnText.textContent = 'Enviar Enlace de ConfirmaciÃ³n';
         btnSpinner.classList.add('hidden');
       }
     } catch (error) {
       console.error('Fetch error:', error);
-      showToast('Error de conexión. Inténtalo de nuevo.', 'error');
+      showToast('Error de conexiÃ³n. IntÃ©ntalo de nuevo.', 'error');
       btn.disabled = false;
-      btnText.textContent = 'Enviar Enlace de Confirmación';
+      btnText.textContent = 'Enviar Enlace de ConfirmaciÃ³n';
       btnSpinner.classList.add('hidden');
     }
   });

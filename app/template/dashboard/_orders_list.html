@@ -1,35 +1,35 @@
-{# ───────────────────────────────────────────────────────────────────────────
-  Lista de pedidos (la usa la pantalla de Pedidos y su actualización
-  automática). Las cuatro secciones comparten la misma anatomía:
-   · Arriba: número del pedido, hora, cliente y total.
-   · Abajo: cuántos productos lleva + los botones de acción, con nombre.
+{# â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  Lista de pedidos (la usa la pantalla de Pedidos y su actualizaciÃ³n
+  automÃ¡tica). Las cuatro secciones comparten la misma anatomÃ­a:
+   Â· Arriba: nÃºmero del pedido, hora, cliente y total.
+   Â· Abajo: cuÃ¡ntos productos lleva + los botones de acciÃ³n, con nombre.
 
   Mismo vocabulario que Inicio:
-   "Por confirmar" (Inicio) → "Confirmar" (aquí) → "Entregar" / "Cancelar"
-   / "Devolver". Antes decía "Pendientes" y el usuario tenía que adivinar
+   "Por confirmar" (Inicio) â†’ "Confirmar" (aquÃ­) â†’ "Entregar" / "Cancelar"
+   / "Devolver". Antes decÃ­a "Pendientes" y el usuario tenÃ­a que adivinar
    que era lo mismo que "Por confirmar".
 
   NO cambiar: #pending-orders-list, .pending-order-item, #load-more-pending,
   .order-product-count, data-order-id, #deleteOrderFormN, showAllPending(),
   openOrderDetail(), changeStatus(), openDeleteModal().
-  ─────────────────────────────────────────────────────────────────────── #}
+  â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ #}
 
-{# Botones de acción: una sola receta. Alto 44px (cómodo para el dedo) y
-  texto de 11px (antes 9px, que no se leía en una tablet). #}
+{# Botones de acciÃ³n: una sola receta. Alto 44px (cÃ³modo para el dedo) y
+  texto de 11px (antes 9px, que no se leÃ­a en una tablet). #}
 {% macro accion(extra='') %}class="flex items-center justify-center gap-1.5 min-h-[44px] px-3.5 rounded-xl text-[11px] font-black uppercase tracking-wide transition-all active:scale-95 flex-shrink-0 {{ extra }}"{% endmacro %}
 {% macro quitar() %}style="background: rgba(239,68,68,0.10); color: #EF4444; border: 1px solid rgba(239,68,68,0.25);"{% endmacro %}
 
-<!-- ── POR CONFIRMAR ────────────────────────────────────────────────────── -->
+<!-- â”€â”€ POR CONFIRMAR â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ -->
 <section id="pendientes">
  <div class="flex items-center justify-between gap-3 flex-wrap mb-4">
   <div class="flex items-center gap-2 flex-wrap">
-   <h2 class="text-xs font-black uppercase tracking-widest flex items-center gap-2" style="color: #f97316;">
-    <span class="w-2.5 h-2.5 rounded-full" style="background: #f97316; "></span>
+   <h2 class="text-xs font-black uppercase tracking-widest flex items-center gap-2" style="color: #eebf4e;">
+    <span class="w-2.5 h-2.5 rounded-full" style="background: #eebf4e; "></span>
     Por confirmar
    </h2>
    <span class="text-[11px] font-bold text-gray-400 dark:text-gray-500">Esperan tu respuesta</span>
   </div>
-  <span class="text-xs font-black px-2.5 py-1 rounded-lg" style="background: rgba(249,115,22,0.12); color: #f97316; border: 1px solid rgba(249,115,22,0.25);">
+  <span class="text-xs font-black px-2.5 py-1 rounded-lg" style="background: rgba(238,191,78,0.12); color: #eebf4e; border: 1px solid rgba(238,191,78,0.25);">
    {{ pending|length }}
   </span>
  </div>
@@ -39,7 +39,7 @@
   {% for order in pending %}
   <div
    class="pending-order-item {% if loop.index> 5 %}hidden{% endif %} bg-white dark:bg-[#141414] rounded-2xl shadow-sm p-5 transition-all active:scale-[0.99] cursor-pointer hover:bg-gray-50/50 dark:hover:bg-[#1a1a1a]/50"
-   style="border-left: 4px solid #f97316;"
+   style="border-left: 4px solid #eebf4e;"
    onclick="openOrderDetail({{ order.id }})"
    data-order-id="{{ order.id }}">
    <div class="flex justify-between items-start gap-3 mb-3">
@@ -57,8 +57,8 @@
     <span class="text-lg font-black text-gray-900 dark:text-white flex-shrink-0">{{ order.total | currency }}</span>
    </div>
 
-   {# Dos renglones fijos (antes los botones se envolvían en "escalera"):
-      1) cuántos productos + Ver pedido   2) la acción principal, ancha. #}
+   {# Dos renglones fijos (antes los botones se envolvÃ­an en "escalera"):
+      1) cuÃ¡ntos productos + Ver pedido   2) la acciÃ³n principal, ancha. #}
    <div class="mt-4 pt-3 border-t border-gray-100 dark:border-[#262626] space-y-2">
     <div class="flex items-center justify-between gap-2">
      <span class="order-product-count text-[11px] font-bold text-gray-400 dark:text-gray-500">
@@ -90,7 +90,7 @@
 
  {% if pending|length> 5 %}
  <div class="mt-4 text-center" id="load-more-pending">
-  <button type="button" onclick="showAllPending()" class="min-h-[44px] text-xs font-black text-gray-400 dark:text-gray-500 hover:text-orange-600 dark:hover:text-orange-400 uppercase tracking-widest px-4 py-2.5 rounded-xl bg-gray-50 dark:bg-[#141414] border border-gray-100 dark:border-[#262626] transition-all active:scale-95">
+  <button type="button" onclick="showAllPending()" class="min-h-[44px] text-xs font-black text-gray-400 dark:text-gray-500 hover:text-amber-500 dark:hover:text-amber-400 uppercase tracking-widest px-4 py-2.5 rounded-xl bg-gray-50 dark:bg-[#141414] border border-gray-100 dark:border-[#262626] transition-all active:scale-95">
    Ver los otros {{ pending|length - 5 }} pedidos
   </button>
  </div>
@@ -102,7 +102,7 @@
  {% endif %}
 </section>
 
-<!-- ── CONFIRMADOS ──────────────────────────────────────────────────────── -->
+<!-- â”€â”€ CONFIRMADOS â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ -->
 <section id="confirmados">
  <div class="flex items-center justify-between gap-3 flex-wrap mb-4">
   <div class="flex items-center gap-2 flex-wrap">
@@ -140,8 +140,8 @@
     <span class="text-lg font-black text-gray-900 dark:text-white flex-shrink-0">{{ order.total | currency }}</span>
    </div>
 
-   {# Dos renglones fijos (antes los botones se envolvían en "escalera"):
-      1) cuántos productos + Ver pedido   2) la acción principal, ancha. #}
+   {# Dos renglones fijos (antes los botones se envolvÃ­an en "escalera"):
+      1) cuÃ¡ntos productos + Ver pedido   2) la acciÃ³n principal, ancha. #}
    <div class="mt-4 pt-3 border-t border-gray-100 dark:border-[#262626] space-y-2">
     <div class="flex items-center justify-between gap-2">
      <span class="order-product-count text-[11px] font-bold text-gray-400 dark:text-gray-500">
@@ -172,7 +172,7 @@
  {% endif %}
 </section>
 
-<!-- ── ENTREGADOS ───────────────────────────────────────────────────────── -->
+<!-- â”€â”€ ENTREGADOS â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ -->
 <section id="entregados">
  <div class="flex items-center justify-between gap-3 flex-wrap mb-4">
   <div class="flex items-center gap-2 flex-wrap">
@@ -226,7 +226,7 @@
      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
     </form>
     <button type="button"
-     onclick="event.stopPropagation(); openDeleteModal(document.getElementById('deleteOrderForm{{ order.id }}'), 'Desaparece del historial para siempre. Si solo quieres anularlo, usa «Cancelar».', '¿Borrar este pedido entregado?')"
+     onclick="event.stopPropagation(); openDeleteModal(document.getElementById('deleteOrderForm{{ order.id }}'), 'Desaparece del historial para siempre. Si solo quieres anularlo, usa Â«CancelarÂ».', 'Â¿Borrar este pedido entregado?')"
      {{ accion('md:hidden') }} {{ quitar() }}
      title="Borrar este pedido del historial">
      <span class="material-symbols-outlined text-[16px]" aria-hidden="true">delete_forever</span>
@@ -243,7 +243,7 @@
  {% endif %}
 </section>
 
-<!-- ── CANCELADOS ───────────────────────────────────────────────────────── -->
+<!-- â”€â”€ CANCELADOS â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ -->
 <section id="cancelados">
  <div class="flex items-center justify-between gap-3 flex-wrap mb-4">
   <div class="flex items-center gap-2 flex-wrap">
@@ -290,7 +290,7 @@
     </button>
     <button type="button" onclick="event.stopPropagation(); changeStatus({{ order.id }}, 'pending')"
      {{ accion() }}
-     style="background: rgba(249,115,22,0.12); color: #c2410c; border: 1px solid rgba(249,115,22,0.3);"
+     style="background: rgba(238,191,78,0.12); color: #c2410c; border: 1px solid rgba(238,191,78,0.3);"
      title="Devolver este pedido a la lista de por confirmar">
      <span class="material-symbols-outlined text-[16px]" aria-hidden="true">undo</span>
      Devolver

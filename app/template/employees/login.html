@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ restaurant.name }} · Acceso empleado</title>
+    <title>{{ restaurant.name }} Â· Acceso empleado</title>
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <link rel="icon" href="{{ url_for('static', filename='img/velzia_robot_chef.png') }}" type="image/png">
     <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
@@ -69,10 +69,10 @@
                 <div>
                     <label for="pin"
                         class="block text-[11px] font-black text-gray-500 uppercase tracking-[0.2em] mb-2">PIN de 4
-                        dígitos</label>
+                        dÃ­gitos</label>
                     <input type="password" name="pin" id="pin" inputmode="numeric" pattern="\d{4}" maxlength="4"
-                        autofocus required placeholder="••••"
-                        class="pin-input w-full px-4 py-4 bg-[#0a0a0a] border border-[#262626] rounded-xl outline-none transition-all font-black text-white placeholder-gray-700 focus:ring-2 focus:border-[#f97316]"
+                        autofocus required placeholder="â€¢â€¢â€¢â€¢"
+                        class="pin-input w-full px-4 py-4 bg-[#0a0a0a] border border-[#262626] rounded-xl outline-none transition-all font-black text-white placeholder-gray-700 focus:ring-2 focus:border-[#eebf4e]"
                         style="--tw-ring-color: {{ brand }}33; border-color: {{ brand }}66;">
                 </div>
 
@@ -83,9 +83,9 @@
                     Entrar
                 </button>
 
-            <!-- Si se equivoca: que sepa qué hacer sin tener que preguntar -->
+            <!-- Si se equivoca: que sepa quÃ© hacer sin tener que preguntar -->
             <p class="text-center text-[11px] text-gray-600 font-bold leading-relaxed">
-                ¿Olvidaste tu PIN?<br>Pídele al dueño que lo cambie.
+                Â¿Olvidaste tu PIN?<br>PÃ­dele al dueÃ±o que lo cambie.
             </p>
             </form>
 
@@ -93,7 +93,7 @@
         </div>
 
         <p class="mt-6 text-center text-[11px] text-gray-700 font-bold uppercase tracking-[0.2em]">
-            Velzia · Menú digital para restaurantes
+            Velzia Â· MenÃº digital para restaurantes
         </p>
     </div>
 </body>

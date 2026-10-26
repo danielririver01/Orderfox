@@ -1,6 +1,6 @@
 {% extends 'common/base.html' %}
 
-{% block title %}Logros – Velzia{% endblock %}
+{% block title %}Logros â€“ Velzia{% endblock %}
 
 {% block content %}
 <link rel="stylesheet" href="{{ url_for('static', filename='CSS/dashboard.css') }}">
@@ -86,7 +86,7 @@
     function launchSecretConfetti() {
       var c = document.createElement('div');
       c.style.cssText = 'position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:99999';
-      var colors = ['#a855f7','#c084fc','#e9d5ff','#facc15','#f97316'];
+      var colors = ['#a855f7','#c084fc','#e9d5ff','#facc15','#eebf4e'];
       for (var i = 0; i < 100; i++) {
         var p = document.createElement('div');
         var isStar = Math.random()> 0.7;
@@ -120,14 +120,14 @@
   {% else %}
   <div id="newAchievementOverlay" class="fixed inset-0 z-[9999] flex items-center justify-center bg-black/70 backdrop-blur-sm" style="animation: fadeIn 0.3s ease-out;">
     <div class="text-center px-8 py-12 rounded-3xl border border-white/10" style="background: linear-gradient(180deg, #1a1a1a 0%, #0f0f10 100%); animation: popIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1); max-width: 400px; width: 100%;">
-      <div class="w-16 h-16 mx-auto mb-6 rounded-2xl flex items-center justify-center bg-orange-500/10 animate-bounce">
-        <span class="material-symbols-outlined text-4xl text-orange-400">{{ new_achievement.icon }}</span>
+      <div class="w-16 h-16 mx-auto mb-6 rounded-2xl flex items-center justify-center bg-amber-400/15 animate-bounce">
+        <span class="material-symbols-outlined text-4xl text-amber-400">{{ new_achievement.icon }}</span>
       </div>
-      <div class="text-[11px] font-black uppercase tracking-[0.25em] text-orange-400 mb-3">Nuevo logro desbloqueado</div>
+      <div class="text-[11px] font-black uppercase tracking-[0.25em] text-amber-400 mb-3">Nuevo logro desbloqueado</div>
       <div class="text-2xl font-black tracking-[-0.03em] text-white mb-2">{{ new_achievement.name }}</div>
       <div class="text-sm text-zinc-400 mb-6">{{ new_achievement.description }}</div>
       {% if new_achievement.reward_tokens %}
-      <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-orange-500/10 border border-orange-500/20 text-orange-400 text-sm font-bold mb-6">
+      <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-amber-400/15 border border-amber-400/20 text-amber-400 text-sm font-bold mb-6">
         <span class="material-symbols-outlined text-lg">token</span>
         +{{ new_achievement.reward_tokens }} tokens IA
       </div>
@@ -149,7 +149,7 @@
     function launchConfetti() {
       var c = document.createElement('div');
       c.style.cssText = 'position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:99999';
-      var colors = ['#f97316','#22c55e','#3b82f6','#a855f7','#facc15'];
+      var colors = ['#eebf4e','#22c55e','#3b82f6','#a855f7','#facc15'];
       for (var i = 0; i < 60; i++) {
         var p = document.createElement('div');
         p.style.cssText = 'position:absolute;width:'+(4+Math.random()*8)+'px;height:'+(4+Math.random()*8)+'px;top:-10px;left:'+Math.random()*100+'%;background:'+colors[Math.floor(Math.random()*colors.length)]+';border-radius:'+(Math.random()>0.5?'50%':'2px')+';animation:cf'+(i%3)+' '+(2+Math.random()*2)+'s ease-out forwards;animation-delay:'+Math.random()*0.5+'s';
@@ -174,10 +174,10 @@
   </div>
 
   <!-- Summary Card -->
-  <div class="rounded-2xl border border-white/5 p-6 mb-8" style="background: linear-gradient(135deg, rgba(249,115,22,0.08), rgba(249,115,22,0.02));">
+  <div class="rounded-2xl border border-white/5 p-6 mb-8" style="background: linear-gradient(135deg, rgba(238,191,78,0.08), rgba(238,191,78,0.02));">
     <div class="flex items-center gap-4 mb-4">
-      <div class="w-12 h-12 rounded-xl flex items-center justify-center bg-orange-500/10">
-        <span class="material-symbols-outlined text-2xl text-orange-400">emoji_events</span>
+      <div class="w-12 h-12 rounded-xl flex items-center justify-center bg-amber-400/15">
+        <span class="material-symbols-outlined text-2xl text-amber-400">emoji_events</span>
       </div>
       <div>
         <div class="text-3xl font-black text-white tracking-[-0.03em]">{{ profile.unlocked }}/{{ profile.total }}</div>
@@ -185,12 +185,12 @@
       </div>
       <div class="ml-auto flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/5 border border-white/10">
         {% set pct = (profile.unlocked / profile.total * 100) | int %}
-        <span class="text-orange-400 text-sm font-black">{% if pct == 0 %}Sin comenzar{% else %}{{ pct }}%{% endif %}</span>
+        <span class="text-amber-400 text-sm font-black">{% if pct == 0 %}Sin comenzar{% else %}{{ pct }}%{% endif %}</span>
         <span class="text-zinc-600 text-xs">completado</span>
       </div>
     </div>
     <div class="w-full h-1.5 rounded-full bg-white/5 overflow-hidden">
-      <div class="h-full rounded-full" style="width:{{ (profile.unlocked / profile.total * 100) | int }}%; background: #f97316; transition: width 0.5s;"></div>
+      <div class="h-full rounded-full" style="width:{{ (profile.unlocked / profile.total * 100) | int }}%; background: #eebf4e; transition: width 0.5s;"></div>
     </div>
   </div>
 
@@ -199,7 +199,7 @@
   {% if cat.visible_count> 0 %}
   <div class="mb-10">
     <div class="flex items-center gap-2 mb-4">
-      <span class="material-symbols-outlined text-lg text-orange-400">{{ cat.icon }}</span>
+      <span class="material-symbols-outlined text-lg text-amber-400">{{ cat.icon }}</span>
       <h2 class="text-lg font-black text-white uppercase tracking-[-0.03em]">{{ cat.name }}</h2>
       <span class="text-xs font-bold text-zinc-600 ml-auto">{{ cat.unlocked }}/{{ cat.total }}</span>
     </div>
@@ -207,10 +207,10 @@
     <div class="grid gap-3">
       {% for ach in cat.achievement_list %}
       {% if ach.earned or not ach.secret %}
-      <div class="rounded-xl border transition-all {% if ach.earned %}border-orange-500/20 bg-orange-500/5{% else %}border-white/5 bg-white/[0.02]{% endif %} p-4 flex items-center gap-4">
+      <div class="rounded-xl border transition-all {% if ach.earned %}border-amber-400/20 bg-amber-400/5{% else %}border-white/5 bg-white/[0.02]{% endif %} p-4 flex items-center gap-4">
         <!-- Icon -->
-        <div class="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 {% if ach.earned %}bg-orange-500/10{% else %}bg-white/5{% endif %}">
-          <span class="material-symbols-outlined text-xl {% if ach.earned %}text-orange-400{% else %}text-zinc-600{% endif %}">{{ ach.icon }}</span>
+        <div class="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 {% if ach.earned %}bg-amber-400/15{% else %}bg-white/5{% endif %}">
+          <span class="material-symbols-outlined text-xl {% if ach.earned %}text-amber-400{% else %}text-zinc-600{% endif %}">{{ ach.icon }}</span>
         </div>
 
         <!-- Info -->
@@ -221,7 +221,7 @@
             <span class="text-[11px] font-black uppercase tracking-wider px-1.5 py-0.5 rounded bg-purple-500/10 text-purple-400 border border-purple-500/20">Secreto</span>
             {% endif %}
             {% if ach.earned %}
-            <span class="text-[11px] font-black text-orange-400 ml-auto">Obtenido</span>
+            <span class="text-[11px] font-black text-amber-400 ml-auto">Obtenido</span>
             {% endif %}
           </div>
           <div class="text-xs text-zinc-500 mt-0.5">
@@ -239,7 +239,7 @@
         <!-- Progress / Reward -->
         <div class="text-right flex-shrink-0">
           {% if ach.earned and ach.reward_tokens %}
-          <div class="text-[11px] font-bold text-orange-400">+{{ ach.reward_tokens }} tokens IA</div>
+          <div class="text-[11px] font-bold text-amber-400">+{{ ach.reward_tokens }} tokens IA</div>
           {% endif %}
           {% if not ach.earned and ach.current_progress is defined and ach.required_progress> 1 %}
           <div class="text-xs font-bold text-zinc-600">{{ ach.current_progress }}/{{ ach.required_progress }}</div>

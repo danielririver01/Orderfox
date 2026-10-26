@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ restaurant.name }} · Caja</title>
+    <title>{{ restaurant.name }} Â· Caja</title>
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <link rel="icon" href="{{ url_for('static', filename='img/velzia_robot_chef.png') }}" type="image/png">
     <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
@@ -47,7 +47,7 @@
         <div class="max-w-3xl mx-auto px-4 py-3 flex items-center justify-between">
             <div class="flex items-center gap-3 min-w-0">
                 <div class="w-9 h-9 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center flex-shrink-0">
-                    <span class="material-symbols-outlined text-orange-500 text-[18px]">account_balance_wallet</span>
+                    <span class="material-symbols-outlined text-amber-400 text-[18px]">account_balance_wallet</span>
                 </div>
                 <div class="min-w-0">
                     <p class="font-display text-sm font-black text-white truncate">{{ restaurant.name }}</p>
@@ -77,12 +77,12 @@
     {% endif %}
     {% endwith %}
 
-    <!-- Total del día (solo el número, sin desglose) -->
+    <!-- Total del dÃ­a (solo el nÃºmero, sin desglose) -->
     <div class="max-w-3xl mx-auto px-4 pt-5">
         <div class="rounded-2xl border border-[#262626] p-6 flex items-center justify-between"
             style="background: linear-gradient(135deg, {{ brand }}22, transparent 60%);">
             <div>
-                <p class="text-[11px] font-black text-gray-500 uppercase tracking-[0.2em]">Total del día</p>
+                <p class="text-[11px] font-black text-gray-500 uppercase tracking-[0.2em]">Total del dÃ­a</p>
                 <p class="font-display text-4xl font-black text-white mt-1 tracking-tighter">{{ day_total|currency }}</p>
                 <p class="text-[11px] text-gray-600 font-bold mt-1">{% set cuenta = day_orders %}{{ cuenta }} {% if cuenta == 1 %}pedido cobrado{% else %}pedidos cobrados{% endif %}</p>
             </div>
@@ -148,7 +148,7 @@
 
             <!-- Panel de cobro (oculto) -->
             <div id="pay-panel-{{ order.id }}" class="hidden border-t border-[#262626] px-4 py-4 space-y-3 bg-[#0f0f0f]">
-                <p class="text-[11px] font-black text-gray-500 uppercase tracking-[0.2em]">¿Cómo recibe el pago?</p>
+                <p class="text-[11px] font-black text-gray-500 uppercase tracking-[0.2em]">Â¿CÃ³mo recibe el pago?</p>
                 <div class="grid grid-cols-2 gap-2">
                     <button type="button" onclick="openCash({{ order.id }})"
                         class="py-3 rounded-xl bg-green-500/10 border border-green-500/20 text-green-400 text-xs font-black transition-all active:scale-95">
@@ -170,14 +170,14 @@
 
                 <!-- Efectivo: monto recibido -->
                 <div id="cash-box-{{ order.id }}" class="hidden space-y-2">
-                    <label class="block text-[11px] font-black text-gray-500 uppercase tracking-widest">¿Con cuánto
-                        pagó?</label>
+                    <label class="block text-[11px] font-black text-gray-500 uppercase tracking-widest">Â¿Con cuÃ¡nto
+                        pagÃ³?</label>
                     <div class="flex gap-2">
                         <div class="relative flex-1">
                             <span class="absolute inset-y-0 left-3 flex items-center text-gray-500 font-black text-sm">$</span>
                             <input type="text" inputmode="numeric" id="cash-amount-{{ order.id }}"
                                 placeholder="0" autocomplete="off"
-                                class="w-full pl-8 pr-3 py-3 bg-[#0a0a0a] border border-[#262626] rounded-xl outline-none transition-all font-black text-white placeholder-gray-700 focus:border-[#f97316]"
+                                class="w-full pl-8 pr-3 py-3 bg-[#0a0a0a] border border-[#262626] rounded-xl outline-none transition-all font-black text-white placeholder-gray-700 focus:border-[#eebf4e]"
                                 oninput="updateChangePreview({{ order.id }}, {{ order.total }})">
                         <input type="hidden" id="order-total-{{ order.id }}" value="{{ order.total }}">
                         </div>
@@ -204,7 +204,7 @@
         <div class="bg-[#141414] rounded-2xl border border-dashed border-[#262626] p-10 text-center">
             <span class="material-symbols-outlined text-[32px] text-gray-700">point_of_sale</span>
             <p class="text-sm font-bold text-gray-500 mt-3">No hay pedidos por cobrar</p>
-            <p class="text-xs text-gray-600 mt-1">Los pedidos listos para cobrar aparecerán aquí.</p>
+            <p class="text-xs text-gray-600 mt-1">Los pedidos listos para cobrar aparecerÃ¡n aquÃ­.</p>
         </div>
         {% endif %}
     </main>
@@ -216,13 +216,13 @@
             <div class="w-14 h-14 mx-auto rounded-2xl bg-emerald-500/10 flex items-center justify-center">
                 <span class="material-symbols-outlined text-emerald-400 text-[26px]">payments</span>
             </div>
-            <p class="text-[11px] font-black text-gray-500 uppercase tracking-[0.2em] mt-4">Pago registrado · Debes devolver</p>
+            <p class="text-[11px] font-black text-gray-500 uppercase tracking-[0.2em] mt-4">Pago registrado Â· Debes devolver</p>
             <p id="change-amount" class="font-display text-4xl font-black text-white mt-1">$0</p>
             <p class="text-[11px] text-gray-600 font-bold mt-1">Vuelto en efectivo</p>
             <button onclick="closeChangeModal()"
                 class="w-full mt-5 py-3.5 rounded-xl text-[11px] font-black uppercase tracking-widest transition-all active:scale-95"
                 style="background: {{ brand }}; color: {{ brand|brand_ink }};">
-                Listo, ya devolví
+                Listo, ya devolvÃ­
             </button>
         </div>
     </div>
@@ -269,8 +269,8 @@
         }
 
         function parseMoney(raw) {
-            // "20.000" o "20 000" → 20000. El punto es separador de miles en
-            // Colombia, no decimal. parseInt crudo devolvía 20 y el sistema
+            // "20.000" o "20 000" â†’ 20000. El punto es separador de miles en
+            // Colombia, no decimal. parseInt crudo devolvÃ­a 20 y el sistema
             // calculaba mal el vuelto.
             if (raw === null || raw === undefined) return 0;
             const cleaned = String(raw).replace(/[.\s]/g, '').trim();
@@ -333,7 +333,7 @@
                     if (btn) { btn.disabled = false; btn.style.opacity = 1; }
                 }
             } catch (e) {
-                alert('Error de conexión. Inténtalo de nuevo.');
+                alert('Error de conexiÃ³n. IntÃ©ntalo de nuevo.');
                 if (btn) { btn.disabled = false; btn.style.opacity = 1; }
             }
         }
@@ -344,7 +344,7 @@
             const btn = document.querySelector(`#pay-panel-${orderId} .confirm-cash-btn`) || null;
             const amount = parseMoney(input.value);
             if (!amount || amount <= 0) {
-                if (errBox) { errBox.textContent = 'Indica cuánto recibiste del cliente'; errBox.classList.remove('hidden'); }
+                if (errBox) { errBox.textContent = 'Indica cuÃ¡nto recibiste del cliente'; errBox.classList.remove('hidden'); }
                 return;
             }
             if (errBox) errBox.classList.add('hidden');
@@ -368,12 +368,12 @@
                     if (btn) { btn.disabled = false; btn.style.opacity = 1; }
                 }
             } catch (e) {
-                alert('Error de conexión. Inténtalo de nuevo.');
+                alert('Error de conexiÃ³n. IntÃ©ntalo de nuevo.');
                 if (btn) { btn.disabled = false; btn.style.opacity = 1; }
             }
         }
 
-        // Confirmación de doble toque para cancelar (sin alerts nativos).
+        // ConfirmaciÃ³n de doble toque para cancelar (sin alerts nativos).
         function confirmCancel(btn, formId) {
             if (btn.dataset.armed === '1') {
                 document.getElementById(formId).submit();
@@ -381,7 +381,7 @@
             }
             btn.dataset.armed = '1';
             const original = btn.innerHTML;
-            btn.innerHTML = '<span class="material-symbols-outlined text-[15px]">warning</span> ¿Seguro?';
+            btn.innerHTML = '<span class="material-symbols-outlined text-[15px]">warning</span> Â¿Seguro?';
             btn.classList.remove('bg-red-500/10', 'border-red-500/20', 'text-red-400');
             btn.classList.add('bg-red-500', 'border-red-500', 'text-white');
             setTimeout(function () {
@@ -392,7 +392,7 @@
             }, 3000);
         }
 
-        // Polling cada 30 segundos: si cambió la cantidad de pedidos, recargar.
+        // Polling cada 30 segundos: si cambiÃ³ la cantidad de pedidos, recargar.
         (function () {
             const body = document.body;
             const lastId = parseInt(body.dataset.lastId || '0', 10);
@@ -404,7 +404,7 @@
                     if (data && (data.pending_count !== pendingCount || (data.last_id || 0) !== lastId)) {
                         window.location.reload();
                     }
-                } catch (e) { /* sin conexión: reintenta en el siguiente tick */ }
+                } catch (e) { /* sin conexiÃ³n: reintenta en el siguiente tick */ }
             }, 30000);
         })();
     </script>

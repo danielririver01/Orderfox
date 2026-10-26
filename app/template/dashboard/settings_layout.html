@@ -3,7 +3,7 @@
 <title>{% block settings_title %}Ajustes{% endblock %} - Velzia</title>
 
 <style>
-    /* Ocultar botón hamburguesa en páginas de settings porque ya tienen su propia navegación */
+    /* Ocultar botÃ³n hamburguesa en pÃ¡ginas de settings porque ya tienen su propia navegaciÃ³n */
     #mobile-nav-toggle {
         display: none !important;
     }
@@ -23,7 +23,7 @@
 <!-- Desktop: 2 columnas | Mobile: 1 columna -->
 <div class="md:grid md:grid-cols-[280px_1fr] lg:grid-cols-[320px_1fr] md:min-h-[calc(100vh-120px)]">
 
-    <!-- Columna Izquierda: Menú de Settings (Desktop) -->
+    <!-- Columna Izquierda: MenÃº de Settings (Desktop) -->
     <div class="hidden md:block border-r border-white/5 bg-[#0a0a0a]">
         <nav class="sticky top-24 p-4 space-y-6">
 
@@ -33,19 +33,19 @@
                 <div class="space-y-0.5">
                     <a href="{{ url_for('dashboard.profile') }}"
                         class="settings-menu-link flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-bold transition-all duration-200
-                        {{ 'bg-orange-500/10 text-orange-500' if request.endpoint == 'dashboard.profile' else 'text-gray-500 hover:text-white hover:bg-white/5' }}">
+                        {{ 'bg-amber-400/15 text-amber-400' if request.endpoint == 'dashboard.profile' else 'text-gray-500 hover:text-white hover:bg-white/5' }}">
                         <span class="material-symbols-outlined text-[20px]">store</span>
                         Editar perfil
                     </a>
                     <a href="{{ url_for('dashboard.menu_qr', slug=restaurant.slug) if restaurant is defined else '#' }}"
                         class="settings-menu-link flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-bold transition-all duration-200
-                        {{ 'bg-orange-500/10 text-orange-500' if request.endpoint == 'dashboard.menu_qr' else 'text-gray-500 hover:text-white hover:bg-white/5' }}">
+                        {{ 'bg-amber-400/15 text-amber-400' if request.endpoint == 'dashboard.menu_qr' else 'text-gray-500 hover:text-white hover:bg-white/5' }}">
                         <span class="material-symbols-outlined text-[20px]">qr_code_2</span>
-                        Código QR de tu Menú
+                        CÃ³digo QR de tu MenÃº
                     </a>
                     <a href="{{ url_for('dashboard.notifications') if restaurant is defined else '#' }}"
                         class="settings-menu-link flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-bold transition-all duration-200
-                        {{ 'bg-orange-500/10 text-orange-500' if request.endpoint == 'dashboard.notifications' else 'text-gray-500 hover:text-white hover:bg-white/5' }}">
+                        {{ 'bg-amber-400/15 text-amber-400' if request.endpoint == 'dashboard.notifications' else 'text-gray-500 hover:text-white hover:bg-white/5' }}">
                         <span class="material-symbols-outlined text-[20px]">notifications_active</span>
                         Notificaciones
                     </a>
@@ -61,13 +61,13 @@
                 <div class="space-y-0.5">
                     <a href="{{ url_for('dashboard.subscription') }}"
                         class="settings-menu-link flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-bold transition-all duration-200
-                        {{ 'bg-orange-500/10 text-orange-500' if request.endpoint == 'dashboard.subscription' else 'text-gray-500 hover:text-white hover:bg-white/5' }}">
+                        {{ 'bg-amber-400/15 text-amber-400' if request.endpoint == 'dashboard.subscription' else 'text-gray-500 hover:text-white hover:bg-white/5' }}">
                         <span class="material-symbols-outlined text-[20px]">loyalty</span>
-                        Suscripción
+                        SuscripciÃ³n
                     </a>
                     <a href="{{ url_for('dashboard.change_email') }}"
                         class="settings-menu-link flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-bold transition-all duration-200
-                        {{ 'bg-orange-500/10 text-orange-500' if request.endpoint == 'dashboard.change_email' else 'text-gray-500 hover:text-white hover:bg-white/5' }}">
+                        {{ 'bg-amber-400/15 text-amber-400' if request.endpoint == 'dashboard.change_email' else 'text-gray-500 hover:text-white hover:bg-white/5' }}">
                         <span class="material-symbols-outlined text-[20px]">mail</span>
                         Cambiar tu correo
                     </a>
@@ -75,7 +75,7 @@
                         target="_blank"
                         class="settings-menu-link flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-bold transition-all duration-200 text-gray-500 hover:text-white hover:bg-white/5">
                         <span class="material-symbols-outlined text-[20px]">headset_mic</span>
-                        Contáctanos
+                        ContÃ¡ctanos
                     </a>
                 </div>
             </div>
@@ -86,7 +86,7 @@
             <a href="{{ url_for('auth.logout') }}"
                 class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-bold transition-all duration-200 text-red-500 hover:bg-red-500/10">
                 <span class="material-symbols-outlined text-[20px]">logout</span>
-                Cerrar Sesión
+                Cerrar SesiÃ³n
             </a>
         </nav>
     </div>
@@ -98,9 +98,9 @@
 
 </div>
 
-<!-- Mobile: Menú de Settings (solo si estamos en la página principal de settings) -->
+<!-- Mobile: MenÃº de Settings (solo si estamos en la pÃ¡gina principal de settings) -->
 {% block mobile_menu %}
-<!-- Este bloque se sobreescribe en settings.html para mostrar el menú móvil -->
+<!-- Este bloque se sobreescribe en settings.html para mostrar el menÃº mÃ³vil -->
 {% endblock %}
 
 <!-- Bottom Navigation -->

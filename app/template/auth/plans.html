@@ -4,7 +4,7 @@
 <head>
     <meta charset="utf-8" />
     <meta content="width=device-width, initial-scale=1.0" name="viewport" />
-    <title>Velzia · Planes de Suscripción</title>
+    <title>Velzia Â· Planes de SuscripciÃ³n</title>
     <link rel="icon" href="{{ url_for('static', filename='img/velzia_robot_chef.png') }}" type="image/png">
     <link href="https://fonts.googleapis.com" rel="preconnect" />
     <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
@@ -55,14 +55,14 @@
             {% endif %}
         </div>
 
-        <!-- Flash messages (ej: "Ya usaste tu período de prueba gratuito. Elige un plan para continuar.") -->
+        <!-- Flash messages (ej: "Ya usaste tu perÃ­odo de prueba gratuito. Elige un plan para continuar.") -->
         {% with messages = get_flashed_messages(with_categories=true) %}
             {% if messages %}
             <div style="max-width:34rem; margin:0 auto 2.5rem;">
                 {% for category, message in messages %}
                 <div
                     style="display:flex; align-items:flex-start; gap:0.6rem; padding:0.85rem 1.1rem; border-radius:0.9rem; font-size:0.85rem; font-weight:600; line-height:1.5;
-                           {% if category == 'warning' %}background:rgba(249,115,22,0.12); border:1px solid rgba(249,115,22,0.35); color:#fbbf24;
+                           {% if category == 'warning' %}background:rgba(238,191,78,0.12); border:1px solid rgba(238,191,78,0.35); color:#fbbf24;
                            {% elif category == 'error' or category == 'danger' %}background:rgba(220,38,38,0.12); border:1px solid rgba(220,38,38,0.35); color:#f87171;
                            {% else %}background:rgba(59,130,246,0.12); border:1px solid rgba(59,130,246,0.35); color:#93c5fd;{% endif %}">
                     <span class="material-symbols-outlined" style="font-size:1.1rem; margin-top:0.1rem;">
@@ -78,19 +78,19 @@
         <!-- Header -->
         <div style="text-align:center; margin-bottom:4rem;">
             <!-- Robot icon -->
-            <div style="display:inline-flex; align-items:center; justify-content:center; width:3.5rem; height:3.5rem; border-radius:1.2rem; background:rgba(249,115,22,0.1); border:1px solid rgba(249,115,22,0.2); margin-bottom:1.5rem;">
+            <div style="display:inline-flex; align-items:center; justify-content:center; width:3.5rem; height:3.5rem; border-radius:1.2rem; background:rgba(238,191,78,0.1); border:1px solid rgba(238,191,78,0.2); margin-bottom:1.5rem;">
                 <img src="{{ url_for('static', filename='img/velzia_robot_chef.png') }}" alt="Velzia"
-                    style="width:2.4rem; height:2.4rem; object-fit:contain; filter:drop-shadow(0 0 8px rgba(249,115,22,0.4));">
+                    style="width:2.4rem; height:2.4rem; object-fit:contain; filter:drop-shadow(0 0 8px rgba(238,191,78,0.4));">
             </div>
 
             <h1 style="font-size:clamp(2rem,5vw,3.2rem); font-weight:800; letter-spacing:-0.03em; line-height:1.1; margin:0 0 1rem; color:#f5f0eb;">
-                Elige el plan que impulsará<br>
-                <span style="background:linear-gradient(90deg,#f97316,#fbbf24); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;">
-                    tu negocio gastronómico
+                Elige el plan que impulsarÃ¡<br>
+                <span style="background:linear-gradient(90deg,#eebf4e,#fbbf24); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;">
+                    tu negocio gastronÃ³mico
                 </span>
             </h1>
             <p style="font-size:1rem; color:#7a6f67; max-width:32rem; margin:0 auto;">
-                Soluciones reales, sin letras pequeñas. Escala tu restaurante a tu propio ritmo.
+                Soluciones reales, sin letras pequeÃ±as. Escala tu restaurante a tu propio ritmo.
             </p>
         </div>
 
@@ -98,7 +98,7 @@
         <div class="{% if session.get('user_id') and sub_status and not sub_status.active and sub_status.plan == 'trial' %}grid-3{% else %}grid-4{% endif %}"
             style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:1.25rem; align-items:center;">
 
-            <!-- ── Plan Trial ── -->
+            <!-- â”€â”€ Plan Trial â”€â”€ -->
             {% if not (session.get('user_id') and sub_status and not sub_status.active and sub_status.plan == 'trial') %}
             <div class="plan-card">
                 <div style="margin-bottom:1.25rem;">
@@ -110,7 +110,7 @@
 
                 <div style="margin-bottom:1.5rem;">
                     <h2 style="font-size:1.05rem; font-weight:700; color:#f0ebe4; margin:0 0 0.4rem;">Empieza hoy</h2>
-                    <p style="font-size:0.78rem; color:#6b6058; margin:0 0 1rem;">60 días incluidos, prueba todo sin tarjeta.</p>
+                    <p style="font-size:0.78rem; color:#6b6058; margin:0 0 1rem;">60 dÃ­as incluidos, prueba todo sin tarjeta.</p>
                     <div style="display:flex; align-items:baseline; gap:0.25rem;">
                         <span class="plan-price plan-price--zero">$0</span>
                     </div>
@@ -127,7 +127,7 @@
                         Mesas digitales con QR inteligente
                     </li>
                     <li class="plan-feature">
-                        <span class="material-symbols-outlined" style="color:#f97316;">check_circle</span>
+                        <span class="material-symbols-outlined" style="color:#eebf4e;">check_circle</span>
                         Control Operativo Total
                     </li>
                     <li class="plan-feature">
@@ -137,7 +137,7 @@
                     <li class="plan-feature" style="flex-direction:column; align-items:flex-start; gap:0.3rem;">
                         <span style="display:flex; align-items:center; gap:0.5rem;">
                             <span class="material-symbols-outlined" style="color:#fbbf24;">auto_awesome</span>
-                            <strong>50 créditos IA incluidos</strong>
+                            <strong>50 crÃ©ditos IA incluidos</strong>
                         </span>
                         <span style="font-size:0.62rem; color:#a8968a; font-weight:600; padding-left:1.7rem;">Para Copilot VZ{% if scanner_available %} y Escanear tus compras{% endif %}</span>
                     </li>
@@ -153,7 +153,7 @@
             </div>
             {% endif %}
 
-            <!-- ── Plan Emprendedor ── -->
+            <!-- â”€â”€ Plan Emprendedor â”€â”€ -->
             <div class="plan-card">
                 <div style="margin-bottom:1.5rem;">
                     <h2 style="font-size:1.1rem; font-weight:700; color:#f0ebe4; margin:0 0 0.4rem;">Emprendedor</h2>
@@ -170,7 +170,7 @@
                 <ul style="list-style:none; padding:0; margin:0 0 1.5rem; display:flex; flex-direction:column; gap:0.75rem; flex:1;">
                     <li class="plan-feature">
                         <span class="material-symbols-outlined" style="color:#22c55e;">check_circle</span>
-                        Menú Digital (Link compartible)
+                        MenÃº Digital (Link compartible)
                     </li>
                     <li class="plan-feature">
                         <span class="material-symbols-outlined" style="color:#22c55e;">check_circle</span>
@@ -178,7 +178,7 @@
                     </li>
                     <li class="plan-feature">
                         <span class="material-symbols-outlined" style="color:#22c55e;">qr_code_2</span>
-                        Menú Digital Inteligente
+                        MenÃº Digital Inteligente
                     </li>
                     <li class="plan-feature">
                         <span class="material-symbols-outlined" style="color:#22c55e;">group</span>
@@ -187,7 +187,7 @@
                     <li class="plan-feature" style="padding-top:0.75rem; border-top:1px solid rgba(255,255,255,0.05); flex-direction:column; align-items:flex-start; gap:0.3rem;">
                         <span style="display:flex; align-items:center; gap:0.5rem;">
                             <span class="material-symbols-outlined" style="color:#fbbf24;">auto_awesome</span>
-                            <strong>150 créditos IA incluidos</strong>
+                            <strong>150 crÃ©ditos IA incluidos</strong>
                         </span>
                         <span style="font-size:0.62rem; color:#a8968a; font-weight:600; padding-left:1.7rem;">Para Copilot VZ{% if scanner_available %} y Escanear tus compras{% endif %}</span>
                     </li>
@@ -204,15 +204,15 @@
                 {% endif %}
             </div>
 
-            <!-- ── Plan Crecimiento (FEATURED) ── -->
+            <!-- â”€â”€ Plan Crecimiento (FEATURED) â”€â”€ -->
             <div class="plan-card plan-card--featured">
-                <div class="popular-badge">⭐ Más Popular</div>
+                <div class="popular-badge">â­ MÃ¡s Popular</div>
 
                 <div style="margin-bottom:1.5rem; margin-top:0.5rem;">
                     <h2 style="font-size:1.1rem; font-weight:700; color:#f0ebe4; margin:0 0 0.4rem;">Crecimiento</h2>
-                    <p style="font-size:0.78rem; color:#9a9088; margin:0 0 1rem;">Para locales físicos que quieren tráfico desde las mesas.</p>
+                    <p style="font-size:0.78rem; color:#9a9088; margin:0 0 1rem;">Para locales fÃ­sicos que quieren trÃ¡fico desde las mesas.</p>
                     <div style="display:flex; align-items:baseline; gap:0.25rem;">
-                        <span class="plan-price" style="background:linear-gradient(90deg,#f97316,#fbbf24);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">$40.000</span>
+                        <span class="plan-price" style="background:linear-gradient(90deg,#eebf4e,#fbbf24);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">$40.000</span>
                         <span style="font-size:0.82rem; color:#6b6058; font-weight:500;">/mes</span>
                     </div>
                 </div>
@@ -222,21 +222,21 @@
                 <p style="font-size:0.65rem; font-weight:700; color:#9a7060; text-transform:uppercase; letter-spacing:0.1em; margin:1rem 0 0.75rem;">Lo de Emprendedor +</p>
                 <ul style="list-style:none; padding:0; margin:0 0 1.5rem; display:flex; flex-direction:column; gap:0.75rem; flex:1;">
                     <li class="plan-feature">
-                        <span class="material-symbols-outlined" style="color:#f97316;">qr_code_scanner</span>
+                        <span class="material-symbols-outlined" style="color:#eebf4e;">qr_code_scanner</span>
                         <strong>Mesas digitales con QR inteligente</strong>
                     </li>
                     <li class="plan-feature">
-                        <span class="material-symbols-outlined" style="color:#f97316;">format_list_bulleted</span>
-                        Catálogo: 100 Productos Activos
+                        <span class="material-symbols-outlined" style="color:#eebf4e;">format_list_bulleted</span>
+                        CatÃ¡logo: 100 Productos Activos
                     </li>
                     <li class="plan-feature">
-                        <span class="material-symbols-outlined" style="color:#f97316;">group</span>
+                        <span class="material-symbols-outlined" style="color:#eebf4e;">group</span>
                         Hasta 5 empleados (cajeros y meseros)
                     </li>
-                    <li class="plan-feature" style="padding-top:0.75rem; border-top:1px solid rgba(249,115,22,0.15); flex-direction:column; align-items:flex-start; gap:0.3rem;">
+                    <li class="plan-feature" style="padding-top:0.75rem; border-top:1px solid rgba(238,191,78,0.15); flex-direction:column; align-items:flex-start; gap:0.3rem;">
                         <span style="display:flex; align-items:center; gap:0.5rem;">
                             <span class="material-symbols-outlined" style="color:#fbbf24;">auto_awesome</span>
-                            <strong>400 créditos IA incluidos</strong>
+                            <strong>400 crÃ©ditos IA incluidos</strong>
                         </span>
                         <span style="font-size:0.62rem; color:#a8968a; font-weight:600; padding-left:1.7rem;">Para Copilot VZ{% if scanner_available %} y Escanear tus compras{% endif %}</span>
                     </li>
@@ -253,11 +253,11 @@
                 {% endif %}
             </div>
 
-            <!-- ── Plan Élite ── -->
+            <!-- â”€â”€ Plan Ã‰lite â”€â”€ -->
             <div class="plan-card">
                 <div style="margin-bottom:1.5rem;">
-                    <h2 style="font-size:1.1rem; font-weight:700; color:#f0ebe4; margin:0 0 0.4rem;">Élite</h2>
-                    <p style="font-size:0.78rem; color:#6b6058; margin:0 0 1rem;">Menús complejos y alta personalización operativa.</p>
+                    <h2 style="font-size:1.1rem; font-weight:700; color:#f0ebe4; margin:0 0 0.4rem;">Ã‰lite</h2>
+                    <p style="font-size:0.78rem; color:#6b6058; margin:0 0 1rem;">MenÃºs complejos y alta personalizaciÃ³n operativa.</p>
                     <div style="display:flex; align-items:baseline; gap:0.25rem;">
                         <span class="plan-price">$50.000</span>
                         <span style="font-size:0.82rem; color:#6b6058; font-weight:500;">/mes</span>
@@ -270,11 +270,11 @@
                 <ul style="list-style:none; padding:0; margin:0 0 1.5rem; display:flex; flex-direction:column; gap:0.75rem; flex:1;">
                     <li class="plan-feature">
                         <span class="material-symbols-outlined" style="color:#a78bfa;">add_task</span>
-                        <strong style="color:#c4b5fd;">Personalización Avanzada de Menú</strong>
+                        <strong style="color:#c4b5fd;">PersonalizaciÃ³n Avanzada de MenÃº</strong>
                     </li>
                     <li class="plan-feature">
                         <span class="material-symbols-outlined" style="color:#a78bfa;">all_out</span>
-                        Catálogo e Inventario Ilimitado
+                        CatÃ¡logo e Inventario Ilimitado
                     </li>
                     <li class="plan-feature">
                         <span class="material-symbols-outlined" style="color:#a78bfa;">qr_code_scanner</span>
@@ -287,7 +287,7 @@
                     <li class="plan-feature" style="padding-top:0.75rem; border-top:1px solid rgba(167,139,250,0.15); flex-direction:column; align-items:flex-start; gap:0.3rem;">
                         <span style="display:flex; align-items:center; gap:0.5rem;">
                             <span class="material-symbols-outlined" style="color:#a78bfa;">auto_awesome</span>
-                            <strong style="color:#c4b5fd;">1000 créditos IA incluidos</strong>
+                            <strong style="color:#c4b5fd;">1000 crÃ©ditos IA incluidos</strong>
                         </span>
                         <span style="font-size:0.62rem; color:#b3a6d9; font-weight:600; padding-left:1.7rem;">Para Copilot VZ{% if scanner_available %} y Escanear tus compras{% endif %}</span>
                     </li>
@@ -295,11 +295,11 @@
 
                 {% if has_restaurant %}
                 <a href="{{ url_for('auth.renew', plan='elite') }}" class="btn-secondary">
-                    Elegir Élite
+                    Elegir Ã‰lite
                 </a>
                 {% else %}
                 <a href="{{ url_for('auth.register', plan='elite') }}" class="btn-secondary">
-                    Obtener Plan Élite
+                    Obtener Plan Ã‰lite
                 </a>
                 {% endif %}
             </div>
@@ -309,7 +309,7 @@
         <!-- Footer note -->
         <div style="margin-top:4rem; text-align:center;">
             <p style="font-size:0.78rem; color:#4b4440; font-style:italic;">
-                * Precios en Pesos Colombianos (COP). Activación inmediata tras confirmación.
+                * Precios en Pesos Colombianos (COP). ActivaciÃ³n inmediata tras confirmaciÃ³n.
             </p>
         </div>
 

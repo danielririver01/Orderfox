@@ -5,9 +5,9 @@
 {% block settings_content %}
 
 <div class="mb-8 p-6 bg-gradient-to-br from-gray-900 to-gray-800 dark:from-[#141414] dark:to-[#0a0a0a] rounded-[2rem] border border-gray-800 dark:border-[#262626] shadow-xl overflow-hidden relative group">
-    <div class="absolute -right-4 -top-4 w-24 h-24 bg-orange-500/10 rounded-full blur-2xl group-hover:bg-orange-500/20 transition-all duration-700"></div>
+    <div class="absolute -right-4 -top-4 w-24 h-24 bg-amber-400/15 rounded-full blur-2xl group-hover:bg-amber-400/25 transition-all duration-700"></div>
     <div class="relative z-10 flex items-center gap-4">
-        <div class="w-12 h-12 bg-orange-500/20 rounded-2xl flex items-center justify-center text-orange-500">
+        <div class="w-12 h-12 bg-amber-400/25 rounded-2xl flex items-center justify-center text-amber-400">
             <span class="material-symbols-outlined text-[28px]">notifications_active</span>
         </div>
         <div>
@@ -23,7 +23,7 @@
     <!-- Paso 1 -->
     <div class="mb-6">
         <p class="flex items-center gap-2 text-sm font-black text-gray-900 dark:text-white uppercase tracking-widest mb-3">
-            <span class="w-6 h-6 bg-[#f97316] text-[#0a0a0a] rounded-full flex items-center justify-center text-[11px] shrink-0">1</span>
+            <span class="w-6 h-6 bg-[#eebf4e] text-[#1f1809] rounded-full flex items-center justify-center text-[11px] shrink-0">1</span>
             Descarga la app ntfy en tu celular
         </p>
         <div class="flex gap-3">
@@ -43,21 +43,21 @@
     <!-- Paso 2 -->
     <div class="mb-6">
         <p class="flex items-center gap-2 text-sm font-black text-gray-900 dark:text-white uppercase tracking-widest mb-3">
-            <span class="w-6 h-6 bg-[#f97316] text-[#0a0a0a] rounded-full flex items-center justify-center text-[11px] shrink-0">2</span>
-            Escanea este código con la app
+            <span class="w-6 h-6 bg-[#eebf4e] text-[#1f1809] rounded-full flex items-center justify-center text-[11px] shrink-0">2</span>
+            Escanea este cÃ³digo con la app
         </p>
         <div class="flex flex-col items-center gap-5 p-6 bg-gray-50 dark:bg-[#0a0a0a] rounded-2xl border border-gray-100 dark:border-[#262626]">
             <div class="bg-white p-3 rounded-2xl shadow-sm border border-gray-100 dark:border-[#262626]">
                 <img src="{{ qr_data_uri }}"
-                     alt="Código QR para activar tus avisos"
+                     alt="CÃ³digo QR para activar tus avisos"
                      width="200" height="200"
                      class="rounded-lg">
             </div>
             <div class="text-center">
-                <p class="text-xs text-gray-500 dark:text-gray-400 mb-2">¿No puedes escanear? Copia este código y pégalo en la app:</p>
+                <p class="text-xs text-gray-500 dark:text-gray-400 mb-2">Â¿No puedes escanear? Copia este cÃ³digo y pÃ©galo en la app:</p>
                 <div class="flex items-center gap-2 justify-center">
-                    <code class="text-base font-bold text-[#f97316] bg-orange-50 dark:bg-orange-500/10 px-4 py-2 rounded-xl">{{ restaurant.ntfy_topic }}</code>
-                    <button onclick="navigator.clipboard.writeText('{{ restaurant.ntfy_topic }}'); this.innerHTML='<span class=\'material-symbols-outlined text-[16px] align-middle\'>check</span> Copiado'; setTimeout(()=>this.innerHTML='<span class=\'material-symbols-outlined text-[16px] align-middle\'>content_copy</span> Copiar', 2000)" class="h-9 px-3 bg-gray-100 dark:bg-[#1a1a1a] hover:bg-orange-50 dark:hover:bg-orange-500/10 text-gray-500 dark:text-gray-400 hover:text-[#f97316] rounded-xl flex items-center gap-1.5 text-xs font-bold transition-colors shrink-0">
+                    <code class="text-base font-bold text-[#eebf4e] bg-amber-50 dark:bg-amber-400/15 px-4 py-2 rounded-xl">{{ restaurant.ntfy_topic }}</code>
+                    <button onclick="navigator.clipboard.writeText('{{ restaurant.ntfy_topic }}'); this.innerHTML='<span class=\'material-symbols-outlined text-[16px] align-middle\'>check</span> Copiado'; setTimeout(()=>this.innerHTML='<span class=\'material-symbols-outlined text-[16px] align-middle\'>content_copy</span> Copiar', 2000)" class="h-9 px-3 bg-gray-100 dark:bg-[#1a1a1a] hover:bg-amber-50 dark:hover:bg-amber-400/15 text-gray-500 dark:text-gray-400 hover:text-[#eebf4e] rounded-xl flex items-center gap-1.5 text-xs font-bold transition-colors shrink-0">
                         <span class="material-symbols-outlined text-[18px]">content_copy</span>
                         Copiar
                     </button>
@@ -69,8 +69,8 @@
     <!-- Paso 3 -->
     <div class="mb-6">
         <p class="flex items-center gap-2 text-sm font-black text-gray-900 dark:text-white uppercase tracking-widest mb-3">
-            <span class="w-6 h-6 bg-green-500 text-white rounded-full flex items-center justify-center text-[11px] shrink-0">✓</span>
-            Listo, así te avisamos
+            <span class="w-6 h-6 bg-green-500 text-white rounded-full flex items-center justify-center text-[11px] shrink-0">âœ“</span>
+            Listo, asÃ­ te avisamos
         </p>
         <div class="p-4 bg-gray-50 dark:bg-[#0a0a0a] rounded-2xl border border-gray-100 dark:border-[#262626]">
             <div class="space-y-2">
@@ -80,7 +80,7 @@
                 </div>
                 <div class="flex items-center gap-2.5 text-xs text-gray-600 dark:text-gray-400">
                     <span class="material-symbols-outlined text-[16px] text-emerald-500 shrink-0">check_circle</span>
-                    <span><span class="font-bold text-gray-800 dark:text-gray-200">Cada reserva que pidan</span> desde tu menú</span>
+                    <span><span class="font-bold text-gray-800 dark:text-gray-200">Cada reserva que pidan</span> desde tu menÃº</span>
                 </div>
                 <div class="flex items-center gap-2.5 text-xs text-gray-600 dark:text-gray-400">
                     <span class="material-symbols-outlined text-[16px] text-emerald-500 shrink-0">check_circle</span>
@@ -92,8 +92,8 @@
 
     <!-- Si no llegan -->
     <div class="p-4 bg-blue-50/50 dark:bg-blue-500/5 rounded-2xl border border-blue-100/60 dark:border-blue-500/10">
-        <p class="text-xs font-bold text-blue-900 dark:text-blue-300 mb-1">¿No te llega ningún aviso?</p>
-        <p class="text-xs text-blue-800/80 dark:text-blue-400/80">Revisa que la app ntfy tenga permiso para mostrarte notificaciones en los ajustes del celular (a veces el sistema lo bloquea al instalarla). Si sigue igual, bórrala, vuelve a instalarla y escanea el código otra vez.</p>
+        <p class="text-xs font-bold text-blue-900 dark:text-blue-300 mb-1">Â¿No te llega ningÃºn aviso?</p>
+        <p class="text-xs text-blue-800/80 dark:text-blue-400/80">Revisa que la app ntfy tenga permiso para mostrarte notificaciones en los ajustes del celular (a veces el sistema lo bloquea al instalarla). Si sigue igual, bÃ³rrala, vuelve a instalarla y escanea el cÃ³digo otra vez.</p>
     </div>
 </div>
 

@@ -23,10 +23,10 @@
      <label class="flex items-center justify-between cursor-pointer">
       <div>
        <h3 class="text-base font-black text-gray-900 dark:text-white">Reservas activas</h3>
-       <p class="text-xs text-gray-500 dark:text-gray-500 mt-1">Si lo desactivas, el botón de reserva desaparece de tu menú digital.</p>
+       <p class="text-xs text-gray-500 dark:text-gray-500 mt-1">Si lo desactivas, el botÃ³n de reserva desaparece de tu menÃº digital.</p>
       </div>
       <input type="checkbox" name="reservations_enabled" {{ 'checked' if settings.reservations_enabled }}
-          class="w-5 h-5 accent-[#f97316] cursor-pointer">
+          class="w-5 h-5 accent-[#eebf4e] cursor-pointer">
      </label>
     </section>
 
@@ -38,24 +38,24 @@
      </div>
      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
       <div>
-       <label class="block text-[11px] font-black text-gray-500 uppercase tracking-widest mb-2">Duración del servicio (min)</label>
+       <label class="block text-[11px] font-black text-gray-500 uppercase tracking-widest mb-2">DuraciÃ³n del servicio (min)</label>
        <input type="number" name="service_duration_min" value="{{ settings.service_duration_min }}" min="30" max="300" required
-           class="w-full bg-gray-50 dark:bg-[#1a1a1a] border border-gray-200 dark:border-[#333] rounded-xl py-3 px-4 text-sm text-gray-900 dark:text-white focus:border-[#f97316] focus:outline-none">
+           class="w-full bg-gray-50 dark:bg-[#1a1a1a] border border-gray-200 dark:border-[#333] rounded-xl py-3 px-4 text-sm text-gray-900 dark:text-white focus:border-[#eebf4e] focus:outline-none">
       </div>
       <div>
        <label class="block text-[11px] font-black text-gray-500 uppercase tracking-widest mb-2">Limpieza entre reservas (min)</label>
        <input type="number" name="cleanup_buffer_min" value="{{ settings.cleanup_buffer_min }}" min="0" max="60" required
-           class="w-full bg-gray-50 dark:bg-[#1a1a1a] border border-gray-200 dark:border-[#333] rounded-xl py-3 px-4 text-sm text-gray-900 dark:text-white focus:border-[#f97316] focus:outline-none">
+           class="w-full bg-gray-50 dark:bg-[#1a1a1a] border border-gray-200 dark:border-[#333] rounded-xl py-3 px-4 text-sm text-gray-900 dark:text-white focus:border-[#eebf4e] focus:outline-none">
       </div>
       <div>
-       <label class="block text-[11px] font-black text-gray-500 uppercase tracking-widest mb-2">Anticipación mínima (horas)</label>
+       <label class="block text-[11px] font-black text-gray-500 uppercase tracking-widest mb-2">AnticipaciÃ³n mÃ­nima (horas)</label>
        <input type="number" name="min_notice_hours" value="{{ settings.min_notice_hours }}" min="0" max="72" required
-           class="w-full bg-gray-50 dark:bg-[#1a1a1a] border border-gray-200 dark:border-[#333] rounded-xl py-3 px-4 text-sm text-gray-900 dark:text-white focus:border-[#f97316] focus:outline-none">
+           class="w-full bg-gray-50 dark:bg-[#1a1a1a] border border-gray-200 dark:border-[#333] rounded-xl py-3 px-4 text-sm text-gray-900 dark:text-white focus:border-[#eebf4e] focus:outline-none">
       </div>
       <div>
-       <label class="block text-[11px] font-black text-gray-500 uppercase tracking-widest mb-2">Anticipación máxima (días)</label>
+       <label class="block text-[11px] font-black text-gray-500 uppercase tracking-widest mb-2">AnticipaciÃ³n mÃ¡xima (dÃ­as)</label>
        <input type="number" name="max_advance_days" value="{{ settings.max_advance_days }}" min="1" max="365" required
-           class="w-full bg-gray-50 dark:bg-[#1a1a1a] border border-gray-200 dark:border-[#333] rounded-xl py-3 px-4 text-sm text-gray-900 dark:text-white focus:border-[#f97316] focus:outline-none">
+           class="w-full bg-gray-50 dark:bg-[#1a1a1a] border border-gray-200 dark:border-[#333] rounded-xl py-3 px-4 text-sm text-gray-900 dark:text-white focus:border-[#eebf4e] focus:outline-none">
       </div>
      </div>
      <p class="text-[11px] font-bold text-gray-400 uppercase tracking-widest">
@@ -65,19 +65,19 @@
 
     <!-- Recordatorio -->
     <section class="bg-white dark:bg-[#141414] rounded-3xl border border-gray-100 dark:border-[#262626] shadow-sm p-6 space-y-4">
-     <h3 class="text-base font-black text-gray-900 dark:text-white">Recordatorio automático</h3>
+     <h3 class="text-base font-black text-gray-900 dark:text-white">Recordatorio automÃ¡tico</h3>
      <label class="flex items-center justify-between cursor-pointer">
       <div>
        <p class="text-sm font-bold text-gray-900 dark:text-white">Enviar recordatorio por ntfy</p>
        <p class="text-xs text-gray-500 dark:text-gray-500 mt-1">Te avisa en tu celular antes de cada reserva confirmada.</p>
       </div>
       <input type="checkbox" name="reminder_enabled" {{ 'checked' if settings.reminder_enabled }}
-          class="w-5 h-5 accent-[#f97316] cursor-pointer">
+          class="w-5 h-5 accent-[#eebf4e] cursor-pointer">
      </label>
      <div>
-      <label class="block text-[11px] font-black text-gray-500 uppercase tracking-widest mb-2">Avisar con cuánta anticipación (horas)</label>
+      <label class="block text-[11px] font-black text-gray-500 uppercase tracking-widest mb-2">Avisar con cuÃ¡nta anticipaciÃ³n (horas)</label>
       <input type="number" name="reminder_hours_before" value="{{ settings.reminder_hours_before }}" min="1" max="24" required
-          class="w-full sm:w-48 bg-gray-50 dark:bg-[#1a1a1a] border border-gray-200 dark:border-[#333] rounded-xl py-3 px-4 text-sm text-gray-900 dark:text-white focus:border-[#f97316] focus:outline-none">
+          class="w-full sm:w-48 bg-gray-50 dark:bg-[#1a1a1a] border border-gray-200 dark:border-[#333] rounded-xl py-3 px-4 text-sm text-gray-900 dark:text-white focus:border-[#eebf4e] focus:outline-none">
      </div>
     </section>
 
@@ -85,7 +85,7 @@
     <section class="bg-white dark:bg-[#141414] rounded-3xl border border-gray-100 dark:border-[#262626] shadow-sm p-6 space-y-4">
      <div>
       <h3 class="text-base font-black text-gray-900 dark:text-white">Capacidad de mesas</h3>
-      <p class="text-xs text-gray-500 dark:text-gray-500 mt-1">Para asignar automáticamente la mesa correcta a cada grupo. Se toman de tu <a href="{{ url_for('tables.index') }}" class="text-[#f97316] font-bold hover:underline">gestión de Mesas</a>.</p>
+      <p class="text-xs text-gray-500 dark:text-gray-500 mt-1">Para asignar automÃ¡ticamente la mesa correcta a cada grupo. Se toman de tu <a href="{{ url_for('tables.index') }}" class="text-[#eebf4e] font-bold hover:underline">gestiÃ³n de Mesas</a>.</p>
      </div>
      {% if tables %}
      <div class="space-y-3">
@@ -97,17 +97,17 @@
        </div>
        <input type="number" name="capacity_{{ t.id }}" value="{{ t.capacity if t.capacity }}" min="1" max="50"
            placeholder="Ej: 4"
-           class="w-28 bg-gray-50 dark:bg-[#1a1a1a] border border-gray-200 dark:border-[#333] rounded-xl py-2.5 px-3 text-sm text-gray-900 dark:text-white focus:border-[#f97316] focus:outline-none">
+           class="w-28 bg-gray-50 dark:bg-[#1a1a1a] border border-gray-200 dark:border-[#333] rounded-xl py-2.5 px-3 text-sm text-gray-900 dark:text-white focus:border-[#eebf4e] focus:outline-none">
       </div>
       {% endfor %}
      </div>
      {% else %}
-     <p class="text-sm text-gray-500 dark:text-gray-500">Aún no tienes mesas. <a href="{{ url_for('tables.index') }}" class="text-[#f97316] font-bold hover:underline">Crea tu primera mesa</a> para recibir reservas.</p>
+     <p class="text-sm text-gray-500 dark:text-gray-500">AÃºn no tienes mesas. <a href="{{ url_for('tables.index') }}" class="text-[#eebf4e] font-bold hover:underline">Crea tu primera mesa</a> para recibir reservas.</p>
      {% endif %}
     </section>
 
     <button type="submit"
-        class="w-full bg-[#f97316] hover:bg-[#fb923c] text-[#0a0a0a] font-black py-4 rounded-2xl shadow-xl transition-all active:scale-95 uppercase tracking-widest text-xs">
+        class="w-full bg-[#eebf4e] hover:bg-[#f2ca6b] text-[#1f1809] font-black py-4 rounded-2xl shadow-xl transition-all active:scale-95 uppercase tracking-widest text-xs">
      GUARDAR CAMBIOS
     </button>
    </div>
@@ -116,14 +116,14 @@
   {% if not has_reservations_access %}
   <div class="absolute inset-x-0 top-1/2 -translate-y-1/2 z-20 flex justify-center px-4">
    <div class="bg-white/80 dark:bg-[#141414]/80 backdrop-blur-xl p-8 rounded-3xl border border-white/50 dark:border-[#262626] shadow-2xl max-w-sm text-center">
-    <div class="w-14 h-14 bg-orange-100 dark:bg-orange-500/10 rounded-2xl flex items-center justify-center mx-auto mb-6">
-     <span class="material-symbols-outlined text-[#f97316] text-[32px]">settings</span>
+    <div class="w-14 h-14 bg-amber-100 dark:bg-amber-400/15 rounded-2xl flex items-center justify-center mx-auto mb-6">
+     <span class="material-symbols-outlined text-[#eebf4e] text-[32px]">settings</span>
     </div>
     <h3 class="text-xl font-black text-gray-900 dark:text-white mb-3">Configura tus reservas</h3>
     <p class="text-sm text-gray-600 dark:text-gray-400 mb-8 leading-relaxed">
-     Decide cuánto ocupa cada reserva y cuánto tardas en limpiar la mesa. Y si quieres, te avisamos al celular antes de que llegue el cliente.
+     Decide cuÃ¡nto ocupa cada reserva y cuÃ¡nto tardas en limpiar la mesa. Y si quieres, te avisamos al celular antes de que llegue el cliente.
     </p>
-    <a href="{{ url_for('auth.renew', plan='crecimiento') }}" class="block w-full bg-[#f97316] hover:bg-[#fb923c] text-[#0a0a0a] font-black py-4 rounded-2xl shadow-lg transition-all active:scale-95 uppercase tracking-widest text-xs">
+    <a href="{{ url_for('auth.renew', plan='crecimiento') }}" class="block w-full bg-[#eebf4e] hover:bg-[#f2ca6b] text-[#1f1809] font-black py-4 rounded-2xl shadow-lg transition-all active:scale-95 uppercase tracking-widest text-xs">
      VER EL PLAN CRECIMIENTO
     </a>
    </div>
