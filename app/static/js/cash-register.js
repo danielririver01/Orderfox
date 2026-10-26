@@ -69,8 +69,12 @@ async function loadSummary() {
         return;
     }
     try {
-        const res = await fetch(crUrl('/cash-register/api/summary', crRangeParams()));
+        const params = crRangeParams();
+        console.log('[Caja] loadSummary params:', params);
+        const res = await fetch(crUrl('/cash-register/api/summary', params));
+        console.log('[Caja] loadSummary response:', res.status, res.statusText);
         const body = await res.json();
+        console.log('[Caja] loadSummary body:', body);
         if (!res.ok || !body.success) throw new Error(body.error || 'Error al cargar resumen');
 
         const d = body.data;
@@ -109,7 +113,7 @@ async function loadSummary() {
         crEl('close-summary-sales').textContent = formatCOP(d.total_sales);
         crEl('close-summary-orders').textContent = d.total_orders;
     } catch (err) {
-        console.error('loadSummary:', err);
+        console.error('[Caja] loadSummary error:', err);
     }
 }
 
@@ -119,7 +123,6 @@ async function loadOrders() {
         return;
     }
     const wrapper = crEl('orders-list-wrapper');
-    // Mostrar loading en el tbody si existe, sino en el wrapper
     const tbody = wrapper.querySelector('#cash-orders-book tbody');
     if (tbody) {
         tbody.innerHTML = '<tr><td colspan="5" class="text-center py-8">Cargando pedidos…</td></tr>';
@@ -127,21 +130,22 @@ async function loadOrders() {
         wrapper.innerHTML = '<div class="text-center text-gray-600 text-sm py-8">Cargando pedidos…</div>';
     }
     try {
-        const res = await fetch(crUrl('/cash-register/api/orders', {
-            ...crRangeParams(),
-            method: crState.method || null,
-            q: crState.search || null,
-        }));
+        const params = { ...crRangeParams(), method: crState.method || null, q: crState.search || null };
+        console.log('[Caja] loadOrders params:', params);
+        const res = await fetch(crUrl('/cash-register/api/orders', params));
+        console.log('[Caja] loadOrders response:', res.status, res.statusText);
         const body = await res.json();
+        console.log('[Caja] loadOrders body:', body);
         if (!res.ok || !body.success) throw new Error(body.error || 'Error al cargar pedidos');
 
         renderOrders(wrapper, body.data);
     } catch (err) {
+        console.error('[Caja] loadOrders error:', err);
         const tbody2 = wrapper.querySelector('#cash-orders-book tbody');
         if (tbody2) {
-            tbody2.innerHTML = '<tr><td colspan="5" class="text-center text-red-400 text-sm py-8">No se pudieron cargar los pedidos</td></tr>';
+            tbody2.innerHTML = '<tr><td colspan="5" class="text-center text-red-400 text-sm py-8">No se pudieron cargar los pedidos: ' + err.message + '</td></tr>';
         } else {
-            wrapper.innerHTML = '<div class="text-center text-red-400 text-sm py-8">No se pudieron cargar los pedidos</div>';
+            wrapper.innerHTML = '<div class="text-center text-red-400 text-sm py-8">No se pudieron cargar los pedidos: ' + err.message + '</div>';
         }
     }
 }
