@@ -142,7 +142,7 @@ Iconografía: **Material Symbols Outlined** (`<span class="material-symbols-outl
 - **Una sola fila de producto**: `_product_row.html` la usan la búsqueda (`row_key='search'`), la vista Todos (`row_key='all'`) y `products_category.html` (`row_key='cat'`). `row_blocked` (cupo del plan lleno) la atenúa y deshabilita el switch.
 - **KPI row de 4**: Productos · Activos · Agotados · Del plan (usa `current_active_count` / `plan_limits.max_products`).
 - **Chips `.vz-chip`** promovidos a `CSS/dashboard.css` (`--on` / `--off` / `--warn`) porque los comparten Productos, Categorías y próximamente Mesas.
-- **`product_form.html`**: header con volver arriba (`arrow_back`), columna de foto 260 px + card de datos, card «Estado y etiquetas» con los **5 toggles** vía el macro `components/field_toggle.html`, y eliminar como botón fantasma rojo. El `<script>` inline de la vista previa salió a `js/product-form.js`; `CSS/dashboard/products.css` (el viejo, huérfano y en naranja) **no se usa** en ninguna parte.
+- **`product_form.html`**: header con volver arriba (`arrow_back`), columna de foto 260 px + card de datos, card «Estado y etiquetas» con los **5 toggles** vía el macro `components/field_toggle.html`, y eliminar como botón fantasma rojo. El `<script>` inline de la vista previa salió a `js/product-form.js`; `CSS/dashboard/products.css` (el viejo, en naranja) se **borró** en `(E5b)` tras comprobar que nadie lo cargaba.
 - **`products_category.html` 373 → 133 líneas**: header, misma fila compartida, paginación y FABs.
 
 ### 4.7 Suscripción — `subscription.html` + shell `settings_layout.html`
@@ -152,7 +152,7 @@ Iconografía: **Material Symbols Outlined** (`<span class="material-symbols-outl
 - **Plan actual**: chip por plan (`.vz-chip--plan-emprendedor|crecimiento|trial|elite`, en `settings.css`) + 6 características en grid de 2; las no incluidas se ven grises y con el texto "No incluido en tu plan actual".
 - **Estado y facturación**: miembro desde · vencimiento · estado, este último con `.vz-chip` según `sub_status.status` (verde activo, ámbar cancelación, rojo el resto). **No** se usa `sub_status.badge_class`: son clases `bg-*-100` de tema claro y, al venir de Python, Tailwind no las compila.
 - **Elegir plan**: las 3 tarjetas salen de `plans` que arma el route desde `PLAN_LIMITS` / `AI_TOKEN_LIMITS` (`dashboard.py`). Antes precio y créditos estaban duplicados en el HTML. El acento de cada plan es una custom property en `.vz-plan-card--<key>` (tampoco se construyen clases Tailwind desde Jinja).
-- `CSS/subscription.css` (badges naranja legacy) ya **no se enlaza** desde el template; queda huérfano como `dashboard/products.css`.
+- `CSS/subscription.css` (badges naranja legacy) ya no se enlazaba desde el template y se **borró** en `(E5b)`, junto con `CSS/dashboard/products.css`. Sus clases (`plan-badge`, `lock-card-animation`) no las usaba ningún template; `.premium-blur`, que sí usa `qr_page.html`, vive también en `dashboard.css`.
 
 ### 4.8 Shell global
 
@@ -262,6 +262,24 @@ Ahora también son `fixed`, `sidebar.js` les pasa las coordenadas del enlace
 devuelve `getBoundingClientRect()` + `elementFromPoint()` en un `<pre>`.
 Con eso se comprueba que el elemento sale del aside y que se pinta encima.
 
+### 6.12 Una vista sin `return` da 500 aunque el cambio se guarde
+
+El switch Activo/Inactivo de Productos hacía `PUT /products/<id>/status`, el
+producto **sí** se apagaba en la base de datos y aun así el navegador recibía
+500: en `update_status` el `return` de éxito había quedado como código muerto
+debajo de `toggle_sold_out`. Flask lanza "view function did not return a valid
+response", el JS revierte el switch y el usuario ve un error mientras el
+dato quedó cambiado.
+
+**Regla:** un endpoint que muta estado necesita su `return` en **todas** las
+ramas; los bloques después de un `return` son sospecha de código muerto, no
+estilo. Cubierto por `tests/test_product_status_toggle.py` (el test se verificó
+contra la versión con el bug: falla sin el fix).
+
+El CSRF de la app se valida en un `before_request` manual que no mira
+`WTF_CSRF_ENABLED`; para probar un PUT/POST en tests hay que generar el token
+con `flask_wtf.csrf.generate_csrf()` y mandarlo en `X-CSRFToken`.
+
 ### 6.11 IDs duplicados en el DOM: `getElementById` actualiza la copia oculta
 
 `products.html` renderiza la búsqueda y la vista "Todos" **a la vez** (una
@@ -325,6 +343,7 @@ clases nuevas en el navegador.
 | `ede305a` | Fase 6c — fila de producto única, panel de combos y modal en warm-dark |
 | (E4) | Fase 6d — `product_form.html` y `products_category.html` en warm-dark, `js/product-form.js` |
 | (E5) | Fase 7 — Suscripción warm-dark + shell de Ajustes (`settings.css`, chips y cards de plan) |
+| (E5b) | Fix — `PUT /products/<id>/status` devolvía 500 al cambiar el estado (return muerto); se borran `CSS/dashboard/products.css` y `CSS/subscription.css` |
 
 ---
 

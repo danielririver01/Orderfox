@@ -245,6 +245,11 @@ def update_status(id):
     if product.is_active == original_active:
         return jsonify({'success': True, 'is_active': product.is_active})
 
+    return jsonify({
+        'success': True,
+        'is_active': product.is_active,
+        'message': 'Estado actualizado correctamente'
+    })
 
 @products_bp.route('/<int:id>/sold-out', methods=['PATCH', 'POST'])
 @require_auth
@@ -278,12 +283,6 @@ def toggle_sold_out(id):
         return jsonify({'success': False, 'message': error}), 400
 
     return jsonify({'success': True, 'is_sold_out': product.is_sold_out})
-
-    return jsonify({
-        'success': True,
-        'is_active': product.is_active,
-        'message': 'Estado actualizado correctamente'
-    })
 
 
 @products_bp.route('/<int:id>/swap-photo', methods=['PATCH', 'POST'])
