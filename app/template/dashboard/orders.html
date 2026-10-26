@@ -1,31 +1,33 @@
 {% extends 'common/base.html' %}
 {% block title %}Pedidos{% endblock %}
 {% block content %}
-<style>
-  /* Ocultar contador de productos cuando el panel está abierto (modo 2 columnas) */
-  #orders-list-wrapper.md\:grid-cols-2 .order-product-count {
-    display: none;
-  }
-</style>
-<header class="bg-white dark:bg-[#0a0a0a] border-b border-gray-200 dark:border-[#262626] sticky top-0 z-10">
-  <div class="max-w-7xl mx-auto px-4 md:px-6 lg:px-8 py-4 pr-16 md:pr-0 flex justify-between items-center gap-3 flex-wrap">
+<header class="bg-[#14110c]/90 backdrop-blur border-b border-white/[0.06] sticky top-0 z-10">
+  <div class="max-w-[1600px] mx-auto px-4 md:px-6 lg:px-8 py-4 pr-16 md:pr-0 flex justify-between items-center gap-3 flex-wrap">
     <div>
-      <h1 class="text-xl md:text-2xl font-bold text-gray-900 dark:text-white">Pedidos</h1>
+      <h1 class="text-xl md:text-2xl font-black text-white tracking-tight">Pedidos</h1>
       <p class="text-xs text-gray-500 dark:text-gray-400" id="orders-count">
         {{ (pending|length + confirmed|length + delivered|length) }} pedidos
       </p>
     </div>
     <div class="flex items-center gap-2 flex-wrap">
+      <!-- Buscador del Order Book (filtra la tabla en vivo) -->
+      <div class="relative hidden lg:block">
+        <span class="material-symbols-outlined text-[18px] text-gray-500 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none">search</span>
+        <input type="search" id="orders-search" oninput="filterOrdersTable(this.value)"
+          placeholder="Buscar #pedido o cliente..."
+          class="h-11 w-56 pl-10 pr-4 rounded-xl bg-[#1d1913] text-sm font-bold text-white placeholder:text-gray-600 border border-white/[0.06] focus:outline-none focus:border-[#eebf4e]/40 transition-colors">
+      </div>
+
       <!-- Orden de la lista: dice cuál está aplicado, no un ícono mudo -->
       <button id="sort-toggle-btn" title="Cambiar el orden de la lista" onclick="toggleSort()"
-        class="flex items-center gap-2 h-11 px-3 rounded-xl bg-gray-100 dark:bg-[#1a1a1a] text-gray-400 dark:text-gray-500 hover:bg-blue-100 dark:hover:bg-blue-500/10 hover:text-blue-500 transition-all border border-gray-200 dark:border-[#262626] active:scale-95">
+        class="flex items-center gap-2 h-11 px-3 rounded-xl bg-[#1d1913] text-gray-400 hover:text-[#eebf4e] transition-all border border-white/[0.06] active:scale-95">
         <span class="material-symbols-outlined text-[20px]" id="sort-icon">arrow_upward</span>
         <span id="sort-label" class="text-[11px] font-black uppercase tracking-wider">M&#x00E1;s antiguos</span>
       </button>
 
       <!-- Avisos con sonido: el botón dice si están encendidos o apagados -->
       <button id="sound-toggle-btn" title="Encender o apagar los avisos con sonido" onclick="toggleSound()" aria-pressed="false"
-        class="flex items-center gap-2 h-11 px-3 rounded-xl bg-gray-100 dark:bg-[#1a1a1a] text-gray-400 dark:text-gray-500 hover:bg-orange-100 dark:hover:bg-orange-500/10 hover:text-orange-500 transition-all border border-gray-200 dark:border-[#262626] active:scale-95">
+        class="flex items-center gap-2 h-11 px-3 rounded-xl bg-[#1d1913] text-gray-400 hover:text-[#eebf4e] transition-all border border-white/[0.06] active:scale-95">
         <span class="material-symbols-outlined text-[20px]" id="sound-icon">notifications_off</span>
         <span id="sound-label" class="text-[11px] font-black uppercase tracking-wider">Sin sonido</span>
       </button>
@@ -35,20 +37,20 @@
 
 
 <!-- Contenedor principal de pedidos (target del AJAX refresh) -->
-<div class="max-w-7xl mx-auto px-4 md:px-6 lg:px-8 pt-6 pb-52 md:pb-16" id="orders-container">
-  <!-- Mobile: Lista vertical | Desktop: Kanban 3 columnas + Detail Panel -->
-  <div class="md:flex md:gap-6 md:justify-center" id="orders-grid">
-    <!-- Orders List -->
-    <div class="md:flex-1 max-w-3xl space-y-6 md:grid md:grid-cols-3 md:gap-6 md:space-y-0" id="orders-list-wrapper">
+<div class="max-w-[1600px] mx-auto px-4 md:px-6 lg:px-8 pt-6 pb-52 md:pb-16" id="orders-container">
+  <!-- Mobile: Listas por estado | Desktop: Order Book (tabla) + Detail Panel -->
+  <div class="md:flex md:gap-6" id="orders-grid">
+    <!-- Orders List (listas movil + tabla desktop, vive en el fragmento AJAX) -->
+    <div class="md:flex-1 min-w-0 space-y-6" id="orders-list-wrapper">
       {% include 'dashboard/_orders_list.html' %}
     </div>
 
     <!-- Detail Panel (Desktop only, hidden by default) -->
     <div id="order-detail-panel" class="hidden md:w-[380px] md:flex-shrink-0" style="z-index: 40;">
-      <div class="sticky top-24 bg-[#141414] border border-[#262626] rounded-2xl shadow-2xl flex flex-col"
+      <div class="sticky top-24 bg-[#1d1913] border border-white/[0.06] rounded-2xl shadow-2xl flex flex-col"
         style="max-height: calc(100vh - 8rem);">
         <!-- Header with close button -->
-        <div class="flex items-center justify-between px-5 py-4 border-b border-[#262626] flex-shrink-0">
+        <div class="flex items-center justify-between px-5 py-4 border-b border-white/[0.06] flex-shrink-0">
           <h2 class="text-sm font-black text-white uppercase tracking-widest">Detalle del Pedido</h2>
           <button onclick="closeOrderDetail()"
             class="w-9 h-9 flex items-center justify-center text-gray-500 hover:text-white hover:bg-white/5 rounded-xl transition-all">
@@ -62,7 +64,7 @@
         </div>
         <!-- Loading State -->
         <div id="order-detail-loading" class="hidden flex-1 flex items-center justify-center p-8">
-          <div class="w-6 h-6 border-2 border-orange-500 border-t-transparent rounded-full animate-spin"></div>
+          <div class="w-6 h-6 border-2 border-amber-400 border-t-transparent rounded-full animate-spin"></div>
         </div>
       </div>
     </div>
@@ -79,7 +81,7 @@
 <!-- Modal de confirmación (reemplaza confirm() nativo) -->
 <div id="order-confirm-modal" class="hidden fixed inset-0 z-[60] flex items-center justify-center p-4" role="dialog" aria-modal="true">
   <div data-order-modal-overlay class="absolute inset-0 bg-black/50 backdrop-blur-sm"></div>
-  <div class="relative bg-white dark:bg-[#1a1a1a] rounded-3xl shadow-2xl w-full max-w-sm overflow-hidden border border-gray-100 dark:border-[#262626]">
+  <div class="relative bg-[#1d1913] rounded-3xl shadow-2xl w-full max-w-sm overflow-hidden border border-white/[0.06]">
     <div class="p-6">
       <div class="flex items-center gap-3 mb-4">
         <div id="order-modal-icon-wrap" class="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 bg-red-500/10">

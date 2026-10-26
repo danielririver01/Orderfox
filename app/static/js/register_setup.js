@@ -9,9 +9,9 @@ window.addEventListener('load', () => {
         if (!btn) return;
         const ok = !accept || accept.checked;
         btn.disabled = !ok;
-        btn.style.background = ok ? '#f97316' : '#27201a';
+        btn.style.background = ok ? '#eebf4e' : '#27201a';
         btn.style.color = ok ? 'white' : '#4b4440';
-        btn.style.boxShadow = ok ? '0 10px 28px -10px rgba(249,115,22,0.65)' : 'none';
+        btn.style.boxShadow = ok ? '0 10px 28px -10px rgba(238,191,78,0.65)' : 'none';
     };
     if (accept) accept.addEventListener('change', sync);
     sync();
@@ -46,9 +46,9 @@ function validate() {
     const accept = document.getElementById('accept_terms');
     const accepted = !accept || accept.checked;
     submitBtn.disabled = !(isLength && isUpper && hasNumber && matches && accepted);
-    submitBtn.style.background = submitBtn.disabled ? '#27201a' : '#f97316';
+    submitBtn.style.background = submitBtn.disabled ? '#27201a' : '#eebf4e';
     submitBtn.style.color = submitBtn.disabled ? '#4b4440' : 'white';
-    submitBtn.style.boxShadow = submitBtn.disabled ? 'none' : '0 10px 28px -10px rgba(249,115,22,0.65)';
+    submitBtn.style.boxShadow = submitBtn.disabled ? 'none' : '0 10px 28px -10px rgba(238,191,78,0.65)';
 }
 
 function updateUI(el, isValid) {

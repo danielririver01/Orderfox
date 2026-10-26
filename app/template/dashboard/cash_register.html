@@ -30,7 +30,7 @@
       {% for key, label in ranges %}
       <button type="button" data-range="{{ key }}"
         class="range-btn flex-shrink-0 px-4 min-h-[44px] rounded-xl text-sm font-bold transition-all border
-        {{ 'bg-[#f97316] text-[#0a0a0a] border-[#f97316] shadow-lg' if key == 'today' else 'bg-white/[0.03] text-gray-400 border-white/[0.06] hover:text-white hover:bg-white/[0.06]' }}">
+        {{ 'bg-[#eebf4e] text-[#1f1809] border-[#eebf4e] shadow-lg' if key == 'today' else 'bg-white/[0.03] text-gray-400 border-white/[0.06] hover:text-white hover:bg-white/[0.06]' }}">
         {{ label }}
       </button>
       {% endfor %}
@@ -41,15 +41,15 @@
         <label class="flex-1">
           <span class="text-xs font-bold text-gray-400 uppercase tracking-wide">Desde</span>
           <input type="date" id="custom-from"
-            class="mt-1 w-full px-3 py-2.5 bg-[#0a0a0a] border border-[#262626] rounded-xl text-white text-sm outline-none focus:border-[#f97316] transition-all">
+            class="mt-1 w-full px-3 py-2.5 bg-[#0a0a0a] border border-[#262626] rounded-xl text-white text-sm outline-none focus:border-[#eebf4e] transition-all">
         </label>
         <label class="flex-1">
           <span class="text-xs font-bold text-gray-400 uppercase tracking-wide">Hasta</span>
           <input type="date" id="custom-to"
-            class="mt-1 w-full px-3 py-2.5 bg-[#0a0a0a] border border-[#262626] rounded-xl text-white text-sm outline-none focus:border-[#f97316] transition-all">
+            class="mt-1 w-full px-3 py-2.5 bg-[#0a0a0a] border border-[#262626] rounded-xl text-white text-sm outline-none focus:border-[#eebf4e] transition-all">
         </label>
         <button type="button" onclick="applyCustomRange()"
-          class="px-5 min-h-[44px] rounded-xl bg-[#f97316] hover:bg-[#fb923c] text-[#0a0a0a] text-sm font-black transition-all active:scale-95">
+          class="px-5 min-h-[44px] rounded-xl bg-[#eebf4e] hover:bg-[#f2ca6b] text-[#1f1809] text-sm font-black transition-all active:scale-95">
           Ver este periodo
         </button>
       </div>
@@ -61,7 +61,7 @@
   <section class="mb-6 grid grid-cols-3 gap-1.5 md:gap-4" aria-label="Resumen del periodo">
     <div class="bg-[#141414] p-2 md:p-5 rounded-xl border border-[#262626] flex flex-col items-center min-w-0">
       <span class="text-[11px] md:text-xs font-bold uppercase text-gray-400 tracking-wide leading-tight text-center">Cobrado</span>
-      <span id="stat-sales" class="w-full text-center text-base md:text-2xl font-black mt-1 text-[#f97316] tracking-tight break-words leading-tight">$0</span>
+      <span id="stat-sales" class="w-full text-center text-base md:text-2xl font-black mt-1 text-[#eebf4e] tracking-tight break-words leading-tight">$0</span>
     </div>
     <div class="bg-[#141414] p-2 md:p-5 rounded-xl border border-[#262626] flex flex-col items-center min-w-0">
       <span class="text-[11px] md:text-xs font-bold uppercase text-gray-400 tracking-wide leading-tight text-center">Pedidos cobrados</span>
@@ -108,7 +108,7 @@
       <div class="flex items-center justify-between mb-3">
         <h2 class="text-xs font-black uppercase tracking-[0.15em] text-gray-400">Pedidos del periodo</h2>
         <button type="button" onclick="clearMethodFilter()"
-          class="hidden text-xs font-bold text-[#f97316] hover:text-orange-300 transition-colors underline decoration-dotted underline-offset-4" id="clear-method-filter">
+          class="hidden text-xs font-bold text-[#eebf4e] hover:text-amber-300 transition-colors underline decoration-dotted underline-offset-4" id="clear-method-filter">
           ✕ Quitar filtro
         </button>
       </div>
@@ -117,7 +117,7 @@
           <span class="material-symbols-outlined text-[18px]">search</span>
         </span>
         <input type="search" id="search-input" placeholder="Buscar por número de pedido, cliente o método…"
-          class="w-full pl-10 pr-4 py-2.5 bg-[#0a0a0a] border border-[#262626] rounded-xl text-sm text-white placeholder-gray-600 outline-none focus:border-[#f97316] transition-all">
+          class="w-full pl-10 pr-4 py-2.5 bg-[#0a0a0a] border border-[#262626] rounded-xl text-sm text-white placeholder-gray-600 outline-none focus:border-[#eebf4e] transition-all">
       </div>
       <div id="orders-list" class="space-y-2">
         <div class="text-center text-gray-600 text-sm py-8">Cargando pedidos…</div>
@@ -206,7 +206,7 @@
 <link rel="stylesheet" href="{{ url_for('static', filename='CSS/cash-register-copilot.css') }}">
 <!-- FAB Copilot de Caja — abre el chat IA (flotante, móvil y desktop) -->
 <button type="button" id="crc-fab" aria-label="Abrir asistente de caja" title="Asistente de Caja"
-  class="fixed bottom-32 right-5 md:bottom-32 md:right-8 z-[1050] w-14 h-14 md:w-15 md:h-15 rounded-2xl bg-[#f97316] text-[#0a0a0a] shadow-[0_10px_28px_-6px_rgba(249, 115, 22,0.65)] flex flex-col items-center justify-center transition-all hover:bg-[#fb923c] hover:scale-105 active:scale-95">
+  class="fixed bottom-32 right-5 md:bottom-32 md:right-8 z-[1050] w-14 h-14 md:w-15 md:h-15 rounded-2xl bg-[#eebf4e] text-[#1f1809] shadow-[0_10px_28px_-6px_rgba(238, 191, 78,0.65)] flex flex-col items-center justify-center transition-all hover:bg-[#f2ca6b] hover:scale-105 active:scale-95">
   <span class="material-symbols-outlined text-[26px]">auto_awesome</span>
   <span class="text-[11px] font-bold mt-0.5">Asistente</span>
 </button>

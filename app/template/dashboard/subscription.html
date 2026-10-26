@@ -37,7 +37,7 @@
 {% if sub_status.status == 'cancellation_pending' %}
 <section class="mb-8">
   <div
-    class="bg-gradient-to-r from-amber-500/10 to-orange-500/10 dark:from-amber-500/10 dark:to-orange-500/10 border border-amber-200 dark:border-amber-500/30 p-6 md:p-8 rounded-[2rem] shadow-sm">
+    class="bg-gradient-to-r from-amber-500/10 to-amber-400/10 dark:from-amber-500/10 dark:to-amber-400/10 border border-amber-200 dark:border-amber-500/30 p-6 md:p-8 rounded-[2rem] shadow-sm">
     <div class="flex items-start gap-4">
       <div
         class="w-12 h-12 bg-amber-500/15 text-amber-600 dark:text-amber-400 rounded-2xl flex items-center justify-center flex-shrink-0">
@@ -79,7 +79,7 @@
         Premium</span>
       {% else %}
       <span
-        class="px-3 py-1 bg-orange-50 dark:bg-orange-500/10 text-orange-600 dark:text-orange-400 text-[11px] font-black rounded-lg border border-orange-100 dark:border-orange-500/20 uppercase tracking-widest">Élite</span>
+        class="px-3 py-1 bg-amber-50 dark:bg-amber-400/15 text-amber-500 dark:text-amber-400 text-[11px] font-black rounded-lg border border-amber-100 dark:border-amber-400/20 uppercase tracking-widest">Élite</span>
       {% endif %}
     </div>
 
@@ -154,7 +154,7 @@
 
       <div class="flex items-center gap-4">
         <div
-          class="w-10 h-10 {% if plan_info.has_status_management %}bg-orange-50 dark:bg-orange-500/10 text-orange-600 dark:text-orange-400{% else %}bg-gray-50 dark:bg-gray-800 text-gray-400{% endif %} rounded-xl flex items-center justify-center flex-shrink-0">
+          class="w-10 h-10 {% if plan_info.has_status_management %}bg-amber-50 dark:bg-amber-400/15 text-amber-500 dark:text-amber-400{% else %}bg-gray-50 dark:bg-gray-800 text-gray-400{% endif %} rounded-xl flex items-center justify-center flex-shrink-0">
           <span class="material-symbols-outlined text-[20px]">event_available</span>
         </div>
         <div>
@@ -309,17 +309,17 @@
     </a>
     {% else %}
     <div
-      class="block p-5 rounded-2xl bg-white dark:bg-[#141414] border-2 border-orange-400/40 dark:border-orange-500/40 shadow-lg">
+      class="block p-5 rounded-2xl bg-white dark:bg-[#141414] border-2 border-amber-400/40 dark:border-amber-400/40 shadow-lg">
       <div class="flex items-center justify-between">
         <div>
           <h4 class="font-black text-gray-800 dark:text-white tracking-tight">{{ plan.title }}</h4>
           <p class="text-[11px] text-gray-600 dark:text-gray-400 font-medium">{{ plan.desc }}</p>
-          <p class="text-[11px] font-bold text-orange-600 dark:text-orange-400 mt-1">{{ plan.credits }}</p>
+          <p class="text-[11px] font-bold text-amber-500 dark:text-amber-400 mt-1">{{ plan.credits }}</p>
           <p class="text-[11px] text-gray-500 dark:text-gray-500 font-medium">Para Copilot VZ{% if scanner_available %} y Escanear tus compras{% endif %}</p>
         </div>
-        <div class="flex items-center gap-1.5 px-2.5 py-1 bg-orange-50 dark:bg-orange-500/10 rounded-lg border border-orange-200 dark:border-orange-500/20">
-          <span class="material-symbols-outlined text-orange-500 text-[12px]">star</span>
-          <span class="text-[11px] font-black text-orange-600 dark:text-orange-400 uppercase tracking-widest">TU PLAN ACTUAL</span>
+        <div class="flex items-center gap-1.5 px-2.5 py-1 bg-amber-50 dark:bg-amber-400/15 rounded-lg border border-amber-200 dark:border-amber-400/20">
+          <span class="material-symbols-outlined text-amber-400 text-[12px]">star</span>
+          <span class="text-[11px] font-black text-amber-500 dark:text-amber-400 uppercase tracking-widest">TU PLAN ACTUAL</span>
         </div>
       </div>
     </div>

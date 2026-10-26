@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="{{ url_for('static', filename='CSS/dashboard.css') }}">
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
 
-<div class="px-4 pb-16 pt-6 md:px-10 md:pt-8 md:pb-16 max-w-md md:max-w-3xl lg:max-w-5xl mx-auto overflow-hidden">
+<div class="px-4 pb-16 pt-6 md:px-8 md:pt-8 md:pb-16 lg:px-10 max-w-[1600px] mx-auto overflow-hidden">
 
   <!-- HERO -->
   <header class="mb-6 md:mb-8">
@@ -32,7 +32,7 @@
       <div class="flex items-center gap-4 flex-shrink-0">
         <div class="flex items-center bg-[#0f0f10] p-1 rounded-xl border border-white/5">
           <button id="range-today"
-            class="px-3 py-1.5 rounded-lg text-[11px] font-black uppercase tracking-tight transition-all bg-white text-[#0a0a0a] shadow-lg"
+            class="px-3 py-1.5 rounded-lg text-[11px] font-black uppercase tracking-tight transition-all bg-white text-[#1f1809] shadow-lg"
             onclick="setDashboardRange('today')">Hoy</button>
           <button id="range-month"
             class="px-3 py-1.5 rounded-lg text-[11px] font-black uppercase tracking-tight transition-all text-zinc-400 hover:text-white"
@@ -51,48 +51,82 @@
       </div>
     </div>
 
-    <!-- Mes + Ventas/Cobrado hoy -->
-    <div class="flex items-center gap-3 flex-wrap mb-2">
-      <span class="text-[11px] md:text-xs font-black uppercase tracking-[0.2em] text-gray-500" id="hero-label">Has vendido hoy</span>
-      <span id="hero-sales" class="text-3xl md:text-4xl font-black text-white tracking-tight">
+  </header>
+
+  <!-- KPI ROW: los numeros del dia, estilo Veylix (icono en cuadro tintado + cifra) -->
+  <section class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-6" aria-label="Números del día">
+    <div class="bg-[#1d1913] rounded-[18px] border border-white/[0.06] p-4 md:p-5 shadow-lg shadow-black/10">
+      <div class="flex items-center gap-2.5 mb-3">
+        <span class="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0" style="background: rgba(238,191,78,0.12);">
+          <span class="material-symbols-outlined text-[18px]" style="color: #eebf4e;">payments</span>
+        </span>
+        <span id="hero-label" class="text-[11px] font-black uppercase tracking-widest text-gray-500">Has vendido hoy</span>
+      </div>
+      <span id="hero-sales" class="block text-3xl md:text-4xl font-black text-white tracking-tight">
         ${{ "{:,.0f}".format(total_sales).replace(",", ".") }}
       </span>
       {% if comparative.delta_pct is not none %}
       <span id="hero-delta"
-        class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-black uppercase tracking-wider
+        class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-black uppercase tracking-wider mt-2
           {% if comparative.delta_pct> 0 %}bg-emerald-500/10 text-emerald-400{% elif comparative.delta_pct < 0 %}bg-rose-500/10 text-rose-400{% else %}bg-gray-500/10 text-gray-400{% endif %}">
         {% if comparative.delta_pct> 0 %}&#x25B2;{% elif comparative.delta_pct < 0 %}&#x25BC;{% endif %}
         {{ comparative.delta_pct|abs }}% vs ayer
       </span>
       {% endif %}
     </div>
-    {% if cobrado_hoy> 0 or total_sales> 0 %}
-    {% if cobrado_hoy < total_sales %}
-    <div class="flex items-center gap-x-4 gap-y-1 flex-wrap text-xs font-bold text-gray-500">
-      <span>Vendido: <span class="text-white">${{ "{:,.0f}".format(total_sales).replace(",", ".") }}</span></span>
-      <span>Cobrado: <span class="text-emerald-400">${{ "{:,.0f}".format(cobrado_hoy).replace(",", ".") }}</span></span>
-      <a href="{{ url_for('cash_register.index') }}" class="text-[#f97316] hover:text-[#fb923c] underline decoration-dotted underline-offset-2 transition-colors">&#x26A0; Falta cobrar ${{ "{:,.0f}".format(total_sales - cobrado_hoy).replace(",", ".") }}</a>
+
+    <div class="bg-[#1d1913] rounded-[18px] border border-white/[0.06] p-4 md:p-5 shadow-lg shadow-black/10">
+      <div class="flex items-center gap-2.5 mb-3">
+        <span class="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0" style="background: rgba(62,207,142,0.12);">
+          <span class="material-symbols-outlined text-[18px]" style="color: #3ecf8e;">point_of_sale</span>
+        </span>
+        <span class="text-[11px] font-black uppercase tracking-widest text-gray-500">Cobrado hoy</span>
+      </div>
+      <span id="hero-collected-today" class="block text-3xl md:text-4xl font-black text-white tracking-tight">
+        ${{ "{:,.0f}".format(cobrado_hoy).replace(",", ".") }}
+      </span>
+      {% if total_sales> 0 and cobrado_hoy < total_sales %}
+      <a href="{{ url_for('cash_register.index') }}" class="inline-block text-[11px] font-black uppercase tracking-wider mt-2 text-[#eebf4e] hover:text-[#f2ca6b] transition-colors">&#x26A0; Falta cobrar ${{ "{:,.0f}".format(total_sales - cobrado_hoy).replace(",", ".") }}</a>
+      {% endif %}
     </div>
-    {% elif cobrado_hoy> total_sales %}
-    <div class="flex items-center gap-x-4 gap-y-1 flex-wrap text-xs font-bold text-gray-500">
-      <span>Vendido: <span class="text-white">${{ "{:,.0f}".format(total_sales).replace(",", ".") }}</span></span>
-      <span>Cobrado: <span class="text-emerald-400">${{ "{:,.0f}".format(cobrado_hoy).replace(",", ".") }}</span></span>
-    </div>
-    {% endif %}
-    {% endif %}
-  </header>
+
+    <a href="#atencion" class="bg-[#1d1913] rounded-[18px] border border-white/[0.06] p-4 md:p-5 shadow-lg shadow-black/10 transition-all hover:scale-[1.02] active:scale-[0.98]">
+      <div class="flex items-center gap-2.5 mb-3">
+        <span class="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0" style="background: rgba(238,191,78,0.12);">
+          <span class="material-symbols-outlined text-[18px]" style="color: #eebf4e;">notification_important</span>
+        </span>
+        <span class="text-[11px] font-black uppercase tracking-widest text-gray-500">Por confirmar</span>
+      </div>
+      <span class="block text-3xl md:text-4xl font-black text-white tracking-tight">{{ pending_count }}</span>
+      <span class="inline-block text-[11px] font-bold text-gray-500 mt-2">Toca para verlos</span>
+    </a>
+
+    <a href="{{ url_for('orders.index') }}" class="bg-[#1d1913] rounded-[18px] border border-white/[0.06] p-4 md:p-5 shadow-lg shadow-black/10 transition-all hover:scale-[1.02] active:scale-[0.98]">
+      <div class="flex items-center gap-2.5 mb-3">
+        <span class="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0" style="background: rgba(124,192,240,0.12);">
+          <span class="material-symbols-outlined text-[18px]" style="color: #7cc0f0;">local_shipping</span>
+        </span>
+        <span class="text-[11px] font-black uppercase tracking-widest text-gray-500">Entregados hoy</span>
+      </div>
+      <span class="block text-3xl md:text-4xl font-black text-white tracking-tight">{{ delivered_count }}</span>
+      <span class="inline-block text-[11px] font-bold text-gray-500 mt-2">Ir a pedidos</span>
+    </a>
+  </section>
+
+  <!-- BENTO GRID: columnas que conviven en desktop, stack de 1 columna en movil -->
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 md:gap-4 lg:gap-5">
 
   {% if first_steps and not first_steps.completo %}
   <!-- PRIMEROS PASOS: solo mientras el negocio no tenga producto ni pedidos -->
-  <section class="mb-6 md:mb-8" aria-label="Tus primeros pasos">
-    <div class="rounded-2xl border border-white/10 bg-white/[0.03] p-4 md:p-6">
+  <section class="lg:col-span-12" aria-label="Tus primeros pasos">
+    <div class="rounded-[18px] border border-white/[0.06] bg-[#1d1913] p-4 md:p-6">
       <div class="flex items-start justify-between gap-3 flex-wrap mb-1">
         <h2 class="text-base md:text-lg font-black text-white tracking-tight">Tus primeros pasos</h2>
-        <span class="text-[11px] font-black uppercase tracking-widest text-[#f97316]">Paso {{ first_steps.paso }} de 3</span>
+        <span class="text-[11px] font-black uppercase tracking-widest text-[#eebf4e]">Paso {{ first_steps.paso }} de 3</span>
       </div>
       <p class="text-sm text-gray-400 mb-4">En 10 minutos tienes tu negocio funcionando. Vamos uno por uno:</p>
       <div class="h-1.5 rounded-full bg-white/10 overflow-hidden mb-4" role="progressbar" aria-valuenow="{{ first_steps.hechos }}" aria-valuemin="0" aria-valuemax="3">
-        <div class="h-full bg-[#f97316] rounded-full transition-all" style="width: {{ (first_steps.hechos * 100 / 3) | round | int }}%"></div>
+        <div class="h-full bg-[#eebf4e] rounded-full transition-all" style="width: {{ (first_steps.hechos * 100 / 3) | round | int }}%"></div>
       </div>
 
       <div class="space-y-2">
@@ -138,8 +172,8 @@
 
   <!-- SECCION: NECESITA ATENCION -->
   {% if pending_total_count> 0 %}
-  <section id="atencion" class="mb-6 md:mb-8" aria-label="Pedidos pendientes">
-    <div class="bg-gradient-to-br from-amber-500/5 to-orange-500/5 dark:from-amber-500/[0.04] dark:to-orange-500/[0.03] rounded-2xl border border-amber-200/30 dark:border-amber-500/10 p-4 md:p-5">
+  <section id="atencion" class="lg:col-span-12" aria-label="Pedidos pendientes">
+    <div class="bg-gradient-to-br from-amber-400/[0.07] to-amber-400/[0.02] rounded-[18px] border border-amber-400/15 p-4 md:p-5">
       <div class="flex items-center justify-between mb-3">
         <div class="flex items-center gap-2">
           <span class="material-symbols-outlined text-amber-500 text-base">notification_important</span>
@@ -176,21 +210,21 @@
   {% endif %}
 
   <!-- COPILLOT VZ EVENT CARD -->
-  <div id="insights-event-card" class="hidden mb-6 md:mb-8">
-    <div class="bg-gradient-to-br from-orange-500/5 to-orange-600/5 dark:from-orange-500/[0.04] dark:to-orange-600/[0.03] rounded-2xl border border-orange-200/50 dark:border-orange-500/10 p-5 md:p-6 relative overflow-hidden">
-      <div class="absolute top-0 right-0 w-32 h-32 bg-orange-500/5 rounded-full -translate-y-1/2 translate-x-1/2 blur-2xl pointer-events-none"></div>
+  <div id="insights-event-card" class="hidden lg:col-span-12">
+    <div class="bg-gradient-to-br from-amber-400/[0.07] to-amber-400/[0.02] rounded-[18px] border border-amber-400/15 p-5 md:p-6 relative overflow-hidden">
+      <div class="absolute top-0 right-0 w-32 h-32 bg-amber-400/10 rounded-full -translate-y-1/2 translate-x-1/2 blur-2xl pointer-events-none"></div>
       <div class="flex items-start justify-between gap-4 relative">
         <div class="flex-1 min-w-0">
           <div class="flex items-center gap-2 mb-2">
-            <span class="material-symbols-outlined text-orange-500 text-lg">auto_awesome</span>
-            <span class="text-[11px] font-black uppercase tracking-[0.2em] text-orange-500">Copilot VZ</span>
+            <span class="material-symbols-outlined text-amber-400 text-lg">auto_awesome</span>
+            <span class="text-[11px] font-black uppercase tracking-[0.2em] text-amber-400">Copilot VZ</span>
           </div>
           <h4 id="event-card-title" class="text-base font-extrabold text-white tracking-tight mb-1"></h4>
           <p id="event-card-preview" class="text-sm text-gray-400 line-clamp-2"></p>
         </div>
         <div class="flex-shrink-0 flex flex-col gap-2">
           <button id="event-card-analyze"
-            class="px-4 py-2 bg-[#f97316]/10 hover:bg-[#f97316]/20 text-[#f97316] border border-[#f97316]/40 text-[11px] font-black uppercase tracking-wider rounded-xl transition-all active:scale-95 shadow-lg">
+            class="px-4 py-2 bg-amber-400/15 hover:bg-amber-400/25 text-amber-300 border border-amber-400/40 text-[11px] font-black uppercase tracking-wider rounded-xl transition-all active:scale-95 shadow-lg">
             Ver qué significa
           </button>
           <button id="event-card-dismiss"
@@ -202,47 +236,20 @@
     </div>
   </div>
 
-  <!-- 3 CONTADORES: los tres llevan a la lista de pedidos -->
-  <section class="mb-6 md:mb-8" aria-label="Cómo van tus pedidos">
-    <div class="grid grid-cols-3 gap-2 md:gap-4">
-      <a href="#atencion"
-        class="p-3 md:p-5 rounded-xl flex flex-col items-center justify-center transition-all hover:scale-[1.02] active:scale-[0.98] min-h-[100px] md:min-h-[120px]"
-        style="background: rgba(249,115,22,0.12);">
-        <span class="text-[11px] md:text-xs font-black uppercase tracking-widest text-center" style="color: #f97316;">Por confirmar</span>
-        <span class="text-2xl md:text-3xl font-black mt-1 text-white">{{ pending_count }}</span>
-        <span class="text-[11px] md:text-[11px] font-bold mt-1 text-gray-500">Toca para verlos</span>
-      </a>
-      <a href="{{ url_for('orders.index') }}#confirmados"
-        class="p-3 md:p-5 rounded-xl flex flex-col items-center justify-center transition-all hover:scale-[1.02] active:scale-[0.98] min-h-[100px] md:min-h-[120px]"
-        style="background: rgba(48,164,108,0.12);">
-        <span class="text-[11px] md:text-xs font-black uppercase tracking-widest text-center" style="color: #30A46C;">Confirmados</span>
-        <span class="text-2xl md:text-3xl font-black mt-1 text-white">{{ confirmed_count }}</span>
-        <span class="text-[11px] md:text-[11px] font-bold mt-1 text-gray-500">Ya los aceptaste</span>
-      </a>
-      <a href="{{ url_for('orders.index') }}#entregados"
-        class="p-3 md:p-5 rounded-xl flex flex-col items-center justify-center transition-all hover:scale-[1.02] active:scale-[0.98] min-h-[100px] md:min-h-[120px]"
-        style="background: rgba(59,130,246,0.12);">
-        <span class="text-[11px] md:text-xs font-black uppercase tracking-widest text-center" style="color: #3B82F6;">Entregados</span>
-        <span class="text-2xl md:text-3xl font-black mt-1 text-white">{{ delivered_count }}</span>
-        <span class="text-[11px] md:text-[11px] font-bold mt-1 text-gray-500">Ya salieron</span>
-      </a>
-    </div>
-  </section>
-
   <!-- ALERTA: PEDIDOS EXPIRADOS (solo si hay, dismissible por día) -->
   {% if expired_count> 0 %}
   <div id="expired-orders-alert" data-count="{{ expired_count }}"
-     class="mb-6 md:mb-8 p-3 md:p-4 rounded-xl flex items-center gap-3"
-     style="background: #2D1A0A; border: 1px solid #f97316;">
+     class="lg:col-span-12 p-3 md:p-4 rounded-[18px] flex items-center gap-3"
+     style="background: #2a2110; border: 1px solid #eebf4e;">
     <span class="text-lg md:text-xl">⚠</span>
-    <span class="text-sm md:text-base font-bold flex-1" style="color: #f97316;">
+    <span class="text-sm md:text-base font-bold flex-1" style="color: #eebf4e;">
       {% if expired_count == 1 %}
         1 pedido se quedó sin confirmar y ya no se puede cobrar
       {% else %}
         {{ expired_count }} pedidos se quedaron sin confirmar y ya no se pueden cobrar
       {% endif %}
     </span>
-    <a href="{{ url_for('orders.index') }}#cancelados" class="flex-shrink-0 text-[11px] font-black uppercase tracking-wider text-[#f97316] hover:text-[#fb923c] transition-colors">Ver cuáles</a>
+    <a href="{{ url_for('orders.index') }}#cancelados" class="flex-shrink-0 text-[11px] font-black uppercase tracking-wider text-[#eebf4e] hover:text-[#f2ca6b] transition-colors">Ver cuáles</a>
     <button id="expired-alert-dismiss" type="button" aria-label="Cerrar alerta"
         class="flex-shrink-0 w-8 h-8 rounded-lg flex items-center justify-center text-gray-500 hover:bg-white/10 active:scale-90 transition-all">
       <span class="material-symbols-outlined text-lg">close</span>
@@ -251,10 +258,10 @@
   {% endif %}
 
   <!-- GRAFICAS: BARRAS + DONA (2 columnas desktop) -->
-  <section class="mb-6 md:mb-8" aria-label="Gráficas">
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-2 md:gap-4 overflow-hidden">
+  <section class="lg:col-span-12" aria-label="Gráficas">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-2 md:gap-4 overflow-hidden">
       <!-- Ventas semana -->
-      <div class="bg-white dark:bg-[#141414] p-4 md:p-5 rounded-xl border border-gray-100 dark:border-[#262626] shadow-sm overflow-hidden">
+      <div class="bg-[#1d1913] p-4 md:p-5 rounded-[18px] border border-white/[0.06] shadow-lg shadow-black/10 overflow-hidden lg:col-span-3">
         <div class="flex items-center justify-between mb-3">
           <span class="text-[11px] md:text-xs font-black uppercase tracking-[0.2em] text-gray-400 dark:text-gray-500">Tus ventas de la semana</span>
           <div id="chart-mode-toggle" class="flex items-center bg-[#0f0f10] p-0.5 rounded-lg border border-white/5">
@@ -271,12 +278,12 @@
         </div>
       </div>
       <!-- Distribución pedidos (dona) -->
-      <div class="bg-white dark:bg-[#141414] p-4 md:p-5 rounded-xl border border-gray-100 dark:border-[#262626] shadow-sm flex flex-col items-center justify-center overflow-hidden">
+      <div class="bg-[#1d1913] p-4 md:p-5 rounded-[18px] border border-white/[0.06] shadow-lg shadow-black/10 flex flex-col items-center justify-center overflow-hidden lg:col-span-2">
         <span class="text-[11px] md:text-xs font-black uppercase tracking-[0.2em] text-gray-400 dark:text-gray-500 mb-2">C&#x00F3;mo van tus pedidos</span>
         {% if pending_count == 0 and confirmed_count == 0 and delivered_count == 0 %}
           <div class="text-center py-6">
             <p class="text-sm font-bold text-gray-400">Todav&#x00ED;a no tienes pedidos en curso</p>
-            <a href="{{ url_for('orders.create') }}" class="inline-flex items-center gap-1.5 mt-3 px-4 py-2 rounded-xl bg-[#f97316] hover:bg-[#fb923c] text-[#0a0a0a] text-[11px] font-black uppercase tracking-wider transition-all active:scale-95">
+            <a href="{{ url_for('orders.create') }}" class="inline-flex items-center gap-1.5 mt-3 px-4 py-2 rounded-xl bg-[#eebf4e] hover:bg-[#f2ca6b] text-[#1f1809] text-[11px] font-black uppercase tracking-wider transition-all active:scale-95">
               <span class="material-symbols-outlined text-[16px]">add</span>
               Crear un pedido
             </a>
@@ -291,10 +298,10 @@
   </section>
 
   <!-- PRODUCTOS + PLACEHOLDER (2 columnas desktop) -->
-  <section class="mb-6 md:mb-8" aria-label="Productos y más">
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-2 md:gap-4 overflow-hidden">
+  <section class="lg:col-span-12" aria-label="Productos y más">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-2 md:gap-4 overflow-hidden">
       <!-- Productos más vendidos -->
-      <div class="bg-white dark:bg-[#141414] p-4 md:p-5 rounded-xl border border-gray-100 dark:border-[#262626] shadow-sm overflow-hidden">
+      <div class="bg-[#1d1913] p-4 md:p-5 rounded-[18px] border border-white/[0.06] shadow-lg shadow-black/10 overflow-hidden lg:col-span-3">
         <div class="flex items-center justify-between mb-3">
           <span class="text-[11px] md:text-xs font-black uppercase tracking-[0.2em] text-gray-400 dark:text-gray-500">Productos m&#x00E1;s vendidos</span>
           <div class="flex items-center bg-[#0f0f10] p-0.5 rounded-lg border border-white/5">
@@ -311,7 +318,7 @@
         </div>
       </div>
       <!-- Tendencia de ingresos -->
-      <div class="bg-white dark:bg-[#141414] p-4 md:p-5 rounded-xl border border-gray-100 dark:border-[#262626] shadow-sm overflow-hidden">
+      <div class="bg-[#1d1913] p-4 md:p-5 rounded-[18px] border border-white/[0.06] shadow-lg shadow-black/10 overflow-hidden lg:col-span-2">
         <div class="flex items-center justify-between mb-3">
           <span class="text-[11px] md:text-xs font-black uppercase tracking-[0.2em] text-gray-400 dark:text-gray-500">Lo que has vendido cada día</span>
           <span class="text-[11px] md:text-[11px] font-bold text-gray-500">Últimos 30 días</span>
@@ -324,8 +331,8 @@
   </section>
 
   <!-- MENU DIGITAL - COMPACTO -->
-  <section class="mb-6 md:mb-8" aria-label="Menu Digital">
-    <div class="bg-white dark:bg-[#141414] rounded-2xl border border-gray-100 dark:border-[#262626] p-4 shadow-sm">
+  <section class="lg:col-span-12" aria-label="Menu Digital">
+    <div class="bg-[#1d1913] rounded-[18px] border border-white/[0.06] p-4 shadow-lg shadow-black/10">
       <div class="flex items-center justify-between">
         <div class="flex items-center gap-3 min-w-0">
           <div id="menu-status-badge"
@@ -344,7 +351,7 @@
           </div>
           <div class="min-w-0">
             <h3 class="text-sm font-extrabold text-white tracking-tight">Tu men&#x00FA; para tus clientes</h3>
-            <span class="text-[11px] font-bold text-[#f97316] dark:text-orange-400 truncate block">{{ menu_url }}</span>
+            <span class="text-[11px] font-bold text-amber-400 truncate block">{{ menu_url }}</span>
           </div>
         </div>
         <button
@@ -357,6 +364,7 @@
     </div>
   </section>
 
+  </div><!-- /bento grid -->
 </div>
 {% include 'common/navigation.html' %}
 
@@ -377,7 +385,7 @@
       labels: ['Por confirmar', 'Confirmados', 'Entregados'],
       datasets: [{
         data: [{{ pending_count }}, {{ confirmed_count }}, {{ delivered_count }}],
-        backgroundColor: ['#f97316', '#30A46C', '#3B82F6'],
+        backgroundColor: ['#eebf4e', '#3ecf8e', '#7cc0f0'],
         borderWidth: 0,
         hoverOffset: 4
       }]

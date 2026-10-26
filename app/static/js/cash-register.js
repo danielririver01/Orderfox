@@ -143,7 +143,7 @@ function renderOrders(list, orders) {
         return `<p class="text-[9px] text-gray-600 font-bold mt-0.5">${prefix}: ${who}${when}</p>`;
     };
     list.innerHTML = orders.map((o) => `
-        <a href="/orders/${o.id}" class="flex items-center justify-between gap-3 p-3.5 rounded-xl bg-[#141414] border border-[#262626] hover:border-[#f97316]/40 transition-all">
+        <a href="/orders/${o.id}" class="flex items-center justify-between gap-3 p-3.5 rounded-xl bg-[#141414] border border-[#262626] hover:border-[#eebf4e]/40 transition-all">
             <div class="flex-1 min-w-0">
                 <div class="flex items-center gap-2">
                     <span class="text-sm font-black text-white tracking-tight">${o.order_number}</span>
@@ -154,7 +154,7 @@ function renderOrders(list, orders) {
                 ${actorLine(o.paid_by, 'Cobrado por')}
                 <p class="text-[9px] text-gray-600 font-bold mt-0.5">${o.paid_at ? localTime(o.paid_at) : ''}</p>
             </div>
-            <span class="text-sm font-black text-[#f97316] tracking-tighter flex-shrink-0">${formatCOP(o.total)}</span>
+            <span class="text-sm font-black text-[#eebf4e] tracking-tighter flex-shrink-0">${formatCOP(o.total)}</span>
         </a>
     `).join('');
 }
@@ -172,11 +172,11 @@ async function loadPending() {
             return;
         }
         list.innerHTML = body.data.map((o) => `
-            <div class="flex items-center justify-between gap-3 p-3.5 rounded-xl bg-[#141414] border border-orange-500/10">
+            <div class="flex items-center justify-between gap-3 p-3.5 rounded-xl bg-[#141414] border border-amber-400/10">
                 <div class="flex-1 min-w-0">
                     <div class="flex items-center gap-2">
                         <span class="text-sm font-black text-white tracking-tight">${o.order_number}</span>
-                        <span class="px-2 py-0.5 rounded-md text-[9px] font-black uppercase tracking-widest border border-orange-500/20 text-orange-400">${o.status === 'confirmed' ? 'Confirmado' : 'Pendiente'}</span>
+                        <span class="px-2 py-0.5 rounded-md text-[9px] font-black uppercase tracking-widest border border-amber-400/20 text-amber-400">${o.status === 'confirmed' ? 'Confirmado' : 'Pendiente'}</span>
                     </div>
                     ${o.customer_name ? `<p class="text-[11px] text-gray-500 font-medium mt-0.5 truncate">${escapeHtml(o.customer_name)}</p>` : ''}
                 </div>
@@ -232,7 +232,7 @@ function setRange(key) {
         const active = btn.dataset.range === key;
         btn.className = 'range-btn flex-shrink-0 px-4 py-2 rounded-xl text-[10px] font-black uppercase tracking-wider transition-all border ' +
             (active
-                ? 'bg-[#f97316] text-[#0a0a0a] border-[#f97316] shadow-lg shadow-orange-500/20'
+                ? 'bg-[#eebf4e] text-[#1f1809] border-[#eebf4e] shadow-lg shadow-amber-400/20'
                 : 'bg-white/[0.03] text-gray-400 border-white/[0.06] hover:text-white hover:bg-white/[0.06]');
     });
     const customRange = crEl('custom-range');
@@ -277,7 +277,7 @@ function selectMethod(method) {
     document.querySelectorAll('.method-card').forEach((card) => {
         const active = crState.method && card.dataset.method === crState.method;
         card.className = 'method-card text-left p-2.5 md:p-4 rounded-xl bg-[#141414] border transition-all active:scale-[0.98] min-w-0 ' +
-            (active ? 'border-[#f97316] ring-1 ring-[#f97316]/30' : 'border-[#262626] hover:border-[#f97316]/40');
+            (active ? 'border-[#eebf4e] ring-1 ring-[#eebf4e]/30' : 'border-[#262626] hover:border-[#eebf4e]/40');
     });
     const clearBtn = crEl('clear-method-filter');
     if (clearBtn) clearBtn.classList.toggle('hidden', !crState.method);
@@ -287,7 +287,7 @@ function selectMethod(method) {
 function clearMethodFilter() {
     crState.method = null;
     document.querySelectorAll('.method-card').forEach((card) => {
-        card.className = 'method-card text-left p-2.5 md:p-4 rounded-xl bg-[#141414] border border-[#262626] hover:border-[#f97316]/40 transition-all active:scale-[0.98] min-w-0';
+        card.className = 'method-card text-left p-2.5 md:p-4 rounded-xl bg-[#141414] border border-[#262626] hover:border-[#eebf4e]/40 transition-all active:scale-[0.98] min-w-0';
     });
     crEl('clear-method-filter').classList.add('hidden');
     refresh();

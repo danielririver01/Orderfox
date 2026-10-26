@@ -48,7 +48,7 @@ if (!window.__registerVerifyLoaded) {
                 appearance: {
                     baseTheme: window.Clerk.themes ? window.Clerk.themes.dark : undefined,
                     variables: {
-                        colorPrimary: '#f97316',
+                        colorPrimary: '#eebf4e',
                         colorBackground: 'transparent',
                         colorText: '#f5f0eb',
                         colorTextSecondary: '#9a9088',
@@ -62,16 +62,16 @@ if (!window.__registerVerifyLoaded) {
                         card: "w-full shadow-none border-none bg-transparent p-0",
                         headerTitle: "hidden",
                         headerSubtitle: "hidden",
-                        socialButtonsBlockButton: "rounded-xl h-11 border-[rgba(249,115,22,0.2)] bg-[rgba(40,34,28,0.8)] hover:bg-[rgba(55,47,38,0.9)] hover:border-[rgba(249,115,22,0.4)] transition-all font-semibold text-[#f5f0eb]",
-                        formButtonPrimary: "bg-[#f97316] hover:bg-[#fb923c] text-[#0a0a0a] text-sm font-bold h-12 rounded-xl shadow-[0_10px_28px_-10px_rgba(249,115,22,0.7)] transition-all",
+                        socialButtonsBlockButton: "rounded-xl h-11 border-[rgba(238,191,78,0.2)] bg-[rgba(40,34,28,0.8)] hover:bg-[rgba(55,47,38,0.9)] hover:border-[rgba(238,191,78,0.4)] transition-all font-semibold text-[#f5f0eb]",
+                        formButtonPrimary: "bg-[#eebf4e] hover:bg-[#f2ca6b] text-[#1f1809] text-sm font-bold h-12 rounded-xl shadow-[0_10px_28px_-10px_rgba(238,191,78,0.7)] transition-all",
                         footer: "hidden",
                         dividerRow: "my-5",
                         dividerText: "text-[10px] font-black text-gray-600 uppercase tracking-widest",
-                        formFieldInput: 'bg-[rgba(40,34,28,0.9)] border-[rgba(249,115,22,0.2)] focus:ring-[#f97316]/20 focus:border-[#f97316] rounded-xl text-[#f5f0eb] placeholder-gray-600',
+                        formFieldInput: 'bg-[rgba(40,34,28,0.9)] border-[rgba(238,191,78,0.2)] focus:ring-[#eebf4e]/20 focus:border-[#eebf4e] rounded-xl text-[#f5f0eb] placeholder-gray-600',
                         formFieldLabel: 'text-[#9a9088] font-medium',
-                        otpCodeFieldInput: 'text-[#f5f0eb] bg-[rgba(40,34,28,0.9)] border-[rgba(249,115,22,0.25)] caret-[#f97316]',
-                        identityPreviewEditButton: 'text-[#f97316]',
-                        formResendCodeLink: 'text-[#f97316]',
+                        otpCodeFieldInput: 'text-[#f5f0eb] bg-[rgba(40,34,28,0.9)] border-[rgba(238,191,78,0.25)] caret-[#eebf4e]',
+                        identityPreviewEditButton: 'text-[#eebf4e]',
+                        formResendCodeLink: 'text-[#eebf4e]',
                     }
                 }
             });

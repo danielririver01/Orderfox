@@ -47,7 +47,7 @@
         <div class="max-w-3xl mx-auto px-4 py-3 flex items-center justify-between">
             <div class="flex items-center gap-3 min-w-0">
                 <div class="w-9 h-9 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center flex-shrink-0">
-                    <span class="material-symbols-outlined text-orange-500 text-[18px]">account_balance_wallet</span>
+                    <span class="material-symbols-outlined text-amber-400 text-[18px]">account_balance_wallet</span>
                 </div>
                 <div class="min-w-0">
                     <p class="font-display text-sm font-black text-white truncate">{{ restaurant.name }}</p>
@@ -177,7 +177,7 @@
                             <span class="absolute inset-y-0 left-3 flex items-center text-gray-500 font-black text-sm">$</span>
                             <input type="text" inputmode="numeric" id="cash-amount-{{ order.id }}"
                                 placeholder="0" autocomplete="off"
-                                class="w-full pl-8 pr-3 py-3 bg-[#0a0a0a] border border-[#262626] rounded-xl outline-none transition-all font-black text-white placeholder-gray-700 focus:border-[#f97316]"
+                                class="w-full pl-8 pr-3 py-3 bg-[#0a0a0a] border border-[#262626] rounded-xl outline-none transition-all font-black text-white placeholder-gray-700 focus:border-[#eebf4e]"
                                 oninput="updateChangePreview({{ order.id }}, {{ order.total }})">
                         <input type="hidden" id="order-total-{{ order.id }}" value="{{ order.total }}">
                         </div>

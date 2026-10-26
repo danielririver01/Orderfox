@@ -25,7 +25,7 @@
         </div>
         <span
           class="px-3 py-1.5 rounded-xl text-[11px] font-black uppercase tracking-widest border
-          {% if order.status == 'pending' %}bg-orange-100 dark:bg-orange-500/10 text-orange-700 dark:text-orange-400 border-orange-200 dark:border-orange-500/20
+          {% if order.status == 'pending' %}bg-amber-100 dark:bg-amber-400/15 text-amber-700 dark:text-amber-400 border-amber-200 dark:border-amber-400/20
           {% elif order.status == 'confirmed' %}bg-blue-100 dark:bg-blue-500/10 text-blue-700 dark:text-blue-400 border-blue-200 dark:border-blue-500/20
           {% elif order.status == 'delivered' %}bg-green-100 dark:bg-green-500/10 text-green-700 dark:text-green-400 border-green-200 dark:border-green-500/20
           {% elif order.status == 'expired' %}bg-gray-200 dark:bg-gray-500/10 text-gray-500 dark:text-gray-500 border-gray-300 dark:border-gray-500/20
@@ -59,7 +59,7 @@
       </button>
       {% endif %}
       <button onclick="window.open('{{ url_for('orders.receipt', id=order.id) }}', '_blank')"
-        class="flex-1 min-w-[140px] bg-[#f97316] hover:bg-[#fb923c] text-[#0a0a0a] font-black text-[11px] uppercase tracking-[0.15em] py-3 md:py-3.5 rounded-xl shadow-lg active:scale-[0.98] transition-all flex items-center justify-center gap-2">
+        class="flex-1 min-w-[140px] bg-[#eebf4e] hover:bg-[#f2ca6b] text-[#1f1809] font-black text-[11px] uppercase tracking-[0.15em] py-3 md:py-3.5 rounded-xl shadow-lg active:scale-[0.98] transition-all flex items-center justify-center gap-2">
         <span class="material-symbols-outlined text-[18px]">print</span>
         Imprimir
       </button>
@@ -245,12 +245,12 @@
 
     <!-- Notas -->
     {% if order.notes %}
-    <div class="bg-orange-50 dark:bg-orange-500/5 border border-orange-100 dark:border-orange-500/10 rounded-2xl p-5">
-      <h2 class="text-[11px] font-black text-orange-600 dark:text-orange-400 uppercase tracking-[0.2em] mb-2 flex items-center gap-2">
+    <div class="bg-amber-50 dark:bg-amber-400/5 border border-amber-100 dark:border-amber-400/10 rounded-2xl p-5">
+      <h2 class="text-[11px] font-black text-amber-500 dark:text-amber-400 uppercase tracking-[0.2em] mb-2 flex items-center gap-2">
         <span class="material-symbols-outlined text-[16px]">notes</span>
         Notas
       </h2>
-      <p class="text-sm font-medium text-orange-900 dark:text-orange-200/80 leading-relaxed">{{ order.notes.split(' | IP:')[0].split('IP:')[0] }}</p>
+      <p class="text-sm font-medium text-amber-900 dark:text-amber-200/80 leading-relaxed">{{ order.notes.split(' | IP:')[0].split('IP:')[0] }}</p>
     </div>
     {% endif %}
   </div>

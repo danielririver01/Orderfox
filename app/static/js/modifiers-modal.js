@@ -171,7 +171,7 @@ function closeMobile() {
 }
 
 function loader() {
-    return `<div class="flex justify-center py-8"><div class="w-6 h-6 border-2 border-orange-500 border-t-transparent rounded-full animate-spin"></div></div>`;
+    return `<div class="flex justify-center py-8"><div class="w-6 h-6 border-2 border-amber-400 border-t-transparent rounded-full animate-spin"></div></div>`;
 }
 
 async function loadModifiers() {
@@ -204,7 +204,7 @@ async function loadModifiers() {
                 </label>
                 <div class="flex-1 min-w-0">
                     <p class="text-sm font-bold text-white truncate">${escapeHtml(m.name)}</p>
-                    <p class="text-[11px] text-orange-400 font-black mt-0.5">${m.extra_price === 0 ? 'Gratis' : '+$' + formatNumber(m.extra_price)}</p>
+                    <p class="text-[11px] text-amber-400 font-black mt-0.5">${m.extra_price === 0 ? 'Gratis' : '+$' + formatNumber(m.extra_price)}</p>
                 </div>
                 <button onclick="deleteModifier(${m.id})" class="w-8 h-8 flex items-center justify-center text-gray-500 hover:text-red-400 hover:bg-red-500/10 rounded-lg transition-all flex-shrink-0">
                     <span class="material-symbols-outlined text-[18px]">delete</span>

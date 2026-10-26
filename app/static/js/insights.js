@@ -939,14 +939,14 @@
                 return `<button class="vz-onb-action" data-action="${escapeHtml(s.action)}">${label}<span class="material-symbols-outlined text-[15px]">arrow_forward</span></button>`;
             }
             if (s.href) {
-                return `<a href="${escapeHtml(s.href)}" class="px-3 py-1.5 rounded-xl text-xs font-bold inline-flex items-center gap-1" style="color:var(--primary);background:rgba(249,115,22,0.08);border:1px solid rgba(249,115,22,0.2);">${label}<span class="material-symbols-outlined text-[14px]">open_in_new</span></a>`;
+                return `<a href="${escapeHtml(s.href)}" class="px-3 py-1.5 rounded-xl text-xs font-bold inline-flex items-center gap-1" style="color:var(--primary);background:rgba(238,191,78,0.08);border:1px solid rgba(238,191,78,0.2);">${label}<span class="material-symbols-outlined text-[14px]">open_in_new</span></a>`;
             }
-            return `<button class="esg-chip px-3 py-1.5 rounded-xl text-xs font-bold" data-sugg="${label}" style="color:var(--primary);background:rgba(249,115,22,0.08);border:1px solid rgba(249,115,22,0.2);">${label}</button>`;
+            return `<button class="esg-chip px-3 py-1.5 rounded-xl text-xs font-bold" data-sugg="${label}" style="color:var(--primary);background:rgba(238,191,78,0.08);border:1px solid rgba(238,191,78,0.2);">${label}</button>`;
         }).join('');
         wrap.innerHTML =
             `<div class="max-w-[92%] rounded-2xl px-4 py-4" style="background:var(--bg-card-alt);">
                 <div class="flex items-center gap-3 mb-2">
-                    <span class="w-10 h-10 rounded-xl flex items-center justify-center" style="background:rgba(249,115,22,0.10);">
+                    <span class="w-10 h-10 rounded-xl flex items-center justify-center" style="background:rgba(238,191,78,0.10);">
                         <span class="material-symbols-outlined text-[22px]" style="color:var(--primary);">${icon}</span>
                     </span>
                     <span class="text-[11px] font-bold" style="color:var(--text-muted); text-transform:uppercase; letter-spacing:0.1em;">Estratega</span>

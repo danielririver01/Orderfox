@@ -9,7 +9,7 @@
     <!-- QR Card -->
     <div class="bg-white dark:bg-[#141414] rounded-[2.5rem] border border-gray-100 dark:border-[#262626] shadow-sm p-3 sm:p-5 md:p-8 transition-colors w-full max-w-full overflow-hidden">
       <div class="text-center mb-6">
-        <div class="inline-flex items-center justify-center w-14 h-14 bg-orange-100 dark:bg-orange-500/10 rounded-2xl mb-4">
+        <div class="inline-flex items-center justify-center w-14 h-14 bg-amber-100 dark:bg-amber-400/15 rounded-2xl mb-4">
           <span class="material-symbols-outlined text-primary text-[28px]">qr_code_2</span>
         </div>
         {% if is_table_qr %}
@@ -36,8 +36,8 @@
       <div class="bg-gray-50 dark:bg-[#0a0a0a] border border-gray-100 dark:border-[#262626] rounded-2xl p-4 mb-6 transition-colors w-full overflow-hidden">
         <p class="text-[11px] text-gray-600 dark:text-gray-500 font-black uppercase tracking-widest mb-2">El enlace de tu menú</p>
         <div class="flex items-center gap-2 sm:gap-3 w-full">
-          <code class="text-[11px] sm:text-xs text-primary dark:text-orange-400 font-bold flex-1 min-w-0 break-words" style="word-break: break-all; overflow-wrap: anywhere; line-height: 1.4;">{{ menu_url }}</code>
-          <button onclick="copiarURL()" class="w-9 h-9 flex-shrink-0 flex items-center justify-center bg-white dark:bg-[#141414] text-primary dark:text-orange-400 rounded-xl shadow-sm border border-gray-100 dark:border-[#262626] hover:scale-110 transition-all active:scale-90">
+          <code class="text-[11px] sm:text-xs text-primary dark:text-amber-400 font-bold flex-1 min-w-0 break-words" style="word-break: break-all; overflow-wrap: anywhere; line-height: 1.4;">{{ menu_url }}</code>
+          <button onclick="copiarURL()" class="w-9 h-9 flex-shrink-0 flex items-center justify-center bg-white dark:bg-[#141414] text-primary dark:text-amber-400 rounded-xl shadow-sm border border-gray-100 dark:border-[#262626] hover:scale-110 transition-all active:scale-90">
             <span class="material-symbols-outlined text-[18px]">content_copy</span>
           </button>
         </div>
@@ -47,14 +47,14 @@
       <div class="space-y-3">
         {% if is_table_qr %}
           <a href="{{ url_for('tables.download_qr', id=request.view_args.get('id')) }}" 
-            class="w-full bg-primary hover:bg-[#fb923c] text-[#0a0a0a] font-black py-4 rounded-2xl transition-all flex items-center justify-center gap-2 shadow-lg active:scale-95 uppercase tracking-widest text-xs">
+            class="w-full bg-primary hover:bg-[#f2ca6b] text-[#1f1809] font-black py-4 rounded-2xl transition-all flex items-center justify-center gap-2 shadow-lg active:scale-95 uppercase tracking-widest text-xs">
             <span class="material-symbols-outlined">download</span>
             Descargar QR
           </a>
         {% else %}
           <button 
             onclick="descargarQR()"
-            class="w-full bg-primary hover:bg-[#fb923c] text-[#0a0a0a] font-black py-4 rounded-2xl transition-all flex items-center justify-center gap-2 shadow-lg active:scale-95 uppercase tracking-widest text-xs">
+            class="w-full bg-primary hover:bg-[#f2ca6b] text-[#1f1809] font-black py-4 rounded-2xl transition-all flex items-center justify-center gap-2 shadow-lg active:scale-95 uppercase tracking-widest text-xs">
             <span class="material-symbols-outlined">download</span>
             Descargar QR
           </button>

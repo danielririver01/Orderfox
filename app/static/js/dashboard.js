@@ -135,10 +135,10 @@ window.setDashboardRange = function(range) {
     const btnMonth = document.getElementById('range-month');
 
     if (range === 'today') {
-        btnToday.className = "px-3 py-1.5 rounded-lg text-[11px] font-black uppercase tracking-tight transition-all bg-white text-[#0a0a0a] shadow-lg";
+        btnToday.className = "px-3 py-1.5 rounded-lg text-[11px] font-black uppercase tracking-tight transition-all bg-white text-[#1f1809] shadow-lg";
         btnMonth.className = "px-3 py-1.5 rounded-lg text-[11px] font-black uppercase tracking-tight transition-all text-zinc-400 hover:text-white";
     } else {
-        btnMonth.className = "px-3 py-1.5 rounded-lg text-[11px] font-black uppercase tracking-tight transition-all bg-white text-[#0a0a0a] shadow-lg";
+        btnMonth.className = "px-3 py-1.5 rounded-lg text-[11px] font-black uppercase tracking-tight transition-all bg-white text-[#1f1809] shadow-lg";
         btnToday.className = "px-3 py-1.5 rounded-lg text-[11px] font-black uppercase tracking-tight transition-all text-zinc-400 hover:text-white";
     }
 
@@ -221,7 +221,7 @@ function initWeeklyChart() {
             var d = data.data;
             var values = currentChartMode === 'money' ? d.money : d.orders;
             var label = currentChartMode === 'money' ? 'Ventas ($)' : 'Pedidos (#)';
-            var color = currentChartMode === 'money' ? '#30A46C' : '#f97316';
+            var color = currentChartMode === 'money' ? '#30A46C' : '#eebf4e';
 
             if (weeklyChart) {
                 weeklyChart.data.labels = d.labels;
@@ -406,11 +406,11 @@ function initRevenueChart() {
                         datasets: [{
                             label: 'Ingresos',
                             data: d.values,
-                            borderColor: '#f97316',
+                            borderColor: '#eebf4e',
                             borderWidth: 2,
                             pointRadius: 0,
                             pointHoverRadius: 4,
-                            pointHoverBackgroundColor: '#f97316',
+                            pointHoverBackgroundColor: '#eebf4e',
                             tension: 0.3,
                             fill: false
                         }]

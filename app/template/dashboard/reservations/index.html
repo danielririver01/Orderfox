@@ -8,12 +8,12 @@
   </div>
   <div class="flex items-center gap-1.5 sm:gap-2">
    <a href="{{ url_for('reservations.calendar') }}"
-     class="bg-white dark:bg-[#1a1a1a] border border-gray-200 dark:border-[#333] hover:border-[#f97316] text-gray-800 dark:text-white font-black py-2.5 px-2.5 sm:px-4 rounded-xl text-xs uppercase tracking-widest transition-all active:scale-95 flex items-center gap-2">
+     class="bg-white dark:bg-[#1a1a1a] border border-gray-200 dark:border-[#333] hover:border-[#eebf4e] text-gray-800 dark:text-white font-black py-2.5 px-2.5 sm:px-4 rounded-xl text-xs uppercase tracking-widest transition-all active:scale-95 flex items-center gap-2">
     <span class="material-symbols-outlined text-[18px]">calendar_month</span>
     <span class="hidden sm:inline">Calendario</span>
    </a>
    <a href="{{ url_for('reservations.settings') }}"
-     class="bg-white dark:bg-[#1a1a1a] border border-gray-200 dark:border-[#333] hover:border-[#f97316] text-gray-800 dark:text-white font-black py-2.5 px-2.5 sm:px-4 rounded-xl text-xs uppercase tracking-widest transition-all active:scale-95 flex items-center gap-2">
+     class="bg-white dark:bg-[#1a1a1a] border border-gray-200 dark:border-[#333] hover:border-[#eebf4e] text-gray-800 dark:text-white font-black py-2.5 px-2.5 sm:px-4 rounded-xl text-xs uppercase tracking-widest transition-all active:scale-95 flex items-center gap-2">
     <span class="material-symbols-outlined text-[18px]">settings</span>
     <span class="hidden sm:inline">Configurar</span>
    </a>
@@ -31,23 +31,23 @@
    <!-- Tabs por estado -->
    <div class="flex gap-2 mb-6 overflow-x-auto whitespace-nowrap pb-1 scrollbar-hide" data-reservations-tabs>
     <a href="{{ url_for('reservations.index') }}"
-      class="shrink-0 px-4 py-2 rounded-xl text-xs font-black uppercase tracking-widest transition-all border {{ 'bg-orange-500/10 text-[#f97316] border-orange-200 dark:border-orange-500/20' if not estado else 'bg-white dark:bg-[#141414] text-gray-500 border-gray-100 dark:border-[#262626] hover:border-gray-300' }}">
+      class="shrink-0 px-4 py-2 rounded-xl text-xs font-black uppercase tracking-widest transition-all border {{ 'bg-amber-400/15 text-[#eebf4e] border-amber-200 dark:border-amber-400/20' if not estado else 'bg-white dark:bg-[#141414] text-gray-500 border-gray-100 dark:border-[#262626] hover:border-gray-300' }}">
      Todas ({{ counts.get('all', 0) }})
     </a>
     <a href="{{ url_for('reservations.index', estado='pending') }}"
-      class="shrink-0 px-4 py-2 rounded-xl text-xs font-black uppercase tracking-widest transition-all border {{ 'bg-orange-500/10 text-[#f97316] border-orange-200 dark:border-orange-500/20' if estado == 'pending' else 'bg-white dark:bg-[#141414] text-gray-500 border-gray-100 dark:border-[#262626] hover:border-gray-300' }}">
+      class="shrink-0 px-4 py-2 rounded-xl text-xs font-black uppercase tracking-widest transition-all border {{ 'bg-amber-400/15 text-[#eebf4e] border-amber-200 dark:border-amber-400/20' if estado == 'pending' else 'bg-white dark:bg-[#141414] text-gray-500 border-gray-100 dark:border-[#262626] hover:border-gray-300' }}">
      Pendientes ({{ counts.get('pending', 0) }})
     </a>
     <a href="{{ url_for('reservations.index', estado='confirmed') }}"
-      class="shrink-0 px-4 py-2 rounded-xl text-xs font-black uppercase tracking-widest transition-all border {{ 'bg-orange-500/10 text-[#f97316] border-orange-200 dark:border-orange-500/20' if estado == 'confirmed' else 'bg-white dark:bg-[#141414] text-gray-500 border-gray-100 dark:border-[#262626] hover:border-gray-300' }}">
+      class="shrink-0 px-4 py-2 rounded-xl text-xs font-black uppercase tracking-widest transition-all border {{ 'bg-amber-400/15 text-[#eebf4e] border-amber-200 dark:border-amber-400/20' if estado == 'confirmed' else 'bg-white dark:bg-[#141414] text-gray-500 border-gray-100 dark:border-[#262626] hover:border-gray-300' }}">
      Confirmadas ({{ counts.get('confirmed', 0) }})
     </a>
     <a href="{{ url_for('reservations.index', estado='completed') }}"
-      class="shrink-0 px-4 py-2 rounded-xl text-xs font-black uppercase tracking-widest transition-all border {{ 'bg-orange-500/10 text-[#f97316] border-orange-200 dark:border-orange-500/20' if estado == 'completed' else 'bg-white dark:bg-[#141414] text-gray-500 border-gray-100 dark:border-[#262626] hover:border-gray-300' }}">
+      class="shrink-0 px-4 py-2 rounded-xl text-xs font-black uppercase tracking-widest transition-all border {{ 'bg-amber-400/15 text-[#eebf4e] border-amber-200 dark:border-amber-400/20' if estado == 'completed' else 'bg-white dark:bg-[#141414] text-gray-500 border-gray-100 dark:border-[#262626] hover:border-gray-300' }}">
      Completadas ({{ counts.get('completed', 0) }})
     </a>
     <a href="{{ url_for('reservations.index', estado='rejected') }}"
-      class="shrink-0 px-4 py-2 rounded-xl text-xs font-black uppercase tracking-widest transition-all border {{ 'bg-orange-500/10 text-[#f97316] border-orange-200 dark:border-orange-500/20' if estado == 'rejected' else 'bg-white dark:bg-[#141414] text-gray-500 border-gray-100 dark:border-[#262626] hover:border-gray-300' }}">
+      class="shrink-0 px-4 py-2 rounded-xl text-xs font-black uppercase tracking-widest transition-all border {{ 'bg-amber-400/15 text-[#eebf4e] border-amber-200 dark:border-amber-400/20' if estado == 'rejected' else 'bg-white dark:bg-[#141414] text-gray-500 border-gray-100 dark:border-[#262626] hover:border-gray-300' }}">
      Rechazadas ({{ counts.get('rejected', 0) }})
     </a>
    </div>
@@ -127,14 +127,14 @@
   {% if not has_reservations_access %}
   <div class="absolute inset-x-0 top-1/2 -translate-y-1/2 z-20 flex justify-center px-4">
    <div class="bg-white/80 dark:bg-[#141414]/80 backdrop-blur-xl p-8 rounded-3xl border border-white/50 dark:border-[#262626] shadow-2xl max-w-sm text-center">
-    <div class="w-14 h-14 bg-orange-100 dark:bg-orange-500/10 rounded-2xl flex items-center justify-center mx-auto mb-6">
-     <span class="material-symbols-outlined text-[#f97316] text-[32px]">event_available</span>
+    <div class="w-14 h-14 bg-amber-100 dark:bg-amber-400/15 rounded-2xl flex items-center justify-center mx-auto mb-6">
+     <span class="material-symbols-outlined text-[#eebf4e] text-[32px]">event_available</span>
     </div>
     <h3 class="text-xl font-black text-gray-900 dark:text-white mb-3">Reservas digitales</h3>
     <p class="text-sm text-gray-600 dark:text-gray-400 mb-8 leading-relaxed">
      Tus clientes reservan solos desde tu menú digital y a ti te llega para confirmarla. Incluye calendario de mesas y aviso al celular.
     </p>
-    <a href="{{ url_for('auth.renew', plan='crecimiento') }}" class="block w-full bg-[#f97316] hover:bg-[#fb923c] text-[#0a0a0a] font-black py-4 rounded-2xl shadow-lg transition-all active:scale-95 uppercase tracking-widest text-xs">
+    <a href="{{ url_for('auth.renew', plan='crecimiento') }}" class="block w-full bg-[#eebf4e] hover:bg-[#f2ca6b] text-[#1f1809] font-black py-4 rounded-2xl shadow-lg transition-all active:scale-95 uppercase tracking-widest text-xs">
      VER EL PLAN CRECIMIENTO
     </a>
    </div>
@@ -159,12 +159,12 @@
   </div>
   <div id="res-modal-input-wrap" class="hidden mt-4">
    <textarea id="res-modal-input" rows="2" maxlength="280"
-        class="w-full px-3.5 py-3 bg-gray-100 dark:bg-[#0a0a0a] border border-gray-200 dark:border-[#262626] rounded-xl text-xs text-gray-700 dark:text-gray-300 placeholder-gray-400 dark:placeholder-gray-600 outline-none focus:border-orange-400 dark:focus:border-orange-500/40 transition-colors resize-none"
+        class="w-full px-3.5 py-3 bg-gray-100 dark:bg-[#0a0a0a] border border-gray-200 dark:border-[#262626] rounded-xl text-xs text-gray-700 dark:text-gray-300 placeholder-gray-400 dark:placeholder-gray-600 outline-none focus:border-amber-400 dark:focus:border-amber-400/40 transition-colors resize-none"
         placeholder="Motivo del rechazo (opcional)"></textarea>
   </div>
   <div class="flex gap-2 mt-5">
    <button type="button" id="res-modal-cancel"
-       class="flex-1 px-4 py-3 rounded-xl text-[11px] font-black uppercase tracking-widest bg-[#1a1a1a] border border-[#262626] text-gray-300 hover:border-orange-500/40 transition-colors">
+       class="flex-1 px-4 py-3 rounded-xl text-[11px] font-black uppercase tracking-widest bg-[#1a1a1a] border border-[#262626] text-gray-300 hover:border-amber-400/40 transition-colors">
     Cancelar
    </button>
    <button type="button" id="res-modal-action"

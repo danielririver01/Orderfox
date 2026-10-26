@@ -9,12 +9,13 @@
 @custom-variant sidebar-expanded (&:where(.sidebar-expanded, .sidebar-expanded *));
 
 @theme {
-  --color-primary: #f97316;
-  --color-success: #16a34a;
-  --color-text-main: #1c110d;
-  --color-text-muted: #6b7280;
+  /* Warm Dark redesign (Fase 0): acento ámbar Veylix, estados cálidos */
+  --color-primary: #eebf4e;
+  --color-success: #3ecf8e;
+  --color-text-main: #25251f;
+  --color-text-muted: #6f6a5e;
   --color-bg-light: #f8f6f5;
-  --font-sans: "system-ui", "sans-serif";
+  --font-sans: "Manrope", "system-ui", "sans-serif";
 }
 
 @import "../dashboard.css";

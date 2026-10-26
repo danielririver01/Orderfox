@@ -45,6 +45,16 @@
     if (loadMore) loadMore.classList.add('hidden');
   };
 
+  // Buscador del Order Book: filtra las filas de la tabla por #pedido o cliente.
+  window.filterOrdersTable = function (q) {
+    var term = (q || '').trim().toLowerCase();
+    var rows = document.querySelectorAll('#orders-book tbody tr[data-search]');
+    rows.forEach(function (row) {
+      var hit = !term || row.dataset.search.indexOf(term) !== -1;
+      row.classList.toggle('hidden', !hit);
+    });
+  };
+
   document.addEventListener('DOMContentLoaded', function () {
     if (typeof window.updateSortIcon === 'function') window.updateSortIcon();
 

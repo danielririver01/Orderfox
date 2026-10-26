@@ -66,7 +66,7 @@ window.addEventListener('load', async function () {
             return;
         }
 
-        // Mount Clerk SignIn with dark orange theme
+        // Mount Clerk SignIn with warm amber theme
         const signInDiv = document.getElementById('clerk-signin');
 
         window.Clerk.mountSignIn(signInDiv, {
@@ -80,7 +80,7 @@ window.addEventListener('load', async function () {
             appearance: {
                 baseTheme: window.Clerk.themes ? window.Clerk.themes.dark : undefined,
                 variables: {
-                    colorPrimary: '#f97316',
+                    colorPrimary: '#eebf4e',
                     colorBackground: 'transparent',
                     colorText: '#f5f0eb',
                     colorTextSecondary: '#9a9088',
@@ -94,17 +94,17 @@ window.addEventListener('load', async function () {
                     card: "w-full shadow-none border-none bg-transparent p-0",
                     headerTitle: "hidden",
                     headerSubtitle: "hidden",
-                    socialButtonsBlockButton: "rounded-xl h-11 border-[rgba(249,115,22,0.2)] bg-[rgba(40,34,28,0.8)] hover:bg-[rgba(55,47,38,0.9)] hover:border-[rgba(249,115,22,0.4)] transition-all font-semibold text-[#f5f0eb]",
-                    formButtonPrimary: "bg-[#f97316] hover:bg-[#fb923c] text-[#0a0a0a] text-sm font-bold h-12 rounded-xl shadow-[0_10px_28px_-10px_rgba(249,115,22,0.7)] transition-all",
+                    socialButtonsBlockButton: "rounded-xl h-11 border-[rgba(238,191,78,0.2)] bg-[rgba(40,34,28,0.8)] hover:bg-[rgba(55,47,38,0.9)] hover:border-[rgba(238,191,78,0.4)] transition-all font-semibold text-[#f5f0eb]",
+                    formButtonPrimary: "bg-[#eebf4e] hover:bg-[#f2ca6b] text-[#1f1809] text-sm font-bold h-12 rounded-xl shadow-[0_10px_28px_-10px_rgba(238,191,78,0.7)] transition-all",
                     footer: "hidden",
                     dividerRow: "my-5",
                     dividerText: "text-[10px] font-black text-gray-600 uppercase tracking-widest",
-                    formFieldInput: 'bg-[rgba(40,34,28,0.9)] border-[rgba(249,115,22,0.2)] focus:ring-[#f97316]/20 focus:border-[#f97316] rounded-xl text-[#f5f0eb] placeholder-gray-600',
+                    formFieldInput: 'bg-[rgba(40,34,28,0.9)] border-[rgba(238,191,78,0.2)] focus:ring-[#eebf4e]/20 focus:border-[#eebf4e] rounded-xl text-[#f5f0eb] placeholder-gray-600',
                     formFieldLabel: 'text-[#9a9088] font-medium',
-                    otpCodeFieldInput: 'text-[#f5f0eb] bg-[rgba(40,34,28,0.9)] border-[rgba(249,115,22,0.25)] caret-[#f97316]',
-                    identityPreviewEditButton: 'text-[#f97316]',
-                    formResendCodeLink: 'text-[#f97316]',
-                    alternativeMethodsBlockButton: 'text-[#f97316]',
+                    otpCodeFieldInput: 'text-[#f5f0eb] bg-[rgba(40,34,28,0.9)] border-[rgba(238,191,78,0.25)] caret-[#eebf4e]',
+                    identityPreviewEditButton: 'text-[#eebf4e]',
+                    formResendCodeLink: 'text-[#eebf4e]',
+                    alternativeMethodsBlockButton: 'text-[#eebf4e]',
                 }
             }
         });
@@ -138,7 +138,7 @@ async function runSilentSync() {
     signInDiv.innerHTML = `
         <div class="flex flex-col items-center justify-center py-12">
             <div class="auth-spinner mb-4"></div>
-            <p class="text-sm font-bold text-orange-400/90 animate-pulse">Estamos entrando a tu negocio…</p>
+            <p class="text-sm font-bold text-amber-400/90 animate-pulse">Estamos entrando a tu negocio…</p>
             <p class="text-xs text-gray-500 mt-1">Esto toma unos segundos.</p>
         </div>
     `;
@@ -187,8 +187,8 @@ async function runSilentSync() {
             // por el camino real (crear cuenta) + salida (usar otro correo).
             signInDiv.innerHTML = `
                 <div class="flex flex-col items-center justify-center py-10 px-6 text-center">
-                    <div class="w-14 h-14 bg-orange-500/10 rounded-full flex items-center justify-center mb-4 ring-1 ring-orange-500/30">
-                        <svg class="w-7 h-7 text-orange-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <div class="w-14 h-14 bg-amber-400/15 rounded-full flex items-center justify-center mb-4 ring-1 ring-amber-400/30">
+                        <svg class="w-7 h-7 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
                         </svg>
                     </div>
@@ -198,7 +198,7 @@ async function runSilentSync() {
                         Toma menos de un minuto.
                     </p>
                     <a href="/planes"
-                        class="w-full flex items-center justify-center bg-[#f97316] hover:bg-[#fb923c] text-[#0a0a0a] font-bold text-sm h-12 rounded-xl shadow-[0_10px_28px_-10px_rgba(249,115,22,0.7)] transition-all">
+                        class="w-full flex items-center justify-center bg-[#eebf4e] hover:bg-[#f2ca6b] text-[#1f1809] font-bold text-sm h-12 rounded-xl shadow-[0_10px_28px_-10px_rgba(238,191,78,0.7)] transition-all">
                         Ver planes y crear mi cuenta
                     </a>
                     <button onclick="window.location.reload()"
@@ -231,7 +231,7 @@ async function runSilentSync() {
                 <p class="text-sm text-gray-400 text-center leading-relaxed mb-5">
                     Revisa que tengas internet y vuelve a intentarlo.
                 </p>
-                <button onclick="window.location.reload()" class="px-6 h-11 bg-[#f97316] hover:bg-[#fb923c] text-[#0a0a0a] rounded-xl font-bold text-sm transition-colors shadow-[0_10px_28px_-10px_rgba(249,115,22,0.7)] active:scale-95">
+                <button onclick="window.location.reload()" class="px-6 h-11 bg-[#eebf4e] hover:bg-[#f2ca6b] text-[#1f1809] rounded-xl font-bold text-sm transition-colors shadow-[0_10px_28px_-10px_rgba(238,191,78,0.7)] active:scale-95">
                     Intentar de nuevo
                 </button>
             </div>

@@ -26,7 +26,7 @@ document.addEventListener('DOMContentLoaded', () => {
             if (sidebarBar) {
                 sidebarBar.style.width = percent + '%';
 
-                sidebarBar.classList.remove('bg-orange-500', 'bg-yellow-500', 'bg-red-500', 'bg-emerald-500');
+                sidebarBar.classList.remove('bg-amber-400', 'bg-yellow-500', 'bg-red-500', 'bg-emerald-500');
                 if (data.is_elite) {
                     sidebarBar.classList.add('bg-emerald-500');
                 } else if (available < 5) {
@@ -34,7 +34,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 } else if (available < limit * 0.3) {
                     sidebarBar.classList.add('bg-yellow-500');
                 } else {
-                    sidebarBar.classList.add('bg-orange-500');
+                    sidebarBar.classList.add('bg-amber-400');
                 }
             }
 

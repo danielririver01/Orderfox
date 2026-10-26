@@ -19,17 +19,40 @@
 {% macro accion(extra='') %}class="flex items-center justify-center gap-1.5 min-h-[44px] px-3.5 rounded-xl text-[11px] font-black uppercase tracking-wide transition-all active:scale-95 flex-shrink-0 {{ extra }}"{% endmacro %}
 {% macro quitar() %}style="background: rgba(239,68,68,0.10); color: #EF4444; border: 1px solid rgba(239,68,68,0.25);"{% endmacro %}
 
+{# KPI row: los 4 contadores del d&#x00ED;a (se refrescan con el fragmento AJAX). #}
+<div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-6">
+ <div class="bg-[#1d1913] rounded-[18px] border border-white/[0.06] p-4 md:p-5 shadow-lg shadow-black/10">
+  <span class="text-[11px] font-black uppercase tracking-widest" style="color: #eebf4e;">Por confirmar</span>
+  <span class="block text-2xl md:text-3xl font-black text-white mt-1">{{ pending|length }}</span>
+ </div>
+ <div class="bg-[#1d1913] rounded-[18px] border border-white/[0.06] p-4 md:p-5 shadow-lg shadow-black/10">
+  <span class="text-[11px] font-black uppercase tracking-widest" style="color: #3ecf8e;">Confirmados</span>
+  <span class="block text-2xl md:text-3xl font-black text-white mt-1">{{ confirmed|length }}</span>
+ </div>
+ <div class="bg-[#1d1913] rounded-[18px] border border-white/[0.06] p-4 md:p-5 shadow-lg shadow-black/10">
+  <span class="text-[11px] font-black uppercase tracking-widest" style="color: #7cc0f0;">Entregados</span>
+  <span class="block text-2xl md:text-3xl font-black text-white mt-1">{{ delivered|length }}</span>
+ </div>
+ <div class="bg-[#1d1913] rounded-[18px] border border-white/[0.06] p-4 md:p-5 shadow-lg shadow-black/10">
+  <span class="text-[11px] font-black uppercase tracking-widest text-[#e8785a]">Cancelados</span>
+  <span class="block text-2xl md:text-3xl font-black text-white mt-1">{{ cancelled|length }}</span>
+ </div>
+</div>
+
+{# Order Book: tabla estilo Veylix, solo desktop (lg+). #}
+{% include 'dashboard/_orders_table.html' %}
+
 <!-- ── POR CONFIRMAR ────────────────────────────────────────────────────── -->
-<section id="pendientes">
+<section id="pendientes" class="lg:hidden">
  <div class="flex items-center justify-between gap-3 flex-wrap mb-4">
   <div class="flex items-center gap-2 flex-wrap">
-   <h2 class="text-xs font-black uppercase tracking-widest flex items-center gap-2" style="color: #f97316;">
-    <span class="w-2.5 h-2.5 rounded-full" style="background: #f97316; "></span>
+   <h2 class="text-xs font-black uppercase tracking-widest flex items-center gap-2" style="color: #eebf4e;">
+    <span class="w-2.5 h-2.5 rounded-full" style="background: #eebf4e; "></span>
     Por confirmar
    </h2>
    <span class="text-[11px] font-bold text-gray-400 dark:text-gray-500">Esperan tu respuesta</span>
   </div>
-  <span class="text-xs font-black px-2.5 py-1 rounded-lg" style="background: rgba(249,115,22,0.12); color: #f97316; border: 1px solid rgba(249,115,22,0.25);">
+  <span class="text-xs font-black px-2.5 py-1 rounded-lg" style="background: rgba(238,191,78,0.12); color: #eebf4e; border: 1px solid rgba(238,191,78,0.25);">
    {{ pending|length }}
   </span>
  </div>
@@ -39,7 +62,7 @@
   {% for order in pending %}
   <div
    class="pending-order-item {% if loop.index> 5 %}hidden{% endif %} bg-white dark:bg-[#141414] rounded-2xl shadow-sm p-5 transition-all active:scale-[0.99] cursor-pointer hover:bg-gray-50/50 dark:hover:bg-[#1a1a1a]/50"
-   style="border-left: 4px solid #f97316;"
+   style="border-left: 4px solid #eebf4e;"
    onclick="openOrderDetail({{ order.id }})"
    data-order-id="{{ order.id }}">
    <div class="flex justify-between items-start gap-3 mb-3">
@@ -90,7 +113,7 @@
 
  {% if pending|length> 5 %}
  <div class="mt-4 text-center" id="load-more-pending">
-  <button type="button" onclick="showAllPending()" class="min-h-[44px] text-xs font-black text-gray-400 dark:text-gray-500 hover:text-orange-600 dark:hover:text-orange-400 uppercase tracking-widest px-4 py-2.5 rounded-xl bg-gray-50 dark:bg-[#141414] border border-gray-100 dark:border-[#262626] transition-all active:scale-95">
+  <button type="button" onclick="showAllPending()" class="min-h-[44px] text-xs font-black text-gray-400 dark:text-gray-500 hover:text-amber-500 dark:hover:text-amber-400 uppercase tracking-widest px-4 py-2.5 rounded-xl bg-gray-50 dark:bg-[#141414] border border-gray-100 dark:border-[#262626] transition-all active:scale-95">
    Ver los otros {{ pending|length - 5 }} pedidos
   </button>
  </div>
@@ -103,7 +126,7 @@
 </section>
 
 <!-- ── CONFIRMADOS ──────────────────────────────────────────────────────── -->
-<section id="confirmados">
+<section id="confirmados" class="lg:hidden">
  <div class="flex items-center justify-between gap-3 flex-wrap mb-4">
   <div class="flex items-center gap-2 flex-wrap">
    <h2 class="text-xs font-black uppercase tracking-widest flex items-center gap-2" style="color: #30A46C;">
@@ -173,7 +196,7 @@
 </section>
 
 <!-- ── ENTREGADOS ───────────────────────────────────────────────────────── -->
-<section id="entregados">
+<section id="entregados" class="lg:hidden">
  <div class="flex items-center justify-between gap-3 flex-wrap mb-4">
   <div class="flex items-center gap-2 flex-wrap">
    <h2 class="text-xs font-black uppercase tracking-widest flex items-center gap-2" style="color: #3B82F6;">
@@ -244,7 +267,7 @@
 </section>
 
 <!-- ── CANCELADOS ───────────────────────────────────────────────────────── -->
-<section id="cancelados">
+<section id="cancelados" class="lg:hidden">
  <div class="flex items-center justify-between gap-3 flex-wrap mb-4">
   <div class="flex items-center gap-2 flex-wrap">
    <h2 class="text-xs font-black text-red-600 dark:text-red-500 uppercase tracking-widest flex items-center gap-2">
@@ -290,7 +313,7 @@
     </button>
     <button type="button" onclick="event.stopPropagation(); changeStatus({{ order.id }}, 'pending')"
      {{ accion() }}
-     style="background: rgba(249,115,22,0.12); color: #c2410c; border: 1px solid rgba(249,115,22,0.3);"
+     style="background: rgba(238,191,78,0.12); color: #c2410c; border: 1px solid rgba(238,191,78,0.3);"
      title="Devolver este pedido a la lista de por confirmar">
      <span class="material-symbols-outlined text-[16px]" aria-hidden="true">undo</span>
      Devolver
