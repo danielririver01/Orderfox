@@ -3,46 +3,55 @@
 
 {% block content %}
 
-{# Los dos estilos que estaban inline viven ahora en CSS/products-page.css #}
+{# Los estilos que estaban inline viven en CSS/products-page.css #}
 <link rel="stylesheet" href="{{ url_for('static', filename='CSS/products-page.css') }}">
 
-<header class="bg-white dark:bg-[#0a0a0a] border-b border-gray-200 dark:border-[#262626] sticky top-0 z-10">
-  <div class="max-w-2xl md:max-w-none mx-auto px-4 md:px-10 py-4 flex justify-between items-center">
-    <div>
-      <h1 class="text-xl md:text-2xl font-bold text-gray-900 dark:text-white">Productos</h1>
-      <p class="text-sm text-gray-500 dark:text-gray-400 mt-0.5">Aquí decides qué vendes y a qué precio.</p>
-      {% if products %}
-      <p class="text-xs text-gray-400 dark:text-gray-500 mt-1">{{ products|length }} {{ 'producto' if products|length == 1 else 'productos' }}</p>
-      {% endif %}
+<div class="px-4 pb-16 pt-6 md:px-8 md:pt-8 lg:px-10 max-w-[1600px] mx-auto overflow-x-hidden">
+
+  <!-- Header -->
+  <header class="flex flex-wrap items-start justify-between gap-3 mb-6 md:mb-8">
+    <div class="min-w-0">
+      <h1 class="text-2xl md:text-3xl font-black tracking-[-0.02em] text-white leading-none">Productos</h1>
+      <p class="text-sm md:text-base text-zinc-400 mt-2">Aquí decides qué vendes y a qué precio.</p>
     </div>
-    <div class="flex items-center gap-2">
-      <div id="viewModeToggle"
-        class="flex items-center gap-0.5 p-1 bg-gray-100 dark:bg-[#1a1a1a] border border-gray-200 dark:border-[#262626] rounded-xl">
+    <div class="flex items-center gap-2 flex-shrink-0">
+      <!-- El JS (products-dashboard.js) pinta el activo con VIEW_MODE_ACTIVE -->
+      <div id="viewModeToggle" class="flex items-center gap-1 p-1 bg-[#1d1913] border border-white/[0.06] rounded-xl"
+        role="group" aria-label="Cómo ver el catálogo">
         <button id="view-mode-boxes" type="button" title="Ver por categorías"
-          class="view-mode-btn h-8 w-8 flex items-center justify-center rounded-lg transition-all">
+          class="view-mode-btn h-9 px-2.5 flex items-center justify-center gap-1.5 rounded-lg transition-all bg-[#eebf4e]/10 text-[#eebf4e]">
           <span class="material-symbols-outlined text-[18px]">grid_view</span>
+          <span class="text-[10px] font-black uppercase tracking-widest">Categorías</span>
         </button>
         <button id="view-mode-all" type="button" title="Ver todos los productos"
-          class="view-mode-btn h-8 w-8 flex items-center justify-center rounded-lg transition-all">
+          class="view-mode-btn h-9 px-2.5 flex items-center justify-center gap-1.5 rounded-lg transition-all text-gray-400 hover:text-white hover:bg-white/5">
           <span class="material-symbols-outlined text-[18px]">view_list</span>
+          <span class="text-[10px] font-black uppercase tracking-widest">Todos</span>
         </button>
       </div>
-      <a href="{{ url_for('dashboard.index') }}" class="text-gray-600 hover:text-gray-900 dark:hover:text-white">
-        <span class="material-symbols-outlined">close</span>
+      <a href="{{ url_for('dashboard.index') }}"
+        class="w-11 h-11 flex items-center justify-center text-gray-400 hover:text-white bg-white/[0.03] hover:bg-white/[0.06] border border-white/[0.06] rounded-xl transition-all active:scale-95"
+        aria-label="Volver al inicio" title="Volver al inicio">
+        <span class="material-symbols-outlined text-[20px]">close</span>
       </a>
     </div>
-  </div>
-</header>
+  </header>
 
-<div class="max-w-2xl md:max-w-none mx-auto px-4 md:px-10 py-6 md:pb-16 overflow-x-hidden">
-  <div class="md:grid md:grid-cols-1 md:gap-6 lg:gap-8 items-start min-w-0" id="products-grid">
+  {# Con el catálogo vacío los KPIs en cero solo hacen ruido: el estado vacío
+     ya dice todo lo que hay que saber. #}
+  {% if products %}
+  {% include 'dashboard/_products_kpi.html' %}
+  {% endif %}
 
-    <!-- LEFT COLUMN: Products -->
+  {# El grid lo abre/cierra modifiers-modal.js alternando md:grid-cols-1 y
+     md:grid-cols-[1fr_380px]: no cambiar esas dos clases. #}
+  <div class="md:grid md:grid-cols-1 gap-4 md:gap-5 items-start min-w-0" id="products-grid">
+
+    <!-- Columna izquierda: buscador, categorías y listas -->
     <div class="md:col-span-1 w-full min-w-0" id="products-column">
       {% if products %}
       {% include 'dashboard/_products_toolbar.html' %}
       {% include 'dashboard/_products_search_results.html' %}
-      {% include 'dashboard/_products_plan_bar.html' %}
       {% include 'dashboard/_products_category_grid.html' %}
       {% include 'dashboard/_products_list.html' %}
       {% else %}

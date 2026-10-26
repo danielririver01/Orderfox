@@ -1,39 +1,54 @@
-      <!-- Grid de Categorías (se oculta cuando hay búsqueda) -->
-      <div id="categoriesGrid">
+{# ───────────────────────────────────────────────────────────────────────────
+  Vista "Por categorías" (`#categoriesGrid`). products-dashboard.js la
+  muestra/oculta por vista y por búsqueda: no cambiar el id.
+  ─────────────────────────────────────────────────────────────────────── #}
+<div id="categoriesGrid">
 
-      <!-- Grid de Categorías -->
-      {% if categories %}
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 overflow-hidden">
-        {% for category in categories %}
-        {% set category_products = products | selectattr('category_id', 'equalto', category.id) | list %}
+  {% if categories %}
+  <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3 md:gap-4">
+    {% for category in categories %}
+    {% set category_products = products | selectattr('category_id', 'equalto', category.id) | list %}
 
-        <a href="{{ url_for('products.by_category', category_id=category.id) }}"
-          class="category-card block bg-white dark:bg-[#141414] rounded-2xl border-2 border-gray-200 dark:border-[#262626] p-6 hover:border-[#eebf4e] hover:shadow-lg transition-all overflow-hidden">
-          <!-- Header de categoría -->
-          <div class="flex items-center justify-between">
-            <div class="flex items-center gap-3 flex-1">
-              <div class="w-14 h-14 rounded-xl bg-white/10 text-gray-300 flex items-center justify-center flex-shrink-0">
-                {% if category.image_url %}
-                <img src="{{ get_image_url(category.image_url) }}" alt="{{ category.name }}"
-                  class="w-full h-full object-cover rounded-xl">
-                {% else %}
-                <span class="text-white font-black text-lg">{{ category.name[0] }}</span>
-                {% endif %}
-              </div>
-              <div>
-                <h3 class="font-bold text-gray-900 dark:text-white">{{ category.name }}</h3>
-                <p class="text-xs text-gray-500">{{ category_products|length }} productos</p>
-              </div>
-            </div>
-            <span class="material-symbols-outlined text-gray-400">arrow_forward</span>
-          </div>
-        </a>
-        {% endfor %}
+    <a href="{{ url_for('products.by_category', category_id=category.id) }}"
+      class="category-card group block bg-[#1d1913] rounded-[18px] border border-white/[0.06] p-4 md:p-5 shadow-lg shadow-black/10 hover:border-[#eebf4e]/40 transition-all">
+
+      <div class="flex items-center gap-3">
+        <div class="w-14 h-14 rounded-xl bg-[#14110c] border border-white/[0.06] overflow-hidden flex items-center justify-center flex-shrink-0">
+          {% if category.image_url %}
+          <img src="{{ get_image_url(category.image_url) }}" alt="{{ category.name }}" class="w-full h-full object-cover">
+          {% else %}
+          <span class="font-black text-lg uppercase" style="color: #eebf4e;">{{ category.name[0] }}</span>
+          {% endif %}
+        </div>
+
+        <div class="min-w-0 flex-1">
+          <h3 class="font-black text-white tracking-tight truncate">{{ category.name }}</h3>
+          <p class="text-[11px] font-black uppercase tracking-widest text-gray-500 mt-1">
+            {{ category_products|length }} producto{% if category_products|length != 1 %}s{% endif %}
+          </p>
+        </div>
+
+        <span class="material-symbols-outlined text-gray-600 group-hover:text-[#eebf4e] group-hover:translate-x-0.5 transition-all flex-shrink-0" aria-hidden="true">arrow_forward</span>
       </div>
-      {% else %}
-      <div class="text-center py-20">
-        <span class="material-symbols-outlined text-gray-300 text-5xl mb-4">inventory_2</span>
-        <p class="text-gray-500">No hay categorías</p>
-      </div>
+
+      {% if category.description %}
+      <p class="text-xs text-gray-500 font-medium line-clamp-1 italic mt-3">"{{ category.description }}"</p>
       {% endif %}
-    </div>
+    </a>
+    {% endfor %}
+  </div>
+
+  {% else %}
+  <div class="text-center py-16 bg-[#1d1913] rounded-[18px] border border-dashed border-white/[0.12] px-6">
+    <span class="material-symbols-outlined text-gray-600 text-[48px] mb-3" aria-hidden="true">category</span>
+    <p class="text-gray-400 font-bold">No hay categorías</p>
+    <p class="text-sm text-gray-500 mt-1">Las categorías agrupan tu menú: Entradas, Bebidas, Postres…</p>
+    <a href="{{ url_for('categories.create') }}"
+      class="mt-4 inline-flex items-center gap-1.5 bg-[#eebf4e] hover:bg-[#f2ca6b] text-[#1f1809] font-black min-h-[44px] px-5 py-2.5 rounded-xl shadow-lg shadow-amber-400/20 transition-all active:scale-95 uppercase tracking-widest text-[11px]">
+      <span class="material-symbols-outlined text-[18px]">add</span>
+      Crear categoría
+    </a>
+  </div>
+  {% endif %}
+
+</div>

@@ -1,0 +1,73 @@
+{# ───────────────────────────────────────────────────────────────────────────
+  KPI ROW de Productos (mismo patrón que Caja / Pedidos / Mesas / Categorías).
+  Las cuentas salen de `products`, `categories` y `plan_limits` que ya manda
+  el route: no hay queries nuevas.
+  ─────────────────────────────────────────────────────────────────────── #}
+{% set kpi = namespace(activos=0, agotados=0) %}
+{% for p in products or [] %}
+  {% if p.is_active %}{% set kpi.activos = kpi.activos + 1 %}{% endif %}
+  {% if p.is_sold_out %}{% set kpi.agotados = kpi.agotados + 1 %}{% endif %}
+{% endfor %}
+{% set total = (products | length) if products else 0 %}
+{% set limite = plan_limits.max_products %}
+{% set ilimitado = limite >= 1000000 %}
+{% set cupo_pct = ((current_active_count / limite * 100) | round) if (not ilimitado and limite) else 0 %}
+
+<section class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-6" aria-label="Resumen del catálogo">
+
+  <div class="bg-[#1d1913] rounded-[18px] border border-white/[0.06] p-4 md:p-5 shadow-lg shadow-black/10">
+    <div class="flex items-center gap-2.5 mb-3">
+      <span class="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0" style="background: rgba(238,191,78,0.12);">
+        <span class="material-symbols-outlined text-[18px]" style="color: #eebf4e;">inventory_2</span>
+      </span>
+      <span class="text-[11px] font-black uppercase tracking-widest text-gray-500">Productos</span>
+    </div>
+    <span class="block text-3xl md:text-4xl font-black text-white tracking-tight">{{ total }}</span>
+    <p class="text-[11px] font-bold text-gray-500 mt-1">{{ categories|length }} categoría{% if categories|length != 1 %}s{% endif %}</p>
+  </div>
+
+  <div class="bg-[#1d1913] rounded-[18px] border border-white/[0.06] p-4 md:p-5 shadow-lg shadow-black/10">
+    <div class="flex items-center gap-2.5 mb-3">
+      <span class="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0" style="background: rgba(62,207,142,0.12);">
+        <span class="material-symbols-outlined text-[18px]" style="color: #3ecf8e;">visibility</span>
+      </span>
+      <span class="text-[11px] font-black uppercase tracking-widest text-gray-500">Activos</span>
+    </div>
+    <span class="block text-3xl md:text-4xl font-black text-white tracking-tight">{{ kpi.activos }}</span>
+    <p class="text-[11px] font-bold text-gray-500 mt-1">se muestran al cliente</p>
+  </div>
+
+  <div class="bg-[#1d1913] rounded-[18px] border border-white/[0.06] p-4 md:p-5 shadow-lg shadow-black/10">
+    <div class="flex items-center gap-2.5 mb-3">
+      <span class="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0" style="background: rgba(232,120,90,0.12);">
+        <span class="material-symbols-outlined text-[18px]" style="color: #e8785a;">no_meals</span>
+      </span>
+      <span class="text-[11px] font-black uppercase tracking-widest text-gray-500">Agotados</span>
+    </div>
+    <span class="block text-3xl md:text-4xl font-black {% if kpi.agotados == 0 %}text-gray-600{% else %}text-white{% endif %} tracking-tight">{{ kpi.agotados }}</span>
+    <p class="text-[11px] font-bold text-gray-500 mt-1">
+      {% if kpi.agotados %}tachados en el menú{% else %}todo disponible{% endif %}
+    </p>
+  </div>
+
+  <div class="bg-[#1d1913] rounded-[18px] border border-white/[0.06] p-4 md:p-5 shadow-lg shadow-black/10">
+    <div class="flex items-center gap-2.5 mb-3">
+      <span class="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0" style="background: rgba(124,192,240,0.12);">
+        <span class="material-symbols-outlined text-[18px]" style="color: #7cc0f0;">workspace_premium</span>
+      </span>
+      <span class="text-[11px] font-black uppercase tracking-widest text-gray-500">Cupo del plan</span>
+    </div>
+    <span class="block text-3xl md:text-4xl font-black text-white tracking-tight">
+      {{ current_active_count }}{% if not ilimitado %}<span class="text-base md:text-lg text-gray-500 font-black"> / {{ limite }}</span>{% endif %}
+    </span>
+    {% if ilimitado %}
+    <p class="text-[11px] font-bold text-gray-500 mt-1">plan {{ plan_limits.name }} · sin límite</p>
+    {% else %}
+    <div class="w-full h-1.5 bg-white/[0.06] rounded-full overflow-hidden mt-2">
+      <div class="h-full rounded-full transition-all duration-700" style="width: {{ [cupo_pct, 100]|min }}%; background: #7cc0f0;"></div>
+    </div>
+    <p class="text-[11px] font-bold text-gray-500 mt-1.5">plan {{ plan_limits.name }} · activos permitidos</p>
+    {% endif %}
+  </div>
+
+</section>
