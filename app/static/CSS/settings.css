@@ -1,20 +1,80 @@
-body { font-family: system-ui, 
-    -apple-system, sans-serif;
- }
+/* ==========================================================================
+   Ajustes — reglas compartidas por las pantallas que cuelgan de
+   settings_layout.html (perfil, suscripción, QR, correo, notificaciones).
+   ========================================================================== */
 
-.settings-row:active { 
-    background-color:#f3f4f6; 
+/* Estas páginas traen su propia navegación: el hamburguesa del shell sobra
+   (misma regla que en Productos, ahora fuera del HTML). */
+#mobile-nav-toggle {
+    display: none !important;
 }
- ::-webkit-scrollbar {
-            width: 8px;
-        }
-        ::-webkit-scrollbar-track {
-            background: transparent;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #e8d5ce;
-            border-radius: 4px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #d4b5ab;
-        }
+
+/* ==========================================================================
+   Chips de plan — un color por plan, siempre con texto (no solo color).
+   ========================================================================== */
+.vz-chip--plan-emprendedor {
+    background: rgba(124, 192, 240, 0.12);
+    color: #7cc0f0;
+    border-color: rgba(124, 192, 240, 0.24);
+}
+
+.vz-chip--plan-crecimiento {
+    background: rgba(62, 207, 142, 0.12);
+    color: #3ecf8e;
+    border-color: rgba(62, 207, 142, 0.24);
+}
+
+.vz-chip--plan-trial {
+    background: rgba(167, 139, 250, 0.12);
+    color: #a78bfa;
+    border-color: rgba(167, 139, 250, 0.24);
+}
+
+.vz-chip--plan-elite {
+    background: rgba(238, 191, 78, 0.14);
+    color: #eebf4e;
+    border-color: rgba(238, 191, 78, 0.28);
+}
+
+/* ==========================================================================
+   Tarjetas de "elegir plan".
+   El acento vive en una custom property para no construir clases Tailwind
+   desde Jinja (esas no llegan al CSS compilado).
+   ========================================================================== */
+.vz-plan-card {
+    --accent: #eebf4e;
+    position: relative;
+    background: #1d1913;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 1rem;
+    transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.15s ease;
+}
+
+.vz-plan-card--emprendedor { --accent: #7cc0f0; }
+.vz-plan-card--crecimiento { --accent: #3ecf8e; }
+.vz-plan-card--elite       { --accent: #eebf4e; }
+
+a.vz-plan-card:hover {
+    background: #221d16;
+    border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+}
+
+a.vz-plan-card:active {
+    transform: scale(0.985);
+}
+
+a.vz-plan-card:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+.vz-plan-card__price,
+.vz-plan-card__credits {
+    color: var(--accent);
+}
+
+/* Plan actual: borde ámbar visible sin gritar. */
+.vz-plan-card--current {
+    border-color: rgba(238, 191, 78, 0.45);
+    background: #221d16;
+}

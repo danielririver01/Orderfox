@@ -145,7 +145,16 @@ Iconografía: **Material Symbols Outlined** (`<span class="material-symbols-outl
 - **`product_form.html`**: header con volver arriba (`arrow_back`), columna de foto 260 px + card de datos, card «Estado y etiquetas» con los **5 toggles** vía el macro `components/field_toggle.html`, y eliminar como botón fantasma rojo. El `<script>` inline de la vista previa salió a `js/product-form.js`; `CSS/dashboard/products.css` (el viejo, huérfano y en naranja) **no se usa** en ninguna parte.
 - **`products_category.html` 373 → 133 líneas**: header, misma fila compartida, paginación y FABs.
 
-### 4.7 Shell global
+### 4.7 Suscripción — `subscription.html` + shell `settings_layout.html`
+
+- **Shell de Ajustes** (`settings_layout.html`, lo usan 6 pantallas): header flotante con volver arriba en vez de la barra blanca `sticky`, nav lateral en card `#1d1913` (`sticky top-6`), y el `<style>` inline de `#mobile-nav-toggle` movido a `CSS/settings.css` (archivo nuevo, lo carga el layout).
+- **Banners de estado**: `dormant` (azul `#7cc0f0`) y `cancellation_pending` (ámbar) sobre `#1d1913`, con su CTA.
+- **Plan actual**: chip por plan (`.vz-chip--plan-emprendedor|crecimiento|trial|elite`, en `settings.css`) + 6 características en grid de 2; las no incluidas se ven grises y con el texto "No incluido en tu plan actual".
+- **Estado y facturación**: miembro desde · vencimiento · estado, este último con `.vz-chip` según `sub_status.status` (verde activo, ámbar cancelación, rojo el resto). **No** se usa `sub_status.badge_class`: son clases `bg-*-100` de tema claro y, al venir de Python, Tailwind no las compila.
+- **Elegir plan**: las 3 tarjetas salen de `plans` que arma el route desde `PLAN_LIMITS` / `AI_TOKEN_LIMITS` (`dashboard.py`). Antes precio y créditos estaban duplicados en el HTML. El acento de cada plan es una custom property en `.vz-plan-card--<key>` (tampoco se construyen clases Tailwind desde Jinja).
+- `CSS/subscription.css` (badges naranja legacy) ya **no se enlaza** desde el template; queda huérfano como `dashboard/products.css`.
+
+### 4.8 Shell global
 
 - `base.html` reducido de 569 → 380 líneas (`3e8254e`): CSS movido a `app/static/CSS/base.css`, viewport fix a `viewport-fix.js`. Hoy son 380 líneas.
 - Sidebar flotante `rounded-2xl` con margen interno estilo Veylix; activo por `.nav-active` (desacoplado de clases Tailwind) en `sidebar.js`.
@@ -157,7 +166,6 @@ Iconografía: **Material Symbols Outlined** (`<span class="material-symbols-outl
 
 | Pantalla | Archivo | Por qué cuesta |
 |----------|---------|----------------|
-| **Suscripción** | `subscription.html` (384) | Depende de `plans.css` / `subscription.css`, todavía en naranja legacy. |
 | **Formularios de pedido** | `order_create.html` (222), `order_edit.html` (151), `order_detail.html` (271), `_order_detail_fragment.html` (189) | Siguen con `#0f0f10`/`#262626`. El fragmento alimenta el panel AJAX de Pedidos: si lo cambias, revisa `order-detail-panel.js`. |
 | **Ajustes / equipo / perfil** | `settings.html`, `settings_layout.html`, `team.html`, `profile_form.html`, `change_email.html`, `notifications.html`, `logros.html`, `qr_page.html` | Doble tema, inputs claros. |
 | **Público / auth / emails** | `app/template/auth/*`, `email/*`, `rewards/*`, `app/static/CSS/auth.css`, `plans.css`, `legal.css` | **Fuera del alcance del rediseño del dashboard.** Siguen con `#f97316` (naranja original). Tocarlos es un ticket aparte. |
@@ -316,6 +324,7 @@ clases nuevas en el navegador.
 | `e85dafb` | `.vz-chip` compartido en `dashboard.css` |
 | `ede305a` | Fase 6c — fila de producto única, panel de combos y modal en warm-dark |
 | (E4) | Fase 6d — `product_form.html` y `products_category.html` en warm-dark, `js/product-form.js` |
+| (E5) | Fase 7 — Suscripción warm-dark + shell de Ajustes (`settings.css`, chips y cards de plan) |
 
 ---
 

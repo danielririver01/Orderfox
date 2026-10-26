@@ -444,13 +444,31 @@ def subscription():
         created_date = f"{dt.day} de {meses_es[dt.month]} de {dt.year}"
     
     # Ya está en sub_status['formatted_expiration']
-    
+
+    # Tarjetas de "elegir plan": se arman desde PLAN_LIMITS / AI_TOKEN_LIMITS
+    # para que precios y créditos no queden duplicados (y desincronizados) en
+    # el HTML.
+    plans = []
+    for plan_key in ('emprendedor', 'crecimiento', 'elite'):
+        limits = PLAN_LIMITS[plan_key]
+        max_products = limits['max_products']
+        plans.append({
+            'key': plan_key,
+            'name': limits['name'],
+            'price': '${:,.0f}'.format(limits['price_cop']).replace(',', '.'),
+            'credits': AI_TOKEN_LIMITS.get(plan_key, 0),
+            'max_products': None if max_products == float('inf') else max_products,
+            'has_qr': limits['has_qr'],
+            'has_modifiers': limits['has_modifiers'],
+        })
+
     return render_template(
         'dashboard/subscription.html',
         restaurant=restaurant,
         user=user,
         sub_status=sub_status,
         plan_info=plan_info,
+        plans=plans,
         created_date=created_date
     )
 

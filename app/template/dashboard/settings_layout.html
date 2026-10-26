@@ -2,107 +2,102 @@
 {% block content %}
 <title>{% block settings_title %}Ajustes{% endblock %} - Velzia</title>
 
-<style>
-    /* Ocultar botón hamburguesa en páginas de settings porque ya tienen su propia navegación */
-    #mobile-nav-toggle {
-        display: none !important;
-    }
-</style>
+<link rel="stylesheet" href="{{ url_for('static', filename='CSS/settings.css') }}">
 
 <!-- Header -->
-<header class="bg-white dark:bg-[#0a0a0a] border-b border-gray-200 dark:border-[#262626] sticky top-0 z-10">
-    <div class="max-w-md md:max-w-none mx-auto px-4 md:px-10 py-4 pr-16 md:pr-0 flex items-center gap-3">
-        <a href="{{ url_for('dashboard.index') }}"
-            class="p-2 hover:bg-white dark:hover:bg-[#141414] rounded-full transition-all text-gray-600 dark:text-gray-400">
-            <span class="material-symbols-outlined">arrow_back</span>
-        </a>
-        <h1 class="text-xl md:text-2xl font-bold dark:text-white">Ajustes</h1>
+<header class="max-w-[1600px] mx-auto px-4 md:px-8 lg:px-10 pt-6 md:pt-8">
+  <div class="flex items-center gap-3">
+    <a href="{{ url_for('dashboard.index') }}"
+      class="w-11 h-11 flex items-center justify-center text-gray-400 hover:text-white bg-white/[0.03] hover:bg-white/[0.06] border border-white/[0.06] rounded-xl transition-all active:scale-95 flex-shrink-0"
+      aria-label="Volver al inicio" title="Volver al inicio">
+      <span class="material-symbols-outlined text-[20px]">arrow_back</span>
+    </a>
+    <div class="min-w-0">
+      <p class="text-[11px] font-black text-gray-500 uppercase tracking-[0.2em]">Ajustes</p>
+      <h1 class="text-2xl md:text-3xl font-black tracking-[-0.02em] text-white leading-none mt-1 truncate">
+        {{ self.settings_title() }}
+      </h1>
     </div>
+  </div>
 </header>
 
-<!-- Desktop: 2 columnas | Mobile: 1 columna -->
-<div class="md:grid md:grid-cols-[280px_1fr] lg:grid-cols-[320px_1fr] md:min-h-[calc(100vh-120px)]">
+<!-- Desktop: 2 columnas | Móvil: 1 columna -->
+<div class="max-w-[1600px] mx-auto md:grid md:grid-cols-[280px_1fr] lg:grid-cols-[320px_1fr] gap-4 md:gap-6 items-start px-4 md:px-8 lg:px-10 pt-6 md:pt-8 pb-16">
 
-    <!-- Columna Izquierda: Menú de Settings (Desktop) -->
-    <div class="hidden md:block border-r border-white/5 bg-[#0a0a0a]">
-        <nav class="sticky top-24 p-4 space-y-6">
+  <!-- Columna izquierda: navegación (Desktop) -->
+  <aside class="hidden md:block">
+    <nav class="sticky top-6 p-4 bg-[#1d1913] border border-white/[0.06] rounded-[18px] space-y-5"
+      aria-label="Secciones de ajustes">
 
-            <!-- Tu Negocio -->
-            <div>
-                <p class="text-[11px] font-black text-gray-500 uppercase tracking-[0.2em] px-3 mb-2">Tu Negocio</p>
-                <div class="space-y-0.5">
-                    <a href="{{ url_for('dashboard.profile') }}"
-                        class="settings-menu-link flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-bold transition-all duration-200
-                        {{ 'bg-amber-400/15 text-amber-400' if request.endpoint == 'dashboard.profile' else 'text-gray-500 hover:text-white hover:bg-white/5' }}">
-                        <span class="material-symbols-outlined text-[20px]">store</span>
-                        Editar perfil
-                    </a>
-                    <a href="{{ url_for('dashboard.menu_qr', slug=restaurant.slug) if restaurant is defined else '#' }}"
-                        class="settings-menu-link flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-bold transition-all duration-200
-                        {{ 'bg-amber-400/15 text-amber-400' if request.endpoint == 'dashboard.menu_qr' else 'text-gray-500 hover:text-white hover:bg-white/5' }}">
-                        <span class="material-symbols-outlined text-[20px]">qr_code_2</span>
-                        Código QR de tu Menú
-                    </a>
-                    <a href="{{ url_for('dashboard.notifications') if restaurant is defined else '#' }}"
-                        class="settings-menu-link flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-bold transition-all duration-200
-                        {{ 'bg-amber-400/15 text-amber-400' if request.endpoint == 'dashboard.notifications' else 'text-gray-500 hover:text-white hover:bg-white/5' }}">
-                        <span class="material-symbols-outlined text-[20px]">notifications_active</span>
-                        Notificaciones
-                    </a>
-                </div>
-            </div>
+      <div>
+        <p class="text-[11px] font-black text-gray-500 uppercase tracking-[0.2em] px-2 mb-2">Tu negocio</p>
+        <div class="space-y-0.5">
+          <a href="{{ url_for('dashboard.profile') }}"
+            class="flex items-center gap-3 px-3 min-h-[44px] rounded-xl text-[13px] font-bold transition-all duration-200
+            {{ 'bg-[#eebf4e]/12 text-[#eebf4e]' if request.endpoint == 'dashboard.profile' else 'text-gray-400 hover:text-white hover:bg-white/[0.05]' }}">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">store</span>
+            Editar perfil
+          </a>
+          <a href="{{ url_for('dashboard.menu_qr', slug=restaurant.slug) if restaurant is defined else '#' }}"
+            class="flex items-center gap-3 px-3 min-h-[44px] rounded-xl text-[13px] font-bold transition-all duration-200
+            {{ 'bg-[#eebf4e]/12 text-[#eebf4e]' if request.endpoint == 'dashboard.menu_qr' else 'text-gray-400 hover:text-white hover:bg-white/[0.05]' }}">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">qr_code_2</span>
+            Código QR de tu menú
+          </a>
+          <a href="{{ url_for('dashboard.notifications') if restaurant is defined else '#' }}"
+            class="flex items-center gap-3 px-3 min-h-[44px] rounded-xl text-[13px] font-bold transition-all duration-200
+            {{ 'bg-[#eebf4e]/12 text-[#eebf4e]' if request.endpoint == 'dashboard.notifications' else 'text-gray-400 hover:text-white hover:bg-white/[0.05]' }}">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications_active</span>
+            Notificaciones
+          </a>
+        </div>
+      </div>
 
-            <div class="h-px bg-white/5"></div>
+      <div class="h-px bg-white/[0.06]"></div>
 
-            <!-- Sistema y Soporte -->
-            <div>
-                <p class="text-[11px] font-black text-gray-500 uppercase tracking-[0.2em] px-3 mb-2">Sistema y Soporte
-                </p>
-                <div class="space-y-0.5">
-                    <a href="{{ url_for('dashboard.subscription') }}"
-                        class="settings-menu-link flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-bold transition-all duration-200
-                        {{ 'bg-amber-400/15 text-amber-400' if request.endpoint == 'dashboard.subscription' else 'text-gray-500 hover:text-white hover:bg-white/5' }}">
-                        <span class="material-symbols-outlined text-[20px]">loyalty</span>
-                        Suscripción
-                    </a>
-                    <a href="{{ url_for('dashboard.change_email') }}"
-                        class="settings-menu-link flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-bold transition-all duration-200
-                        {{ 'bg-amber-400/15 text-amber-400' if request.endpoint == 'dashboard.change_email' else 'text-gray-500 hover:text-white hover:bg-white/5' }}">
-                        <span class="material-symbols-outlined text-[20px]">mail</span>
-                        Cambiar tu correo
-                    </a>
-                    <a href="https://api.whatsapp.com/send?phone={{ SUPPORT_PHONE }}&text=Hola,%20necesito%20ayuda%20con%20Velzia"
-                        target="_blank"
-                        class="settings-menu-link flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-bold transition-all duration-200 text-gray-500 hover:text-white hover:bg-white/5">
-                        <span class="material-symbols-outlined text-[20px]">headset_mic</span>
-                        Contáctanos
-                    </a>
-                </div>
-            </div>
+      <div>
+        <p class="text-[11px] font-black text-gray-500 uppercase tracking-[0.2em] px-2 mb-2">Sistema y soporte</p>
+        <div class="space-y-0.5">
+          <a href="{{ url_for('dashboard.subscription') }}"
+            class="flex items-center gap-3 px-3 min-h-[44px] rounded-xl text-[13px] font-bold transition-all duration-200
+            {{ 'bg-[#eebf4e]/12 text-[#eebf4e]' if request.endpoint == 'dashboard.subscription' else 'text-gray-400 hover:text-white hover:bg-white/[0.05]' }}">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">loyalty</span>
+            Suscripción
+          </a>
+          <a href="{{ url_for('dashboard.change_email') }}"
+            class="flex items-center gap-3 px-3 min-h-[44px] rounded-xl text-[13px] font-bold transition-all duration-200
+            {{ 'bg-[#eebf4e]/12 text-[#eebf4e]' if request.endpoint == 'dashboard.change_email' else 'text-gray-400 hover:text-white hover:bg-white/[0.05]' }}">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">mail</span>
+            Cambiar tu correo
+          </a>
+          <a href="https://api.whatsapp.com/send?phone={{ SUPPORT_PHONE }}&text=Hola,%20necesito%20ayuda%20con%20Velzia"
+            target="_blank" rel="noopener"
+            class="flex items-center gap-3 px-3 min-h-[44px] rounded-xl text-[13px] font-bold transition-all duration-200 text-gray-400 hover:text-white hover:bg-white/[0.05]">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">headset_mic</span>
+            Contáctanos
+          </a>
+        </div>
+      </div>
 
-            <div class="h-px bg-white/5"></div>
+      <div class="h-px bg-white/[0.06]"></div>
 
-            <!-- Logout -->
-            <a href="{{ url_for('auth.logout') }}"
-                class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-bold transition-all duration-200 text-red-500 hover:bg-red-500/10">
-                <span class="material-symbols-outlined text-[20px]">logout</span>
-                Cerrar Sesión
-            </a>
-        </nav>
-    </div>
+      <a href="{{ url_for('auth.logout') }}"
+        class="flex items-center gap-3 px-3 min-h-[44px] rounded-xl text-[13px] font-bold transition-all duration-200 text-[#e8785a] hover:bg-[#e8785a]/10">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">logout</span>
+        Cerrar sesión
+      </a>
+    </nav>
+  </aside>
 
-    <!-- Columna Derecha: Contenido del Formulario -->
-    <div class="px-4 md:px-10 py-6 md:py-8 md:pb-16">
-        {% block settings_content %}{% endblock %}
-    </div>
-
+  <!-- Columna derecha: contenido de cada pantalla -->
+  <div class="min-w-0">
+    {% block settings_content %}{% endblock %}
+  </div>
 </div>
 
-<!-- Mobile: Menú de Settings (solo si estamos en la página principal de settings) -->
+<!-- Móvil: menú de Ajustes (solo la pantalla principal lo sobreescribe) -->
 {% block mobile_menu %}
-<!-- Este bloque se sobreescribe en settings.html para mostrar el menú móvil -->
 {% endblock %}
 
-<!-- Bottom Navigation -->
 {% include 'common/navigation.html' %}
 {% endblock %}
