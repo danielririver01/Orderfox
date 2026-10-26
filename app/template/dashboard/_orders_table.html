@@ -40,7 +40,7 @@
           <span class="block text-[11px] text-gray-500 font-bold mt-0.5">{{ order.created_at | local_time('%I:%M %p') }}</span>
         </td>
         <td class="px-4 py-3.5 text-sm font-bold text-gray-300 max-w-[180px] truncate">
-          {{ order.customer_name if order.customer_name else '&#x2014;' }}
+          {{ order.customer_name if order.customer_name else '—' }}
         </td>
         <td class="px-4 py-3.5 text-sm text-gray-400">
           {{ order.items|length }} producto{{ 's' if order.items|length != 1 else '' }}
