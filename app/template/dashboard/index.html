@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="{{ url_for('static', filename='CSS/dashboard.css') }}">
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
 
-<div class="px-4 pb-16 pt-6 md:px-10 md:pt-8 md:pb-16 max-w-md md:max-w-3xl lg:max-w-5xl mx-auto overflow-hidden">
+<div class="px-4 pb-16 pt-6 md:px-8 md:pt-8 md:pb-16 lg:px-10 max-w-[1600px] mx-auto overflow-hidden">
 
   <!-- HERO -->
   <header class="mb-6 md:mb-8">
@@ -82,10 +82,13 @@
     {% endif %}
   </header>
 
+  <!-- BENTO GRID: columnas que conviven en desktop, stack de 1 columna en movil -->
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 md:gap-4 lg:gap-5">
+
   {% if first_steps and not first_steps.completo %}
   <!-- PRIMEROS PASOS: solo mientras el negocio no tenga producto ni pedidos -->
-  <section class="mb-6 md:mb-8" aria-label="Tus primeros pasos">
-    <div class="rounded-2xl border border-white/10 bg-white/[0.03] p-4 md:p-6">
+  <section class="lg:col-span-12" aria-label="Tus primeros pasos">
+    <div class="rounded-[18px] border border-white/[0.06] bg-[#1d1913] p-4 md:p-6">
       <div class="flex items-start justify-between gap-3 flex-wrap mb-1">
         <h2 class="text-base md:text-lg font-black text-white tracking-tight">Tus primeros pasos</h2>
         <span class="text-[11px] font-black uppercase tracking-widest text-[#eebf4e]">Paso {{ first_steps.paso }} de 3</span>
@@ -138,8 +141,8 @@
 
   <!-- SECCION: NECESITA ATENCION -->
   {% if pending_total_count> 0 %}
-  <section id="atencion" class="mb-6 md:mb-8" aria-label="Pedidos pendientes">
-    <div class="bg-gradient-to-br from-amber-400/[0.07] to-amber-400/[0.02] rounded-2xl border border-amber-400/15 p-4 md:p-5">
+  <section id="atencion" class="lg:col-span-12" aria-label="Pedidos pendientes">
+    <div class="bg-gradient-to-br from-amber-400/[0.07] to-amber-400/[0.02] rounded-[18px] border border-amber-400/15 p-4 md:p-5">
       <div class="flex items-center justify-between mb-3">
         <div class="flex items-center gap-2">
           <span class="material-symbols-outlined text-amber-500 text-base">notification_important</span>
@@ -176,8 +179,8 @@
   {% endif %}
 
   <!-- COPILLOT VZ EVENT CARD -->
-  <div id="insights-event-card" class="hidden mb-6 md:mb-8">
-    <div class="bg-gradient-to-br from-amber-400/[0.07] to-amber-400/[0.02] rounded-2xl border border-amber-400/15 p-5 md:p-6 relative overflow-hidden">
+  <div id="insights-event-card" class="hidden lg:col-span-12">
+    <div class="bg-gradient-to-br from-amber-400/[0.07] to-amber-400/[0.02] rounded-[18px] border border-amber-400/15 p-5 md:p-6 relative overflow-hidden">
       <div class="absolute top-0 right-0 w-32 h-32 bg-amber-400/10 rounded-full -translate-y-1/2 translate-x-1/2 blur-2xl pointer-events-none"></div>
       <div class="flex items-start justify-between gap-4 relative">
         <div class="flex-1 min-w-0">
@@ -203,24 +206,24 @@
   </div>
 
   <!-- 3 CONTADORES: los tres llevan a la lista de pedidos -->
-  <section class="mb-6 md:mb-8" aria-label="Cómo van tus pedidos">
+  <section class="lg:col-span-12" aria-label="Cómo van tus pedidos">
     <div class="grid grid-cols-3 gap-2 md:gap-4">
       <a href="#atencion"
-        class="p-3 md:p-5 rounded-xl flex flex-col items-center justify-center transition-all hover:scale-[1.02] active:scale-[0.98] min-h-[100px] md:min-h-[120px]"
+        class="p-3 md:p-5 rounded-[18px] flex flex-col items-center justify-center transition-all hover:scale-[1.02] active:scale-[0.98] min-h-[100px] md:min-h-[120px]"
         style="background: rgba(238,191,78,0.12);">
         <span class="text-[11px] md:text-xs font-black uppercase tracking-widest text-center" style="color: #eebf4e;">Por confirmar</span>
         <span class="text-2xl md:text-3xl font-black mt-1 text-white">{{ pending_count }}</span>
         <span class="text-[11px] md:text-[11px] font-bold mt-1 text-gray-500">Toca para verlos</span>
       </a>
       <a href="{{ url_for('orders.index') }}#confirmados"
-        class="p-3 md:p-5 rounded-xl flex flex-col items-center justify-center transition-all hover:scale-[1.02] active:scale-[0.98] min-h-[100px] md:min-h-[120px]"
+        class="p-3 md:p-5 rounded-[18px] flex flex-col items-center justify-center transition-all hover:scale-[1.02] active:scale-[0.98] min-h-[100px] md:min-h-[120px]"
         style="background: rgba(48,164,108,0.12);">
         <span class="text-[11px] md:text-xs font-black uppercase tracking-widest text-center" style="color: #30A46C;">Confirmados</span>
         <span class="text-2xl md:text-3xl font-black mt-1 text-white">{{ confirmed_count }}</span>
         <span class="text-[11px] md:text-[11px] font-bold mt-1 text-gray-500">Ya los aceptaste</span>
       </a>
       <a href="{{ url_for('orders.index') }}#entregados"
-        class="p-3 md:p-5 rounded-xl flex flex-col items-center justify-center transition-all hover:scale-[1.02] active:scale-[0.98] min-h-[100px] md:min-h-[120px]"
+        class="p-3 md:p-5 rounded-[18px] flex flex-col items-center justify-center transition-all hover:scale-[1.02] active:scale-[0.98] min-h-[100px] md:min-h-[120px]"
         style="background: rgba(59,130,246,0.12);">
         <span class="text-[11px] md:text-xs font-black uppercase tracking-widest text-center" style="color: #3B82F6;">Entregados</span>
         <span class="text-2xl md:text-3xl font-black mt-1 text-white">{{ delivered_count }}</span>
@@ -232,7 +235,7 @@
   <!-- ALERTA: PEDIDOS EXPIRADOS (solo si hay, dismissible por día) -->
   {% if expired_count> 0 %}
   <div id="expired-orders-alert" data-count="{{ expired_count }}"
-     class="mb-6 md:mb-8 p-3 md:p-4 rounded-xl flex items-center gap-3"
+     class="lg:col-span-12 p-3 md:p-4 rounded-[18px] flex items-center gap-3"
      style="background: #2a2110; border: 1px solid #eebf4e;">
     <span class="text-lg md:text-xl">⚠</span>
     <span class="text-sm md:text-base font-bold flex-1" style="color: #eebf4e;">
@@ -252,9 +255,9 @@
 
   <!-- GRAFICAS: BARRAS + DONA (2 columnas desktop) -->
   <section class="mb-6 md:mb-8" aria-label="Gráficas">
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-2 md:gap-4 overflow-hidden">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-2 md:gap-4 overflow-hidden">
       <!-- Ventas semana -->
-      <div class="bg-white dark:bg-[#141414] p-4 md:p-5 rounded-xl border border-gray-100 dark:border-[#262626] shadow-sm overflow-hidden">
+      <div class="bg-[#1d1913] p-4 md:p-5 rounded-[18px] border border-white/[0.06] shadow-lg shadow-black/10 overflow-hidden lg:col-span-3">
         <div class="flex items-center justify-between mb-3">
           <span class="text-[11px] md:text-xs font-black uppercase tracking-[0.2em] text-gray-400 dark:text-gray-500">Tus ventas de la semana</span>
           <div id="chart-mode-toggle" class="flex items-center bg-[#0f0f10] p-0.5 rounded-lg border border-white/5">
@@ -271,7 +274,7 @@
         </div>
       </div>
       <!-- Distribución pedidos (dona) -->
-      <div class="bg-white dark:bg-[#141414] p-4 md:p-5 rounded-xl border border-gray-100 dark:border-[#262626] shadow-sm flex flex-col items-center justify-center overflow-hidden">
+      <div class="bg-[#1d1913] p-4 md:p-5 rounded-[18px] border border-white/[0.06] shadow-lg shadow-black/10 flex flex-col items-center justify-center overflow-hidden lg:col-span-2">
         <span class="text-[11px] md:text-xs font-black uppercase tracking-[0.2em] text-gray-400 dark:text-gray-500 mb-2">C&#x00F3;mo van tus pedidos</span>
         {% if pending_count == 0 and confirmed_count == 0 and delivered_count == 0 %}
           <div class="text-center py-6">
@@ -291,10 +294,10 @@
   </section>
 
   <!-- PRODUCTOS + PLACEHOLDER (2 columnas desktop) -->
-  <section class="mb-6 md:mb-8" aria-label="Productos y más">
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-2 md:gap-4 overflow-hidden">
+  <section class="lg:col-span-12" aria-label="Productos y más">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-2 md:gap-4 overflow-hidden">
       <!-- Productos más vendidos -->
-      <div class="bg-white dark:bg-[#141414] p-4 md:p-5 rounded-xl border border-gray-100 dark:border-[#262626] shadow-sm overflow-hidden">
+      <div class="bg-[#1d1913] p-4 md:p-5 rounded-[18px] border border-white/[0.06] shadow-lg shadow-black/10 overflow-hidden lg:col-span-3">
         <div class="flex items-center justify-between mb-3">
           <span class="text-[11px] md:text-xs font-black uppercase tracking-[0.2em] text-gray-400 dark:text-gray-500">Productos m&#x00E1;s vendidos</span>
           <div class="flex items-center bg-[#0f0f10] p-0.5 rounded-lg border border-white/5">
@@ -311,7 +314,7 @@
         </div>
       </div>
       <!-- Tendencia de ingresos -->
-      <div class="bg-white dark:bg-[#141414] p-4 md:p-5 rounded-xl border border-gray-100 dark:border-[#262626] shadow-sm overflow-hidden">
+      <div class="bg-[#1d1913] p-4 md:p-5 rounded-[18px] border border-white/[0.06] shadow-lg shadow-black/10 overflow-hidden lg:col-span-2">
         <div class="flex items-center justify-between mb-3">
           <span class="text-[11px] md:text-xs font-black uppercase tracking-[0.2em] text-gray-400 dark:text-gray-500">Lo que has vendido cada día</span>
           <span class="text-[11px] md:text-[11px] font-bold text-gray-500">Últimos 30 días</span>
@@ -324,8 +327,8 @@
   </section>
 
   <!-- MENU DIGITAL - COMPACTO -->
-  <section class="mb-6 md:mb-8" aria-label="Menu Digital">
-    <div class="bg-white dark:bg-[#141414] rounded-2xl border border-gray-100 dark:border-[#262626] p-4 shadow-sm">
+  <section class="lg:col-span-12" aria-label="Menu Digital">
+    <div class="bg-[#1d1913] rounded-[18px] border border-white/[0.06] p-4 shadow-lg shadow-black/10">
       <div class="flex items-center justify-between">
         <div class="flex items-center gap-3 min-w-0">
           <div id="menu-status-badge"
@@ -357,6 +360,7 @@
     </div>
   </section>
 
+  </div><!-- /bento grid -->
 </div>
 {% include 'common/navigation.html' %}
 
