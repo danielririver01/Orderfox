@@ -69,13 +69,8 @@ async function loadSummary() {
         return;
     }
     try {
-        const params = crRangeParams();
-        console.log('[Caja] loadSummary params:', params);
-        const res = await fetch(crUrl('/cash-register/api/summary', params));
-        console.log('[Caja] loadSummary response:', res.status, res.statusText);
+        const res = await fetch(crUrl('/cash-register/api/summary', crRangeParams()));
         const body = await res.json();
-        console.log('[Caja] loadSummary body:', body);
-        console.log('[Caja] loadSummary data:', body.data);
         if (!res.ok || !body.success) throw new Error(body.error || 'Error al cargar resumen');
 
         const d = body.data;
@@ -125,36 +120,38 @@ async function loadOrders() {
     }
     const wrapper = crEl('orders-list-wrapper');
     const tbody = wrapper.querySelector('#cash-orders-book tbody');
+    const mobileLoad = wrapper.querySelector('#orders-list-mobile');
     if (tbody) {
-        tbody.innerHTML = '<tr><td colspan="5" class="text-center py-8">Cargando pedidos…</td></tr>';
-    } else {
-        wrapper.innerHTML = '<div class="text-center text-gray-600 text-sm py-8">Cargando pedidos…</div>';
+        tbody.innerHTML = '<tr><td colspan="5" class="text-center py-8 text-gray-600 text-sm">Cargando pedidos…</td></tr>';
+    }
+    if (mobileLoad) {
+        mobileLoad.innerHTML = '<div class="text-center text-gray-600 text-sm py-8">Cargando pedidos…</div>';
     }
     try {
         const params = { ...crRangeParams(), method: crState.method || null, q: crState.search || null };
-        console.log('[Caja] loadOrders params:', params);
         const res = await fetch(crUrl('/cash-register/api/orders', params));
-        console.log('[Caja] loadOrders response:', res.status, res.statusText);
         const body = await res.json();
-        console.log('[Caja] loadOrders body:', body);
-        console.log('[Caja] loadOrders data length:', body.data ? body.data.length : 'no data');
         if (!res.ok || !body.success) throw new Error(body.error || 'Error al cargar pedidos');
 
         renderOrders(wrapper, body.data);
     } catch (err) {
         console.error('[Caja] loadOrders error:', err);
         const tbody2 = wrapper.querySelector('#cash-orders-book tbody');
+        const mobile2 = wrapper.querySelector('#orders-list-mobile');
         if (tbody2) {
-            tbody2.innerHTML = '<tr><td colspan="5" class="text-center text-red-400 text-sm py-8">No se pudieron cargar los pedidos: ' + err.message + '</td></tr>';
-        } else {
-            wrapper.innerHTML = '<div class="text-center text-red-400 text-sm py-8">No se pudieron cargar los pedidos: ' + err.message + '</div>';
+            tbody2.innerHTML = '<tr><td colspan="5" class="text-center text-red-400 text-sm py-8">No se pudieron cargar los pedidos</td></tr>';
+        }
+        if (mobile2) {
+            mobile2.innerHTML = '<div class="text-center text-red-400 text-sm py-8">No se pudieron cargar los pedidos</div>';
         }
     }
 }
 
-function renderOrders(list, orders) {
-    // El contenedor es #orders-list-wrapper; buscamos el tbody del Order Book
-    const tbody = list.querySelector('#cash-orders-book tbody');
+function renderOrders(wrapper, orders) {
+    // El wrapper contiene la tabla desktop (#cash-orders-book tbody) y la
+    // lista simple móvil (#orders-list-mobile).
+    const tbody = wrapper.querySelector('#cash-orders-book tbody');
+    const mobile = wrapper.querySelector('#orders-list-mobile');
     const countEl = crEl('orders-count-book');
 
     if (!orders.length) {
@@ -166,17 +163,11 @@ function renderOrders(list, orders) {
                     <p class="text-xs text-gray-500 mt-1">Prueba con otro rango de fechas o quita el filtro de método.</p>
                 </td>
             </tr>`;
+        if (mobile) mobile.innerHTML = '<div class="text-center text-gray-500 text-sm py-8 px-4">No hay pedidos cobrados en este periodo.<br><span class="text-xs text-gray-600">Prueba con otro rango de fechas, arriba.</span></div>';
         if (countEl) countEl.textContent = '0 pedidos';
         return;
     }
-    const actorLine = (actor, prefix) => {
-        if (!actor) return '';
-        const who = actor.name
-            ? `${escapeHtml(actor.name)} (${escapeHtml(actor.role_label)})`
-            : `(${escapeHtml(actor.role_label)})`;
-        const when = actor.time ? ` · ${localTime(actor.time)}` : '';
-        return `<p class="text-[9px] text-gray-600 font-bold mt-0.5">${prefix}: ${who}${when}</p>`;
-    };
+
     if (tbody) {
         tbody.innerHTML = orders.map((o) => `
             <tr data-order-id="${o.id}"
@@ -201,6 +192,23 @@ function renderOrders(list, orders) {
             </tr>
         `).join('');
     }
+
+    if (mobile) {
+        mobile.innerHTML = orders.map((o) => `
+            <a href="/orders/${o.id}" class="flex items-center justify-between gap-3 p-3.5 rounded-xl bg-[#141414] border border-[#262626] hover:border-[#eebf4e]/40 transition-all">
+                <div class="flex-1 min-w-0">
+                    <div class="flex items-center gap-2">
+                        <span class="text-sm font-black text-white tracking-tight">${o.order_number}</span>
+                        <span class="px-2 py-0.5 rounded-md text-[9px] font-black uppercase tracking-widest border ${methodBadgeClasses(o.payment_method)}">${methodLabel(o.payment_method)}</span>
+                    </div>
+                    ${o.customer_name ? `<p class="text-[11px] text-gray-500 font-medium mt-0.5 truncate">${escapeHtml(o.customer_name)}</p>` : ''}
+                    <p class="text-[9px] text-gray-600 font-bold mt-0.5">${o.paid_at ? localTime(o.paid_at) : ''}</p>
+                </div>
+                <span class="text-sm font-black text-[#eebf4e] tracking-tighter flex-shrink-0">${formatCOP(o.total)}</span>
+            </a>
+        `).join('');
+    }
+
     if (countEl) countEl.textContent = `${orders.length} pedido${orders.length !== 1 ? 's' : ''}`;
 }
 

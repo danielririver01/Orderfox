@@ -1,7 +1,7 @@
 {# ───────────────────────────────────────────────────────────────────────────
-  Order Book para Caja — tabla de pedidos pagados (desktop lg+).
-  Lo incluye el template principal; el JS usa crEl('orders-list') para inyectar.
-  IDs preservados: orders-list, search-input, clear-method-filter.
+  Order Book para Caja — shell de tabla (desktop lg+).
+  El JS (cash-register.js → renderOrders) llena el <tbody> con las filas.
+  NO cambiar: #cash-orders-book, tbody, #orders-count-book.
   ─────────────────────────────────────────────────────────────────────── #}
 <div id="cash-orders-book" class="hidden lg:block bg-[#1d1913] rounded-[18px] border border-white/[0.06] shadow-lg shadow-black/10 overflow-hidden">
   <div class="flex items-center justify-between px-6 py-4 border-b border-white/[0.06]">
@@ -12,7 +12,6 @@
     <span class="text-[11px] font-bold text-gray-500" id="orders-count-book">0 pedidos</span>
   </div>
 
-  {% if orders %}
   <table class="w-full text-left border-collapse">
     <thead>
       <tr class="text-[11px] font-black uppercase tracking-widest text-gray-500 border-b border-white/[0.06]">
@@ -24,35 +23,7 @@
       </tr>
     </thead>
     <tbody>
-      {% for o in orders %}
-      <tr data-order-id="{{ o.id }}"
-        data-search="{{ o.order_number|lower }} {{ (o.customer_name or '')|lower }} {{ methodLabel(o.payment_method)|lower }}"
-        onclick="window.location.href='/orders/{{ o.id }}'"
-        class="border-b border-white/[0.04] hover:bg-white/[0.03] cursor-pointer transition-colors">
-        <td class="px-6 py-3.5">
-          <span class="font-black text-white tracking-tight">{{ o.order_number }}</span>
-          <span class="block text-[11px] text-gray-500 font-bold mt-0.5">{{ o.paid_at | local_time('%I:%M %p') }}</span>
-        </td>
-        <td class="px-4 py-3.5 text-sm font-bold text-gray-300 max-w-[180px] truncate">
-          {{ o.customer_name if o.customer_name else '—' }}
-        </td>
-        <td class="px-4 py-3.5">
-          <span class="px-2.5 py-1 rounded-full text-[10px] font-black uppercase tracking-wider border {{ methodBadgeClasses(o.payment_method) }}">{{ methodLabel(o.payment_method) }}</span>
-        </td>
-        <td class="px-4 py-3.5 text-right font-black text-[#eebf4e] whitespace-nowrap">{{ formatCOP(o.total) }}</td>
-        <td class="px-6 py-3.5 text-right whitespace-nowrap">
-          <span class="text-[11px] text-gray-500 font-bold">Ver pedido</span>
-          <span class="material-symbols-outlined text-[16px] text-gray-400 ml-1 align-middle">arrow_forward_ios</span>
-        </td>
-      </tr>
-      {% endfor %}
+      <tr><td colspan="5" class="text-center py-8 text-gray-600 text-sm">Cargando pedidos…</td></tr>
     </tbody>
   </table>
-  {% else %}
-  <div class="text-center py-12">
-    <span class="material-symbols-outlined text-4xl text-gray-600 block mb-2">receipt_long</span>
-    <p class="text-sm font-bold text-gray-400">No hay pedidos cobrados en este periodo</p>
-    <p class="text-xs text-gray-500 mt-1">Prueba con otro rango de fechas o quita el filtro de método.</p>
-  </div>
-  {% endif %}
 </div>

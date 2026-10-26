@@ -121,10 +121,13 @@
         </div>
       </section>
 
-      <!-- Order Book (tabla desktop) -->
+      <!-- Order Book (tabla desktop) + lista simple movil -->
       <section aria-label="Pedidos del periodo">
         <div id="orders-list-wrapper">
           {% include 'dashboard/_cash_orders_table.html' %}
+          <div id="orders-list-mobile" class="lg:hidden space-y-2">
+            <div class="text-center text-gray-600 text-sm py-8">Cargando pedidos…</div>
+          </div>
         </div>
       </section>
 
