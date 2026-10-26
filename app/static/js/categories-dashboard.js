@@ -203,53 +203,49 @@ function addCategoryToList(cat) {
     const imageUrl = cat.image_url ? getFullImageUrl(cat.image_url) : null;
     const initial = cat.name ? cat.name[0].toUpperCase() : '?';
 
+    // Mismo markup que el template (categories.html) para que una categoría
+    // recién creada se vea idéntica a las que renderiza Jinja.
     const html = `
-    <div class="category-card flex items-center gap-4 p-4 bg-white dark:bg-[#141414] rounded-2xl border border-gray-200 dark:border-[#262626] hover:border-[#eebf4e] transition-all min-w-0 overflow-hidden"
+    <div class="category-card flex items-center gap-3 md:gap-4 p-3.5 md:p-4 bg-[#1d1913] rounded-[18px] border border-white/[0.06] shadow-lg shadow-black/10 hover:border-white/[0.12] transition-all min-w-0 overflow-hidden"
         data-category-id="${cat.id}" data-name="${cat.name.toLowerCase()}">
-        <div class="w-12 h-12 rounded-xl bg-gray-50 dark:bg-[#0a0a0a] border border-gray-100 dark:border-[#262626] overflow-hidden flex-shrink-0">
+        <div class="w-12 h-12 rounded-xl bg-[#14110c] border border-white/[0.06] overflow-hidden flex-shrink-0">
             ${imageUrl
-                ? `<img src="${imageUrl}" class="w-full h-full object-cover">`
-                : `<div class="w-full h-full flex items-center justify-center text-[#eebf4e] font-black text-lg bg-amber-50 dark:bg-amber-400/15 uppercase">${initial}</div>`
+                ? `<img src="${imageUrl}" alt="" class="w-full h-full object-cover">`
+                : `<div class="w-full h-full flex items-center justify-center font-black text-lg uppercase" style="background: rgba(238,191,78,0.12); color: #eebf4e;">${initial}</div>`
             }
         </div>
         <div class="flex-1 min-w-0">
-            <h3 class="category-name font-black text-gray-900 dark:text-white tracking-tight text-base truncate">${escapeHtml(cat.name)}</h3>
-            <div class="flex mt-1">
-                <span id="status-badge-${cat.id}"
-                    class="flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[9px] font-black uppercase tracking-widest border transition-all duration-300
-                    ${cat.is_active
-                        ? 'bg-emerald-50 dark:bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-100 dark:border-emerald-500/20'
-                        : 'bg-rose-50 dark:bg-rose-500/10 text-rose-600 dark:text-rose-400 border-rose-100 dark:border-rose-500/20'}">
-                    <span id="status-dot-${cat.id}"
-                        class="w-1.5 h-1.5 rounded-full ${cat.is_active ? 'bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.4)]' : 'bg-rose-500 opacity-20'}"></span>
+            <h3 class="category-name font-black text-white tracking-tight text-base truncate">${escapeHtml(cat.name)}</h3>
+            <div class="flex items-center gap-2 mt-1 flex-wrap">
+                <span id="status-badge-${cat.id}" class="cz-chip ${cat.is_active ? 'cz-chip--on' : 'cz-chip--off'}">
+                    <span id="status-dot-${cat.id}" class="cz-chip__dot" aria-hidden="true"></span>
                     <span id="status-text-${cat.id}">${cat.is_active ? 'Activa' : 'Inactiva'}</span>
                 </span>
             </div>
-            ${cat.description ? `<p class="text-[11px] text-gray-400 dark:text-gray-500 font-medium line-clamp-1 italic mt-1">"${escapeHtml(cat.description)}"</p>` : ''}
+            ${cat.description ? `<p class="text-xs text-gray-500 font-medium line-clamp-1 italic mt-1">"${escapeHtml(cat.description)}"</p>` : ''}
         </div>
         <div class="flex items-center gap-1 flex-shrink-0">
-            <label class="relative inline-flex items-center cursor-pointer mr-2">
-                <input type="checkbox" data-category-id="${cat.id}" class="sr-only peer" ${cat.is_active ? 'checked' : ''}
+            <label class="relative inline-flex items-center cursor-pointer mr-1 md:mr-2" title="Mostrar u ocultar en el menú">
+                <input type="checkbox" data-category-id="${cat.id}" class="sr-only peer" ${cat.is_active ? 'checked' : ''} aria-label="Mostrar u ocultar en el menú"
                     onchange="toggleCategory(${cat.id}, this.checked, '/categories/${cat.id}/status')">
-                <div class="w-11 h-6 bg-red-500/10 dark:bg-red-500/20 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 dark:after:border-gray-600 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-emerald-500 peer-checked:shadow-[0_0_15px_rgba(16,185,129,0.4)] shadow-inner">
-                </div>
+                <div class="relative w-11 h-6 rounded-full bg-[#14110c] border border-white/[0.08] transition-colors peer-checked:bg-[#3ecf8e] peer-checked:border-[#3ecf8e] after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:h-[18px] after:w-[18px] after:rounded-full after:bg-[#efe9dc] after:transition-all peer-checked:after:translate-x-5"></div>
             </label>
             <button onclick="openCategoryForm(${cat.id})"
-                class="hidden md:flex w-9 h-9 items-center justify-center text-gray-400 dark:text-gray-500 hover:text-[#eebf4e] dark:hover:text-[#eebf4e] hover:bg-amber-50 dark:hover:bg-amber-400/15 rounded-xl transition-all active:scale-90"
-                title="Editar Categoría">
+                class="hidden md:flex w-10 h-10 items-center justify-center text-gray-400 hover:text-[#eebf4e] hover:bg-[#eebf4e]/10 border border-white/[0.06] hover:border-[#eebf4e]/40 rounded-xl transition-all active:scale-90"
+                aria-label="Editar categoría" title="Editar categoría">
                 <span class="material-symbols-outlined text-[20px]">edit</span>
             </button>
             <a href="/categories/${cat.id}/edit"
-                class="md:hidden w-9 h-9 flex items-center justify-center text-gray-400 dark:text-gray-500 hover:text-[#eebf4e] dark:hover:text-[#eebf4e] hover:bg-amber-50 dark:hover:bg-amber-400/15 rounded-xl transition-all active:scale-90"
-                title="Editar Categoría">
+                class="md:hidden w-10 h-10 flex items-center justify-center text-gray-400 hover:text-[#eebf4e] hover:bg-[#eebf4e]/10 border border-white/[0.06] hover:border-[#eebf4e]/40 rounded-xl transition-all active:scale-90"
+                aria-label="Editar categoría" title="Editar categoría">
                 <span class="material-symbols-outlined text-[20px]">edit</span>
             </a>
             <form action="/categories/${cat.id}/delete" method="POST" class="hidden" id="delete-form-${cat.id}">
                 <input type="hidden" name="csrf_token" value="${csrfToken}">
             </form>
             <button onclick="deleteCategory(${cat.id}, '${escapeHtml(cat.name)}', '/categories/${cat.id}/delete')"
-                class="w-9 h-9 flex items-center justify-center text-gray-500 dark:text-gray-500 hover:text-red-600 dark:hover:text-red-400 hover:bg-red-50 dark:hover:bg-red-500/10 rounded-xl transition-all active:scale-90"
-                title="Eliminar Categoría">
+                class="w-10 h-10 flex items-center justify-center text-gray-500 hover:text-[#e8785a] hover:bg-[#e8785a]/10 border border-white/[0.06] hover:border-[#e8785a]/40 rounded-xl transition-all active:scale-90"
+                aria-label="Eliminar categoría" title="Eliminar categoría">
                 <span class="material-symbols-outlined text-[20px]">delete</span>
             </button>
         </div>
@@ -270,21 +266,17 @@ function updateCategoryInList(cat) {
     const thumb = card.querySelector('.w-12.h-12');
     if (thumb) {
         thumb.innerHTML = imageUrl
-            ? `<img src="${imageUrl}" class="w-full h-full object-cover">`
-            : `<div class="w-full h-full flex items-center justify-center text-[#eebf4e] font-black text-lg bg-amber-50 dark:bg-amber-400/15 uppercase">${initial}</div>`;
+            ? `<img src="${imageUrl}" alt="" class="w-full h-full object-cover">`
+            : `<div class="w-full h-full flex items-center justify-center font-black text-lg uppercase" style="background: rgba(238,191,78,0.12); color: #eebf4e;">${initial}</div>`;
     }
 
     const nameEl = card.querySelector('.category-name');
     if (nameEl) nameEl.textContent = cat.name;
 
     const badge = document.getElementById(`status-badge-${cat.id}`);
-    const dot = document.getElementById(`status-dot-${cat.id}`);
     const text = document.getElementById(`status-text-${cat.id}`);
     if (badge) {
-        badge.className = `flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[9px] font-black uppercase tracking-widest border transition-all duration-300 ${cat.is_active ? 'bg-emerald-50 dark:bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-100 dark:border-emerald-500/20' : 'bg-rose-50 dark:bg-rose-500/10 text-rose-600 dark:text-rose-400 border-rose-100 dark:border-rose-500/20'}`;
-    }
-    if (dot) {
-        dot.className = `w-1.5 h-1.5 rounded-full ${cat.is_active ? 'bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.4)]' : 'bg-rose-500 opacity-20'}`;
+        badge.className = cat.is_active ? 'cz-chip cz-chip--on' : 'cz-chip cz-chip--off';
     }
     if (text) text.textContent = cat.is_active ? 'Activa' : 'Inactiva';
 
@@ -304,10 +296,11 @@ function removeCategoryFromList(id) {
             const list = document.getElementById('categories-list');
             if (list.querySelectorAll('.category-card').length === 0) {
                 list.innerHTML = `
-                <div class="text-center py-20 bg-white dark:bg-[#141414] rounded-3xl border border-dashed border-gray-200 dark:border-[#262626]">
-                    <span class="material-symbols-outlined text-gray-300 dark:text-gray-600 text-[48px] mb-4">category</span>
-                    <p class="text-gray-500 dark:text-gray-400 font-medium">No hay categorías aún</p>
-                    <button onclick="openCategoryForm()" class="text-[#eebf4e] font-bold text-sm mt-2 inline-block transition-colors cursor-pointer">Crea tu primera categoría</button>
+                <div class="text-center py-16 md:py-20 bg-[#1d1913] rounded-[18px] border border-dashed border-white/[0.12] px-6">
+                    <span class="material-symbols-outlined text-gray-600 text-[48px] mb-4" aria-hidden="true">category</span>
+                    <p class="text-gray-400 font-bold">No hay categorías todavía</p>
+                    <p class="text-sm text-gray-500 mt-1">Las categorías son las secciones de tu menú.</p>
+                    <button onclick="openCategoryForm()" class="mt-4 bg-[#eebf4e] hover:bg-[#f2ca6b] text-[#1f1809] font-black min-h-[44px] px-5 py-2.5 rounded-xl shadow-lg shadow-amber-400/20 transition-all active:scale-95 uppercase tracking-widest text-[11px]">Crear mi primera categoría</button>
                 </div>`;
             }
         }, 300);
@@ -315,9 +308,36 @@ function removeCategoryFromList(id) {
 }
 
 function updateCategoryCount() {
-    const count = document.querySelectorAll('.category-card').length;
-    const counter = document.querySelector('header p.text-xs');
-    if (counter) counter.textContent = `${count} categorías`;
+    const cards = document.querySelectorAll('.category-card');
+    const count = cards.length;
+    const activas = document.querySelectorAll('.category-card input[type="checkbox"][data-category-id]:checked').length;
+    const conFoto = document.querySelectorAll('.category-card img').length;
+
+    // Subítulo del header (se deja el selector viejo como respaldo).
+    const countEl = document.getElementById('categories-count');
+    if (countEl) {
+        countEl.textContent = count;
+    } else {
+        const counter = document.querySelector('header p.text-xs');
+        if (counter) counter.textContent = `${count} categorías`;
+    }
+
+    // KPI row: se mantiene sincronizada con la lista al crear/borrar/activar.
+    const setKpi = (id, value) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = value;
+    };
+    setKpi('kpi-total', count);
+    setKpi('kpi-activas', activas);
+    setKpi('kpi-inactivas', count - activas);
+    setKpi('kpi-foto', conFoto);
+
+    const fotoNota = document.getElementById('kpi-foto-nota');
+    if (fotoNota) {
+        fotoNota.textContent = count && conFoto < count
+            ? `faltan ${count - conFoto} por poner`
+            : `de ${count}`;
+    }
 }
 
 function confirmDeleteCategory() {

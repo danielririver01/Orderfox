@@ -1,53 +1,120 @@
 {% extends 'common/base.html' %}
 {% block title %}Categorías{% endblock %}
 {% block content %}
-<style>
-  /* Ocultar botón hamburguesa en esta página porque ya tiene su propia X de cerrar */
-  #mobile-nav-toggle {
-    display: none !important;
-  }
-</style>
-<header class="bg-white dark:bg-[#0a0a0a] border-b border-gray-200 dark:border-[#262626] sticky top-0 z-10">
-  <div class="max-w-md md:max-w-none mx-auto px-4 md:px-10 py-4 pr-16 md:pr-0 flex justify-between items-center">
-    <div>
-      <h1 class="text-xl md:text-2xl font-bold text-gray-900 dark:text-white">Categorías</h1>
-      <p class="text-xs text-gray-500 dark:text-gray-400">{{ categories|length }} categorías</p>
+
+{# KPIs calculados con la lista que ya manda el route (sin tocar services). #}
+{% set kpi = namespace(activas=0, con_foto=0, con_descripcion=0) %}
+{% for c in categories or [] %}
+  {% if c.is_active %}{% set kpi.activas = kpi.activas + 1 %}{% endif %}
+  {% if c.image_url %}{% set kpi.con_foto = kpi.con_foto + 1 %}{% endif %}
+  {% if c.description %}{% set kpi.con_descripcion = kpi.con_descripcion + 1 %}{% endif %}
+{% endfor %}
+{% set total = (categories | length) if categories else 0 %}
+
+<link rel="stylesheet" href="{{ url_for('static', filename='CSS/categories.css') }}">
+
+<div class="px-4 pb-16 pt-6 md:px-8 md:pt-8 lg:px-10 max-w-[1600px] mx-auto overflow-x-hidden">
+
+  <!-- Header -->
+  <header class="flex flex-wrap items-start justify-between gap-4 mb-6 md:mb-8">
+    <div class="min-w-0">
+      <h1 class="text-2xl md:text-3xl font-black tracking-[-0.02em] text-white leading-none">Categorías</h1>
+      <p class="text-xs text-zinc-400 mt-2"><span id="categories-count">{{ categories|length }}</span> categorías · en el orden en que aparecen en el menú</p>
     </div>
-    <a href="{{ url_for('dashboard.index') }}"
-      class="text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors">
-      <span class="material-symbols-outlined">close</span>
-    </a>
-  </div>
-</header>
+    <div class="flex items-center gap-2 flex-shrink-0">
+      <!-- El JS lo oculta al abrir el panel y lo devuelve al cerrar -->
+      <button id="desktop-add-category-btn" onclick="openCategoryForm()"
+        class="hidden md:flex bg-[#eebf4e] hover:bg-[#f2ca6b] text-[#1f1809] font-black min-h-[44px] px-4 py-2.5 rounded-xl shadow-lg shadow-amber-400/20 transition-all active:scale-95 items-center gap-2 uppercase tracking-widest text-[11px]">
+        <span class="material-symbols-outlined text-[20px]">add</span>
+        Nueva categoría
+      </button>
+      <a href="{{ url_for('dashboard.index') }}"
+        class="w-11 h-11 flex items-center justify-center text-gray-400 hover:text-white bg-white/[0.03] hover:bg-white/[0.06] border border-white/[0.06] rounded-xl transition-all active:scale-95"
+        aria-label="Volver al inicio" title="Volver al inicio">
+        <span class="material-symbols-outlined text-[20px]">close</span>
+      </a>
+    </div>
+  </header>
 
-<div class="max-w-md md:max-w-none mx-auto px-4 md:px-10 py-6 md:pb-16 overflow-x-hidden">
-  <div class="md:grid md:grid-cols-1 md:gap-6 lg:gap-8 items-start min-w-0" id="categories-grid">
+  <!-- KPI ROW: el estado del menú en 4 tarjetas (estilo Veylix) -->
+  <section class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-6" aria-label="Resumen de categorías">
 
-    <!-- LEFT COLUMN: Lista de categorías -->
-    <div class="w-full min-w-0" id="categories-column">
-      <!-- Buscador -->
-      <div class="mb-6">
-        <div class="relative">
-          <span class="material-symbols-outlined absolute left-3 top-3 text-gray-400">search</span>
-          <input type="text" id="search-input" placeholder="Buscar categorías..."
-            class="w-full pl-10 pr-4 py-2.5 bg-white dark:bg-[#141414] border border-gray-200 dark:border-[#262626] rounded-2xl focus:outline-none focus:border-[#eebf4e] transition-colors text-sm">
-        </div>
+    <div class="bg-[#1d1913] rounded-[18px] border border-white/[0.06] p-4 md:p-5 shadow-lg shadow-black/10">
+      <div class="flex items-center gap-2.5 mb-3">
+        <span class="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0" style="background: rgba(238,191,78,0.12);">
+          <span class="material-symbols-outlined text-[18px]" style="color: #eebf4e;">category</span>
+        </span>
+        <span class="text-[11px] font-black uppercase tracking-widest text-gray-500">Categorías</span>
       </div>
+      <span id="kpi-total" class="block text-3xl md:text-4xl font-black text-white tracking-tight">{{ total }}</span>
+      <p class="text-[11px] font-bold text-gray-500 mt-1">en tu menú</p>
+    </div>
+
+    <div class="bg-[#1d1913] rounded-[18px] border border-white/[0.06] p-4 md:p-5 shadow-lg shadow-black/10">
+      <div class="flex items-center gap-2.5 mb-3">
+        <span class="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0" style="background: rgba(62,207,142,0.12);">
+          <span class="material-symbols-outlined text-[18px]" style="color: #3ecf8e;">visibility</span>
+        </span>
+        <span class="text-[11px] font-black uppercase tracking-widest text-gray-500">Activas</span>
+      </div>
+      <span id="kpi-activas" class="block text-3xl md:text-4xl font-black text-white tracking-tight">{{ kpi.activas }}</span>
+      <p class="text-[11px] font-bold text-gray-500 mt-1">se muestran al cliente</p>
+    </div>
+
+    <div class="bg-[#1d1913] rounded-[18px] border border-white/[0.06] p-4 md:p-5 shadow-lg shadow-black/10">
+      <div class="flex items-center gap-2.5 mb-3">
+        <span class="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0" style="background: rgba(232,120,90,0.12);">
+          <span class="material-symbols-outlined text-[18px]" style="color: #e8785a;">visibility_off</span>
+        </span>
+        <span class="text-[11px] font-black uppercase tracking-widest text-gray-500">Inactivas</span>
+      </div>
+      <span id="kpi-inactivas" class="block text-3xl md:text-4xl font-black {% if (total - kpi.activas) == 0 %}text-gray-600{% else %}text-white{% endif %} tracking-tight">{{ total - kpi.activas }}</span>
+      <p class="text-[11px] font-bold text-gray-500 mt-1">ocultas al cliente</p>
+    </div>
+
+    <div class="bg-[#1d1913] rounded-[18px] border border-white/[0.06] p-4 md:p-5 shadow-lg shadow-black/10">
+      <div class="flex items-center gap-2.5 mb-3">
+        <span class="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0" style="background: rgba(124,192,240,0.12);">
+          <span class="material-symbols-outlined text-[18px]" style="color: #7cc0f0;">image</span>
+        </span>
+        <span class="text-[11px] font-black uppercase tracking-widest text-gray-500">Con foto</span>
+      </div>
+      <span id="kpi-foto" class="block text-3xl md:text-4xl font-black text-white tracking-tight">{{ kpi.con_foto }}</span>
+      <p id="kpi-foto-nota" class="text-[11px] font-bold text-gray-500 mt-1">
+        {% if total and kpi.con_foto < total %}faltan {{ total - kpi.con_foto }} por poner{% else %}de {{ total }}{% endif %}
+      </p>
+    </div>
+
+  </section>
+
+  <!-- Bento: lista (columna flexible) + panel de formulario (380px, lo abre el JS) -->
+  <div class="grid grid-cols-1 md:grid-cols-1 gap-4 md:gap-5 items-start" id="categories-grid">
+
+    <div class="w-full min-w-0" id="categories-column">
+
+      <!-- Buscador -->
+      <section class="bg-[#1d1913] rounded-[18px] border border-white/[0.06] p-4 md:p-5 shadow-lg shadow-black/10 mb-4" aria-label="Buscar categorías">
+        <div class="relative">
+          <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-[18px] text-gray-500" aria-hidden="true">search</span>
+          <input type="search" id="search-input" placeholder="Buscar categorías…" aria-label="Buscar categorías"
+            class="w-full min-h-[44px] pl-10 pr-4 py-2.5 bg-[#14110c] border border-white/[0.06] rounded-xl text-sm text-white placeholder-gray-600 outline-none focus:border-[#eebf4e] transition-all">
+        </div>
+      </section>
 
       <!-- Lista de categorías -->
-      <div class="space-y-3" id="categories-list">
+      <div class="space-y-2.5 md:space-y-3" id="categories-list">
         {% if categories %}
         {% for category in categories %}
-        <div class="category-card flex items-center gap-4 p-4 bg-white dark:bg-[#141414] rounded-2xl border border-gray-200 dark:border-[#262626] hover:border-[#eebf4e] transition-all min-w-0 overflow-hidden"
+        <div class="category-card flex items-center gap-3 md:gap-4 p-3.5 md:p-4 bg-[#1d1913] rounded-[18px] border border-white/[0.06] shadow-lg shadow-black/10 hover:border-white/[0.12] transition-all min-w-0 overflow-hidden"
           data-category-id="{{ category.id }}" data-name="{{ category.name|lower }}">
-          <!-- Miniatura -->
-          <div
-            class="w-12 h-12 rounded-xl bg-gray-50 dark:bg-[#0a0a0a] border border-gray-100 dark:border-[#262626] overflow-hidden flex-shrink-0">
+
+          <!-- Miniatura (el JS busca .w-12.h-12 para reemplazarla) -->
+          <div class="w-12 h-12 rounded-xl bg-[#14110c] border border-white/[0.06] overflow-hidden flex-shrink-0">
             {% if category.image_url %}
-            <img src="{{ get_image_url(category.image_url) }}" class="w-full h-full object-cover">
+            <img src="{{ get_image_url(category.image_url) }}" alt="{{ category.name }}" class="w-full h-full object-cover">
             {% else %}
-            <div
-              class="w-full h-full flex items-center justify-center text-[#eebf4e] font-black text-lg bg-amber-50 dark:bg-amber-400/15 uppercase">
+            <div class="w-full h-full flex items-center justify-center font-black text-lg uppercase"
+              style="background: rgba(238,191,78,0.12); color: #eebf4e;">
               {{ category.name[0] }}
             </div>
             {% endif %}
@@ -55,46 +122,37 @@
 
           <!-- Info -->
           <div class="flex-1 min-w-0">
-            <h3
-              class="category-name font-black text-gray-900 dark:text-white tracking-tight text-base truncate">
-              {{ category.name }}</h3>
-            <div class="flex mt-1">
-              <span id="status-badge-{{ category.id }}"
-                class="flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-black uppercase tracking-widest border transition-all duration-300
-                   {{ 'bg-emerald-50 dark:bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-100 dark:border-emerald-500/20' if category.is_active else 'bg-rose-50 dark:bg-rose-500/10 text-rose-600 dark:text-rose-400 border-rose-100 dark:border-rose-500/20' }}">
-                <span id="status-dot-{{ category.id }}"
-                  class="w-1.5 h-1.5 rounded-full {{ 'bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.4)]' if category.is_active else 'bg-rose-500 opacity-20' }}"></span>
-                <span id="status-text-{{ category.id }}">{{ 'Activa' if category.is_active else
-                  'Inactiva' }}</span>
+            <h3 class="category-name font-black text-white tracking-tight text-base truncate">{{ category.name }}</h3>
+            <div class="flex items-center gap-2 mt-1 flex-wrap">
+              <span id="status-badge-{{ category.id }}" class="cz-chip {{ 'cz-chip--on' if category.is_active else 'cz-chip--off' }}">
+                <span id="status-dot-{{ category.id }}" class="cz-chip__dot" aria-hidden="true"></span>
+                <span id="status-text-{{ category.id }}">{{ 'Activa' if category.is_active else 'Inactiva' }}</span>
               </span>
             </div>
             {% if category.description %}
-            <p class="text-[11px] text-gray-400 dark:text-gray-500 font-medium line-clamp-1 italic mt-1">"{{
-              category.description }}"</p>
+            <p class="text-xs text-gray-500 font-medium line-clamp-1 italic mt-1">"{{ category.description }}"</p>
             {% endif %}
           </div>
 
           <!-- Acciones -->
           <div class="flex items-center gap-1 flex-shrink-0">
-            <label class="relative inline-flex items-center cursor-pointer mr-2">
-              <input type="checkbox" data-category-id="{{ category.id }}" class="sr-only peer" {% if
-                category.is_active %}checked{% endif %}
+            <label class="relative inline-flex items-center cursor-pointer mr-1 md:mr-2" title="Mostrar u ocultar en el menú">
+              <input type="checkbox" data-category-id="{{ category.id }}" class="sr-only peer" {% if category.is_active %}checked{% endif %}
+                aria-label="Mostrar {{ category.name }} en el menú"
                 onchange="toggleCategory({{ category.id }}, this.checked, '{{ url_for('categories.update_status', id=category.id) }}')">
-              <div
-                class="w-11 h-6 bg-red-500/10 dark:bg-red-500/20 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 dark:after:border-gray-600 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-emerald-500 peer-checked:shadow-[0_0_15px_rgba(16,185,129,0.4)] shadow-inner">
-              </div>
+              <div class="relative w-11 h-6 rounded-full bg-[#14110c] border border-white/[0.08] transition-colors peer-checked:bg-[#3ecf8e] peer-checked:border-[#3ecf8e] after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:h-[18px] after:w-[18px] after:rounded-full after:bg-[#efe9dc] after:transition-all peer-checked:after:translate-x-5"></div>
             </label>
 
-            <!-- Desktop: abre panel inline -->
+            <!-- Desktop: abre el panel inline -->
             <button onclick="openCategoryForm({{ category.id }})"
-              class="hidden md:flex w-9 h-9 items-center justify-center text-gray-400 dark:text-gray-500 hover:text-[#eebf4e] dark:hover:text-[#eebf4e] hover:bg-amber-50 dark:hover:bg-amber-400/15 rounded-xl transition-all active:scale-90"
-              title="Editar Categoría">
+              class="hidden md:flex w-10 h-10 items-center justify-center text-gray-400 hover:text-[#eebf4e] hover:bg-[#eebf4e]/10 border border-white/[0.06] hover:border-[#eebf4e]/40 rounded-xl transition-all active:scale-90"
+              aria-label="Editar {{ category.name }}" title="Editar categoría">
               <span class="material-symbols-outlined text-[20px]">edit</span>
             </button>
-            <!-- Mobile: navega a página -->
+            <!-- Móvil: navega a la página del formulario -->
             <a href="{{ url_for('categories.edit', id=category.id) }}"
-              class="md:hidden w-9 h-9 flex items-center justify-center text-gray-400 dark:text-gray-500 hover:text-[#eebf4e] dark:hover:text-[#eebf4e] hover:bg-amber-50 dark:hover:bg-amber-400/15 rounded-xl transition-all active:scale-90"
-              title="Editar Categoría">
+              class="md:hidden w-10 h-10 flex items-center justify-center text-gray-400 hover:text-[#eebf4e] hover:bg-[#eebf4e]/10 border border-white/[0.06] hover:border-[#eebf4e]/40 rounded-xl transition-all active:scale-90"
+              aria-label="Editar {{ category.name }}" title="Editar categoría">
               <span class="material-symbols-outlined text-[20px]">edit</span>
             </a>
 
@@ -104,134 +162,116 @@
             </form>
             <button
               onclick="deleteCategory({{ category.id }}, '{{ category.name|e }}', '{{ url_for('categories.delete', id=category.id) }}')"
-              class="w-9 h-9 flex items-center justify-center text-gray-500 dark:text-gray-500 hover:text-red-600 dark:hover:text-red-400 hover:bg-red-50 dark:hover:bg-red-500/10 rounded-xl transition-all active:scale-90"
-              title="Eliminar Categoría">
+              class="w-10 h-10 flex items-center justify-center text-gray-500 hover:text-[#e8785a] hover:bg-[#e8785a]/10 border border-white/[0.06] hover:border-[#e8785a]/40 rounded-xl transition-all active:scale-90"
+              aria-label="Eliminar {{ category.name }}" title="Eliminar categoría">
               <span class="material-symbols-outlined text-[20px]">delete</span>
             </button>
           </div>
+
         </div>
         {% endfor %}
+
         {% else %}
-        <div
-          class="text-center py-20 bg-white dark:bg-[#141414] rounded-3xl border border-dashed border-gray-200 dark:border-[#262626]">
-          <span
-            class="material-symbols-outlined text-gray-300 dark:text-gray-600 text-[48px] mb-4">category</span>
-          <p class="text-gray-500 dark:text-gray-400 font-medium">No hay categorías aún</p>
+        <div class="text-center py-16 md:py-20 bg-[#1d1913] rounded-[18px] border border-dashed border-white/[0.12] px-6">
+          <span class="material-symbols-outlined text-gray-600 text-[48px] mb-4" aria-hidden="true">category</span>
+          <p class="text-gray-400 font-bold">No hay categorías todavía</p>
+          <p class="text-sm text-gray-500 mt-1">Las categorías son las secciones de tu menú.</p>
           <button onclick="openCategoryForm()"
-            class="text-[#eebf4e] font-bold text-sm mt-2 inline-block transition-colors cursor-pointer">Crea
-            tu primera categoría</button>
+            class="mt-4 bg-[#eebf4e] hover:bg-[#f2ca6b] text-[#1f1809] font-black min-h-[44px] px-5 py-2.5 rounded-xl shadow-lg shadow-amber-400/20 transition-all active:scale-95 uppercase tracking-widest text-[11px]">
+            Crear mi primera categoría
+          </button>
         </div>
         {% endif %}
       </div>
 
-      <!-- No results -->
-      <div id="no-results" class="hidden text-center py-20">
-        <span
-          class="material-symbols-outlined text-gray-300 dark:text-gray-600 text-[48px] mb-4">search_off</span>
-        <p class="text-gray-600 dark:text-gray-400 font-medium">No hay resultados para tu búsqueda</p>
+      <!-- Sin resultados de búsqueda -->
+      <div id="no-results" class="hidden text-center py-16 bg-[#1d1913] rounded-[18px] border border-dashed border-white/[0.12] px-6 mt-3">
+        <span class="material-symbols-outlined text-gray-600 text-[48px] mb-4" aria-hidden="true">search_off</span>
+        <p class="text-gray-400 font-bold">No hay resultados para tu búsqueda</p>
       </div>
-
 
     </div>
 
-    <!-- RIGHT COLUMN: Form Panel (Desktop/Tablet only) -->
+    <!-- Panel del formulario (el JS lo muestra con md:block y expande #categories-grid) -->
     <div class="hidden" id="category-form-panel-wrapper" style="z-index: 40;">
-      <div class="sticky top-24 bg-white dark:bg-[#141414] rounded-2xl border border-gray-100 dark:border-[#262626] shadow-sm flex flex-col"
-        style="max-height: calc(100vh - 8rem); overflow: hidden;">
-        <!-- Header -->
-        <div class="flex items-center justify-between px-5 py-4 border-b border-gray-100 dark:border-[#262626]">
+      <div class="cz-panel sticky top-24 bg-[#1d1913] rounded-[18px] border border-white/[0.06] shadow-lg shadow-black/10 flex flex-col" style="overflow: hidden;">
+
+        <!-- Header del panel -->
+        <div class="flex items-center justify-between px-4 md:px-5 py-4 border-b border-white/[0.06]">
           <div class="flex-1 min-w-0">
-            <p class="text-[11px] font-black text-gray-400 dark:text-gray-500 uppercase tracking-[0.2em] mb-1"
-              id="form-subtitle">Nueva Categoría</p>
-            <h2 class="text-lg font-black text-gray-900 dark:text-white truncate" id="form-title">Crear
-              Categoría</h2>
+            <p class="text-[11px] font-black text-[#eebf4e] uppercase tracking-[0.2em] mb-1" id="form-subtitle">Nueva categoría</p>
+            <h2 class="text-lg font-black text-white tracking-tight truncate" id="form-title">Crear categoría</h2>
           </div>
-          <button onclick="closeCategoryForm()"
-            class="w-9 h-9 flex items-center justify-center text-gray-400 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-[#1a1a1a] rounded-xl transition-all">
+          <button onclick="closeCategoryForm()" aria-label="Cerrar formulario" title="Cerrar"
+            class="w-9 h-9 flex-shrink-0 flex items-center justify-center text-gray-500 hover:text-white hover:bg-white/5 rounded-xl transition-all">
             <span class="material-symbols-outlined text-[20px]">close</span>
           </button>
         </div>
 
-        <!-- Form Content -->
-        <div id="form-scroll-area" class="flex-1 overflow-y-auto px-5 py-5" tabindex="-1"
-          style="overscroll-behavior: contain;">
+        <!-- Formulario -->
+        <div id="form-scroll-area" class="flex-1 overflow-y-auto px-4 md:px-5 py-5" tabindex="-1" style="overscroll-behavior: contain;">
           <form id="category-form" enctype="multipart/form-data" onsubmit="saveCategory(event)">
             <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
             <input type="hidden" id="form-category-id" value="">
 
             <!-- Nombre -->
             <div class="mb-5">
-              <label
-                class="block text-[11px] font-black text-gray-500 dark:text-gray-400 uppercase tracking-widest mb-2.5 ml-1">NOMBRE</label>
+              <label for="form-name" class="block text-[11px] font-black text-gray-500 uppercase tracking-widest mb-2 ml-1">Nombre</label>
               <input type="text" id="form-name" required
-                class="w-full px-5 py-4 bg-gray-50 dark:bg-[#0a0a0a] border border-gray-100 dark:border-[#262626] rounded-2xl focus:ring-2 focus:ring-[#eebf4e]/20 focus:border-[#eebf4e] outline-none transition-all font-bold text-gray-900 dark:text-white"
+                class="w-full min-h-[44px] px-4 py-3 bg-[#14110c] border border-white/[0.06] rounded-xl focus:ring-2 focus:ring-[#eebf4e]/20 focus:border-[#eebf4e] outline-none transition-all font-bold text-white placeholder-gray-600"
                 placeholder="Ej: Hamburguesas">
-              <p id="form-name-error"
-                class="hidden text-red-500 text-[11px] mt-2 font-bold uppercase tracking-wider ml-1">
-              </p>
+              <p id="form-name-error" class="hidden text-[#e8785a] text-[11px] mt-2 font-bold uppercase tracking-wider ml-1"></p>
             </div>
 
             <!-- Descripción -->
             <div class="mb-5">
-              <label
-                class="block text-[11px] font-black text-gray-500 dark:text-gray-400 uppercase tracking-widest mb-2.5 ml-1">DESCRIPCIÓN
-                (OPCIONAL)</label>
+              <label for="form-description" class="block text-[11px] font-black text-gray-500 uppercase tracking-widest mb-2 ml-1">Descripción <span class="text-gray-600">(opcional)</span></label>
               <textarea id="form-description" rows="3"
-                class="w-full px-5 py-4 bg-gray-50 dark:bg-[#0a0a0a] border border-gray-100 dark:border-[#262626] rounded-2xl focus:ring-2 focus:ring-[#eebf4e]/20 focus:border-[#eebf4e] outline-none transition-all font-medium text-gray-700 dark:text-gray-300 resize-none"
-                placeholder="Breve detalle de la categoría..."></textarea>
+                class="w-full px-4 py-3 bg-[#14110c] border border-white/[0.06] rounded-xl focus:ring-2 focus:ring-[#eebf4e]/20 focus:border-[#eebf4e] outline-none transition-all font-medium text-gray-300 placeholder-gray-600 resize-none"
+                placeholder="Breve detalle de la categoría…"></textarea>
             </div>
 
-            <!-- Toggle Activo -->
-            <div class="flex items-center gap-3 px-1 mb-2">
+            <!-- Visible -->
+            <div class="flex items-center gap-3 px-1">
               <label class="relative inline-flex items-center cursor-pointer flex-shrink-0">
                 <input type="checkbox" id="form-is-active" class="sr-only peer" checked>
-                <div
-                  class="w-12 h-6 bg-red-500/10 dark:bg-red-500/20 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-6 peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 dark:after:border-gray-600 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-emerald-600 peer-checked:shadow-[0_0_15px_rgba(5,150,105,0.4)] shadow-inner">
-                </div>
+                <div class="relative w-12 h-6 rounded-full bg-[#14110c] border border-white/[0.08] transition-colors peer-checked:bg-[#3ecf8e] peer-checked:border-[#3ecf8e] after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:h-[18px] after:w-[18px] after:rounded-full after:bg-[#efe9dc] after:transition-all peer-checked:after:translate-x-6"></div>
               </label>
-              <span
-                class="ml-5 text-[11px] font-black text-gray-500 dark:text-gray-400 uppercase tracking-widest">CATEGORÍA
-                VISIBLE</span>
+              <span class="text-[11px] font-black text-gray-400 uppercase tracking-widest">Categoría visible</span>
             </div>
           </form>
         </div>
 
-        <!-- Footer: Botones -->
-        <div class="px-5 py-4 border-t border-gray-100 dark:border-[#262626] space-y-3">
-          <div class="flex gap-3">
+        <!-- Footer del panel -->
+        <div class="px-4 md:px-5 py-4 border-t border-white/[0.06] space-y-2">
+          <div class="flex gap-2">
             <button onclick="closeCategoryForm()"
-              class="flex-1 px-6 py-4 bg-gray-50 dark:bg-[#0a0a0a] text-gray-500 dark:text-gray-400 font-black uppercase tracking-widest text-[11px] rounded-2xl hover:bg-gray-100 dark:hover:bg-[#1a1a1a] transition-all">
+              class="flex-1 min-h-[44px] px-4 py-3 bg-white/[0.03] hover:bg-white/[0.06] text-gray-300 font-black uppercase tracking-widest text-[11px] rounded-xl border border-white/[0.06] transition-all">
               Cancelar
             </button>
             <button onclick="saveCategory(event)" id="form-save-btn"
-              class="flex-1 bg-[#eebf4e] hover:bg-[#f2ca6b] text-[#1f1809] font-black uppercase tracking-widest text-[11px] rounded-2xl py-4 shadow-lg active:scale-95 transition-all">
+              class="flex-1 bg-[#eebf4e] hover:bg-[#f2ca6b] text-[#1f1809] font-black uppercase tracking-widest text-[11px] rounded-xl min-h-[44px] py-3 shadow-lg shadow-amber-400/20 active:scale-95 transition-all">
               Guardar
             </button>
           </div>
           <button onclick="confirmDeleteCategory()" id="form-delete-btn"
-            class="hidden w-full bg-white dark:bg-[#141414] hover:bg-red-50 dark:hover:bg-red-500/10 text-red-600 dark:text-red-400 font-black py-4 rounded-2xl border border-gray-100 dark:border-[#262626] transition-all active:scale-95 uppercase tracking-widest text-[11px]">
-            Eliminar Categoría
+            class="hidden w-full min-h-[44px] bg-white/[0.03] hover:bg-[#e8785a]/10 text-[#e8785a] font-black py-3 rounded-xl border border-white/[0.06] hover:border-[#e8785a]/40 transition-all active:scale-95 uppercase tracking-widest text-[11px]">
+            Eliminar categoría
           </button>
         </div>
+
       </div>
     </div>
 
-  </div>
+  </div><!-- /bento -->
+
 </div>
 
-<!-- Botón flotante con nombre -->
-<a href="{{ url_for('categories.create') }}"
-  class="vz-fab flex md:hidden fixed bottom-32 right-6 z-20">
+<!-- FAB móvil: va a la página del formulario -->
+<a href="{{ url_for('categories.create') }}" class="vz-fab flex md:hidden fixed bottom-32 right-6 z-20">
   <span class="material-symbols-outlined" aria-hidden="true">add</span>
   <span class="vz-fab__label">Nueva categoría</span>
 </a>
-
-<!-- Botón flotante con nombre (escritorio) -->
-<button id="desktop-add-category-btn" onclick="openCategoryForm()"
-  class="vz-fab hidden md:flex fixed bottom-8 right-8 z-20">
-  <span class="material-symbols-outlined" aria-hidden="true">add</span>
-  <span class="vz-fab__label">Nueva categoría</span>
-</button>
 
 <!-- Bottom Navigation -->
 {% include 'common/navigation.html' %}
