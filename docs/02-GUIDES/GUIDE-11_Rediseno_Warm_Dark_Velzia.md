@@ -1,7 +1,7 @@
 # Rediseño Warm-Dark Veylix — Handoff de estado
 
 **Rama:** `main` · **Estado:** rediseño en curso (Mesas terminada, ver §5)
-**Último commit incluido:** `45fac12` — Categorías warm-dark (KPI row, cards, panel, chips)
+**Último commit incluido:** `898a329` — fixes: menú de perfil (dropdown recortado) y foto de categoría
 **Trampa nueva:** §6.7 — si el JS reinyecta markup, el rediseño no está hecho (Categorías lo pagó)
 **Fecha:** 2026-10-26
 
@@ -223,7 +223,20 @@ busca en su JS las plantillas literales (`const html = \`...\``) y los
 `className =` con colores. Aplica ya a `products.js`, `modifiers-modal.js` y
 `products-dashboard.js` (pendientes).
 
-### 6.8 CSS/JS nunca inline
+### 6.9 `overflow-hidden` en el sidebar recorta lo que sale de la tarjeta
+
+`#desktop-sidebar` es una tarjeta flotante con `overflow-hidden`. Todo lo que
+se posiciona por fuera (`left-full` / `bottom-full`) **se dibuja y se recorta**.
+Así, el menú del avatar (`#sidebar-dropdown`) abría invisible: el botón parecía
+muerto. Se resolvió con `position: fixed` + coordenadas calculadas en
+`sidebar.js` (`positionDropdown()`, recalculadas al redimensionar).
+
+**Pendiente conocido:** los tooltips de los ítems del menú
+(`span.absolute left-full` dentro de `.group/tip`) siguen en la misma situación
+— con el sidebar colapsado (estado por defecto) los nombres no aparecen. Se
+arregla igual (fixed + coordenadas) o sacando los tooltips del `<aside>`.
+
+### 6.10 CSS/JS nunca inline
 
 Todo el rediseño usa clases Tailwind en el HTML + archivos en `app/static/CSS|js`.
 Recordar `npm run build:css` (Tailwind 4, sin `tailwind.config.js`) antes de ver
@@ -265,6 +278,8 @@ clases nuevas en el navegador.
 | `cdcee5d` | Emojis de grupos del menú → Material Symbols |
 | `9443e8e` | Fase 4 — Mesas warm-dark (KPI row, bento 8/4, visor QR, JS a `tables-qr.js`) |
 | `45fac12` | Fase 5 — Categorías warm-dark (KPI row, cards, panel, chips `cz-chip`, `categories.css`) + modal de borrado global |
+| `f9cccdf` | Fix — menú del perfil: dropdown a `fixed` (el `overflow-hidden` del sidebar lo recortaba) |
+| `898a329` | Fix — Categorías permite subir/quitar foto (el KPI "Con foto" era siempre 0) |
 
 ---
 
