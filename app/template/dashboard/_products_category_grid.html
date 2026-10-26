@@ -1,0 +1,39 @@
+      <!-- Grid de Categorías (se oculta cuando hay búsqueda) -->
+      <div id="categoriesGrid">
+
+      <!-- Grid de Categorías -->
+      {% if categories %}
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 overflow-hidden">
+        {% for category in categories %}
+        {% set category_products = products | selectattr('category_id', 'equalto', category.id) | list %}
+
+        <a href="{{ url_for('products.by_category', category_id=category.id) }}"
+          class="category-card block bg-white dark:bg-[#141414] rounded-2xl border-2 border-gray-200 dark:border-[#262626] p-6 hover:border-[#eebf4e] hover:shadow-lg transition-all overflow-hidden">
+          <!-- Header de categoría -->
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-3 flex-1">
+              <div class="w-14 h-14 rounded-xl bg-white/10 text-gray-300 flex items-center justify-center flex-shrink-0">
+                {% if category.image_url %}
+                <img src="{{ get_image_url(category.image_url) }}" alt="{{ category.name }}"
+                  class="w-full h-full object-cover rounded-xl">
+                {% else %}
+                <span class="text-white font-black text-lg">{{ category.name[0] }}</span>
+                {% endif %}
+              </div>
+              <div>
+                <h3 class="font-bold text-gray-900 dark:text-white">{{ category.name }}</h3>
+                <p class="text-xs text-gray-500">{{ category_products|length }} productos</p>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-gray-400">arrow_forward</span>
+          </div>
+        </a>
+        {% endfor %}
+      </div>
+      {% else %}
+      <div class="text-center py-20">
+        <span class="material-symbols-outlined text-gray-300 text-5xl mb-4">inventory_2</span>
+        <p class="text-gray-500">No hay categorías</p>
+      </div>
+      {% endif %}
+    </div>

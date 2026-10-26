@@ -1,0 +1,14 @@
+      <!-- Límite del plan (visible en ambos modos) -->
+      {% if plan_limits.max_products < 1000000 %}
+      <div class="mb-4 bg-blue-50 dark:bg-blue-500/10 p-4 rounded-2xl border border-blue-100 dark:border-blue-500/20">
+        <div class="flex justify-between text-[11px] uppercase font-black tracking-widest mb-2">
+          <span class="text-blue-800 dark:text-blue-400">Productos activos (plan {{ plan_limits.name }})</span>
+          <span class="text-blue-600 dark:text-blue-300">{{ current_active_count }} / {{ plan_limits.max_products
+            }} ACTIVOS</span>
+        </div>
+        <div class="w-full bg-blue-200/50 dark:bg-blue-900/30 rounded-full h-2 overflow-hidden">
+          <div class="bg-blue-600 dark:bg-blue-500 h-2 rounded-full transition-all duration-700"
+            style="width: {{ (current_active_count / plan_limits.max_products * 100)|round }}%"></div>
+        </div>
+      </div>
+      {% endif %}

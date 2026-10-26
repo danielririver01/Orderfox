@@ -1,0 +1,109 @@
+    <!-- Vista: Todos los productos -->
+    <div id="allProductsView" class="hidden">
+      {% if categories %}
+      {% for category in categories %}
+      {% set category_products = products | selectattr('category_id', 'equalto', category.id) | list %}
+      {% if category_products %}
+      <section class="mb-8">
+        <div class="flex items-center gap-2 mb-3">
+          <h2 class="font-black text-base md:text-lg text-[#eebf4e] uppercase tracking-widest truncate">
+            {{ category.name }}</h2>
+          <span
+            class="text-xs text-gray-500 dark:text-gray-400 flex-shrink-0">{{ category_products|length }}
+            productos</span>
+        </div>
+        <div class="space-y-3">
+          {% for product in category_products %}
+          <div
+            class="flex items-start md:items-center gap-3 md:gap-4 p-3 md:p-4 bg-white dark:bg-[#141414] rounded-2xl border border-gray-200 dark:border-[#262626] hover:border-[#eebf4e] transition-all min-w-0 overflow-hidden">
+            <!-- Imagen -->
+            <div class="w-12 h-12 md:w-14 md:h-14 rounded-lg overflow-hidden flex-shrink-0 bg-gray-100 relative group/img">
+              {% if product.image_url %}
+              <img id="product-img-{{ product.id }}" src="{{ get_image_url(product.image_url) }}" class="w-full h-full object-cover">
+              {% else %}
+              <div id="product-placeholder-{{ product.id }}"
+                class="w-full h-full flex items-center justify-center font-black text-xl text-[#eebf4e]">
+                {{ product.name[0] }}</div>
+              {% endif %}
+
+              {% if product.is_auto_image %}
+              <span id="auto-badge-{{ product.id }}" class="absolute top-0.5 left-0.5 bg-black/60 text-white text-[8px] font-bold px-1 rounded backdrop-blur-xs leading-tight">AI</span>
+              {% if product.suggested_image_pool and product.suggested_image_pool != '[]' %}
+              <button type="button" id="swap-btn-{{ product.id }}" onclick="swapProductPhoto({{ product.id }}, event)" title="Ver otra foto sugerida"
+                class="absolute bottom-0.5 right-0.5 bg-black/70 hover:bg-white/20 text-white w-5 h-5 rounded-md flex items-center justify-center text-[11px] shadow transition-all">
+                🎲
+              </button>
+              {% endif %}
+              {% endif %}
+            </div>
+
+            <!-- Info + Acciones -->
+            <div class="flex-1 flex flex-col md:flex-row md:items-center justify-between min-w-0 gap-3">
+              <div class="min-w-0">
+                <h3 class="font-bold text-gray-900 dark:text-white truncate text-sm md:text-base">
+                  {{ product.name }}</h3>
+                {% if product.description %}
+                <p class="text-[11px] md:text-xs text-gray-500 truncate mb-1">{{ product.description }}
+                </p>
+                {% endif %}
+                <span class="text-sm md:text-base font-black text-gray-900 dark:text-white block">${{
+                  '{:,}'.format(product.price) }}</span>
+                <span data-sold-out-chip="{{ product.id }}" class="{% if not product.is_sold_out %}hidden {% endif %}inline-flex items-center gap-1 mt-1 px-2 py-0.5 rounded-md text-[10px] font-black uppercase tracking-widest bg-amber-50 dark:bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-100 dark:border-amber-500/20">
+                  <span class="material-symbols-outlined text-[12px]">no_meals</span>
+                  Agotado
+                </span>
+              </div>
+
+              <div class="flex items-center gap-2 flex-shrink-0">
+                <label class="relative inline-flex items-center cursor-pointer">
+                  <input type="checkbox" data-product-id="{{ product.id }}"
+                    class="sr-only peer product-toggle" {% if product.is_active %}checked{% endif %}
+                    onchange="toggleProduct({{ product.id }}, this.checked)">
+                  <div
+                    class="w-9 h-5 md:w-11 md:h-6 bg-gray-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-4 md:peer-checked:after:translate-x-5 peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 md:after:h-5 after:w-4 md:after:w-5 after:transition-all peer-checked:bg-[#10b981]">
+                  </div>
+                </label>
+                <button type="button"
+                  onclick="toggleSoldOut({{ product.id }}, this)"
+                  data-sold-out="{{ 'true' if product.is_sold_out else 'false' }}"
+                  data-pid="{{ product.id }}"
+                class="sold-out-btn flex items-center gap-1 px-2.5 h-8 md:h-10 rounded-lg text-[11px] font-bold uppercase tracking-wide border border-gray-200 dark:border-[#262626] text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-[#262626] transition-all"
+                title="{% if product.is_sold_out %}Volvió a haber: tus clientes podrán pedirlo otra vez{% else %}Hoy no hay: tus clientes lo verán tachado en el menú{% endif %}">
+                <span class="sold-out-icon material-symbols-outlined text-[16px] md:text-[20px]">{% if product.is_sold_out %}check_circle{% else %}no_meals{% endif %}</span>
+                <span class="sold-out-label">{% if product.is_sold_out %}Ya hay{% else %}Se acabó{% endif %}</span>
+                </button>
+                <a href="{{ url_for('products.edit', id=product.id) }}"
+                  class="w-8 h-8 md:w-10 md:h-10 flex items-center justify-center text-gray-500 hover:text-[#eebf4e] hover:bg-amber-400/10 rounded-lg transition-all">
+                  <span class="material-symbols-outlined text-[18px] md:text-[22px]">edit</span>
+                </a>
+                <button
+                  onclick="openModifiersModal({{ product.id }}, '{{ product.name|e }}')"
+                  class="w-8 h-8 md:w-10 md:h-10 flex items-center justify-center text-gray-500 hover:text-blue-500 hover:bg-blue-100 dark:hover:bg-blue-500/10 rounded-lg transition-all"
+                  title="Gestionar combos">
+                  <span class="material-symbols-outlined text-[18px] md:text-[22px]">tune</span>
+                </button>
+                <form action="{{ url_for('products.delete', id=product.id) }}" method="POST"
+                  id="delete-form-all-{{ product.id }}" style="display:none;">
+                  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                </form>
+                <button
+                  onclick="openDeleteModal(document.getElementById('delete-form-all-{{ product.id }}'), 'Ya no aparecerá en tus ventas ni en el menú de tus clientes. Si te arrepientes, puedes volver a crearlo.', '¿Borrar {{ product.name }}?')"
+                  class="w-8 h-8 md:w-10 md:h-10 flex items-center justify-center text-gray-500 hover:text-red-500 hover:bg-red-100 dark:hover:bg-red-500/10 rounded-lg transition-all">
+                  <span class="material-symbols-outlined text-[18px] md:text-[22px]">delete</span>
+                </button>
+              </div>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+      </section>
+      {% endif %}
+      {% endfor %}
+      {% else %}
+      <div class="text-center py-20">
+        <span class="material-symbols-outlined text-gray-300 text-5xl mb-4">inventory_2</span>
+        <p class="text-gray-500">No hay productos</p>
+      </div>
+      {% endif %}
+    </div>
+    
