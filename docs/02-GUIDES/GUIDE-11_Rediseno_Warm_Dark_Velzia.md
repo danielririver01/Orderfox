@@ -1,7 +1,7 @@
 # Rediseño Warm-Dark Veylix — Handoff de estado
 
 **Rama:** `main` · **Estado:** rediseño en curso (Mesas terminada, ver §5)
-**Último commit incluido:** `898a329` — fixes: menú de perfil (dropdown recortado) y foto de categoría
+**Último commit incluido:** tooltips del sidebar a `fixed` (misma causa que el menú de perfil, §6.9)
 **Trampa nueva:** §6.7 — si el JS reinyecta markup, el rediseño no está hecho (Categorías lo pagó)
 **Fecha:** 2026-10-26
 
@@ -231,10 +231,20 @@ Así, el menú del avatar (`#sidebar-dropdown`) abría invisible: el botón pare
 muerto. Se resolvió con `position: fixed` + coordenadas calculadas en
 `sidebar.js` (`positionDropdown()`, recalculadas al redimensionar).
 
-**Pendiente conocido:** los tooltips de los ítems del menú
-(`span.absolute left-full` dentro de `.group/tip`) siguen en la misma situación
-— con el sidebar colapsado (estado por defecto) los nombres no aparecen. Se
-arregla igual (fixed + coordenadas) o sacando los tooltips del `<aside>`.
+Los **tooltips de los ítems del menú** (`[data-sidebar-tip]`) tenían el mismo
+problema: al colapsar el sidebar (estado por defecto) los nombres no se veían.
+Ahora también son `fixed`, `sidebar.js` les pasa las coordenadas del enlace
+(`positionTip()`) al `mouseenter`/`focus`, y se ocultan con
+`sidebar-expanded:hidden` cuando el menú está abierto (ahí ya se lee el nombre).
+
+**Cómo verificar este tipo de bug sin clic manual:** renderiza la página con
+`create_app()` + `jinja_env.get_template(...).render(...)`, sírvela con un
+`http.server` que mapee `/static/` a `app/static/`, y ábrela con Chrome
+`--headless=new --dump-dom`. Un script en la página dispara
+`new MouseEvent('mouseenter')`, fuerza `opacity`/`pointer-events` (el
+`pointer-events-none` hace invisible el elemento para `elementFromPoint`) y
+devuelve `getBoundingClientRect()` + `elementFromPoint()` en un `<pre>`.
+Con eso se comprueba que el elemento sale del aside y que se pinta encima.
 
 ### 6.10 CSS/JS nunca inline
 
