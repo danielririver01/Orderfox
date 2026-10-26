@@ -1,7 +1,8 @@
 # Rediseño Warm-Dark Veylix — Handoff de estado
 
 **Rama:** `main` · **Estado:** rediseño en curso (Mesas terminada, ver §5)
-**Último commit incluido:** `9443e8e` — Mesas warm-dark (KPI row, bento 8/4, visor QR)
+**Último commit incluido:** `45fac12` — Categorías warm-dark (KPI row, cards, panel, chips)
+**Trampa nueva:** §6.7 — si el JS reinyecta markup, el rediseño no está hecho (Categorías lo pagó)
 **Fecha:** 2026-10-26
 
 > Este documento es el punto de entrada para cualquier agente o persona que retome
@@ -76,6 +77,9 @@ Iconografía: **Material Symbols Outlined** (`<span class="material-symbols-outl
 4. **Bento grid** — `grid grid-cols-1 lg:grid-cols-12 gap-3 md:gap-4 lg:gap-5`.
    Toda sección dentro del grid **debe** declarar su `lg:col-span-N`
    (omitirlo la colapsa a 1/12 → bug ya corregido en `507309a`).
+   **Excepción:** pantallas cuyo panel abre/cierra el JS cambiando clases
+   (Categorías) mantienen el contrato `md:grid-cols-1` → `md:grid-cols-[1fr_380px]`;
+   ahí no se usa 12-col para no pelear con el JS.
 5. **Card** — `bg-[#1d1913] rounded-[18px] border border-white/[0.06] p-4 md:p-5 shadow-lg shadow-black/10`.
    Sin gradientes, sin glassmorphism salvo el `.glass-surface` legacy.
 6. **Estados** — siempre **texto + color**, nunca solo color (accesibilidad).
@@ -123,7 +127,16 @@ Iconografía: **Material Symbols Outlined** (`<span class="material-symbols-outl
 - **Sin plan**: se mantiene el blur + overlay de upsell (`premium-lock-container`), ahora warm-dark; el botón `Eliminar` queda inerte por `pointer-events-none` (igual que antes).
 - **Refactor incluido**: `handleQRClick`, `clearTableQR` y `copiarURLMenu` salieron del `<script>` inline a `app/static/js/tables-qr.js` (mismos nombres, expuestos en `window` para los `onclick`), y se eliminó el `<style>` que forzaba `#qr-section` — ahora basta `hidden lg:block` (verificado en `output.css`). También se corrigió el markup del botón `Eliminar`, que tenía el `>` de cierre ausente y el icono duplicado.
 
-### 4.5 Shell global
+### 4.5 Categorías — `categories.html` + `category_form.html` + `js/categories*.js` + `CSS/categories.css`
+
+- **KPI row de 4**: Categorías (ámbar) · Activas (verde) · Inactivas (rojo, cifra en gris si es 0) · Con foto (azul, con "faltan N por poner"). Las cuentas salen de la lista que ya manda el route.
+- **Lista de cards** (`#categories-list`, una columna): miniatura o inicial tintada, nombre, chip de estado, descripción, switch de visibilidad y acciones (editar/eliminar). Edit en desktop abre el panel; en móvil navega a `categories.edit`.
+- **Panel lateral** (`#category-form-panel-wrapper`, 380 px, lo muestra el JS añadiendo `md:block` y expandiendo `#categories-grid` a `md:grid-cols-[1fr_380px]`) — por eso el grid **no** usa `lg:grid-cols-12` como Caja/Mesas: el contrato con `categories-dashboard.js` es de dos clases exactas.
+- **Chips** `.cz-chip--on` / `.cz-chip--off` viven en `app/static/CSS/categories.css` (12 % de fondo, texto sólido). El JS solo intercambia `className` entre esas dos variantes.
+- **KPIs en vivo**: `updateCategoryCount()` recalcula total/activas/inactivas/con foto desde el DOM, así que crear, borrar o apagar una categoría no deja números viejos.
+- `category_form.html` (página aparte, la usa el móvil) quedó con header sticky, card `#1d1913` e inputs `#14110c`.
+
+### 4.6 Shell global
 
 - `base.html` reducido de 569 → 380 líneas (`3e8254e`): CSS movido a `app/static/CSS/base.css`, viewport fix a `viewport-fix.js`. Hoy son 380 líneas.
 - Sidebar flotante `rounded-2xl` con margen interno estilo Veylix; activo por `.nav-active` (desacoplado de clases Tailwind) en `sidebar.js`.
@@ -136,7 +149,6 @@ Iconografía: **Material Symbols Outlined** (`<span class="material-symbols-outl
 | Pantalla | Archivo | Por qué cuesta |
 |----------|---------|----------------|
 | **Productos** | `products.html` (502 líneas) + `products_category.html` (345) + `product_form.html` (289) + `CSS/dashboard/products.css` | Arrastra `bg-white dark:bg-[#141414]` (doble tema) y el naranja legacy en `products.css`; `product_form.html` aún tiene clases `orange-*`. **>500 líneas → pedir confirmación antes de tocar (regla AGENTS.md).** |
-| **Categorías** | `categories.html` (221) + `category_form.html` (89) | Header sticky blanco, cards de categoría con drag/orden, panel lateral de detalle. |
 | **Suscripción** | `subscription.html` (384) | Depende de `plans.css` / `subscription.css`, todavía en naranja legacy. |
 | **Formularios de pedido** | `order_create.html` (222), `order_edit.html` (151), `order_detail.html` (271), `_order_detail_fragment.html` (189) | Siguen con `#0f0f10`/`#262626`. El fragmento alimenta el panel AJAX de Pedidos: si lo cambias, revisa `order-detail-panel.js`. |
 | **Ajustes / equipo / perfil** | `settings.html`, `settings_layout.html`, `team.html`, `profile_form.html`, `change_email.html`, `notifications.html`, `logros.html`, `qr_page.html` | Doble tema, inputs claros. |
@@ -198,7 +210,20 @@ líneas, entra al umbral).
 `—` literal dentro de una expresión Jinja puede auto-escaparse a `&#x2014;`
 (`d8674df`). Usar la entidad directamente o `| safe` con criterio.
 
-### 6.7 CSS/JS nunca inline
+### 6.7 El JS que reinyecta markup arrastra el tema viejo
+
+Categorías reveló un patrón que va a repetirse: `categories-dashboard.js`
+insertaba la tarjeta de una categoría recién creada **y** el estado vacío con las
+clases del tema anterior (`bg-white dark:bg-[#141414]`). El template se veía
+nuevo y la tarjeta nueva aparecía clara.
+
+**Regla:** una pantalla no está terminada hasta que el JS que genera markup
+tiene exactamente el mismo markup que Jinja. Antes de dar por buena la pantalla,
+busca en su JS las plantillas literales (`const html = \`...\``) y los
+`className =` con colores. Aplica ya a `products.js`, `modifiers-modal.js` y
+`products-dashboard.js` (pendientes).
+
+### 6.8 CSS/JS nunca inline
 
 Todo el rediseño usa clases Tailwind en el HTML + archivos en `app/static/CSS|js`.
 Recordar `npm run build:css` (Tailwind 4, sin `tailwind.config.js`) antes de ver
@@ -239,6 +264,7 @@ clases nuevas en el navegador.
 | `01d6f85`→`6e1389e` | Diagnóstico (logs) + fix del `<tbody>` faltante en Caja |
 | `cdcee5d` | Emojis de grupos del menú → Material Symbols |
 | `9443e8e` | Fase 4 — Mesas warm-dark (KPI row, bento 8/4, visor QR, JS a `tables-qr.js`) |
+| `45fac12` | Fase 5 — Categorías warm-dark (KPI row, cards, panel, chips `cz-chip`, `categories.css`) + modal de borrado global |
 
 ---
 
