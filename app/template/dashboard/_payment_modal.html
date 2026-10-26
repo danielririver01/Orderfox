@@ -1,5 +1,5 @@
 <!-- Modal de Pago / Caja Registradora (reutilizable) -->
-<!-- ConfiguraciÃ³n desde JS: openPaymentModal({ total, orderId, mode }) en js/payment-modal.js -->
+<!-- Configuración desde JS: openPaymentModal({ total, orderId, mode }) en js/payment-modal.js -->
 <div id="payment-modal"
   class="hidden fixed inset-0 z-[110] bg-black/70 backdrop-blur-sm flex items-center justify-center p-4 transition-all duration-300">
   <div class="bg-[#141414] rounded-3xl max-w-sm w-full shadow-2xl border border-[#262626] overflow-hidden flex flex-col"
@@ -27,7 +27,7 @@
       <!-- Error inline (modo register) -->
       <div id="pm-error" class="hidden bg-red-500/10 border border-red-500/20 text-red-400 text-xs font-bold px-4 py-3 rounded-xl"></div>
 
-      <!-- Selector de mÃ©todo -->
+      <!-- Selector de método -->
       <div class="space-y-2">
         <button type="button" data-pm-method="cash" onclick="selectPaymentMethod('cash')"
           class="pm-method w-full flex items-center gap-3 p-3.5 rounded-xl border transition-all text-left
@@ -63,7 +63,7 @@
           </span>
           <span class="flex-1 min-w-0">
             <span class="block text-sm font-black text-white">Tarjeta</span>
-            <span class="block text-[11px] text-gray-500 font-medium">Cobro con datÃ¡fono</span>
+            <span class="block text-[11px] text-gray-500 font-medium">Cobro con datáfono</span>
           </span>
           <span class="material-symbols-outlined text-gray-600 text-[18px]">chevron_right</span>
         </button>
@@ -72,14 +72,14 @@
       <!-- Panel Efectivo -->
       <div id="pm-cash-panel" class="hidden space-y-3">
         <div class="h-px bg-[#262626]"></div>
-        <label class="block text-[11px] font-black text-gray-500 uppercase tracking-widest ml-1">Â¿Con cuÃ¡nto pagÃ³ el cliente?</label>
+        <label class="block text-[11px] font-black text-gray-500 uppercase tracking-widest ml-1">¿Con cuánto pagó el cliente?</label>
         <div class="relative">
           <span class="absolute inset-y-0 left-4 flex items-center text-gray-500 font-black text-sm">$</span>
           <input type="text" inputmode="numeric" id="pm-cash-amount" placeholder="0"
             class="w-full pl-8 pr-4 py-3.5 bg-[#0a0a0a] border border-[#262626] rounded-xl focus:ring-2 focus:ring-[#eebf4e]/20 focus:border-[#eebf4e] outline-none transition-all font-black text-2xl text-white placeholder-gray-700 text-right">
         </div>
 
-        <!-- Botones rÃ¡pidos de billetes -->
+        <!-- Botones rápidos de billetes -->
         <div class="grid grid-cols-4 gap-2">
           <button type="button" onclick="addBill(1000)" class="bill-btn py-2.5 rounded-xl bg-white/5 border border-[#262626] text-gray-300 hover:bg-white/10 text-xs font-black transition-all active:scale-95">$1.000</button>
           <button type="button" onclick="addBill(2000)" class="bill-btn py-2.5 rounded-xl bg-white/5 border border-[#262626] text-gray-300 hover:bg-white/10 text-xs font-black transition-all active:scale-95">$2.000</button>
@@ -107,7 +107,7 @@
       <!-- Panel Nequi/Bancolombia -->
       <div id="pm-transfer-panel" class="hidden space-y-3">
         <div class="h-px bg-[#262626]"></div>
-        <label class="block text-[11px] font-black text-gray-500 uppercase tracking-widest ml-1">Â¿Por cuÃ¡l recibes el pago?</label>
+        <label class="block text-[11px] font-black text-gray-500 uppercase tracking-widest ml-1">¿Por cuál recibes el pago?</label>
         <div class="grid grid-cols-2 gap-2">
           <button type="button" onclick="selectTransfer('nequi')"
             class="pm-transfer px-4 py-3.5 rounded-xl bg-pink-500/10 border border-pink-500/20 text-pink-400 text-sm font-black transition-all active:scale-95">Nequi</button>
@@ -121,7 +121,7 @@
         <div class="h-px bg-[#262626]"></div>
         <div class="bg-blue-500/10 border border-blue-500/20 rounded-xl p-4 flex gap-3">
           <span class="material-symbols-outlined text-blue-400 text-[20px] flex-shrink-0">info</span>
-          <p class="text-xs font-medium text-blue-300 leading-relaxed">Se registra la venta como pago con tarjeta. El cobro se hace con el datÃ¡fono de tu establecimiento.</p>
+          <p class="text-xs font-medium text-blue-300 leading-relaxed">Se registra la venta como pago con tarjeta. El cobro se hace con el datáfono de tu establecimiento.</p>
         </div>
       </div>
     </div>

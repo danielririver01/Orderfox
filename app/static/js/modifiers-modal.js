@@ -136,7 +136,7 @@ async function openMobile(productId, productName) {
     document.body.style.overflow = 'hidden';
     panel.style.transform = 'translateX(0)';
 
-    // Ocultar FAB mÃ³vil
+    // Ocultar FAB móvil
     const mobileFab = document.getElementById('mobile-add-product-btn');
     if (mobileFab) mobileFab.classList.add('hidden');
 
@@ -161,7 +161,7 @@ function closeMobile() {
         modal.classList.add('hidden');
         document.body.style.overflow = '';
         
-        // Mostrar FAB mÃ³vil
+        // Mostrar FAB móvil
         const mobileFab = document.getElementById('mobile-add-product-btn');
         if (mobileFab) mobileFab.classList.remove('hidden');
 
@@ -190,7 +190,7 @@ async function loadModifiers() {
             els.listEl.innerHTML = `
                 <div class="text-center py-12">
                     <span class="material-symbols-outlined text-gray-600 text-[40px] mb-3">add_circle</span>
-                    <p class="text-gray-500 text-sm font-medium">Sin combos aÃºn</p>
+                    <p class="text-gray-500 text-sm font-medium">Sin combos aún</p>
                     <p class="text-[10px] text-gray-600 mt-1 uppercase tracking-widest font-bold">Agrega el primero abajo</p>
                 </div>`;
             return;
@@ -288,7 +288,7 @@ async function deleteModifier(id) {
 
     openDeleteModal(
         null,
-        `Â¿Eliminar "${name}"? Esta acciÃ³n no se puede deshacer.`,
+        `¿Eliminar "${name}"? Esta acción no se puede deshacer.`,
         'Eliminar combo',
         async () => {
             try {

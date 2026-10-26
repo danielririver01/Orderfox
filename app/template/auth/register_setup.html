@@ -4,7 +4,7 @@
 <head>
     <meta charset="utf-8" />
     <meta content="width=device-width, initial-scale=1.0" name="viewport" />
-    <title>Velzia Â· Configura tu restaurante</title>
+    <title>Velzia · Configura tu restaurante</title>
     <link rel="icon" href="{{ url_for('static', filename='img/velzia_robot_chef.png') }}" type="image/png">
     <link href="https://fonts.googleapis.com" rel="preconnect" />
     <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
@@ -30,7 +30,7 @@
 
     <div class="auth-split-screen">
 
-        <!-- LEFT â€” Robot chef hero (same as login) -->
+        <!-- LEFT — Robot chef hero (same as login) -->
         <div class="auth-hero">
             <svg class="auth-light-trails" viewBox="0 0 600 700" preserveAspectRatio="xMidYMid slice"
                 xmlns="http://www.w3.org/2000/svg">
@@ -65,7 +65,7 @@
             </div>
         </div>
 
-        <!-- RIGHT â€” Registration form -->
+        <!-- RIGHT — Registration form -->
         <div class="auth-form-panel"
             style="overflow-y: auto; align-items: flex-start; padding-top: 2.5rem; padding-bottom: 2.5rem;">
             <main class="w-full max-w-[440px] mx-auto">
@@ -76,11 +76,11 @@
                     <!-- Session escape link -->
                     <div
                         style="display:flex; align-items:center; justify-content:space-between; margin-bottom:1.25rem; font-size:0.75rem; font-weight:700;">
-                        <span style="color:#6b7280;">ConfiguraciÃ³n</span>
+                        <span style="color:#6b7280;">Configuración</span>
                         <a href="{{ url_for('auth.logout') }}" id="setup-logout-link"
                             style="color:#e07070; text-decoration:none; display:flex; align-items:center; gap:0.3rem;">
                             <span class="material-symbols-outlined" style="font-size:1rem;">logout</span>
-                            Cerrar sesiÃ³n
+                            Cerrar sesión
                         </a>
                     </div>
                     {% endif %}
@@ -97,7 +97,7 @@
                             Configura tu <em>restaurante</em>
                         </h1>
                         <p class="auth-card-sub" style="text-align:left; margin-top:0.35rem;">
-                            Ãšltimo paso para activar tu ecosistema digital.
+                            Último paso para activar tu ecosistema digital.
                         </p>
                     </div>
 
@@ -132,10 +132,10 @@
                                 Plan seleccionado</p>
                             <p class="text-sm font-bold text-amber-300 capitalize leading-none">{{ plan }}
                                 <span class="text-gray-500 font-normal text-xs ml-1">
-                                    {% if plan == 'trial' %}Â· 60 dÃ­as gratis
-                                    {% elif plan == 'emprendedor' %}Â· $30.000/mes
-                                    {% elif plan == 'crecimiento' %}Â· $40.000/mes
-                                    {% else %}Â· $50.000/mes{% endif %}
+                                    {% if plan == 'trial' %}· 60 días gratis
+                                    {% elif plan == 'emprendedor' %}· $30.000/mes
+                                    {% elif plan == 'crecimiento' %}· $40.000/mes
+                                    {% else %}· $50.000/mes{% endif %}
                                 </span>
                             </p>
                         </div>
@@ -147,7 +147,7 @@
                     </div>
 
                     {% if session.get('clerk_id') %}
-                    <!-- Clerk mode â€” identity verified banner -->
+                    <!-- Clerk mode — identity verified banner -->
                     <div class="flex items-start gap-3 p-3.5 rounded-xl mb-5"
                         style="background: rgba(238,191,78,0.06); border: 1px solid rgba(238,191,78,0.15);">
                         <span
@@ -157,7 +157,7 @@
                                 verificada</p>
                             <p class="text-[11px] text-gray-500 leading-relaxed">
                                 Sincronizamos tu cuenta de <span class="font-bold text-gray-400">Google/Facebook</span>.
-                                No necesitas crear contraseÃ±a.
+                                No necesitas crear contraseña.
                             </p>
                         </div>
                     </div>
@@ -175,7 +175,7 @@
 
                         <div class="flex flex-col gap-1.5">
                             <label class="reg-label">Nombre del Restaurante</label>
-                            {{ form.restaurant_name(class="reg-field", placeholder="Ej: PizzerÃ­a Roma") }}
+                            {{ form.restaurant_name(class="reg-field", placeholder="Ej: Pizzería Roma") }}
                         </div>
 
                         <div class="flex flex-col gap-1.5">
@@ -185,17 +185,17 @@
 
                         <script src="{{ url_for('static', filename='js/register_setup.js') }}"></script>
 
-                        <!-- AceptaciÃ³n de tÃ©rminos -->
+                        <!-- Aceptación de términos -->
                         <label class="flex items-start gap-2.5 cursor-pointer select-none"
                             style="background: rgba(20,16,12,0.8); border: 1px solid rgba(255,255,255,0.05); border-radius: 0.75rem; padding: 0.85rem 1rem;">
                             {{ form.accept_terms(id="accept_terms", class="mt-0.5 w-4 h-4 accent-[#eebf4e] flex-shrink-0 cursor-pointer") }}
                             <span class="text-[12px] leading-relaxed text-gray-500">
                                 Acepto los
                                 <a href="{{ url_for('auth.legal') }}#terminos" target="_blank" rel="noopener"
-                                    class="text-amber-400 font-bold hover:underline">TÃ©rminos y Condiciones</a>
+                                    class="text-amber-400 font-bold hover:underline">Términos y Condiciones</a>
                                 y la
                                 <a href="{{ url_for('auth.legal') }}#privacidad" target="_blank" rel="noopener"
-                                    class="text-amber-400 font-bold hover:underline">PolÃ­tica de Tratamiento de Datos</a>.
+                                    class="text-amber-400 font-bold hover:underline">Política de Tratamiento de Datos</a>.
                             </span>
                         </label>
 
@@ -215,7 +215,7 @@
                     </form>
 
                     {% else %}
-                    <!-- Traditional mode â€” full form with password -->
+                    <!-- Traditional mode — full form with password -->
                     <form class="flex flex-col gap-4" method="POST" id="setupForm" novalidate>
                         {{ form.hidden_tag() }}
 
@@ -223,7 +223,7 @@
                         <div class="grid grid-cols-2 gap-3">
                             <div class="flex flex-col gap-1.5">
                                 <label class="reg-label" for="admin_name">Tu Nombre</label>
-                                {{ form.admin_name(class="reg-field", placeholder="Ej: Juan PÃ©rez") }}
+                                {{ form.admin_name(class="reg-field", placeholder="Ej: Juan Pérez") }}
                             </div>
                             <div class="flex flex-col gap-1.5">
                                 <label class="reg-label" for="phone">WhatsApp</label>
@@ -234,17 +234,17 @@
                         <!-- Restaurant Name -->
                         <div class="flex flex-col gap-1.5">
                             <label class="reg-label" for="restaurant_name">Nombre del Restaurante</label>
-                            {{ form.restaurant_name(class="reg-field", placeholder="Ej: PizzerÃ­a Roma") }}
+                            {{ form.restaurant_name(class="reg-field", placeholder="Ej: Pizzería Roma") }}
                         </div>
 
                         <div style="height:1px; background: rgba(255,255,255,0.05); margin: 0.25rem 0;"></div>
 
                         <!-- Password -->
                         <div class="flex flex-col gap-1.5">
-                            <label class="reg-label" for="password">ContraseÃ±a</label>
+                            <label class="reg-label" for="password">Contraseña</label>
                             <div class="relative">
                                 {{ form.password(id="password", class="reg-field", style="padding-right:2.75rem;",
-                                placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢") }}
+                                placeholder="••••••••") }}
                                 <button type="button" onclick="togglePass('password', 'eyeIcon')"
                                     class="absolute inset-y-0 right-3 flex items-center text-gray-600 hover:text-amber-400 transition-colors">
                                     <span class="material-symbols-outlined text-[20px]" id="eyeIcon">visibility</span>
@@ -254,10 +254,10 @@
 
                         <!-- Confirm Password -->
                         <div class="flex flex-col gap-1.5">
-                            <label class="reg-label" for="confirm_password">Confirmar ContraseÃ±a</label>
+                            <label class="reg-label" for="confirm_password">Confirmar Contraseña</label>
                             <div class="relative">
                                 {{ form.confirm_password(id="confirm_password", class="reg-field",
-                                style="padding-right:2.75rem;", placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢") }}
+                                style="padding-right:2.75rem;", placeholder="••••••••") }}
                                 <button type="button" onclick="togglePass('confirm_password', 'eyeIcon2')"
                                     class="absolute inset-y-0 right-3 flex items-center text-gray-600 hover:text-amber-400 transition-colors">
                                     <span class="material-symbols-outlined text-[20px]" id="eyeIcon2">visibility</span>
@@ -273,34 +273,34 @@
                             <div class="flex flex-col gap-2">
                                 <div id="check-length" class="reg-check-item">
                                     <span class="material-symbols-outlined text-[15px]">circle</span>
-                                    <span>MÃ­nimo 8 caracteres</span>
+                                    <span>Mínimo 8 caracteres</span>
                                 </div>
                                 <div id="check-upper" class="reg-check-item">
                                     <span class="material-symbols-outlined text-[15px]">circle</span>
-                                    <span>Primera letra mayÃºscula</span>
+                                    <span>Primera letra mayúscula</span>
                                 </div>
                                 <div id="check-number" class="reg-check-item">
                                     <span class="material-symbols-outlined text-[15px]">circle</span>
-                                    <span>Incluir nÃºmeros</span>
+                                    <span>Incluir números</span>
                                 </div>
                                 <div id="check-match" class="reg-check-item">
                                     <span class="material-symbols-outlined text-[15px]">circle</span>
-                                    <span>Las contraseÃ±as coinciden</span>
+                                    <span>Las contraseñas coinciden</span>
                                 </div>
                             </div>
                         </div>
 
-                        <!-- AceptaciÃ³n de tÃ©rminos -->
+                        <!-- Aceptación de términos -->
                         <label class="flex items-start gap-2.5 cursor-pointer select-none"
                             style="background: rgba(20,16,12,0.8); border: 1px solid rgba(255,255,255,0.05); border-radius: 0.75rem; padding: 0.85rem 1rem;">
                             {{ form.accept_terms(id="accept_terms", class="mt-0.5 w-4 h-4 accent-[#eebf4e] flex-shrink-0 cursor-pointer") }}
                             <span class="text-[12px] leading-relaxed text-gray-500">
                                 Acepto los
                                 <a href="{{ url_for('auth.legal') }}#terminos" target="_blank" rel="noopener"
-                                    class="text-amber-400 font-bold hover:underline">TÃ©rminos y Condiciones</a>
+                                    class="text-amber-400 font-bold hover:underline">Términos y Condiciones</a>
                                 y la
                                 <a href="{{ url_for('auth.legal') }}#privacidad" target="_blank" rel="noopener"
-                                    class="text-amber-400 font-bold hover:underline">PolÃ­tica de Tratamiento de Datos</a>.
+                                    class="text-amber-400 font-bold hover:underline">Política de Tratamiento de Datos</a>.
                             </span>
                         </label>
 
@@ -322,11 +322,11 @@
 
                     <!-- Footer -->
                     <div class="auth-card-footer" style="margin-top:1.5rem;">
-                        <span>Â© 2026 Velzia</span>
+                        <span>© 2026 Velzia</span>
                         <span>
-                            Â¿Problemas?
+                            ¿Problemas?
                             <a href="{{ url_for('auth.legal') }}#faq"
-                                class="auth-link-soft ml-1 font-bold" style="color: #eebf4e;">ContÃ¡ctanos</a>
+                                class="auth-link-soft ml-1 font-bold" style="color: #eebf4e;">Contáctanos</a>
                         </span>
                     </div>
 

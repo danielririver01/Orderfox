@@ -11,24 +11,24 @@ if (!window.__registerVerifyLoaded) {
                     socialButtonsBlockButton__facebook: "Continuar con Facebook",
                     signUp: {
                         start: {
-                            title: "Ãšnete a Velzia",
+                            title: "Únete a Velzia",
                             subtitle: "Crea tu cuenta y digitaliza tu restaurante"
                         }
                     },
                     formFieldLabel__firstName: "Nombre",
                     formFieldLabel__lastName: "Apellido",
                     formFieldInputPlaceholder__firstName: "Juan",
-                    formFieldInputPlaceholder__lastName: "PÃ©rez",
-                    formFieldLabel__emailAddress: "Correo electrÃ³nico",
+                    formFieldInputPlaceholder__lastName: "Pérez",
+                    formFieldLabel__emailAddress: "Correo electrónico",
                     formFieldInputPlaceholder__emailAddress: "ejemplo@velzia.com",
-                    formFieldLabel__password: "ContraseÃ±a",
+                    formFieldLabel__password: "Contraseña",
                     formButtonPrimary: "CONTINUAR",
-                    formFieldHintText__password: "MÃ­nimo 8 caracteres, una mayÃºscula y un nÃºmero.",
-                    dividerText: "o tambiÃ©n",
+                    formFieldHintText__password: "Mínimo 8 caracteres, una mayúscula y un número.",
+                    dividerText: "o también",
                     unstable__errors: {
-                        password_too_short: "La contraseÃ±a es muy corta.",
-                        password_missing_uppercase: "Falta una letra mayÃºscula.",
-                        password_missing_number: "Falta un nÃºmero."
+                        password_too_short: "La contraseña es muy corta.",
+                        password_missing_uppercase: "Falta una letra mayúscula.",
+                        password_missing_number: "Falta un número."
                     }
                 }
             });
@@ -42,7 +42,7 @@ if (!window.__registerVerifyLoaded) {
 
             // Absoluta: al completar un sign-up con Google, Clerk debe volver
             // al puente de sync (crea el usuario local) y NO a '/' (que cae en
-            // la landing sin sesiÃ³n).
+            // la landing sin sesión).
             window.Clerk.mountSignUp(signUpDiv, {
                 afterSignUpUrl: window.location.origin + '/api/sync-clerk-redirect',
                 appearance: {

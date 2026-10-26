@@ -50,7 +50,7 @@
             {% if product.suggested_image_pool and product.suggested_image_pool != '[]' %}
             <button type="button" id="swap-btn-{{ product.id }}" onclick="swapProductPhoto({{ product.id }}, event)" title="Ver otra foto sugerida"
               class="absolute bottom-0.5 right-0.5 bg-black/70 hover:bg-white/20 text-white w-5 h-5 rounded-md flex items-center justify-center text-[11px] shadow transition-all">
-              ðŸŽ²
+              🎲
             </button>
             {% endif %}
             {% endif %}
@@ -105,9 +105,9 @@
                 data-sold-out="{{ 'true' if product.is_sold_out else 'false' }}"
                 data-pid="{{ product.id }}"
                 class="sold-out-btn flex items-center gap-1 px-2.5 h-8 md:h-10 rounded-lg text-[11px] font-bold uppercase tracking-wide border border-gray-200 dark:border-[#262626] text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-[#262626] transition-all"
-                title="{% if product.is_sold_out %}VolviÃ³ a haber: tus clientes podrÃ¡n pedirlo otra vez{% else %}Hoy no hay: tus clientes lo verÃ¡n tachado en el menÃº{% endif %}">
+                title="{% if product.is_sold_out %}Volvió a haber: tus clientes podrán pedirlo otra vez{% else %}Hoy no hay: tus clientes lo verán tachado en el menú{% endif %}">
                 <span class="sold-out-icon material-symbols-outlined text-[16px] md:text-[20px]">{% if product.is_sold_out %}check_circle{% else %}no_meals{% endif %}</span>
-                <span class="sold-out-label">{% if product.is_sold_out %}Ya hay{% else %}Se acabÃ³{% endif %}</span>
+                <span class="sold-out-label">{% if product.is_sold_out %}Ya hay{% else %}Se acabó{% endif %}</span>
               </button>
               <a href="{{ url_for('products.edit', id=product.id) }}"
                 class="w-8 h-8 md:w-10 md:h-10 flex items-center justify-center text-gray-500 hover:text-[#eebf4e] hover:bg-amber-400/15 rounded-lg transition-all">
@@ -123,7 +123,7 @@
                 <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
               </form>
               <button
-                onclick="openDeleteModal(document.getElementById('delete-form-{{ product.id }}'), 'Este producto se eliminarÃ¡ permanentemente del menÃº.', 'Â¿Eliminar {{ product.name }}?')"
+                onclick="openDeleteModal(document.getElementById('delete-form-{{ product.id }}'), 'Este producto se eliminará permanentemente del menú.', '¿Eliminar {{ product.name }}?')"
                 class="w-8 h-8 md:w-10 md:h-10 flex items-center justify-center text-gray-500 hover:text-red-500 hover:bg-red-500/10 rounded-lg transition-all">
                 <span class="material-symbols-outlined text-[18px] md:text-[22px]">delete</span>
               </button>
@@ -140,7 +140,7 @@
         <span
           class="material-symbols-outlined text-gray-300 dark:text-gray-600 text-[64px] mb-6">inventory_2</span>
         <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-2">Sin productos</h3>
-        <p class="text-gray-500 dark:text-gray-400 mb-8 max-w-xs mx-auto">Esta categorÃ­a aÃºn no tiene productos.
+        <p class="text-gray-500 dark:text-gray-400 mb-8 max-w-xs mx-auto">Esta categoría aún no tiene productos.
           Agrega
           tu primer producto para comenzar.</p>
         <a href="{{ url_for('products.create', category_id=category.id) }}"
@@ -151,7 +151,7 @@
       </div>
       {% endif %}
 
-      <!-- PaginaciÃ³n -->
+      <!-- Paginación -->
       {% if pagination.pages> 1 %}
       <div class="flex justify-center items-center gap-2 mt-8">
         {% if pagination.has_prev %}
@@ -166,7 +166,7 @@
         </div>
         {% endif %}
 
-        <!-- NÃºmeros de pÃ¡gina -->
+        <!-- Números de página -->
         {% for page_num in range(1, pagination.pages + 1) %}
         {% if page_num == pagination.page %}
         <div class="w-10 h-10 flex items-center justify-center bg-gray-200 dark:bg-white/10 text-gray-900 dark:text-white font-bold rounded-lg">
@@ -227,7 +227,7 @@
           <div class="text-center py-12">
             <span class="material-symbols-outlined text-gray-600 text-[40px] mb-3">touch_app</span>
             <p class="text-gray-500 text-sm font-medium">Sin producto seleccionado</p>
-            <p class="text-[11px] text-gray-600 mt-1 uppercase tracking-widest font-bold">Toca el Ã­cono tune
+            <p class="text-[11px] text-gray-600 mt-1 uppercase tracking-widest font-bold">Toca el ícono tune
               de un producto</p>
           </div>
         </div>
@@ -258,7 +258,7 @@
               <span
                 class="material-symbols-outlined text-amber-600 dark:text-amber-500 text-[32px]">workspace_premium</span>
             </div>
-            <h3 class="text-lg font-black text-white mb-2 tracking-tight">FunciÃ³n Plan Ã‰lite</h3>
+            <h3 class="text-lg font-black text-white mb-2 tracking-tight">Función Plan Élite</h3>
             <p class="text-[11px] text-gray-400 font-medium leading-relaxed mb-6">Personaliza productos con
               combos y modificadores ilimitados para tus clientes.</p>
             <a href="{{ url_for('auth.renew', plan='elite') }}"
@@ -314,7 +314,7 @@
           <span
             class="material-symbols-outlined text-amber-600 dark:text-amber-500 text-[32px]">workspace_premium</span>
         </div>
-        <h3 class="text-lg font-black text-white mb-2 tracking-tight">FunciÃ³n Plan Ã‰lite</h3>
+        <h3 class="text-lg font-black text-white mb-2 tracking-tight">Función Plan Élite</h3>
         <p class="text-[11px] text-gray-400 font-medium leading-relaxed mb-6">Personaliza productos con extras y
           modificadores ilimitados para tus clientes.</p>
         <a href="{{ url_for('auth.renew', plan='elite') }}"
@@ -347,17 +347,17 @@
 
 {% include 'common/navigation.html' %}
 
-{# Con el catÃ¡logo vacÃ­o el CTA del centro ya invita a crear: un FAB extra solo
-   duplicarÃ­a el mismo grito. Aparece cuando ya hay productos en la lista. #}
+{# Con el catálogo vacío el CTA del centro ya invita a crear: un FAB extra solo
+   duplicaría el mismo grito. Aparece cuando ya hay productos en la lista. #}
 {% if products %}
-<!-- BotÃ³n flotante con nombre: un "+" mudo nadie sabe quÃ© hace -->
+<!-- Botón flotante con nombre: un "+" mudo nadie sabe qué hace -->
 <a id="mobile-add-product-btn" href="{{ url_for('products.create', category_id=category.id) }}"
   class="vz-fab flex md:hidden fixed bottom-32 right-6 z-20">
   <span class="material-symbols-outlined" aria-hidden="true">add</span>
   <span class="vz-fab__label">Crear producto</span>
 </a>
 
-<!-- BotÃ³n flotante con nombre (escritorio) -->
+<!-- Botón flotante con nombre (escritorio) -->
 <a id="desktop-add-product-btn" href="{{ url_for('products.create', category_id=category.id) }}"
   class="vz-fab hidden md:flex fixed bottom-8 right-8 z-20">
   <span class="material-symbols-outlined" aria-hidden="true">add</span>

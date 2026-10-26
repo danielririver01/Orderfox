@@ -190,7 +190,7 @@
             document.addEventListener('focusin', function (e) {
                 if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) {
                     setTimeout(onViewport, 300);
-                    // Lleva el campo al Ã¡rea visible para evitar el espacio vacÃ­o.
+                    // Lleva el campo al área visible para evitar el espacio vacío.
                     setTimeout(function () {
                         try { e.target.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (err) {}
                     }, 320);
@@ -198,8 +198,8 @@
             });
             document.addEventListener('focusout', function (e) {
                 if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) {
-                    // Si el teclado se cerrÃ³, iOS puede NO disparar visualViewport.resize:
-                    // sincroniza en cuanto el viewport visible sea MÃS ALTO que el Ãºltimo
+                    // Si el teclado se cerró, iOS puede NO disparar visualViewport.resize:
+                    // sincroniza en cuanto el viewport visible sea MÁS ALTO que el último
                     // aplicado (evita el hueco negro bajo el composer).
                     var vv = window.visualViewport;
                     if (vv && vv.height> targetHeight) {

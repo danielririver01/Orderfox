@@ -77,12 +77,12 @@
            {% elif r.status == 'confirmed' %}bg-emerald-50 dark:bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-100 dark:border-emerald-500/20
            {% elif r.status == 'completed' %}bg-sky-50 dark:bg-sky-500/10 text-sky-600 dark:text-sky-400 border-sky-100 dark:border-sky-500/20
            {% else %}bg-red-50 dark:bg-red-500/10 text-red-600 dark:text-red-400 border-red-100 dark:border-red-500/20{% endif %}">
-         {{ { 'pending': 'Pendiente', 'confirmed': 'Confirmada', 'rejected': 'Rechazada', 'completed': 'Completada', 'no_show': 'No llegÃ³' }[r.status] }}
+         {{ { 'pending': 'Pendiente', 'confirmed': 'Confirmada', 'rejected': 'Rechazada', 'completed': 'Completada', 'no_show': 'No llegó' }[r.status] }}
         </span>
        </div>
        <p class="text-xs text-gray-500 dark:text-gray-500 mt-1">
         <span class="font-bold">WhatsApp:</span> {{ r.customer_whatsapp }}
-        {% if r.customer_note %} Â· <span class="italic">â€œ{{ r.customer_note }}â€</span>{% endif %}
+        {% if r.customer_note %} · <span class="italic">“{{ r.customer_note }}”</span>{% endif %}
        </p>
        {% if r.status == 'rejected' and r.rejection_reason %}
        <p class="text-xs text-red-500 dark:text-red-400 mt-1">Motivo: {{ r.rejection_reason }}</p>
@@ -107,7 +107,7 @@
        </button>
        <button data-action="no-show" data-id="{{ r.id }}"
            class="flex items-center gap-1.5 bg-white dark:bg-[#1a1a1a] border border-gray-200 dark:border-[#333] hover:border-amber-400 hover:text-amber-600 text-gray-700 dark:text-gray-300 font-black py-2.5 px-4 rounded-xl text-xs uppercase tracking-widest transition-all active:scale-95">
-        <span class="material-symbols-outlined text-[16px]">person_off</span> No llegÃ³
+        <span class="material-symbols-outlined text-[16px]">person_off</span> No llegó
        </button>
        {% endif %}
       </div>
@@ -119,7 +119,7 @@
    <div class="text-center py-24 bg-white dark:bg-[#141414] rounded-3xl border border-dashed border-gray-200 dark:border-[#262626]">
     <span class="material-symbols-outlined text-gray-300 dark:text-gray-600 text-[64px] mb-6">event_available</span>
     <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-2">No hay reservas{% if estado %} en este estado{% endif %}</h3>
-    <p class="text-gray-500 dark:text-gray-400 max-w-sm mx-auto">Cuando un cliente pida reserva desde tu menÃº digital, aparecerÃ¡ aquÃ­ para que la confirmes.</p>
+    <p class="text-gray-500 dark:text-gray-400 max-w-sm mx-auto">Cuando un cliente pida reserva desde tu menú digital, aparecerá aquí para que la confirmes.</p>
    </div>
    {% endif %}
   </div>
@@ -132,7 +132,7 @@
     </div>
     <h3 class="text-xl font-black text-gray-900 dark:text-white mb-3">Reservas digitales</h3>
     <p class="text-sm text-gray-600 dark:text-gray-400 mb-8 leading-relaxed">
-     Tus clientes reservan solos desde tu menÃº digital y a ti te llega para confirmarla. Incluye calendario de mesas y aviso al celular.
+     Tus clientes reservan solos desde tu menú digital y a ti te llega para confirmarla. Incluye calendario de mesas y aviso al celular.
     </p>
     <a href="{{ url_for('auth.renew', plan='crecimiento') }}" class="block w-full bg-[#eebf4e] hover:bg-[#f2ca6b] text-[#1f1809] font-black py-4 rounded-2xl shadow-lg transition-all active:scale-95 uppercase tracking-widest text-xs">
      VER EL PLAN CRECIMIENTO
@@ -143,7 +143,7 @@
  </div>
 </main>
 
-<!-- Modal de confirmaciÃ³n de reservas -->
+<!-- Modal de confirmación de reservas -->
 <div id="reservation-confirm-modal" class="hidden fixed inset-0 z-[200] flex items-center justify-center p-4">
  <div class="absolute inset-0 bg-black/60 backdrop-blur-sm" data-reservation-modal-overlay></div>
  <div class="relative w-full max-w-sm bg-white dark:bg-[#141414] rounded-2xl border border-gray-200 dark:border-[#262626] shadow-2xl p-6">

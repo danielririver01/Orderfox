@@ -3,7 +3,7 @@
 <title>{% block settings_title %}Ajustes{% endblock %} - Velzia</title>
 
 <style>
-    /* Ocultar botÃ³n hamburguesa en pÃ¡ginas de settings porque ya tienen su propia navegaciÃ³n */
+    /* Ocultar botón hamburguesa en páginas de settings porque ya tienen su propia navegación */
     #mobile-nav-toggle {
         display: none !important;
     }
@@ -23,7 +23,7 @@
 <!-- Desktop: 2 columnas | Mobile: 1 columna -->
 <div class="md:grid md:grid-cols-[280px_1fr] lg:grid-cols-[320px_1fr] md:min-h-[calc(100vh-120px)]">
 
-    <!-- Columna Izquierda: MenÃº de Settings (Desktop) -->
+    <!-- Columna Izquierda: Menú de Settings (Desktop) -->
     <div class="hidden md:block border-r border-white/5 bg-[#0a0a0a]">
         <nav class="sticky top-24 p-4 space-y-6">
 
@@ -41,7 +41,7 @@
                         class="settings-menu-link flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-bold transition-all duration-200
                         {{ 'bg-amber-400/15 text-amber-400' if request.endpoint == 'dashboard.menu_qr' else 'text-gray-500 hover:text-white hover:bg-white/5' }}">
                         <span class="material-symbols-outlined text-[20px]">qr_code_2</span>
-                        CÃ³digo QR de tu MenÃº
+                        Código QR de tu Menú
                     </a>
                     <a href="{{ url_for('dashboard.notifications') if restaurant is defined else '#' }}"
                         class="settings-menu-link flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-bold transition-all duration-200
@@ -63,7 +63,7 @@
                         class="settings-menu-link flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-bold transition-all duration-200
                         {{ 'bg-amber-400/15 text-amber-400' if request.endpoint == 'dashboard.subscription' else 'text-gray-500 hover:text-white hover:bg-white/5' }}">
                         <span class="material-symbols-outlined text-[20px]">loyalty</span>
-                        SuscripciÃ³n
+                        Suscripción
                     </a>
                     <a href="{{ url_for('dashboard.change_email') }}"
                         class="settings-menu-link flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-bold transition-all duration-200
@@ -75,7 +75,7 @@
                         target="_blank"
                         class="settings-menu-link flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-bold transition-all duration-200 text-gray-500 hover:text-white hover:bg-white/5">
                         <span class="material-symbols-outlined text-[20px]">headset_mic</span>
-                        ContÃ¡ctanos
+                        Contáctanos
                     </a>
                 </div>
             </div>
@@ -86,7 +86,7 @@
             <a href="{{ url_for('auth.logout') }}"
                 class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-bold transition-all duration-200 text-red-500 hover:bg-red-500/10">
                 <span class="material-symbols-outlined text-[20px]">logout</span>
-                Cerrar SesiÃ³n
+                Cerrar Sesión
             </a>
         </nav>
     </div>
@@ -98,9 +98,9 @@
 
 </div>
 
-<!-- Mobile: MenÃº de Settings (solo si estamos en la pÃ¡gina principal de settings) -->
+<!-- Mobile: Menú de Settings (solo si estamos en la página principal de settings) -->
 {% block mobile_menu %}
-<!-- Este bloque se sobreescribe en settings.html para mostrar el menÃº mÃ³vil -->
+<!-- Este bloque se sobreescribe en settings.html para mostrar el menú móvil -->
 {% endblock %}
 
 <!-- Bottom Navigation -->

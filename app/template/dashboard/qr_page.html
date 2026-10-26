@@ -1,6 +1,6 @@
 {% extends 'dashboard/settings_layout.html' %}
 
-{% block settings_title %}CÃ³digo QR{% endblock %}
+{% block settings_title %}Código QR{% endblock %}
 
 {% block settings_content %}
 <div class="premium-lock-container relative max-w-full overflow-hidden">
@@ -14,10 +14,10 @@
         </div>
         {% if is_table_qr %}
           <h2 class="text-xl md:text-2xl font-black text-gray-900 dark:text-white mb-2 tracking-tight break-words px-2">Mesa: {{ table_name }}</h2>
-          <p class="text-xs text-gray-600 dark:text-gray-400 font-medium">CÃ³digo QR exclusivo para esta mesa</p>
+          <p class="text-xs text-gray-600 dark:text-gray-400 font-medium">Código QR exclusivo para esta mesa</p>
         {% else %}
           <h2 class="text-xl md:text-2xl font-black text-gray-900 dark:text-white mb-2 tracking-tight break-words px-2">{{ restaurant.name }}</h2>
-          <p class="text-xs text-gray-600 dark:text-gray-400 font-medium">Comparte este cÃ³digo QR con tus clientes</p>
+          <p class="text-xs text-gray-600 dark:text-gray-400 font-medium">Comparte este código QR con tus clientes</p>
         {% endif %}
       </div>
 
@@ -27,14 +27,14 @@
           <img 
             id="qrImage" 
             src="{{ qr_image_url }}" 
-            alt="CÃ³digo QR"
+            alt="Código QR"
             class="w-full h-auto aspect-square rounded-lg max-w-full object-contain">
         </div>
       </div>
 
       <!-- URL Display -->
       <div class="bg-gray-50 dark:bg-[#0a0a0a] border border-gray-100 dark:border-[#262626] rounded-2xl p-4 mb-6 transition-colors w-full overflow-hidden">
-        <p class="text-[11px] text-gray-600 dark:text-gray-500 font-black uppercase tracking-widest mb-2">El enlace de tu menÃº</p>
+        <p class="text-[11px] text-gray-600 dark:text-gray-500 font-black uppercase tracking-widest mb-2">El enlace de tu menú</p>
         <div class="flex items-center gap-2 sm:gap-3 w-full">
           <code class="text-[11px] sm:text-xs text-primary dark:text-amber-400 font-bold flex-1 min-w-0 break-words" style="word-break: break-all; overflow-wrap: anywhere; line-height: 1.4;">{{ menu_url }}</code>
           <button onclick="copiarURL()" class="w-9 h-9 flex-shrink-0 flex items-center justify-center bg-white dark:bg-[#141414] text-primary dark:text-amber-400 rounded-xl shadow-sm border border-gray-100 dark:border-[#262626] hover:scale-110 transition-all active:scale-90">
@@ -75,20 +75,20 @@
     <div class="bg-blue-50/50 dark:bg-blue-500/5 rounded-3xl border border-blue-100/50 dark:border-blue-500/10 p-5 md:p-6 mt-6 transition-colors w-full overflow-hidden">
       <h3 class="font-black text-blue-900 dark:text-blue-400 text-sm mb-4 flex items-center gap-2 uppercase tracking-widest">
         <span class="material-symbols-outlined text-[18px]">lightbulb</span>
-        Consejos de ImpresiÃ³n
+        Consejos de Impresión
       </h3>
       <ul class="text-xs text-blue-800/80 dark:text-blue-400/80 space-y-3 font-medium">
         <li class="flex items-start gap-3">
           <span class="w-1.5 h-1.5 rounded-full bg-blue-400 mt-1.5 flex-shrink-0"></span>
-          <span class="break-words"><strong>TamaÃ±o mÃ­nimo:</strong> 10x10 cm para que cualquier celular lo lea fÃ¡cil.</span>
+          <span class="break-words"><strong>Tamaño mínimo:</strong> 10x10 cm para que cualquier celular lo lea fácil.</span>
         </li>
         <li class="flex items-start gap-3">
           <span class="w-1.5 h-1.5 rounded-full bg-blue-400 mt-1.5 flex-shrink-0"></span>
-          <span class="break-words"><strong>UbicaciÃ³n:</strong> ColÃ³calo en un lugar con buena iluminaciÃ³n y sin reflejos.</span>
+          <span class="break-words"><strong>Ubicación:</strong> Colócalo en un lugar con buena iluminación y sin reflejos.</span>
         </li>
         <li class="flex items-start gap-3">
           <span class="w-1.5 h-1.5 rounded-full bg-blue-400 mt-1.5 flex-shrink-0"></span>
-          <span class="break-words"><strong>ProtecciÃ³n:</strong> Plastifica tus cÃ³digos para evitar el desgaste por limpieza.</span>
+          <span class="break-words"><strong>Protección:</strong> Plastifica tus códigos para evitar el desgaste por limpieza.</span>
         </li>
       </ul>
     </div>
@@ -110,9 +110,9 @@
       </h3>
       <p class="text-xs text-gray-600 dark:text-gray-400 font-medium mb-8 leading-relaxed">
         {% if is_table_qr %}
-          Con el Plan Crecimiento, el cÃ³digo de cada mesa toma el pedido y llega directo a tu pantalla.
+          Con el Plan Crecimiento, el código de cada mesa toma el pedido y llega directo a tu pantalla.
         {% else %}
-          Con el Plan Crecimiento tu menÃº lleva un cÃ³digo propio, listo para imprimir y pegar en tu local.
+          Con el Plan Crecimiento tu menú lleva un código propio, listo para imprimir y pegar en tu local.
         {% endif %}
       </p>
       <a href="{{ url_for('auth.renew', plan='crecimiento') }}" class="block w-full bg-gradient-to-br from-blue-500 to-indigo-600 text-white font-black py-4 rounded-2xl hover:scale-105 transition-all active:scale-95 uppercase tracking-widest text-[11px]">

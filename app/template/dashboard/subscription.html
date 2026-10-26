@@ -1,12 +1,12 @@
 {% extends 'dashboard/settings_layout.html' %}
 
-{% block settings_title %}Mi SuscripciÃ³n{% endblock %}
+{% block settings_title %}Mi Suscripción{% endblock %}
 
 {% block settings_content %}
 <link rel="stylesheet" href="{{ url_for('static', filename='CSS/subscription.css') }}">
 {% set scanner_available = config.SCANNER_IA_URL and config.SCANNER_IA_URL != 'http://localhost:3000' %}
 
-<!-- Banner de ReactivaciÃ³n (estado dormant) -->
+<!-- Banner de Reactivación (estado dormant) -->
 {% if sub_status.status == 'dormant' %}
 <section class="mb-8">
   <div
@@ -17,9 +17,9 @@
         <span class="material-symbols-outlined text-[26px]">waving_hand</span>
       </div>
       <div class="flex-1">
-        <h2 class="text-lg font-black text-gray-800 dark:text-white mb-1">Tu plan estÃ¡ en pausa</h2>
+        <h2 class="text-lg font-black text-gray-800 dark:text-white mb-1">Tu plan está en pausa</h2>
         <p class="text-sm text-gray-600 dark:text-gray-400 font-medium leading-relaxed mb-4">
-          Tus menÃºs, ventas y reportes estÃ¡n guardados de forma segura. Reactiva tu plan en 1
+          Tus menús, ventas y reportes están guardados de forma segura. Reactiva tu plan en 1
           clic para continuar operando tu restaurante.
         </p>
         <a href="{{ url_for('auth.renew') }}"
@@ -33,7 +33,7 @@
 </section>
 {% endif %}
 
-<!-- Banner de CancelaciÃ³n Pendiente -->
+<!-- Banner de Cancelación Pendiente -->
 {% if sub_status.status == 'cancellation_pending' %}
 <section class="mb-8">
   <div
@@ -46,8 +46,8 @@
       <div class="flex-1">
         <h2 class="text-lg font-black text-gray-800 dark:text-white mb-1">Tu plan termina pronto</h2>
         <p class="text-sm text-gray-600 dark:text-gray-400 font-medium leading-relaxed mb-4">
-          Tu suscripciÃ³n vencerÃ¡ el <strong>{{ sub_status.formatted_expiration }}</strong>. Puedes seguir
-          usando el sistema hasta entonces. Si cambias de opiniÃ³n, puedes reactivar tu plan.
+          Tu suscripción vencerá el <strong>{{ sub_status.formatted_expiration }}</strong>. Puedes seguir
+          usando el sistema hasta entonces. Si cambias de opinión, puedes reactivar tu plan.
         </p>
         <button onclick="resumeSubscription()"
           class="inline-flex items-center gap-2 px-5 py-2.5 bg-amber-600 hover:bg-amber-700 text-white text-sm font-black rounded-xl transition-colors">
@@ -79,7 +79,7 @@
         Premium</span>
       {% else %}
       <span
-        class="px-3 py-1 bg-amber-50 dark:bg-amber-400/15 text-amber-500 dark:text-amber-400 text-[11px] font-black rounded-lg border border-amber-100 dark:border-amber-400/20 uppercase tracking-widest">Ã‰lite</span>
+        class="px-3 py-1 bg-amber-50 dark:bg-amber-400/15 text-amber-500 dark:text-amber-400 text-[11px] font-black rounded-lg border border-amber-100 dark:border-amber-400/20 uppercase tracking-widest">Élite</span>
       {% endif %}
     </div>
 
@@ -87,15 +87,15 @@
       {% if restaurant.plan_type == 'emprendedor' %}
       Perfecto para comenzar tu negocio digital con funciones esenciales.
       {% elif restaurant.plan_type == 'crecimiento' %}
-      Ideal para negocios en expansiÃ³n que buscan automatizar su operaciÃ³n.
+      Ideal para negocios en expansión que buscan automatizar su operación.
       {% elif restaurant.plan_type == 'trial' %}
-      Disfruta de todas las funcionalidades sin lÃ­mites durante tu periodo de prueba.
+      Disfruta de todas las funcionalidades sin límites durante tu periodo de prueba.
       {% else %}
-      MÃ¡ximas funcionalidades y soporte prioritario para tu negocio.
+      Máximas funcionalidades y soporte prioritario para tu negocio.
       {% endif %}
     </p>
 
-    <!-- CaracterÃ­sticas del Plan -->
+    <!-- Características del Plan -->
     <div class="space-y-4">
       <h3 class="text-[11px] font-black text-gray-600 dark:text-gray-500 uppercase tracking-[0.2em] mb-4">Lo que
         incluye tu plan</h3>
@@ -113,7 +113,7 @@
             Hasta {{ plan_info.max_products }} Productos
             {% endif %}
           </p>
-          <p class="text-xs text-gray-600 dark:text-gray-400 font-medium">Gestiona tu catÃ¡logo completo
+          <p class="text-xs text-gray-600 dark:text-gray-400 font-medium">Gestiona tu catálogo completo
           </p>
         </div>
       </div>
@@ -126,7 +126,7 @@
         <div>
           <p
             class="text-sm font-bold {% if plan_info.has_qr %}text-gray-800 dark:text-white{% else %}text-gray-600 dark:text-gray-600{% endif %}">
-            MenÃº Digital Inteligente
+            Menú Digital Inteligente
           </p>
           <p class="text-xs text-gray-600 dark:text-gray-400 font-medium tracking-tight">
             {% if plan_info.has_qr %}Presencia digital profesional para tu negocio{% else %}No disponible en
@@ -143,7 +143,7 @@
         <div>
           <p
             class="text-sm font-bold {% if plan_info.has_modifiers %}text-gray-800 dark:text-white{% else %}text-gray-600 dark:text-gray-600{% endif %}">
-            PersonalizaciÃ³n (Adicionales)
+            Personalización (Adicionales)
           </p>
           <p class="text-xs text-gray-600 dark:text-gray-400 font-medium tracking-tight">
             {% if plan_info.has_modifiers %}Opciones y combos para tus productos{% else %}No disponible en
@@ -198,10 +198,10 @@
           </p>
           <p class="text-xs text-gray-600 dark:text-gray-400 font-medium tracking-tight">
             {% if plan_info.has_ai_tokens %}
-            Dispones de <b class="text-gray-800 dark:text-white">{{ plan_info.ai_tokens }} crÃ©ditos IA</b> para
+            Dispones de <b class="text-gray-800 dark:text-white">{{ plan_info.ai_tokens }} créditos IA</b> para
             Copilot VZ{% if scanner_available %} y Escanear tus compras{% endif %}.
             {% else %}
-            CrÃ©ditos IA no disponibles en este plan.
+            Créditos IA no disponibles en este plan.
             {% endif %}
           </p>
         </div>
@@ -213,7 +213,7 @@
 <!-- Estado y Fechas -->
 <section class="mb-8">
   <h3 class="text-[11px] font-black text-gray-600 dark:text-gray-500 uppercase tracking-[0.2em] mb-4 ml-1">Estado y
-    FacturaciÃ³n</h3>
+    Facturación</h3>
   <div
     class="bg-white dark:bg-[#141414] rounded-[2rem] shadow-sm border border-gray-100 dark:border-[#262626] overflow-hidden transition-colors">
 
@@ -247,7 +247,7 @@
       </div>
     </div>
 
-    <!-- Badge de Estado DinÃ¡mico -->
+    <!-- Badge de Estado Dinámico -->
     <div class="p-5 {{ sub_status.badge_class }} dark:bg-opacity-20">
       <div class="flex items-center justify-between">
         <div>
@@ -274,13 +274,13 @@
     class="bg-white dark:bg-[#141414] rounded-[2rem] shadow-sm border border-gray-100 dark:border-[#262626] p-6 space-y-4">
 
     {% for plan_key, plan in [
-    ('emprendedor', {'title': 'Plan Emprendedor', 'desc': 'Hasta 25 productos', 'credits': '150 crÃ©ditos IA incluidos', 'price':
+    ('emprendedor', {'title': 'Plan Emprendedor', 'desc': 'Hasta 25 productos', 'credits': '150 créditos IA incluidos', 'price':
     '$30.000', 'color':
     'blue'}),
-    ('crecimiento', {'title': 'Plan Crecimiento', 'desc': 'Hasta 100 productos + QR', 'credits': '400 crÃ©ditos IA incluidos', 'price':
+    ('crecimiento', {'title': 'Plan Crecimiento', 'desc': 'Hasta 100 productos + QR', 'credits': '400 créditos IA incluidos', 'price':
     '$40.000', 'color':
     'green'}),
-    ('elite', {'title': 'Plan Ã‰lite', 'desc': 'Ilimitado + Modificadores', 'credits': '1000 crÃ©ditos IA incluidos', 'price': '$50.000',
+    ('elite', {'title': 'Plan Élite', 'desc': 'Ilimitado + Modificadores', 'credits': '1000 créditos IA incluidos', 'price': '$50.000',
     'color':
     'orange'})
     ] %}
@@ -348,7 +348,7 @@
   </button>
 </section>
 
-<!-- Modal de ConfirmaciÃ³n -->
+<!-- Modal de Confirmación -->
 <div id="accountCancelModal" class="fixed inset-0 z-[100] hidden" role="dialog" aria-modal="true">
   <div class="fixed inset-0 bg-[#0a0a0a]/80 backdrop-blur-sm transition-opacity" onclick="closeAccountCancelModal()">
   </div>
@@ -360,18 +360,18 @@
           class="w-16 h-16 bg-amber-50 dark:bg-amber-500/10 rounded-2xl flex items-center justify-center mx-auto mb-6">
           <span class="material-symbols-outlined text-amber-600 dark:text-amber-400 text-[32px]">info</span>
         </div>
-        <h3 class="text-xl font-black text-gray-900 dark:text-white text-center tracking-tight mb-4">Â¿Cancelar
-          tu suscripciÃ³n?</h3>
+        <h3 class="text-xl font-black text-gray-900 dark:text-white text-center tracking-tight mb-4">¿Cancelar
+          tu suscripción?</h3>
 
         <div
           class="bg-amber-50/50 dark:bg-amber-500/5 rounded-2xl p-5 mb-6 border border-amber-100 dark:border-amber-500/10">
           <p class="text-xs text-amber-800 dark:text-amber-400 font-bold mb-3 uppercase tracking-wider">Tu acceso
-            continuarÃ¡ hasta la fecha de vencimiento:</p>
+            continuará hasta la fecha de vencimiento:</p>
           <ul class="text-[11px] text-amber-700/70 dark:text-amber-400/70 space-y-2 font-medium">
-            <li class="flex items-center gap-2"><span class="w-1 h-1 bg-amber-400 rounded-full"></span> SeguirÃ¡s
+            <li class="flex items-center gap-2"><span class="w-1 h-1 bg-amber-400 rounded-full"></span> Seguirás
               usando el sistema normalmente hasta entonces</li>
             <li class="flex items-center gap-2"><span class="w-1 h-1 bg-amber-400 rounded-full"></span>
-              No se realizarÃ¡n nuevos cobros</li>
+              No se realizarán nuevos cobros</li>
             <li class="flex items-center gap-2"><span class="w-1 h-1 bg-amber-400 rounded-full"></span> Puedes
               reactivar tu plan en cualquier momento</li>
           </ul>
@@ -382,13 +382,13 @@
           <input type="checkbox" id="confirmAccountCancel" onchange="updateCancelButton()"
             class="w-5 h-5 rounded-lg border-gray-300 dark:border-gray-700 text-red-600 focus:ring-red-600 bg-white dark:bg-[#141414]">
           <span class="text-[11px] font-bold text-gray-700 dark:text-gray-400 leading-tight">Entiendo que mi
-            suscripciÃ³n se cancelarÃ¡ al vencer y perderÃ© el acceso</span>
+            suscripción se cancelará al vencer y perderé el acceso</span>
         </label>
 
         <div class="flex flex-col gap-3">
           <button id="confirmAccountCancelBtn" onclick="cancelAccount()" disabled
             class="w-full bg-red-600 hover:bg-red-700 text-white font-black py-4 rounded-2xl transition-all active:scale-95 disabled:opacity-30 uppercase tracking-widest text-[11px]">
-            CANCELAR SUSCRIPCIÃ“N
+            CANCELAR SUSCRIPCIÓN
           </button>
           <button onclick="closeAccountCancelModal()"
             class="w-full bg-gray-100 dark:bg-[#262626] text-gray-700 dark:text-gray-300 font-bold py-4 rounded-2xl transition-all active:scale-95 text-[11px] uppercase tracking-widest">

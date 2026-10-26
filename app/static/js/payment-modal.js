@@ -5,7 +5,7 @@
  *
  * Uso:
  *   openPaymentModal({ total, orderId, mode, form, subtitle })
- *   - mode='create'  : setea hidden fields del form de creaciÃ³n y hace form.submit()
+ *   - mode='create'  : setea hidden fields del form de creación y hace form.submit()
  *   - mode='register': fetch POST /orders/<id>/payment y refresca el panel
  *   - mode='edit'    : como 'create', pero precarga el pago existente
  *                      (initialMethod / initialAmount) y permite sobreescribirlo.
@@ -46,7 +46,7 @@ function openPaymentModal(opts) {
     resetMethodPanels();
     resetCash();
 
-    // Texto del botÃ³n secundario segÃºn el modo
+    // Texto del botón secundario según el modo
     const secondaryBtn = document.getElementById('pm-secondary');
     if (secondaryBtn) {
         if (paymentModalState.mode === 'edit') {
@@ -58,7 +58,7 @@ function openPaymentModal(opts) {
         }
     }
 
-    // Precargar pago existente (modo ediciÃ³n)
+    // Precargar pago existente (modo edición)
     if (opts.initialMethod) {
         selectPaymentMethod(opts.initialMethod);
         if (opts.initialMethod === 'cash' && opts.initialAmount) {
@@ -198,14 +198,14 @@ function updateCashFeedback() {
 function confirmPayment() {
     if (paymentModalState.requestInFlight) return;
     if (!paymentModalState.method) {
-        showError('Selecciona un mÃ©todo de pago');
+        showError('Selecciona un método de pago');
         return;
     }
 
     if (paymentModalState.mode === 'register') {
         confirmPaymentRegister();
     } else {
-        // create y edit envÃ­an el formulario con los campos de pago ocultos.
+        // create y edit envían el formulario con los campos de pago ocultos.
         confirmPaymentCreate();
     }
 }
@@ -218,7 +218,7 @@ function confirmPaymentCreate() {
     if (paymentModalState.method === 'cash') {
         const received = getCashAmount();
         if (received === 0) {
-            showError('Indica cuÃ¡nto pagÃ³ el cliente');
+            showError('Indica cuánto pagó el cliente');
             return;
         }
         if (received < paymentModalState.total) {
@@ -237,7 +237,7 @@ function confirmPaymentCreate() {
 }
 
 /**
- * BotÃ³n secundario del modal:
+ * Botón secundario del modal:
  * - create:  enviar el form sin pago ("Solo tomar pedido")
  * - edit:    enviar el form sin tocar el pago ("Guardar sin cambiar el pago")
  * - register: cerrar el modal (no hay form)
@@ -272,7 +272,7 @@ function confirmPaymentRegister() {
     };
 
     if (paymentModalState.method === 'cash' && getCashAmount() === 0) {
-        showError('Indica cuÃ¡nto pagÃ³ el cliente');
+        showError('Indica cuánto pagó el cliente');
         return;
     }
 
@@ -315,7 +315,7 @@ function confirmPaymentRegister() {
         });
 }
 
-// Formatear input de efectivo mientras se escribe (dÃ­gitos + punto separador de miles)
+// Formatear input de efectivo mientras se escribe (dígitos + punto separador de miles)
 document.addEventListener('DOMContentLoaded', () => {
     const cashInput = document.getElementById('pm-cash-amount');
     if (cashInput) {

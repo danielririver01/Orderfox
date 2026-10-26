@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ restaurant.name }} Â· Pedidos</title>
+    <title>{{ restaurant.name }} · Pedidos</title>
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <link rel="icon" href="{{ url_for('static', filename='img/velzia_robot_chef.png') }}" type="image/png">
     <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
@@ -180,7 +180,7 @@
         <div class="bg-[#141414] rounded-2xl border border-dashed border-[#262626] p-10 text-center">
             <span class="material-symbols-outlined text-[32px] text-gray-700">inbox</span>
             <p class="text-sm font-bold text-gray-500 mt-3">No hay pedidos activos</p>
-            <p class="text-xs text-gray-600 mt-1">Los pedidos nuevos aparecerÃ¡n aquÃ­ automÃ¡ticamente.</p>
+            <p class="text-xs text-gray-600 mt-1">Los pedidos nuevos aparecerán aquí automáticamente.</p>
         </div>
         {% endif %}
     </main>
@@ -208,12 +208,12 @@
                     if (btn) { btn.disabled = false; btn.style.opacity = 1; }
                 }
             } catch (e) {
-                alert('Error de conexiÃ³n. IntÃ©ntalo de nuevo.');
+                alert('Error de conexión. Inténtalo de nuevo.');
                 if (btn) { btn.disabled = false; btn.style.opacity = 1; }
             }
         }
 
-        // ConfirmaciÃ³n de doble toque para cancelar (sin alerts nativos).
+        // Confirmación de doble toque para cancelar (sin alerts nativos).
         function confirmCancel(btn, formId) {
             if (btn.dataset.armed === '1') {
                 document.getElementById(formId).submit();
@@ -221,7 +221,7 @@
             }
             btn.dataset.armed = '1';
             const original = btn.innerHTML;
-            btn.innerHTML = '<span class="material-symbols-outlined text-[15px]">warning</span> Â¿Seguro?';
+            btn.innerHTML = '<span class="material-symbols-outlined text-[15px]">warning</span> ¿Seguro?';
             btn.classList.remove('bg-red-500/10', 'border-red-500/20', 'text-red-400');
             btn.classList.add('bg-red-500', 'border-red-500', 'text-white');
             setTimeout(function () {
@@ -232,7 +232,7 @@
             }, 3000);
         }
 
-        // Polling cada 30 segundos: si cambiÃ³ la cantidad de pedidos, recargar.
+        // Polling cada 30 segundos: si cambió la cantidad de pedidos, recargar.
         (function () {
             const body = document.body;
             const lastId = parseInt(body.dataset.lastId || '0', 10);
@@ -244,7 +244,7 @@
                     if (data && (data.pending_count !== pendingCount || (data.last_id || 0) !== lastId)) {
                         window.location.reload();
                     }
-                } catch (e) { /* sin conexiÃ³n: reintenta en el siguiente tick */ }
+                } catch (e) { /* sin conexión: reintenta en el siguiente tick */ }
             }, 30000);
         })();
     </script>

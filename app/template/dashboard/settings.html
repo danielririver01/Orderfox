@@ -13,7 +13,7 @@
         {{ restaurant.name[:1] | upper }}
       </div>
       <div class="px-4 py-1.5 bg-amber-50 dark:bg-amber-400/15 rounded-full border border-amber-100 dark:border-amber-400/20">
-        <span class="text-[11px] font-black text-gray-900 dark:text-white uppercase tracking-[0.25em]">NÂº de cliente: #{{ restaurant.id + 1000 }}</span>
+        <span class="text-[11px] font-black text-gray-900 dark:text-white uppercase tracking-[0.25em]">Nº de cliente: #{{ restaurant.id + 1000 }}</span>
       </div>
     </div>
 
@@ -22,7 +22,7 @@
       <div>
         <label class="block text-[11px] font-black text-gray-600 dark:text-gray-500 uppercase tracking-widest mb-2.5 ml-1">NOMBRE DEL ESTABLECIMIENTO</label>
         <input type="text" name="restaurant_name" value="{{ restaurant.name }}" class="w-full px-5 py-4 bg-gray-50 dark:bg-[#0a0a0a] rounded-2xl border border-gray-100 dark:border-[#262626] focus:ring-2 focus:ring-[#eebf4e]/20 focus:border-[#eebf4e] outline-none transition-all font-bold text-gray-900 dark:text-white" required>
-        <p class="text-[11px] text-gray-500 dark:text-gray-600 mt-2 ml-1 leading-relaxed">Cambiar el nombre <strong class="font-bold">no afecta tu enlace ni tus cÃ³digos QR</strong>: la URL de tu menÃº se creÃ³ al registrarte y se mantiene igual para que los QR impresos sigan funcionando.</p>
+        <p class="text-[11px] text-gray-500 dark:text-gray-600 mt-2 ml-1 leading-relaxed">Cambiar el nombre <strong class="font-bold">no afecta tu enlace ni tus códigos QR</strong>: la URL de tu menú se creó al registrarte y se mantiene igual para que los QR impresos sigan funcionando.</p>
       </div>
 
       <!-- WhatsApp -->
@@ -51,11 +51,11 @@
           </div>
         </div>
 
-        <!-- Si no puede editarlo aquÃ­, que sepa dÃ³nde sÃ­ -->
+        <!-- Si no puede editarlo aquí, que sepa dónde sí -->
         <p class="text-[11px] text-gray-500 dark:text-gray-600 mt-2 ml-1 leading-relaxed">
           Es el correo con el que entras. Para cambiarlo,
           <a href="{{ url_for('dashboard.change_email') }}"
-            class="font-bold text-[#eebf4e] hover:underline">pide el cambio aquÃ­</a>.
+            class="font-bold text-[#eebf4e] hover:underline">pide el cambio aquí</a>.
         </p>
       </div>
     </div>
@@ -101,7 +101,7 @@
           <div class="w-10 h-10 bg-purple-50 dark:bg-purple-500/10 text-purple-600 dark:text-purple-400 rounded-xl flex items-center justify-center">
             <span class="material-symbols-outlined text-[20px]">qr_code_2</span>
           </div>
-          <span class="font-bold text-sm dark:text-white">CÃ³digo QR de tu MenÃº</span>
+          <span class="font-bold text-sm dark:text-white">Código QR de tu Menú</span>
         </div>
         <span class="material-symbols-outlined text-gray-500 dark:text-gray-600 text-[18px]">chevron_right</span>
       </a>
@@ -137,7 +137,7 @@
             <div class="w-10 h-10 bg-green-50 dark:bg-green-500/10 text-green-600 dark:text-green-400 rounded-xl flex items-center justify-center">
               <span class="material-symbols-outlined text-[20px]">loyalty</span>
             </div>
-            <span class="font-bold text-sm dark:text-white">SuscripciÃ³n</span>
+            <span class="font-bold text-sm dark:text-white">Suscripción</span>
           </div>
           <span class="material-symbols-outlined text-gray-500 dark:text-gray-600 text-[18px]">chevron_right</span>
         </a>
@@ -156,7 +156,7 @@
             <div class="w-10 h-10 bg-emerald-50 dark:bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 rounded-xl flex items-center justify-center">
               <span class="material-symbols-outlined text-[20px]">headset_mic</span>
             </div>
-            <span class="font-bold text-sm dark:text-white">ContÃ¡ctanos</span>
+            <span class="font-bold text-sm dark:text-white">Contáctanos</span>
           </div>
           <span class="material-symbols-outlined text-gray-500 dark:text-gray-600 text-[18px]">chevron_right</span>
         </a>
@@ -167,7 +167,7 @@
     <div class="px-4">
       <a href="{{ url_for('auth.logout') }}" class="w-full text-gray-500 dark:text-gray-400 font-bold py-4 rounded-2xl flex items-center justify-center gap-2 border border-gray-200 dark:border-[#262626] hover:bg-gray-50 dark:hover:bg-[#1a1a1a] text-sm">
         <span class="material-symbols-outlined text-[20px]">logout</span>
-        Cerrar sesiÃ³n
+        Cerrar sesión
       </a>
     </div>
   </div>

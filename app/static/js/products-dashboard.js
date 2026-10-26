@@ -1,5 +1,5 @@
 /**
- * Dashboard Products - ExpansiÃ³n de categorÃ­as y paginaciÃ³n
+ * Dashboard Products - Expansión de categorías y paginación
  */
 
 // ===== Vista: Cajones / Todos =====
@@ -145,7 +145,7 @@ document.addEventListener('DOMContentLoaded', () => {
         applyViewMode(currentViewMode, false);
     });
 
-    // BÃºsqueda de productos en tiempo real
+    // Búsqueda de productos en tiempo real
     const searchInput = document.getElementById('searchProducts');
     const searchResults = document.getElementById('searchResults');
     const productItems = document.querySelectorAll('.product-result-item');
@@ -155,7 +155,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const searchTerm = e.target.value.toLowerCase().trim();
 
             if (searchTerm === '') {
-                // Si estÃ¡ vacÃ­o, restaurar la vista activa
+                // Si está vacío, restaurar la vista activa
                 searchResults.classList.add('hidden');
                 applyViewMode(currentViewMode, false);
             } else {

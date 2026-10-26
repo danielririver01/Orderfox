@@ -4,7 +4,7 @@
  * Soporta Notificaciones de Sistema (Browser API) y sonidos.
  */
 
-// â”€â”€â”€ Estado del mÃ³dulo â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ─── Estado del módulo ───────────────────────────────────────────────────────
 let currentLastId = typeof LAST_ORDER_ID !== 'undefined' ? LAST_ORDER_ID : 0;
 let soundEnabled = false;         // Controla sonido Y notificaciones de sistema
 let audioCtx = null;              // Web Audio API context (lazy init)
@@ -12,19 +12,19 @@ let pollingInterval = null;
 let newOrdersToastVisible = false;
 let isFirstPoll = true;           // Para evitar notificar pedidos antiguos al cargar
 
-// Canal de comunicaciÃ³n entre pestaÃ±as para evitar duplicados
+// Canal de comunicación entre pestañas para evitar duplicados
 const syncChannel = new BroadcastChannel('velzia_orders_sync');
 if (syncChannel) {
     syncChannel.onmessage = (event) => {
         if (event.data && event.data.last_id > currentLastId) {
             currentLastId = event.data.last_id;
-            // Si otra pestaÃ±a ya lo vio, nosotros no notificamos
+            // Si otra pestaña ya lo vio, nosotros no notificamos
             dismissNewOrdersToast();
         }
     };
 }
 
-// â”€â”€â”€ InicializaciÃ³n â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ─── Inicialización ──────────────────────────────────────────────────────────
 document.addEventListener('DOMContentLoaded', () => {
     restoreSoundPreference();
     startPolling();
@@ -32,11 +32,11 @@ document.addEventListener('DOMContentLoaded', () => {
     document.addEventListener('click', unlockAudio, { once: true });
 });
 
-// â”€â”€â”€ Polling â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ─── Polling ─────────────────────────────────────────────────────────────────
 function startPolling() {
     // Si ya hay un intervalo, lo limpiamos para evitar duplicados
     if (pollingInterval) clearInterval(pollingInterval);
-    pollingInterval = setInterval(checkForNewOrders, 10000); // 10 segundos (mÃ¡s rÃ¡pido)
+    pollingInterval = setInterval(checkForNewOrders, 10000); // 10 segundos (más rápido)
 }
 
 
@@ -47,7 +47,7 @@ async function checkForNewOrders() {
 
         const data = await res.json();
 
-        // InicializaciÃ³n del ID en la primera carga si no fue inyectado por el template
+        // Inicialización del ID en la primera carga si no fue inyectado por el template
         if (isFirstPoll) {
             if (currentLastId === 0) {
                 currentLastId = data.last_id;
@@ -57,11 +57,11 @@ async function checkForNewOrders() {
         }
 
         if (data.last_id > currentLastId) {
-            // Â¡Nuevo/s pedido/s detectado/s!
+            // ¡Nuevo/s pedido/s detectado/s!
             currentLastId = data.last_id;
             const count = data.pending_count;
 
-            // Avisar a otras pestaÃ±as que ya procesamos este ID
+            // Avisar a otras pestañas que ya procesamos este ID
             if (syncChannel) {
                 syncChannel.postMessage({ last_id: currentLastId });
             }
@@ -69,7 +69,7 @@ async function checkForNewOrders() {
             // 1. Mostrar Toast si el elemento existe (en pantalla de pedidos)
             showNewOrdersToast(count);
 
-            // 2. NotificaciÃ³n de sistema (Browser API)
+            // 2. Notificación de sistema (Browser API)
             if (soundEnabled) {
                 playNotificationSound();
                 showBrowserNotification(count);
@@ -84,27 +84,27 @@ async function checkForNewOrders() {
     }
 }
 
-// â”€â”€â”€ Notificaciones de Navegador â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ─── Notificaciones de Navegador ──────────────────────────────────────────────
 async function showBrowserNotification(count) {
     if (!("Notification" in window)) return;
 
     if (Notification.permission === "granted") {
-        const title = count > 1 ? `Â¡${count} pedidos pendientes!` : 'Â¡Nuevo pedido entrante!';
+        const title = count > 1 ? `¡${count} pedidos pendientes!` : '¡Nuevo pedido entrante!';
         const options = {
-            body: 'Revisa tu panel de administraciÃ³n para gestionar los pedidos actuales.',
+            body: 'Revisa tu panel de administración para gestionar los pedidos actuales.',
             icon: '/static/img/icon-192x192.png',
-            badge: '/static/img/badge-icon.png', // Icono pequeÃ±o para la barra de estado
+            badge: '/static/img/badge-icon.png', // Icono pequeño para la barra de estado
             tag: 'new-order',
             renotify: true,
             silent: false, // Intentar que el sistema haga ruido
-            vibrate: [200, 100, 200] // VibraciÃ³n en mÃ³viles
+            vibrate: [200, 100, 200] // Vibración en móviles
         };
 
 
         // Preferir el Service Worker si YA hay uno registrado: sus notificaciones
         // aguantan en segundo plano. Se usa getRegistration() y nunca `ready`,
-        // porque `ready` es una promesa que NO se resuelve jamÃ¡s cuando no hay
-        // ningÃºn SW registrado (Velzia no registra ninguno): la notificaciÃ³n
+        // porque `ready` es una promesa que NO se resuelve jamás cuando no hay
+        // ningún SW registrado (Velzia no registra ninguno): la notificación
         // quedaba colgada y el fallback nunca llegaba a ejecutarse.
         try {
             if (navigator.serviceWorker) {
@@ -122,10 +122,10 @@ async function showBrowserNotification(count) {
         try {
             new Notification(title, options);
         } catch (err) {
-            console.warn('[Velzia] No se pudo mostrar la notificaciÃ³n:', err);
+            console.warn('[Velzia] No se pudo mostrar la notificación:', err);
         }
     } else if (Notification.permission !== "denied") {
-        // Si no tenemos permiso, lo pedimos de nuevo (esto puede ser intrusivo, pero el usuario lo pidiÃ³)
+        // Si no tenemos permiso, lo pedimos de nuevo (esto puede ser intrusivo, pero el usuario lo pidió)
         requestNotificationPermission();
     }
 }
@@ -141,7 +141,7 @@ async function requestNotificationPermission() {
     return Notification.permission === "granted";
 }
 
-// â”€â”€â”€ AJAX Refresh (fragmento) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ─── AJAX Refresh (fragmento) ─────────────────────────────────────────────────
 async function refreshOrderList() {
     dismissNewOrdersToast();
 
@@ -180,7 +180,7 @@ async function refreshOrderList() {
     }
 }
 
-// â”€â”€â”€ UI Helpers â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ─── UI Helpers ───────────────────────────────────────────────────────────────
 function showNewOrdersToast(pendingCount) {
     if (newOrdersToastVisible) return;
 
@@ -190,8 +190,8 @@ function showNewOrdersToast(pendingCount) {
     if (!toast || !msg) return;
 
     msg.textContent = pendingCount > 1
-        ? `Â¡${pendingCount} pedidos pendientes!`
-        : 'Â¡Nuevo pedido entrando!';
+        ? `¡${pendingCount} pedidos pendientes!`
+        : '¡Nuevo pedido entrando!';
 
     toast.classList.remove('hidden');
     newOrdersToastVisible = true;
@@ -220,7 +220,7 @@ function updateNavBadge(count) {
     });
 }
 
-// â”€â”€â”€ Audio â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ─── Audio ───────────────────────────────────────────────────────────────────
 function unlockAudio() {
     if (!audioCtx) {
         audioCtx = new (window.AudioContext || window.webkitAudioContext)();
@@ -267,9 +267,9 @@ function playNotificationSound() {
     }
 }
 
-// â”€â”€â”€ Toggle de sonido y notificaciones â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ─── Toggle de sonido y notificaciones ────────────────────────────────────────
 
-/** El botÃ³n dice en palabras si los avisos con sonido estÃ¡n encendidos. */
+/** El botón dice en palabras si los avisos con sonido están encendidos. */
 function setSoundLabel(enabled) {
     const label = document.getElementById('sound-label');
     if (label) label.textContent = enabled ? 'Con sonido' : 'Sin sonido';

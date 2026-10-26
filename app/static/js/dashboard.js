@@ -1,6 +1,6 @@
 /**
- * Velzia 2.0.0 â€” Dashboard Inicio (v4)
- * Hero narrativo + grÃ¡ficas + top productos + polling 30s.
+ * Velzia 2.0.0 — Dashboard Inicio (v4)
+ * Hero narrativo + gráficas + top productos + polling 30s.
  * Cobrado_hoy y total_sales vienen del render inicial.
  */
 
@@ -24,14 +24,14 @@ document.addEventListener('DOMContentLoaded', () => {
     }, 30000);
 });
 
-/* â”€â”€ Alerta de pedidos expirados (dismissible por dÃ­a) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+/* ── Alerta de pedidos expirados (dismissible por día) ───────────────── */
 
 function initExpiredAlertDismiss() {
     const alert = document.getElementById('expired-orders-alert');
     const dismissBtn = document.getElementById('expired-alert-dismiss');
     if (!alert || !dismissBtn) return;
 
-    // Si ya se descartÃ³ hoy, ocultar de inmediato (sin flash del contenido).
+    // Si ya se descartó hoy, ocultar de inmediato (sin flash del contenido).
     const today = new Date().toISOString().slice(0, 10);
     const key = 'velzia_expired_alert_dismissed';
     try {
@@ -50,7 +50,7 @@ function initExpiredAlertDismiss() {
     });
 }
 
-/* â”€â”€ Store Toggle â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+/* ── Store Toggle ────────────────────────────────────────────────────── */
 
 function initStoreToggle() {
     const storeToggle = document.getElementById('store-toggle');
@@ -80,13 +80,13 @@ function initStoreToggle() {
 
         } catch (error) {
             e.target.checked = !isOpen;
-            showToast('No pudimos cambiar el estado. Revisa tu internet e intÃ©ntalo otra vez.', 'error');
+            showToast('No pudimos cambiar el estado. Revisa tu internet e inténtalo otra vez.', 'error');
         }
     });
 }
 
-/* Etiqueta del interruptor: "Abierto Â· Recibiendo pedidos" /
-   "Cerrado Â· No recibes pedidos". Debe coincidir con el HTML inicial. */
+/* Etiqueta del interruptor: "Abierto · Recibiendo pedidos" /
+   "Cerrado · No recibes pedidos". Debe coincidir con el HTML inicial. */
 function updateStoreStateLabels(isOpen) {
     const state = document.getElementById('store-state');
     const hint = document.getElementById('store-state-hint');
@@ -125,7 +125,7 @@ function updateMenuStatusBadge(isOpen) {
     }
 }
 
-/* â”€â”€ Hero narrativo: actualizar ventas + delta al cambiar Hoy/Mes â”€â”€â”€â”€â”€ */
+/* ── Hero narrativo: actualizar ventas + delta al cambiar Hoy/Mes ───── */
 
 window.setDashboardRange = function(range) {
     if (currentRange === range) return;
@@ -189,10 +189,10 @@ async function fetchHeroData(range) {
                 contextEl.textContent = '\u{1F195} \u00A1Ya hiciste tus primeras ventas de hoy!';
             } else if (data.verdict === 'sin_ventas_hoy') {
                 contextEl.textContent = range === 'today'
-                    ? 'Hoy todavÃ­a no vendes nada.'
-                    : 'Este mes todavÃ­a no vendes nada.';
+                    ? 'Hoy todavía no vendes nada.'
+                    : 'Este mes todavía no vendes nada.';
             } else {
-                contextEl.textContent = 'TodavÃ­a no hay ventas registradas';
+                contextEl.textContent = 'Todavía no hay ventas registradas';
             }
         }
 
@@ -208,7 +208,7 @@ async function fetchHeroData(range) {
     }
 }
 
-/* â”€â”€ GrÃ¡fica barras: ventas semana â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+/* ── Gráfica barras: ventas semana ──────────────────────────────────── */
 
 function initWeeklyChart() {
     const canvas = document.getElementById('weekly-bar-chart');
@@ -307,7 +307,7 @@ window.setChartMode = function(mode) {
     initWeeklyChart();
 };
 
-/* â”€â”€ Top productos â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+/* ── Top productos ──────────────────────────────────────────────────── */
 
 function fetchTopProducts(mode) {
     var days = mode === 'today' ? 1 : 30;
@@ -318,8 +318,8 @@ function fetchTopProducts(mode) {
         .then(function(r) { return r.json(); })
         .then(function(data) {
             if (!data.success || !data.data || data.data.length === 0) {
-                list.innerHTML = '<p class="text-sm font-bold text-gray-400">TodavÃ­a no has vendido nada' +
-                    (currentProductsMode === 'today' ? ' hoy.' : ' en los Ãºltimos 30 dÃ­as.') + '</p>';
+                list.innerHTML = '<p class="text-sm font-bold text-gray-400">Todavía no has vendido nada' +
+                    (currentProductsMode === 'today' ? ' hoy.' : ' en los últimos 30 días.') + '</p>';
                 return;
             }
             var html = '';
@@ -361,7 +361,7 @@ window.setProductsMode = function(mode) {
     fetchTopProducts(mode);
 };
 
-/* â”€â”€ Cobrado hoy (polling) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+/* ── Cobrado hoy (polling) ──────────────────────────────────────────── */
 
 function fetchCollectedToday() {
     fetch('/dashboard/api/collected-today')
@@ -376,7 +376,7 @@ function fetchCollectedToday() {
         .catch(function() {});
 }
 
-/* â”€â”€ GrÃ¡fica lÃ­nea: tendencia de ingresos 30d â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+/* ── Gráfica línea: tendencia de ingresos 30d ───────────────────────── */
 
 function initRevenueChart() {
     var canvas = document.getElementById('revenue-trend-chart');
@@ -462,7 +462,7 @@ function initRevenueChart() {
         .catch(function() {});
 }
 
-/* â”€â”€ Util â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+/* ── Util ───────────────────────────────────────────────────────────── */
 
 function formatCurrency(value) {
     return new Intl.NumberFormat('es-CO', {

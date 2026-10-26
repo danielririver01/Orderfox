@@ -1,6 +1,6 @@
 /**
  * token-wheel.js (v3.0.0)
- * Sistema de monitoreo de tokens IA â€” Integrado en navegaciÃ³n
+ * Sistema de monitoreo de tokens IA — Integrado en navegación
  */
 document.addEventListener('DOMContentLoaded', () => {
     const sidebarCount = document.getElementById('sidebar-token-count');
@@ -50,7 +50,7 @@ document.addEventListener('DOMContentLoaded', () => {
     window.addEventListener('focus', updateTokenStatus);
 });
 
-// Modal de tokens â€” funciones globales
+// Modal de tokens — funciones globales
 window.openTokenModal = function () {
     const modal = document.getElementById('modal-tokens-recarga');
     if (modal) {
@@ -94,6 +94,6 @@ window.initiateTokenPurchase = async function (packKey) {
         }
 
     } catch (error) {
-        showToast('Error de conexiÃ³n con la pasarela de pagos', 'error');
+        showToast('Error de conexión con la pasarela de pagos', 'error');
     }
 };

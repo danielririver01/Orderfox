@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ restaurant.name }} Â· Editar {{ order.order_number }}</title>
+    <title>{{ restaurant.name }} · Editar {{ order.order_number }}</title>
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <link rel="icon" href="{{ url_for('static', filename='img/velzia_robot_chef.png') }}" type="image/png">
     <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
@@ -55,20 +55,20 @@
         class="max-w-5xl mx-auto px-4 py-5">
         <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
 
-        <!-- Aviso de regla: solo se edita mientras estÃ© pendiente -->
+        <!-- Aviso de regla: solo se edita mientras esté pendiente -->
         <div class="mb-4 flex items-center gap-2 px-4 py-3 rounded-xl border border-yellow-500/20 bg-yellow-500/10">
             <span class="material-symbols-outlined text-yellow-400 text-[18px]">info</span>
             <p class="text-[11px] font-bold text-yellow-300/90">
-                Solo puedes editar este pedido mientras estÃ© <span class="uppercase tracking-widest">pendiente</span>. Una vez confirmado o cobrado, no se puede modificar.
+                Solo puedes editar este pedido mientras esté <span class="uppercase tracking-widest">pendiente</span>. Una vez confirmado o cobrado, no se puede modificar.
             </p>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-[1fr_340px] gap-5 items-start">
 
-            <!-- Columna izquierda: menÃº -->
+            <!-- Columna izquierda: menú -->
             <div class="space-y-4">
                 <div class="flex items-center justify-between">
-                    <h2 class="text-[11px] font-black text-gray-500 uppercase tracking-[0.2em]">MenÃº</h2>
+                    <h2 class="text-[11px] font-black text-gray-500 uppercase tracking-[0.2em]">Menú</h2>
                     <span class="text-[11px] font-black text-gray-600 uppercase tracking-widest">{{ products|length }} producto(s)</span>
                 </div>
 
@@ -97,8 +97,8 @@
                 {% else %}
                 <div class="bg-[#141414] rounded-2xl border border-dashed border-[#262626] p-10 text-center">
                     <span class="material-symbols-outlined text-[32px] text-gray-700">inventory_2</span>
-                    <p class="text-sm font-bold text-gray-500 mt-3">MenÃº vacÃ­o</p>
-                    <p class="text-xs text-gray-600 mt-1">El dueÃ±o debe agregar productos desde el panel.</p>
+                    <p class="text-sm font-bold text-gray-500 mt-3">Menú vacío</p>
+                    <p class="text-xs text-gray-600 mt-1">El dueño debe agregar productos desde el panel.</p>
                 </div>
                 {% endif %}
             </div>
@@ -112,7 +112,7 @@
 
                 <div id="cart-items" class="space-y-2 max-h-[38vh] overflow-y-auto custom-scrollbar">
                     <p class="text-xs text-gray-600 font-medium text-center py-6" id="cart-empty">
-                        Toca los productos del menÃº para agregarlos
+                        Toca los productos del menú para agregarlos
                     </p>
                 </div>
 
@@ -170,7 +170,7 @@
             const itemsInput = document.getElementById('items-json');
 
             if (ids.length === 0) {
-                container.innerHTML = '<p class="text-xs text-gray-600 font-medium text-center py-6">Toca los productos del menÃº para agregarlos</p>';
+                container.innerHTML = '<p class="text-xs text-gray-600 font-medium text-center py-6">Toca los productos del menú para agregarlos</p>';
                 countSpan.textContent = 'Sin productos';
                 totalSpan.textContent = '$0';
                 itemsInput.value = '[]';
@@ -214,7 +214,7 @@
             itemsInput.value = JSON.stringify(items);
         }
 
-        // Completar nombre/precio de los items precargados desde las tarjetas del menÃº
+        // Completar nombre/precio de los items precargados desde las tarjetas del menú
         document.querySelectorAll('.product-card').forEach(card => {
             const id = card.getAttribute('onclick').match(/addProduct\((\d+)/)[1];
             const name = card.querySelector('p').textContent.trim();
@@ -239,7 +239,7 @@
             btn.style.opacity = 0.6;
         });
 
-        // BÃºsqueda en el menÃº
+        // Búsqueda en el menú
         document.getElementById('product-search')?.addEventListener('input', function (e) {
             const term = e.target.value.toLowerCase().trim();
             let visible = 0;

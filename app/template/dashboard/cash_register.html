@@ -10,7 +10,7 @@
         Caja
       </h1>
       <p class="text-sm md:text-base text-zinc-400 mt-2">
-        CuÃ¡nto entrÃ³, con quÃ© te pagaron y el cierre del dÃ­a.
+        Cuánto entró, con qué te pagaron y el cierre del día.
       </p>
     </div>
   </header>
@@ -21,10 +21,10 @@
       {% set ranges = [
         ('today', 'Hoy'),
         ('yesterday', 'Ayer'),
-        ('last_7', '7 dÃ­as'),
-        ('last_30', '30 dÃ­as'),
+        ('last_7', '7 días'),
+        ('last_30', '30 días'),
         ('last_month', 'Mes pasado'),
-        ('this_year', 'Este aÃ±o'),
+        ('this_year', 'Este año'),
         ('custom', 'Personalizado'),
       ] %}
       {% for key, label in ranges %}
@@ -73,10 +73,10 @@
     </div>
   </section>
 
-  <!-- Desglose por mÃ©todo (clicable â†’ filtra la lista) -->
-  <section class="mb-6" aria-label="Desglose por mÃ©todo de pago">
+  <!-- Desglose por método (clicable → filtra la lista) -->
+  <section class="mb-6" aria-label="Desglose por método de pago">
     <div class="flex items-baseline gap-3 flex-wrap mb-3">
-      <h2 class="text-xs font-black uppercase tracking-[0.15em] text-gray-400">CÃ³mo te pagaron</h2>
+      <h2 class="text-xs font-black uppercase tracking-[0.15em] text-gray-400">Cómo te pagaron</h2>
       <p class="text-xs text-gray-500">Toca uno para ver solo esos pedidos.</p>
     </div>
     <div class="grid grid-cols-2 lg:grid-cols-4 gap-2 md:gap-4" id="method-grid">
@@ -109,18 +109,18 @@
         <h2 class="text-xs font-black uppercase tracking-[0.15em] text-gray-400">Pedidos del periodo</h2>
         <button type="button" onclick="clearMethodFilter()"
           class="hidden text-xs font-bold text-[#eebf4e] hover:text-amber-300 transition-colors underline decoration-dotted underline-offset-4" id="clear-method-filter">
-          âœ• Quitar filtro
+          ✕ Quitar filtro
         </button>
       </div>
       <div class="relative mb-3">
         <span class="absolute inset-y-0 left-3 flex items-center text-gray-600">
           <span class="material-symbols-outlined text-[18px]">search</span>
         </span>
-        <input type="search" id="search-input" placeholder="Buscar por nÃºmero de pedido, cliente o mÃ©todoâ€¦"
+        <input type="search" id="search-input" placeholder="Buscar por número de pedido, cliente o método…"
           class="w-full pl-10 pr-4 py-2.5 bg-[#0a0a0a] border border-[#262626] rounded-xl text-sm text-white placeholder-gray-600 outline-none focus:border-[#eebf4e] transition-all">
       </div>
       <div id="orders-list" class="space-y-2">
-        <div class="text-center text-gray-600 text-sm py-8">Cargando pedidosâ€¦</div>
+        <div class="text-center text-gray-600 text-sm py-8">Cargando pedidos…</div>
       </div>
     </section>
 
@@ -129,7 +129,7 @@
       <section aria-label="Pedidos pendientes de pago">
         <h2 class="text-[11px] font-black uppercase tracking-[0.2em] text-gray-500 mb-3">Pendientes de cobro</h2>
         <div id="pending-list" class="space-y-2">
-          <div class="text-center text-gray-600 text-sm py-6">Cargandoâ€¦</div>
+          <div class="text-center text-gray-600 text-sm py-6">Cargando…</div>
         </div>
       </section>
 
@@ -143,13 +143,13 @@
           </button>
         </div>
         <div id="closes-list" class="space-y-2">
-          <div class="text-center text-gray-600 text-sm py-6">Cargandoâ€¦</div>
+          <div class="text-center text-gray-600 text-sm py-6">Cargando…</div>
         </div>
       </section>
     </div>
   </div>
 
-  <!-- BotÃ³n Cerrar caja (flotante) -->
+  <!-- Botón Cerrar caja (flotante) -->
   <button id="close-register-btn" onclick="openCloseModal()"
     class="fixed bottom-32 left-6 md:left-auto md:bottom-8 md:right-8 z-20 bg-emerald-600 hover:bg-emerald-700 text-white rounded-2xl px-5 h-14 flex items-center gap-2 shadow-2xl0/30 hover:scale-105 active:scale-95 transition-all">
     <span class="material-symbols-outlined text-[22px]" aria-hidden="true">account_balance_wallet</span>
@@ -157,7 +157,7 @@
   </button>
 </div>
 
-<!-- Modal confirmaciÃ³n de cierre -->
+<!-- Modal confirmación de cierre -->
 <div id="close-modal"
   class="hidden fixed inset-0 z-[110] bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
   <div class="bg-[#141414] rounded-3xl max-w-sm w-full shadow-2xl border border-[#262626] overflow-hidden">
@@ -179,7 +179,7 @@
       <div class="bg-amber-500/10 border border-amber-500/20 text-amber-300 text-sm font-medium px-4 py-3 rounded-xl flex items-start gap-2.5">
         <span class="material-symbols-outlined text-[18px] mt-px flex-shrink-0">info</span>
         <span>Al cerrar, este periodo queda cerrado y no se puede repetir.
-           Lo que vendas despuÃ©s entra en el prÃ³ximo cierre.</span>
+           Lo que vendas después entra en el próximo cierre.</span>
       </div>
       <div id="close-modal-error" class="hidden bg-red-500/10 border border-red-500/20 text-red-400 text-xs font-bold px-4 py-3 rounded-xl"></div>
     </div>
@@ -197,14 +197,14 @@
   </div>
 </div>
 
-<!-- Modal de pago reutilizable (Pendientes de cobro â†’ Registrar pago) -->
+<!-- Modal de pago reutilizable (Pendientes de cobro → Registrar pago) -->
 {% include 'dashboard/_payment_modal.html' %}
 <script src="{{ url_for('static', filename='js/payment-modal.js') }}"></script>
 
 <script src="{{ url_for('static', filename='js/cash-register.js') }}"></script>
 <script src="{{ url_for('static', filename='js/cash-register-copilot.js') }}"></script>
 <link rel="stylesheet" href="{{ url_for('static', filename='CSS/cash-register-copilot.css') }}">
-<!-- FAB Copilot de Caja â€” abre el chat IA (flotante, mÃ³vil y desktop) -->
+<!-- FAB Copilot de Caja — abre el chat IA (flotante, móvil y desktop) -->
 <button type="button" id="crc-fab" aria-label="Abrir asistente de caja" title="Asistente de Caja"
   class="fixed bottom-32 right-5 md:bottom-32 md:right-8 z-[1050] w-14 h-14 md:w-15 md:h-15 rounded-2xl bg-[#eebf4e] text-[#1f1809] shadow-[0_10px_28px_-6px_rgba(238, 191, 78,0.65)] flex flex-col items-center justify-center transition-all hover:bg-[#f2ca6b] hover:scale-105 active:scale-95">
   <span class="material-symbols-outlined text-[26px]">auto_awesome</span>

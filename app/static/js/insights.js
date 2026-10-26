@@ -1,5 +1,5 @@
-/* Copilot VZ â€” cliente de chat conversacional
- * Flujo hÃ­brido: consultas rÃ¡pidas (gratis) y anÃ¡lisis IA (1 escaneo).
+/* Copilot VZ — cliente de chat conversacional
+ * Flujo híbrido: consultas rápidas (gratis) y análisis IA (1 escaneo).
  */
 (function () {
     'use strict';
@@ -20,21 +20,21 @@
     const titleEl = $('#conv-title');
     const mainEl = $('#chat-main');
 
-    // â”€â”€ Modo de pantalla (bienvenida / chat) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+    // ── Modo de pantalla (bienvenida / chat) ────────────
     function setMode(mode) {
         if (!mainEl) return;
         mainEl.classList.toggle('mode-welcome', mode === 'welcome');
         mainEl.classList.toggle('mode-chat', mode === 'chat');
     }
 
-    // â”€â”€ Utils â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+    // ── Utils ───────────────────────────────────────────────
     function escapeHtml(str) {
         return String(str)
             .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
             .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     }
 
-    // Markdown mÃ­nimo y seguro: siempre escapa primero, luego aplica formato.
+    // Markdown mínimo y seguro: siempre escapa primero, luego aplica formato.
     function renderMarkdown(src) {
         let s = escapeHtml(src || '');
         s = s
@@ -55,7 +55,7 @@
         return s;
     }
 
-    // â”€â”€ Reemplaza marcadores [Fuente: N] con pills inline â”€â”€
+    // ── Reemplaza marcadores [Fuente: N] con pills inline ──
     function replaceInlineSources(html, sources) {
         if (!sources || !sources.length) return html;
         return html.replace(/\[Fuente:\s*(\d+)\]/g, function (match, num) {
@@ -75,7 +75,7 @@
         messagesEl.scrollTop = messagesEl.scrollHeight;
     }
 
-    // â”€â”€ Aviso "Copilot VZ comete errores" (una vez por conversaciÃ³n) â”€â”€
+    // ── Aviso "Copilot VZ comete errores" (una vez por conversación) ──
     let disclaimerEl = null;
     let _disclaimerShown = false;
     function buildDisclaimer() {
@@ -104,7 +104,7 @@
         }
     }
 
-    // â”€â”€ Date separators â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+    // ── Date separators ─────────────────────────────────────
     function formatDateLabel(dateStr) {
         if (!dateStr) return '';
         const now = new Date();
@@ -125,7 +125,7 @@
         messagesEl.appendChild(sep);
     }
 
-    // â”€â”€ Render de burbujas â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+    // ── Render de burbujas ──────────────────────────────────
     function appendUserBubble(text, id) {
         const wrap = document.createElement('div');
         wrap.className = 'flex flex-col items-end vz-msg-row';
@@ -184,7 +184,7 @@
         }
         const extra = wrap.querySelector('.extra');
 
-        // â”€â”€ Fuentes web (pills con preview hover/tap) â”€â”€
+        // ── Fuentes web (pills con preview hover/tap) ──
         if (sources && sources.length) {
             const pillsWrap = document.createElement('div');
             pillsWrap.className = 'vz-sources-pills';
@@ -210,7 +210,7 @@
             preview.innerHTML = renderSourcePreview(sources, 0);
             pill.appendChild(preview);
 
-            // â”€â”€ Mobile: tap-to-toggle bottom sheet â”€â”€
+            // ── Mobile: tap-to-toggle bottom sheet ──
             function isMobile() { return window.innerWidth <= 768; }
             var backdrop = null;
 
@@ -267,7 +267,7 @@
         if (chart) {
             const card = document.createElement('div');
             card.className = 'vz-chart-card-chat';
-            const title = chart.title || 'GrÃ¡fica';
+            const title = chart.title || 'Gráfica';
             card.innerHTML =
                 `<div class="vz-chart-card-head">
                     <span class="material-symbols-outlined text-[16px] vz-ic-orange">bar_chart</span>
@@ -289,7 +289,7 @@
         scrollToBottom();
     }
 
-    // â”€â”€ Inline source pills: event delegation â”€â”€
+    // ── Inline source pills: event delegation ──
     (function () {
         var activeInline = null;
         var inlineBackdrop = null;
@@ -365,7 +365,7 @@
         });
     })();
 
-    // â”€â”€ Thinking Panel: pasos del sistema expandibles â”€â”€â”€â”€â”€â”€â”€â”€â”€
+    // ── Thinking Panel: pasos del sistema expandibles ─────────
     function renderThinkingSteps(steps) {
         if (!steps || !steps.length) return null;
         var totalTime = steps.reduce(function (sum, s) { return sum + (s.duration_ms || 0); }, 0);
@@ -421,7 +421,7 @@
         return wrap;
     }
 
-    // â”€â”€ Preview card para fuentes web (hover tooltip) â”€â”€â”€â”€â”€â”€â”€â”€â”€
+    // ── Preview card para fuentes web (hover tooltip) ─────────
     function renderSourcePreview(sources, activeIdx) {
         var src = sources[activeIdx];
         var siteName = '';
@@ -450,7 +450,7 @@
             '<div class="vz-source-preview-arrow"></div>';
     }
 
-    // â”€â”€ Chips de acciÃ³n que cierran cada respuesta (conversaciÃ³n guiada) â”€â”€
+    // ── Chips de acción que cierran cada respuesta (conversación guiada) ──
     function renderFollowup(wrap, suggestions) {
         if (!suggestions || !suggestions.length) return;
         const extra = wrap.querySelector('.extra');
@@ -475,7 +475,7 @@
         extra.appendChild(chipWrap);
     }
 
-    // â”€â”€ Render de grÃ¡ficas (estilo profesional) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+    // ── Render de gráficas (estilo profesional) ─────────────
     const CHART_FONT = "Outfit, system-ui, -apple-system, 'Segoe UI', sans-serif";
     const CHART_PALETTE = ['#6366f1', '#3B82F6', '#10B981', '#A855F7', '#F59E0B', '#EC4899', '#14B8A6'];
 
@@ -601,7 +601,7 @@
         chatCharts.length = 0;
     }
 
-    // â”€â”€ Tarjeta de "sin crÃ©ditos" (flujo interrumpido) â”€â”€â”€â”€â”€â”€
+    // ── Tarjeta de "sin créditos" (flujo interrumpido) ──────
     function showNoCreditsCard(canBuy) {
         const wrap = document.createElement('div');
         wrap.className = 'flex justify-start';
@@ -638,7 +638,7 @@
         scrollToBottom();
     }
 
-    // SuscripciÃ³n vencida tras la gracia: crÃ©ditos congelados, debe activar plan.
+    // Suscripción vencida tras la gracia: créditos congelados, debe activar plan.
     function showSubscriptionRequiredCard(message) {
         const wrap = document.createElement('div');
         wrap.className = 'flex justify-start';
@@ -657,7 +657,7 @@
         scrollToBottom();
     }
 
-    // â”€â”€ Llamadas API â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+    // ── Llamadas API ───────────────────────────────────────
     async function apiGet(url) {
         const r = await fetch(url, { headers: { 'Accept': 'application/json' } });
         return r.json();
@@ -727,7 +727,7 @@
         const emptyState = document.getElementById('conv-empty-state');
         if (!list.length) {
             if (term) {
-                // Searching but no results â†’ show inline text
+                // Searching but no results → show inline text
                 if (emptyState) emptyState.hidden = true;
                 convListEl.style.display = '';
                 const empty = document.createElement('div');
@@ -735,13 +735,13 @@
                 empty.textContent = 'No results';
                 convListEl.appendChild(empty);
             } else {
-                // No conversations at all â†’ show fancy empty state
+                // No conversations at all → show fancy empty state
                 convListEl.style.display = 'none';
                 if (emptyState) emptyState.hidden = false;
             }
             return;
         }
-        // We have items â†’ show list, hide empty state
+        // We have items → show list, hide empty state
         convListEl.style.display = '';
         if (emptyState) emptyState.hidden = true;
         list.forEach((c) => convListEl.appendChild(buildConvItem(c)));
@@ -771,7 +771,7 @@
             renderConversations();
         } catch (e) {
             console.warn('[Copilot VZ] loadConversations: fetch failed', e);
-            showConvError('Error de conexiÃ³n al cargar conversaciones.');
+            showConvError('Error de conexión al cargar conversaciones.');
         }
     }
 
@@ -883,7 +883,7 @@
             return;
         }
         setMode('welcome');
-        // Carga sugerencias dinÃ¡micas desde el backend (sin crear chat si ya hay uno activo).
+        // Carga sugerencias dinámicas desde el backend (sin crear chat si ya hay uno activo).
         if (!currentConvId) {
             try {
                 const data = await apiSend(`${API}/draft`, {});
@@ -895,7 +895,7 @@
         }
     }
 
-    // â”€â”€ Chips de bienvenida dinÃ¡micos (desde el backend) â”€â”€
+    // ── Chips de bienvenida dinámicos (desde el backend) ──
     function renderWelcomeChips(suggestions) {
         welcomeSuggestions = Array.isArray(suggestions) ? suggestions : [];
         const wrap = $('#welcome-chips');
@@ -919,12 +919,12 @@
         });
     }
 
-    // Tipos de estado vacÃ­o que forman parte del onboarding interactivo.
+    // Tipos de estado vacío que forman parte del onboarding interactivo.
     const ONBOARDING_TYPES = new Set(['no_catalog', 'no_sales_yet']);
 
-    // Construye la tarjeta de estado vacÃ­o / onboarding. Las sugerencias pueden
-    // ser: acciÃ³n inline (crear categorÃ­a/producto/pedido), link real, o chip
-    // que reenvÃ­a el texto al chat.
+    // Construye la tarjeta de estado vacío / onboarding. Las sugerencias pueden
+    // ser: acción inline (crear categoría/producto/pedido), link real, o chip
+    // que reenvía el texto al chat.
     function buildOnboardingCard(state) {
         const prev = document.getElementById('ob-card');
         if (prev) prev.remove();
@@ -979,7 +979,7 @@
         return wrap;
     }
 
-    // Mensaje de cierre cuando el usuario ya completÃ³ el onboarding.
+    // Mensaje de cierre cuando el usuario ya completó el onboarding.
     function appendOnboardingDone() {
         const wrap = document.createElement('div');
         wrap.className = 'flex justify-start';
@@ -991,13 +991,13 @@
                     </span>
                     <span class="text-[11px] font-bold" style="color:var(--text-muted); text-transform:uppercase; letter-spacing:0.1em;">Estratega</span>
                 </div>
-                <div class="text-sm leading-relaxed whitespace-pre-wrap" style="color:var(--text-main);">Â¡Listo! Ya tienes lo bÃ¡sico para empezar. PregÃºntame lo que quieras sobre tu negocio.</div>
+                <div class="text-sm leading-relaxed whitespace-pre-wrap" style="color:var(--text-main);">¡Listo! Ya tienes lo básico para empezar. Pregúntame lo que quieras sobre tu negocio.</div>
             </div>`;
         messagesEl.appendChild(wrap);
         scrollToBottom();
     }
 
-    // Estado vacÃ­o inteligente (sin datos): tarjeta bonita + sugerencias clicables.
+    // Estado vacío inteligente (sin datos): tarjeta bonita + sugerencias clicables.
     function renderEmptyState(state) {
         removeDisclaimer();
         const wrap = buildOnboardingCard(state);
@@ -1032,7 +1032,7 @@
         }
     }
 
-    // â”€â”€ EnvÃ­o â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+    // ── Envío ──────────────────────────────────────────────
     function sendMessage() {
         const text = inputEl.value.trim();
         if (!text || isBusy) return;
@@ -1133,7 +1133,7 @@
             updateContextRing(data.context_usage);
         }
         if (data.context_optimized) {
-            showToast('ðŸ§  Organized our conversation to keep what matters most and continue responding with full context.');
+            showToast('🧠 Organized our conversation to keep what matters most and continue responding with full context.');
         }
     }
 
@@ -1142,7 +1142,7 @@
             appendError((data && data.message) || 'An unexpected error occurred.');
             return;
         }
-        // â”€â”€ Thinking Panel: insertar pasos del sistema despuÃ©s del Ãºltimo user msg â”€â”€
+        // ── Thinking Panel: insertar pasos del sistema después del último user msg ──
         if (data.thinking_steps && data.thinking_steps.length) {
             var thinkingEl = renderThinkingSteps(data.thinking_steps);
             if (thinkingEl) {
@@ -1196,7 +1196,7 @@
         scrollToBottom();
     }
 
-    // â”€â”€ Editar mensaje enviado / Regenerar respuesta â”€â”€â”€â”€â”€â”€â”€â”€
+    // ── Editar mensaje enviado / Regenerar respuesta ────────
     function setBusyBtn(btn, busy) {
         if (!btn) return;
         btn.disabled = !!busy;
@@ -1298,19 +1298,19 @@
         else if (act === 'regen') regenerate(wrap, actBtn);
     });
 
-    // â”€â”€ Input UX â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+    // ── Input UX ───────────────────────────────────────────
     function autoResize() {
         inputEl.style.height = 'auto';
         inputEl.style.height = Math.min(inputEl.scrollHeight, 144) + 'px';
     }
 
-    // â”€â”€ Eventos â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+    // ── Eventos ────────────────────────────────────────────
     formEl.addEventListener('submit', (e) => { e.preventDefault(); sendMessage(); });
     inputEl.addEventListener('input', autoResize);
     inputEl.addEventListener('keydown', (e) => {
         if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendMessage(); }
     });
-    // â”€â”€ CajÃ³n de conversaciones (drawer) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+    // ── Cajón de conversaciones (drawer) ────────────────
     function openConvDrawer() {
         $('#conv-panel').classList.add('open');
         $('#conv-backdrop').classList.add('open');
@@ -1330,7 +1330,7 @@
     });
     $('#conv-backdrop').addEventListener('click', closeConvDrawer);
 
-    // â”€â”€ Desktop sidebar: collapse / expand (localStorage) â”€â”€
+    // ── Desktop sidebar: collapse / expand (localStorage) ──
     (function initDesktopSidebar() {
         var KEY = 'vz_copilot_sidebar';
         var panel = $('#conv-panel');
@@ -1373,7 +1373,7 @@
         applyState();
         window.addEventListener('resize', applyState);
     })();
-    // â”€â”€ Modal de renombrado (moderno, estilo ChatGPT) â”€â”€
+    // ── Modal de renombrado (moderno, estilo ChatGPT) ──
     const renameModal = $('#rename-modal');
     const renameInput = $('#rename-input');
     let renameTargetId = null;
@@ -1412,13 +1412,13 @@
         if (e.key === 'Escape' && !renameModal.hidden) closeRenameModal();
     });
 
-    // â”€â”€ MenÃº contextual de conversaciÃ³n (clic derecho) â”€â”€
+    // ── Menú contextual de conversación (clic derecho) ──
     const convMenu = $('#conv-menu');
     const ctxPinLabel = $('#ctx-pin-label');
     let menuTarget = null;
     function openConvMenu(c, x, y) {
         menuTarget = c;
-        ctxPinLabel.textContent = c.pinned ? 'Quitar de fijados' : 'Fijar conversaciÃ³n';
+        ctxPinLabel.textContent = c.pinned ? 'Quitar de fijados' : 'Fijar conversación';
         convMenu.hidden = false;
         const mw = convMenu.offsetWidth, mh = convMenu.offsetHeight;
         if (x + mw > window.innerWidth - 8) x = window.innerWidth - mw - 8;
@@ -1454,7 +1454,7 @@
         if (e.key === 'Escape' && !convMenu.hidden) closeConvMenu();
     });
 
-    // â”€â”€ Modal de confirmaciÃ³n de eliminaciÃ³n â”€â”€
+    // ── Modal de confirmación de eliminación ──
     const deleteModal = $('#delete-modal');
     const deleteConv = $('#delete-conv');
     const deleteMeta = $('#delete-meta');
@@ -1470,9 +1470,9 @@
     function openDeleteModal(c) {
         if (!c) return;
         deleteTargetId = c.id;
-        deleteConv.textContent = `â€œ${c.title || 'Untitled analysis'}â€`;
+        deleteConv.textContent = `“${c.title || 'Untitled analysis'}”`;
         const n = c.message_count || 0;
-        deleteMeta.textContent = `Created ${formatEsDate(c.created_at)} â€¢ ${n} ${n === 1 ? 'message' : 'messages'}`;
+        deleteMeta.textContent = `Created ${formatEsDate(c.created_at)} • ${n} ${n === 1 ? 'message' : 'messages'}`;
         deleteModal.hidden = false;
         setTimeout(() => $('#delete-cancel').focus(), 30);
     }
@@ -1504,14 +1504,14 @@
         if (e.key === 'Escape' && !deleteModal.hidden) closeDeleteModal();
     });
 
-    // â”€â”€ Modal de contexto (copiar / editar / exportar) â”€â”€
+    // ── Modal de contexto (copiar / editar / exportar) ──
     const contextModal = $('#context-modal');
     let contextCharts = [];
     function closeContextModal() { contextModal.hidden = true; }
 
     // Los botones del header (contexto / renombrar) solo tienen sentido si hay
-    // una conversaciÃ³n activa Y esta ya contiene mensajes (un borrador vacÃ­o no
-    // tiene contexto ni necesita renombrarse todavÃ­a).
+    // una conversación activa Y esta ya contiene mensajes (un borrador vacío no
+    // tiene contexto ni necesita renombrarse todavía).
     function updateHeaderButtons() {
         const show = !!(currentConvId && currentConvHasMessages);
         const ctx = $('#btn-context');
@@ -1541,7 +1541,7 @@
     function buildTranscriptMd(messages, title) {
         let md = `# ${title || 'Estratega Analysis'}\n\n`;
         (messages || []).forEach((m) => {
-            const who = m.role === 'user' ? 'TÃº' : 'Estratega';
+            const who = m.role === 'user' ? 'Tú' : 'Estratega';
             md += `**${who}:**\n${m.content}\n\n`;
         });
         return md;
@@ -1567,7 +1567,7 @@
             const isUser = m.role === 'user';
             const block = document.createElement('div');
             block.className = 'vz-ctx-msg' + (isUser ? ' user' : '');
-            const role = isUser ? 'TÃº' : 'Estratega';
+            const role = isUser ? 'Tú' : 'Estratega';
             const actions = '<button class="vz-ctx-act" data-act="copy">Copiar</button>';
             block.innerHTML =
                 `<div class="vz-ctx-head">
@@ -1594,7 +1594,7 @@
             }
             $('#context-sub').textContent = conv.title || 'Untitled analysis';
             renderContext(conv.messages || [], conv.title);
-            // ReÃºne las grÃ¡ficas de la conversaciÃ³n para el visor de exportaciÃ³n.
+            // Reúne las gráficas de la conversación para el visor de exportación.
             contextCharts = (conv.messages || [])
                 .filter((m) => m.metadata && m.metadata.chart)
                 .map((m) => m.metadata.chart);
@@ -1623,12 +1623,12 @@
         } catch (e) { /* silencioso */ }
     });
 
-    // â”€â”€ Visor de grÃ¡ficas (exportar en tamaÃ±o grande) â”€â”€
+    // ── Visor de gráficas (exportar en tamaño grande) ──
     const chartModal = $('#chart-modal');
     let chartExportInstances = [];
     function renderChartExport(chartData, canvas) {
-        // Reutiliza el mismo estilo profesional que el chat (sin tÃ­tulo
-        // duplicado: la tarjeta del visor ya muestra el tÃ­tulo).
+        // Reutiliza el mismo estilo profesional que el chat (sin título
+        // duplicado: la tarjeta del visor ya muestra el título).
         return createChart(canvas, chartData, false, false);
     }
     function downloadChartPng(chart, title) {
@@ -1649,11 +1649,11 @@
         chartExportInstances = [];
         body.innerHTML = '';
         if (!contextCharts.length) {
-            showToast('Esta conversaciÃ³n no tiene grÃ¡ficas.');
+            showToast('Esta conversación no tiene gráficas.');
             return;
         }
         contextCharts.forEach((chartData, idx) => {
-            const title = chartData.title || `GrÃ¡fica ${idx + 1}`;
+            const title = chartData.title || `Gráfica ${idx + 1}`;
             const card = document.createElement('div');
             card.className = 'vz-chart-card';
             card.innerHTML =
@@ -1688,7 +1688,7 @@
         if (e.key === 'Escape' && !chartModal.hidden) closeChartModal();
     });
 
-    // â”€â”€ Anillo de contexto â”€â”€
+    // ── Anillo de contexto ──
     function updateContextRing(pct) {
         let ctxWrap = document.getElementById('ctx-ring-wrap');
         if (pct == null || pct <= 0) {
@@ -1721,7 +1721,7 @@
     }
     updateContextRing(0);
 
-    /* showToast â€” defined in toast.js */
+    /* showToast — defined in toast.js */
     document.querySelectorAll('.sugg-chip').forEach((chip) => {
         chip.addEventListener('click', () => {
             inputEl.value = chip.textContent.trim();
@@ -1729,9 +1729,9 @@
             inputEl.focus();
         });
     });
-    // (vacio: quick-insights se renderiza dinÃ¡micamente desde JS)
+    // (vacio: quick-insights se renderiza dinámicamente desde JS)
 
-    // â”€â”€ Buscador de conversaciones â”€â”€
+    // ── Buscador de conversaciones ──
     const convSearchInput = $('#conv-search');
     if (convSearchInput) {
         convSearchInput.addEventListener('input', (e) => {
@@ -1740,8 +1740,8 @@
         });
     }
 
-    // â”€â”€ Init â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
-    // â”€â”€ Onboarding: alta de categorÃ­a / producto / pedido â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+    // ── Init ───────────────────────────────────────────────
+    // ── Onboarding: alta de categoría / producto / pedido ──────────────────
     const OB_BASE = '/insights/api/onboarding';
     let _onboardingCache = null;
 
@@ -1759,7 +1759,7 @@
         return null;
     }
 
-    // Tras crear algo, refresca la guÃ­a de onboarding para que avance de nivel.
+    // Tras crear algo, refresca la guía de onboarding para que avance de nivel.
     async function refreshOnboardingCard() {
         const ob = await fetchOnboarding(true);
         const existing = document.getElementById('ob-card');
@@ -1789,8 +1789,8 @@
         if (btn) btn.disabled = saving;
     }
 
-    // Si el usuario abriÃ³ el modal de categorÃ­a desde el de producto
-    // (porque no tenÃ­a ninguna), tras crearla volvemos al de producto.
+    // Si el usuario abrió el modal de categoría desde el de producto
+    // (porque no tenía ninguna), tras crearla volvemos al de producto.
     let onbReturnToProduct = false;
 
     async function openOnbModal(kind) {
@@ -1816,7 +1816,7 @@
         sel.classList.remove('hidden');
         if (note) note.classList.add('hidden');
         if (save) save.disabled = false;
-        sel.innerHTML = '<option value="">Cargandoâ€¦</option>';
+        sel.innerHTML = '<option value="">Cargando…</option>';
         try {
             const data = await apiGet('/api/categories');
             const cats = (data && data.data && data.data.categories) || [];
@@ -1836,12 +1836,12 @@
     async function loadOnbProducts() {
         const sel = document.getElementById('onb-order-product');
         if (!sel) return;
-        sel.innerHTML = '<option value="">Cargandoâ€¦</option>';
+        sel.innerHTML = '<option value="">Cargando…</option>';
         try {
             const data = await apiGet('/api/products?per_page=200');
             const prods = (data && data.data && data.data.products) || [];
             if (!prods.length) {
-                sel.innerHTML = '<option value="">Sin productos aÃºn</option>';
+                sel.innerHTML = '<option value="">Sin productos aún</option>';
                 return;
             }
             sel.innerHTML = prods.map((p) =>
@@ -1854,7 +1854,7 @@
     async function saveOnbCategory() {
         const nameEl = document.getElementById('onb-category-name');
         const name = (nameEl && nameEl.value || '').trim();
-        if (!name) { showOnbErr('category', 'Ingresa un nombre para la categorÃ­a.'); return; }
+        if (!name) { showOnbErr('category', 'Ingresa un nombre para la categoría.'); return; }
         setOnbSaving('category', true);
         clearOnbErr('category');
         try {
@@ -1862,18 +1862,18 @@
             fd.append('name', name);
             const data = await apiForm('/api/categories', fd);
             if (!data || !data.success) {
-                showOnbErr('category', (data && data.error) || 'No se pudo crear la categorÃ­a.');
+                showOnbErr('category', (data && data.error) || 'No se pudo crear la categoría.');
                 return;
             }
-            showToast('âœ“ CategorÃ­a creada');
+            showToast('✓ Categoría creada');
             closeOnbModal('category');
             await refreshOnboardingCard();
             if (onbReturnToProduct) {
                 onbReturnToProduct = false;
-                openOnbModal('product'); // recarga las categorÃ­as automÃ¡ticamente
+                openOnbModal('product'); // recarga las categorías automáticamente
             }
         } catch (e) {
-            showOnbErr('category', 'Error de conexiÃ³n.');
+            showOnbErr('category', 'Error de conexión.');
         } finally {
             setOnbSaving('category', false);
         }
@@ -1887,10 +1887,10 @@
         const name = (nameEl && nameEl.value || '').trim();
         const rawPrice = (priceEl && priceEl.value || '').replace(/\./g, '').trim();
         const price = parseInt(rawPrice, 10);
-        if (!catId) { showOnbErr('product', 'Primero elige o crea una categorÃ­a.'); return; }
+        if (!catId) { showOnbErr('product', 'Primero elige o crea una categoría.'); return; }
         if (!name) { showOnbErr('product', 'Ingresa un nombre para el producto.'); return; }
         if (!Number.isFinite(price) || price < 1) {
-            showOnbErr('product', 'El precio debe ser un nÃºmero mayor a 0.'); return;
+            showOnbErr('product', 'El precio debe ser un número mayor a 0.'); return;
         }
         setOnbSaving('product', true);
         clearOnbErr('product');
@@ -1904,11 +1904,11 @@
                 showOnbErr('product', (data && data.error) || 'No se pudo crear el producto.');
                 return;
             }
-            showToast('âœ“ Producto creado');
+            showToast('✓ Producto creado');
             closeOnbModal('product');
             await refreshOnboardingCard();
         } catch (e) {
-            showOnbErr('product', 'Error de conexiÃ³n.');
+            showOnbErr('product', 'Error de conexión.');
         } finally {
             setOnbSaving('product', false);
         }
@@ -1934,11 +1934,11 @@
                 showOnbErr('order', (data && data.error) || 'No se pudo crear el pedido.');
                 return;
             }
-            showToast('âœ“ Venta registrada');
+            showToast('✓ Venta registrada');
             closeOnbModal('order');
             await refreshOnboardingCard();
         } catch (e) {
-            showOnbErr('order', 'Error de conexiÃ³n.');
+            showOnbErr('order', 'Error de conexión.');
         } finally {
             setOnbSaving('order', false);
         }
@@ -1968,7 +1968,7 @@
         const ps = document.getElementById('onb-product-save'); if (ps) ps.addEventListener('click', saveOnbProduct);
         const os = document.getElementById('onb-order-save'); if (os) os.addEventListener('click', saveOnbOrder);
 
-        // Prioridad: hash #conv=ID > Ãºltima conversaciÃ³n guardada > bienvenida.
+        // Prioridad: hash #conv=ID > última conversación guardada > bienvenida.
         var hashMatch = window.location.hash.match(/^#conv=(\d+)$/);
         if (hashMatch) {
             var convId = parseInt(hashMatch[1], 10);
@@ -1996,7 +1996,7 @@
         }
     })();
 
-    /* â”€â”€ Settings modal â”€â”€ */
+    /* ── Settings modal ── */
     (function initSettingsModal() {
         var modal = document.getElementById('settings-modal');
         var btnOpen = document.getElementById('btn-settings');
@@ -2105,7 +2105,7 @@
         });
     })();
 
-    /* â”€â”€ Mobile keyboard: mantiene scroll visible al abrir/cerrar â”€â”€ */
+    /* ── Mobile keyboard: mantiene scroll visible al abrir/cerrar ── */
     (function attachKeyboardGuards() {
         var input = document.getElementById('chat-input');
         if (!input) return;

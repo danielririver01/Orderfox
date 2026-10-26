@@ -2,7 +2,7 @@
 {% block title %}Pedidos{% endblock %}
 {% block content %}
 <style>
-  /* Ocultar contador de productos cuando el panel estÃ¡ abierto (modo 2 columnas) */
+  /* Ocultar contador de productos cuando el panel está abierto (modo 2 columnas) */
   #orders-list-wrapper.md\:grid-cols-2 .order-product-count {
     display: none;
   }
@@ -16,14 +16,14 @@
       </p>
     </div>
     <div class="flex items-center gap-2 flex-wrap">
-      <!-- Orden de la lista: dice cuÃ¡l estÃ¡ aplicado, no un Ã­cono mudo -->
+      <!-- Orden de la lista: dice cuál está aplicado, no un ícono mudo -->
       <button id="sort-toggle-btn" title="Cambiar el orden de la lista" onclick="toggleSort()"
         class="flex items-center gap-2 h-11 px-3 rounded-xl bg-gray-100 dark:bg-[#1a1a1a] text-gray-400 dark:text-gray-500 hover:bg-blue-100 dark:hover:bg-blue-500/10 hover:text-blue-500 transition-all border border-gray-200 dark:border-[#262626] active:scale-95">
         <span class="material-symbols-outlined text-[20px]" id="sort-icon">arrow_upward</span>
         <span id="sort-label" class="text-[11px] font-black uppercase tracking-wider">M&#x00E1;s antiguos</span>
       </button>
 
-      <!-- Avisos con sonido: el botÃ³n dice si estÃ¡n encendidos o apagados -->
+      <!-- Avisos con sonido: el botón dice si están encendidos o apagados -->
       <button id="sound-toggle-btn" title="Encender o apagar los avisos con sonido" onclick="toggleSound()" aria-pressed="false"
         class="flex items-center gap-2 h-11 px-3 rounded-xl bg-gray-100 dark:bg-[#1a1a1a] text-gray-400 dark:text-gray-500 hover:bg-amber-100 dark:hover:bg-amber-400/15 hover:text-amber-400 transition-all border border-gray-200 dark:border-[#262626] active:scale-95">
         <span class="material-symbols-outlined text-[20px]" id="sound-icon">notifications_off</span>
@@ -69,14 +69,14 @@
   </div>
 </div>
 
-<!-- BotÃ³n flotante con nombre: dice quÃ© crea, sin adivinar -->
+<!-- Botón flotante con nombre: dice qué crea, sin adivinar -->
 <a href="{{ url_for('orders.create') }}" id="desktop-fab"
   class="vz-fab flex fixed bottom-32 md:bottom-8 right-6 md:right-8 z-20">
   <span class="material-symbols-outlined" aria-hidden="true">add</span>
   <span class="vz-fab__label">Crear pedido</span>
 </a>
 
-<!-- Modal de confirmaciÃ³n (reemplaza confirm() nativo) -->
+<!-- Modal de confirmación (reemplaza confirm() nativo) -->
 <div id="order-confirm-modal" class="hidden fixed inset-0 z-[60] flex items-center justify-center p-4" role="dialog" aria-modal="true">
   <div data-order-modal-overlay class="absolute inset-0 bg-black/50 backdrop-blur-sm"></div>
   <div class="relative bg-white dark:bg-[#1a1a1a] rounded-3xl shadow-2xl w-full max-w-sm overflow-hidden border border-gray-100 dark:border-[#262626]">

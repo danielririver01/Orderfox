@@ -39,13 +39,13 @@
           Activa
          </span>
         </div>
-        <p class="text-[11px] font-bold text-gray-600 dark:text-gray-500 uppercase tracking-widest">Mesa nÂº {{ table.id }}</p>
+        <p class="text-[11px] font-bold text-gray-600 dark:text-gray-500 uppercase tracking-widest">Mesa nº {{ table.id }}</p>
        </div>
       </div>
 
       <div class="flex items-center gap-3 pt-5 border-t border-gray-50 dark:border-[#262626]">
        
-       <!-- BotÃ³n Unificado (La lÃ³gica de si es mÃ³vil o desktop se hace en JS para evitar fallos de CSS) -->
+       <!-- Botón Unificado (La lógica de si es móvil o desktop se hace en JS para evitar fallos de CSS) -->
        <button 
         onclick="handleQRClick(event, '{{ table.id }}', '{{ table.name }}', '{{ url_for('tables.qr_image', id=table.id) }}', '{{ astro_base_url }}/{{ table.restaurant.slug }}/?table={{ table.id }}', '{{ url_for('tables.download_qr', id=table.id) }}', '{{ url_for('tables.qr', id=table.id) }}')"
         class="flex-1 bg-white dark:bg-[#1a1a1a] border border-gray-200 dark:border-[#333] hover:border-[#eebf4e] dark:hover:border-[#eebf4e] text-gray-800 dark:text-white font-black py-3 px-4 rounded-xl text-center shadow-sm transition-all active:scale-95 flex items-center justify-center gap-2 text-xs uppercase tracking-widest hover:text-[#eebf4e]">
@@ -54,7 +54,7 @@
        </button>
 
        <button
-        onclick="let f = document.createElement('form'); f.method='POST'; f.action='{{ url_for('tables.delete', id=table.id) }}'; f.innerHTML='<input type=\'hidden\' name=\'csrf_token\' value=\'{{ csrf_token() }}\'>'; document.body.appendChild(f); openDeleteModal(f, 'Esta mesa se eliminarÃ¡ permanentemente. Los cÃ³digos QR impresos para esta mesa dejarÃ¡n de funcionar.', 'Â¿Eliminar Â«{{ table.name }}Â»?');"
+        onclick="let f = document.createElement('form'); f.method='POST'; f.action='{{ url_for('tables.delete', id=table.id) }}'; f.innerHTML='<input type=\'hidden\' name=\'csrf_token\' value=\'{{ csrf_token() }}\'>'; document.body.appendChild(f); openDeleteModal(f, 'Esta mesa se eliminará permanentemente. Los códigos QR impresos para esta mesa dejarán de funcionar.', '¿Eliminar «{{ table.name }}»?');"
         class="h-11 px-3 flex items-center justify-center gap-1.5 shrink-0 text-gray-500 dark:text-gray-500 hover:text-red-600 dark:hover:text-red-400 hover:bg-red-50 dark:hover:bg-red-500/10 border border-gray-100 dark:border-[#262626] rounded-xl transition-all active:scale-90"
         <span class="material-symbols-outlined text-[20px]">delete</span>
         <span class="text-[11px] font-black uppercase tracking-wider">Eliminar</span>
@@ -68,7 +68,7 @@
     <div class="text-center py-24 bg-white dark:bg-[#141414] rounded-3xl border border-dashed border-gray-200 dark:border-[#262626]">
      <span class="material-symbols-outlined text-gray-300 dark:text-gray-600 text-[64px] mb-6">table_restaurant</span>
      <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-2">No hay mesas</h3>
-     <p class="text-gray-500 dark:text-gray-400 mb-8 max-w-xs mx-auto">Crea tu primera mesa para generar su cÃ³digo QR y permitir pedidos digitales.</p>
+     <p class="text-gray-500 dark:text-gray-400 mb-8 max-w-xs mx-auto">Crea tu primera mesa para generar su código QR y permitir pedidos digitales.</p>
      <button
       {% if has_table_qr_access %}onclick="document.getElementById('createTableModal').classList.remove('hidden')"{% else %}disabled{% endif %}
       class="bg-[#eebf4e] hover:bg-[#f2ca6b] text-[#1f1809] font-black py-3.5 px-8 rounded-xl shadow-xl transition-all {% if not has_table_qr_access %}opacity-50 cursor-not-allowed{% endif %}">
@@ -86,7 +86,7 @@
      </div>
      <h3 class="text-xl font-black text-gray-900 dark:text-white mb-3">Plan Crecimiento</h3>
      <p class="text-sm text-gray-600 dark:text-gray-400 mb-8 leading-relaxed">
-      Con el Plan Crecimiento cada mesa tiene su cÃ³digo: el cliente pide desde su celular y el pedido llega a tu pantalla.
+      Con el Plan Crecimiento cada mesa tiene su código: el cliente pide desde su celular y el pedido llega a tu pantalla.
      </p>
      <a href="{{ url_for('auth.renew', plan='crecimiento') }}" class="block w-full bg-[#eebf4e] hover:bg-[#f2ca6b] text-[#1f1809] font-black py-4 rounded-2xl shadow-lg transition-all active:scale-95 uppercase tracking-widest text-xs">
       VER EL PLAN CRECIMIENTO
@@ -105,13 +105,13 @@
      <span class="material-symbols-outlined text-gray-300 dark:text-gray-600 text-4xl">qr_code_scanner</span>
     </div>
     <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-2">Visor QR</h3>
-    <p class="text-sm text-gray-500 dark:text-gray-400 max-w-[250px] leading-relaxed">Toca Â«Ver QRÂ» en una mesa y su cÃ³digo aparece aquÃ­, listo para imprimir.</p>
+    <p class="text-sm text-gray-500 dark:text-gray-400 max-w-[250px] leading-relaxed">Toca «Ver QR» en una mesa y su código aparece aquí, listo para imprimir.</p>
    </div>
 
    <!-- Estado Activo (QR Display) -->
    <div id="qr-display-card" class="hidden relative bg-white dark:bg-[#141414] rounded-[2.5rem] border border-gray-100 dark:border-[#262626] shadow-sm p-6 md:p-8 transition-colors animate-in fade-in slide-in-from-bottom-4 duration-500">
     
-    <!-- BotÃ³n Cerrar (X) -->
+    <!-- Botón Cerrar (X) -->
     <button onclick="clearTableQR()" class="absolute top-6 right-6 w-8 h-8 flex items-center justify-center bg-gray-50 dark:bg-[#1a1a1a] hover:bg-gray-100 dark:hover:bg-[#262626] rounded-full text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white transition-all active:scale-90" title="Cerrar visor">
       <span class="material-symbols-outlined text-[18px]">close</span>
     </button>
@@ -121,20 +121,20 @@
         <span class="material-symbols-outlined text-[#eebf4e] text-[28px]">qr_code_2</span>
       </div>
       <h2 id="qr-table-name" class="text-2xl font-black text-gray-900 dark:text-white mb-2 tracking-tight">Mesa: --</h2>
-      <p class="text-xs text-gray-600 dark:text-gray-400 font-medium">CÃ³digo exclusivo para esta mesa</p>
+      <p class="text-xs text-gray-600 dark:text-gray-400 font-medium">Código exclusivo para esta mesa</p>
     </div>
 
-    <!-- CÃ³digo QR Imagen -->
+    <!-- Código QR Imagen -->
     <div class="bg-gray-50 dark:bg-[#0a0a0a] border-2 border-dashed border-gray-200 dark:border-[#262626] rounded-3xl p-6 md:p-8 mb-6 flex justify-center transition-colors">
       <div class="bg-white p-3 rounded-2xl shadow-xl transition-transform hover:scale-105 relative group">
         <div class="absolute inset-0 bg-[#eebf4e]/10 rounded-2xl blur-xl opacity-0 group-hover:opacity-100 transition-opacity"></div>
-        <img id="qr-image" src="" alt="CÃ³digo QR" class="relative w-40 h-40 md:w-48 md:h-48 rounded-lg">
+        <img id="qr-image" src="" alt="Código QR" class="relative w-40 h-40 md:w-48 md:h-48 rounded-lg">
       </div>
     </div>
 
-    <!-- URL MenÃº -->
+    <!-- URL Menú -->
     <div class="bg-gray-50 dark:bg-[#0a0a0a] border border-gray-100 dark:border-[#262626] rounded-2xl p-4 mb-6 transition-colors">
-      <p class="text-[11px] text-gray-600 dark:text-gray-500 font-black uppercase tracking-widest mb-2">El enlace de tu menÃº</p>
+      <p class="text-[11px] text-gray-600 dark:text-gray-500 font-black uppercase tracking-widest mb-2">El enlace de tu menú</p>
       <div class="flex items-center gap-3">
         <input type="text" id="qr-menu-url" readonly class="bg-transparent border-none text-xs text-[#eebf4e] font-bold flex-1 truncate p-0 focus:ring-0 cursor-default" value="--">
         <button onclick="copiarURLMenu()" class="w-9 h-9 flex items-center justify-center bg-white dark:bg-[#141414] text-[#eebf4e] rounded-xl shadow-sm border border-gray-100 dark:border-[#262626] hover:scale-110 transition-all active:scale-90" title="Copiar URL">
@@ -143,7 +143,7 @@
       </div>
     </div>
 
-    <!-- Botones de AcciÃ³n -->
+    <!-- Botones de Acción -->
     <div class="space-y-3">
       <a id="qr-download-btn" href="#" class="w-full bg-[#eebf4e] hover:bg-[#f2ca6b] text-[#1f1809] font-black py-4 rounded-2xl transition-all flex items-center justify-center gap-2 shadow-lg active:scale-95 uppercase tracking-widest text-xs">
         <span class="material-symbols-outlined">download</span>
@@ -209,7 +209,7 @@
  function handleQRClick(event, id, name, imgUrl, menuUrl, downloadUrl, mobileUrl) {
   event.preventDefault();
   
-  // Si la pantalla es menor a 1024px (MÃ³vil/Tablet pequeÃ±a), hacer navegaciÃ³n tradicional
+  // Si la pantalla es menor a 1024px (Móvil/Tablet pequeña), hacer navegación tradicional
   if (window.innerWidth < 1024) {
    window.location.href = mobileUrl;
    return;
@@ -242,9 +242,9 @@
   
   navigator.clipboard.writeText(urlInput.value).then(() => {
     if (typeof showToast === 'function') {
-      showToast('Â¡URL copiada al portapapeles!', 'success');
+      showToast('¡URL copiada al portapapeles!', 'success');
     } else {
-      alert('Â¡URL copiada al portapapeles!');
+      alert('¡URL copiada al portapapeles!');
     }
   }).catch(err => {
     console.error('Error al copiar: ', err);

@@ -4,7 +4,7 @@
 <head>
     <meta charset="utf-8" />
     <meta content="width=device-width, initial-scale=1.0" name="viewport" />
-    <title>{{ 'Velzia Â· Verifica tu email' if step == 'otp' else 'Velzia Â· Crea tu cuenta' }}</title>
+    <title>{{ 'Velzia · Verifica tu email' if step == 'otp' else 'Velzia · Crea tu cuenta' }}</title>
     <link rel="icon" href="{{ url_for('static', filename='img/velzia_robot_chef.png') }}" type="image/png">
     <link href="https://fonts.googleapis.com" rel="preconnect" />
     <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
@@ -31,7 +31,7 @@
 
     <div class="auth-split-screen">
 
-        <!-- LEFT â€” Robot chef hero (same as login) -->
+        <!-- LEFT — Robot chef hero (same as login) -->
         <div class="auth-hero">
             <svg class="auth-light-trails" viewBox="0 0 600 700" preserveAspectRatio="xMidYMid slice"
                 xmlns="http://www.w3.org/2000/svg">
@@ -63,7 +63,7 @@
             </div>
         </div>
 
-        <!-- RIGHT â€” Sign up form -->
+        <!-- RIGHT — Sign up form -->
         <div class="auth-form-panel">
             <main class="w-full max-w-[420px] mx-auto">
 
@@ -77,10 +77,10 @@
                         </div>
 
                         <h1 class="auth-card-title hidden md:block">
-                            {% if step == 'otp' %}Verifica tu <em>email</em>{% else %}Ãšnete a <em>Velzia</em>{% endif %}
+                            {% if step == 'otp' %}Verifica tu <em>email</em>{% else %}Únete a <em>Velzia</em>{% endif %}
                         </h1>
                         <p class="auth-card-sub hidden md:block">
-                            {% if step == 'otp' %}Hemos enviado un cÃ³digo de 6 dÃ­gitos a {{
+                            {% if step == 'otp' %}Hemos enviado un código de 6 dígitos a {{
                             session.get('register_email', '') }}{% else %}Crea tu cuenta y digitaliza tu restaurante.{%
                             endif %}
                         </p>
@@ -112,10 +112,10 @@
                                 <p class="text-xs font-bold text-amber-300 capitalize leading-none">
                                     {{ plan }}
                                     <span class="text-gray-600 font-normal">
-                                        {% if plan == 'trial' %}Â· 60 dÃ­as gratis
-                                        {% elif plan == 'emprendedor' %}Â· $30.000/mes
-                                        {% elif plan == 'crecimiento' %}Â· $40.000/mes
-                                        {% else %}Â· $50.000/mes{% endif %}
+                                        {% if plan == 'trial' %}· 60 días gratis
+                                        {% elif plan == 'emprendedor' %}· $30.000/mes
+                                        {% elif plan == 'crecimiento' %}· $40.000/mes
+                                        {% else %}· $50.000/mes{% endif %}
                                     </span>
                                 </p>
                             </div>
@@ -130,16 +130,16 @@
                         <div class="mt-6 text-center border-t pt-5 w-full"
                             style="border-color: rgba(255,255,255,0.05);">
                             <span class="text-xs text-gray-600">
-                                Â¿Problemas?
+                                ¿Problemas?
                                 <a href="{{ url_for('auth.legal') }}#faq"
-                                    class="auth-link-soft font-bold ml-1" style="color: #eebf4e;">ContÃ¡ctanos</a>
+                                    class="auth-link-soft font-bold ml-1" style="color: #eebf4e;">Contáctanos</a>
                             </span>
                         </div>
                     </div>
 
                     <!-- Card footer -->
                     <div class="auth-card-footer">
-                        <span>Â© 2026 Velzia</span>
+                        <span>© 2026 Velzia</span>
                         <a href="{{ url_for('auth.legal') }}#faq"
                             class="auth-link-soft flex items-center gap-1 font-bold text-[10px] uppercase tracking-widest">
                             <span class="material-symbols-outlined text-[13px]">mail</span>

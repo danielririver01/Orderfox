@@ -2,10 +2,10 @@ tailwind.config = {
     darkMode: 'media'
 }
 
-// Puente de sincronizaciÃ³n tras OAuth. DEBE ser absoluto: en el flujo con
-// Google el navegador sale del origen (Google â†’ callback de Clerk) y una URL
+// Puente de sincronización tras OAuth. DEBE ser absoluto: en el flujo con
+// Google el navegador sale del origen (Google → callback de Clerk) y una URL
 // relativa puede perderse; Clerk entonces cae en su "Home URL" (config del
-// dashboard) â†’ landing sin sesiÃ³n. Absoluta = siempre vuelve al sync.
+// dashboard) → landing sin sesión. Absoluta = siempre vuelve al sync.
 var SYNC_BRIDGE_URL = window.location.origin + '/api/sync-clerk-redirect';
 
 window.addEventListener('load', async function () {
@@ -17,50 +17,50 @@ window.addEventListener('load', async function () {
                     start: {
                         title: 'Velzia',
                         subtitle: 'Tu asistente para gestionar el restaurante',
-                        actionText: 'Â¿Primera vez aquÃ­?',
+                        actionText: '¿Primera vez aquí?',
                         actionLink: 'Crea tu cuenta'
                     }
                 },
-                formFieldLabel__emailAddress: "Tu correo electrÃ³nico",
+                formFieldLabel__emailAddress: "Tu correo electrónico",
                 formFieldInputPlaceholder__emailAddress: "tunombre@correo.com",
-                formFieldLabel__password: "Tu contraseÃ±a",
-                formFieldInputPlaceholder__password: "Tu contraseÃ±a",
+                formFieldLabel__password: "Tu contraseña",
+                formFieldInputPlaceholder__password: "Tu contraseña",
                 formButtonPrimary: "Entrar a mi negocio",
-                // Errores en lenguaje humano: quÃ© pasÃ³ + cÃ³mo solucionarlo.
+                // Errores en lenguaje humano: qué pasó + cómo solucionarlo.
                 // Si Clerk no reconoce alguna clave, simplemente usa la suya.
                 errors: {
                     form_identifier_not_found: {
                         title: 'No encontramos esa cuenta',
-                        message: 'No hay ninguna cuenta con ese correo. Revisa cÃ³mo lo escribiste o crea una cuenta nueva.'
+                        message: 'No hay ninguna cuenta con ese correo. Revisa cómo lo escribiste o crea una cuenta nueva.'
                     },
                     form_password_incorrect: {
-                        title: 'Esa no es tu contraseÃ±a',
-                        message: 'IntÃ©ntalo otra vez. Si no la recuerdas, usa "Â¿Olvidaste tu contraseÃ±a?".'
+                        title: 'Esa no es tu contraseña',
+                        message: 'Inténtalo otra vez. Si no la recuerdas, usa "¿Olvidaste tu contraseña?".'
                     },
                     form_param_nil: {
                         title: 'Falta un dato',
-                        message: 'Necesitamos tu correo y tu contraseÃ±a para entrar.'
+                        message: 'Necesitamos tu correo y tu contraseña para entrar.'
                     },
                     form_password_length_too_short: {
-                        title: 'ContraseÃ±a muy corta',
-                        message: 'EscrÃ­bela completa: tiene mÃ¡s letras de las que pusiste.'
+                        title: 'Contraseña muy corta',
+                        message: 'Escríbela completa: tiene más letras de las que pusiste.'
                     },
                     too_many_requests: {
                         title: 'Demasiados intentos',
                         message: 'Por seguridad, espera un minuto y vuelve a intentarlo.'
                     },
                     form_code_incorrect: {
-                        title: 'El cÃ³digo no coincide',
-                        message: 'Revisa el cÃ³digo que te llegÃ³ y escrÃ­belo otra vez.'
+                        title: 'El código no coincide',
+                        message: 'Revisa el código que te llegó y escríbelo otra vez.'
                     }
                 }
             }
         });
 
-        // Esperar a que Clerk estÃ© listo y la sesiÃ³n restaurada
+        // Esperar a que Clerk esté listo y la sesión restaurada
         await waitForClerkReady();
 
-        // Si hay una sesiÃ³n Clerk activa, sincronizar automÃ¡ticamente SIN montar SignIn
+        // Si hay una sesión Clerk activa, sincronizar automáticamente SIN montar SignIn
         if (window.Clerk.user) {
             runSilentSync();
             return;
@@ -109,7 +109,7 @@ window.addEventListener('load', async function () {
             }
         });
 
-        // Listener para detectar si el usuario inicia sesiÃ³n mientras estÃ¡ en la pÃ¡gina
+        // Listener para detectar si el usuario inicia sesión mientras está en la página
         window.Clerk.addListener(({ user }) => {
             if (user && !window.location.pathname.includes('/api/sync-clerk')) {
                 runSilentSync();
@@ -122,7 +122,7 @@ async function waitForClerkReady(maxWait = 5000) {
     const start = Date.now();
     while (Date.now() - start < maxWait) {
         if (window.Clerk?.isLoaded?.()) {
-            // PequeÃ±o delay extra para asegurar que la sesiÃ³n se restaurÃ³
+            // Pequeño delay extra para asegurar que la sesión se restauró
             await new Promise(r => setTimeout(r, 100));
             return;
         }
@@ -138,7 +138,7 @@ async function runSilentSync() {
     signInDiv.innerHTML = `
         <div class="flex flex-col items-center justify-center py-12">
             <div class="auth-spinner mb-4"></div>
-            <p class="text-sm font-bold text-amber-400/90 animate-pulse">Estamos entrando a tu negocioâ€¦</p>
+            <p class="text-sm font-bold text-amber-400/90 animate-pulse">Estamos entrando a tu negocio…</p>
             <p class="text-xs text-gray-500 mt-1">Esto toma unos segundos.</p>
         </div>
     `;
@@ -169,8 +169,8 @@ async function runSilentSync() {
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
                             </svg>
                         </div>
-                        <p class="text-sm font-bold text-green-400 text-center mb-2">Â¡Bienvenido!</p>
-                        <p class="text-xs text-gray-500 text-center mb-4">Tu plan de Prueba Premium (60 dÃ­as) estÃ¡ activado con 50 crÃ©ditos IA para Copilot VZ${scannerSuffix}</p>
+                        <p class="text-sm font-bold text-green-400 text-center mb-2">¡Bienvenido!</p>
+                        <p class="text-xs text-gray-500 text-center mb-4">Tu plan de Prueba Premium (60 días) está activado con 50 créditos IA para Copilot VZ${scannerSuffix}</p>
                         <p class="text-xs text-gray-600 text-center">Redirigiendo...</p>
                     </div>
                 `;
@@ -182,8 +182,8 @@ async function runSilentSync() {
             }
         } else if (result.error_code === 'USER_NOT_REGISTERED') {
             await window.Clerk.signOut();
-            // Antes esta pantalla ofrecÃ­a "Intentar de nuevo": un botÃ³n que
-            // NUNCA podÃ­a funcionar, porque la cuenta no existe. Se reemplaza
+            // Antes esta pantalla ofrecía "Intentar de nuevo": un botón que
+            // NUNCA podía funcionar, porque la cuenta no existe. Se reemplaza
             // por el camino real (crear cuenta) + salida (usar otro correo).
             signInDiv.innerHTML = `
                 <div class="flex flex-col items-center justify-center py-10 px-6 text-center">
@@ -192,9 +192,9 @@ async function runSilentSync() {
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
                         </svg>
                     </div>
-                    <p class="text-base font-bold text-white mb-2">TodavÃ­a no tienes cuenta con ese correo</p>
+                    <p class="text-base font-bold text-white mb-2">Todavía no tienes cuenta con ese correo</p>
                     <p class="text-sm text-gray-400 leading-relaxed mb-6">
-                        Crea tu cuenta y prueba Velzia <strong class="text-white">60 dÃ­as</strong>.
+                        Crea tu cuenta y prueba Velzia <strong class="text-white">60 días</strong>.
                         Toma menos de un minuto.
                     </p>
                     <a href="/planes"

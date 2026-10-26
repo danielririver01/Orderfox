@@ -15,10 +15,10 @@
         <div>
           <h1 class="text-xl md:text-2xl font-black text-gray-900 dark:text-white tracking-tight">{{ order.order_number }}</h1>
           <div class="flex items-center gap-2 text-[11px] text-gray-500 dark:text-gray-400 font-bold uppercase tracking-widest mt-1">
-            <span>{{ order.created_at | local_time('%d/%m/%y â€¢ %I:%M %p') }}</span>
+            <span>{{ order.created_at | local_time('%d/%m/%y • %I:%M %p') }}</span>
             {% if order.table %}
             <span class="bg-purple-100 dark:bg-purple-500/10 text-purple-700 dark:text-purple-400 px-2 py-0.5 rounded-md border border-purple-200 dark:border-purple-500/20">
-              ðŸ“ {{ order.table.name }}
+              📍 {{ order.table.name }}
             </span>
             {% endif %}
           </div>
@@ -33,14 +33,14 @@
           {% if order.status == 'pending' %}Por confirmar
           {% elif order.status == 'confirmed' %}Confirmado
           {% elif order.status == 'delivered' %}Entregado
-          {% elif order.status == 'expired' %}VenciÃ³ sin confirmar
+          {% elif order.status == 'expired' %}Venció sin confirmar
           {% else %}Cancelado{% endif %}
         </span>
       </div>
     </div>
   </header>
 
-  <!-- Contenido: columna Ãºnica centrada -->
+  <!-- Contenido: columna única centrada -->
   <div class="max-w-2xl lg:max-w-3xl mx-auto px-4 md:px-8 py-6 md:py-8 space-y-5">
 
     <!-- Barra de acciones (desktop: horizontal, mobile: vertical) -->
@@ -103,7 +103,7 @@
       <form id="deleteOrderForm" method="POST" action="{{ url_for('orders.delete', id=order.id) }}" class="hidden">
         <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
       </form>
-      <button onclick="openDeleteModal(document.getElementById('deleteOrderForm'), 'Â¿Eliminar este pedido entregado permanentemente?', 'Eliminar pedido entregado')"
+      <button onclick="openDeleteModal(document.getElementById('deleteOrderForm'), '¿Eliminar este pedido entregado permanentemente?', 'Eliminar pedido entregado')"
         class="flex-1 bg-red-600 hover:bg-red-700 text-white font-black text-[11px] uppercase tracking-[0.15em] py-3 rounded-xl shadow-lg0/20 active:scale-[0.98] transition-all flex items-center justify-center gap-2">
         <span class="material-symbols-outlined text-[18px]">delete_forever</span>
         Eliminar
@@ -116,7 +116,7 @@
     <form id="deleteOrderForm" method="POST" action="{{ url_for('orders.delete', id=order.id) }}" class="hidden">
       <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
     </form>
-    <button onclick="openDeleteModal(document.getElementById('deleteOrderForm'), 'Â¿Deseas eliminar permanentemente este registro de la base de datos?', 'Eliminar pedido cancelado')"
+    <button onclick="openDeleteModal(document.getElementById('deleteOrderForm'), '¿Deseas eliminar permanentemente este registro de la base de datos?', 'Eliminar pedido cancelado')"
       class="w-full bg-red-600 hover:bg-red-700 text-white font-black text-[11px] uppercase tracking-[0.15em] py-3 rounded-xl shadow-lg0/20 active:scale-[0.98] transition-all flex items-center justify-center gap-2">
       <span class="material-symbols-outlined text-[18px]">delete_forever</span>
       Eliminar Registro
@@ -217,7 +217,7 @@
           {% if order.paid_at %}
           <div class="flex justify-between">
             <span class="text-gray-500 dark:text-gray-400 font-medium">Pagado</span>
-            <span class="font-bold text-gray-900 dark:text-white">{{ order.paid_at | local_time('%d/%m/%y â€¢ %I:%M %p') }}</span>
+            <span class="font-bold text-gray-900 dark:text-white">{{ order.paid_at | local_time('%d/%m/%y • %I:%M %p') }}</span>
           </div>
           {% endif %}
         </div>
@@ -233,13 +233,13 @@
         {% for ev in events %}
         <li class="flex items-baseline gap-2">
           <span class="text-[11px] font-black text-gray-500 dark:text-gray-500 tabular-nums flex-shrink-0 w-12">{{ ev.created_at | local_time('%I:%M %p') }}</span>
-          <span class="text-[11px] font-bold text-gray-400 dark:text-gray-500 truncate flex-shrink-0 max-w-[140px]">{% if ev.actor %}{% if ev.actor.name %}{{ ev.actor.name }} ({{ ev.actor.role_label }}){% else %}({{ ev.actor.role_label }}){% endif %}{% else %}â€”{% endif %}</span>
+          <span class="text-[11px] font-bold text-gray-400 dark:text-gray-500 truncate flex-shrink-0 max-w-[140px]">{% if ev.actor %}{% if ev.actor.name %}{{ ev.actor.name }} ({{ ev.actor.role_label }}){% else %}({{ ev.actor.role_label }}){% endif %}{% else %}—{% endif %}</span>
           <span class="text-sm font-black text-gray-900 dark:text-white tracking-tight">{{ ev.label }}</span>
         </li>
         {% endfor %}
       </ol>
       {% else %}
-      <p class="text-sm font-medium text-gray-500 dark:text-gray-400">De antes de que guardÃ¡ramos cada movimiento.</p>
+      <p class="text-sm font-medium text-gray-500 dark:text-gray-400">De antes de que guardáramos cada movimiento.</p>
       {% endif %}
     </div>
 
@@ -256,7 +256,7 @@
   </div>
 </div>
 
-<!-- Modal de CancelaciÃ³n Profesional -->
+<!-- Modal de Cancelación Profesional -->
 <div id="cancelModal"
   class="hidden fixed inset-0 bg-black/60 backdrop-blur-sm z-[100] flex items-center justify-center p-4 transition-all duration-300">
   <div class="bg-white dark:bg-[#141414] rounded-3xl max-w-sm w-full shadow-2xl border border-gray-100 dark:border-[#262626] overflow-hidden transform transition-all">
@@ -264,9 +264,9 @@
       <div class="w-16 h-16 bg-red-100 dark:bg-red-500/10 text-red-600 dark:text-red-500 rounded-2xl flex items-center justify-center mx-auto mb-4">
         <span class="material-symbols-outlined text-[32px]">warning</span>
       </div>
-      <h3 class="text-xl font-black text-gray-900 dark:text-white tracking-tight mb-2">Â¿Cancelar este pedido?</h3>
+      <h3 class="text-xl font-black text-gray-900 dark:text-white tracking-tight mb-2">¿Cancelar este pedido?</h3>
       <p class="text-sm font-medium text-gray-500 dark:text-gray-400 leading-relaxed">
-        El pedido cambiarÃ¡ a estado cancelado. Puedes restaurarlo despuÃ©s desde la lista de cancelados.
+        El pedido cambiará a estado cancelado. Puedes restaurarlo después desde la lista de cancelados.
       </p>
     </div>
     <div class="p-6 bg-gray-50/50 dark:bg-[#0a0a0a]/50 border-t border-gray-100 dark:border-[#262626] flex gap-3">
@@ -276,7 +276,7 @@
       </button>
       <button onclick="confirmCancelOrder()"
         class="flex-1 px-4 py-4 bg-red-600 hover:bg-red-700 text-white font-black text-[11px] uppercase tracking-widest rounded-2xl shadow-lg0/20 transition-all active:scale-95">
-        SÃ­, cancelar
+        Sí, cancelar
       </button>
     </div>
   </div>

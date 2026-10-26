@@ -131,7 +131,7 @@ function contactWhatsApp(phone, orderNumber) {
 function cancelOrderPanel(orderId) {
     openDeleteModal(
         null,
-        'Â¿Cancelar este pedido? El cambio de estado serÃ¡ visible para el cliente.',
+        '¿Cancelar este pedido? El cambio de estado será visible para el cliente.',
         'Cancelar pedido',
         () => {
             const form = document.getElementById('cancelOrderFormPanel');

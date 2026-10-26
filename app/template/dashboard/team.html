@@ -6,8 +6,8 @@
 {% set brand = restaurant.brand_color or '#FF7A29' %}
 
 <style>
-    /* El hamburguesa se oculta porque esta pantalla tiene navegaciÃ³n propia:
-       flecha atrÃ¡s en el header + barra inferior (incluida al final). */
+    /* El hamburguesa se oculta porque esta pantalla tiene navegación propia:
+       flecha atrás en el header + barra inferior (incluida al final). */
     #mobile-nav-toggle {
         display: none !important;
     }
@@ -34,7 +34,7 @@
     <div class="bg-white dark:bg-[#141414] rounded-2xl border border-gray-200 dark:border-[#262626] overflow-hidden">
         <div class="px-5 py-4 border-b border-gray-200 dark:border-[#262626] overflow-hidden">
             <div class="flex items-center justify-between gap-2 min-w-0">
-                <h2 class="text-sm font-black text-gray-900 dark:text-white truncate">QuiÃ©nes pueden entrar</h2>
+                <h2 class="text-sm font-black text-gray-900 dark:text-white truncate">Quiénes pueden entrar</h2>
                 <span class="text-[11px] font-black text-gray-500 uppercase tracking-widest whitespace-nowrap flex-shrink-0">{{ current_count }} total</span>
             </div>
         </div>
@@ -118,7 +118,7 @@
                     class="hidden mt-3 flex gap-2">
                     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                     <input type="password" name="pin" required inputmode="numeric" pattern="\d{4}" maxlength="4" minlength="4"
-                        placeholder="Nuevo PIN (4 dÃ­gitos)"
+                        placeholder="Nuevo PIN (4 dígitos)"
                         class="flex-1 px-3.5 py-2.5 bg-gray-100 dark:bg-[#0a0a0a] border border-gray-200 dark:border-[#262626] rounded-xl text-sm text-gray-900 dark:text-white outline-none focus:border-amber-400 transition-colors">
                     <button type="submit"
                         class="px-4 py-2.5 rounded-xl text-[11px] font-black uppercase tracking-widest text-white transition-all"
@@ -132,20 +132,20 @@
         {% else %}
         <div class="px-5 py-10 text-center">
             <span class="material-symbols-outlined text-[32px] text-gray-400 dark:text-gray-700">group_off</span>
-            <p class="text-sm font-bold text-gray-500 dark:text-gray-400 mt-2">TodavÃ­a no has invitado a nadie</p>
-            <p class="text-xs text-gray-400 dark:text-gray-600 mt-1">Crea el acceso de tu primer mesero o cajero: entra con un PIN de 4 dÃ­gitos y no necesita correo.</p>
+            <p class="text-sm font-bold text-gray-500 dark:text-gray-400 mt-2">Todavía no has invitado a nadie</p>
+            <p class="text-xs text-gray-400 dark:text-gray-600 mt-1">Crea el acceso de tu primer mesero o cajero: entra con un PIN de 4 dígitos y no necesita correo.</p>
         </div>
         {% endif %}
     </div>
 
     {% if limit_reached %}
-    <!-- LÃ­mite del plan alcanzado -->
+    <!-- Límite del plan alcanzado -->
     <div class="rounded-2xl border border-amber-400/20 bg-amber-400/15 p-5 flex items-start gap-4">
         <span class="material-symbols-outlined text-amber-400 flex-shrink-0">upgrade</span>
         <div>
-            <p class="text-sm font-black text-amber-400">Alcanzaste el lÃ­mite de tu plan</p>
+            <p class="text-sm font-black text-amber-400">Alcanzaste el límite de tu plan</p>
             <p class="text-xs text-amber-300/80 mt-1">
-                Tu plan {{ plan_name }} incluye {{ max_employees }} usuario(s). Si necesitas mÃ¡s, cambia de plan.
+                Tu plan {{ plan_name }} incluye {{ max_employees }} usuario(s). Si necesitas más, cambia de plan.
             </p>
             <a href="{{ url_for('dashboard.subscription') }}"
                 class="inline-flex items-center gap-1.5 mt-3 px-4 py-2 rounded-xl text-[11px] font-black uppercase tracking-widest bg-[#eebf4e] text-[#1f1809] transition-all hover:bg-[#f2ca6b]">
@@ -155,7 +155,7 @@
         </div>
     </div>
     {% else %}
-    <!-- BotÃ³n: agregar empleado (despliega el formulario) -->
+    <!-- Botón: agregar empleado (despliega el formulario) -->
     <button type="button" onclick="toggleAddForm()"
         class="w-full flex items-center justify-center gap-2 px-5 py-4 rounded-2xl border-2 border-dashed border-gray-200 dark:border-[#262626] text-sm font-black text-gray-600 dark:text-gray-300 hover:border-amber-400/40 hover:text-amber-400 transition-colors">
         <span class="material-symbols-outlined text-[20px]">person_add</span>
@@ -187,11 +187,11 @@
                 </select>
             </div>
             <div>
-                <label class="block text-[11px] font-black text-gray-500 uppercase tracking-widest mb-1.5">PIN (4 dÃ­gitos)</label>
-                <!-- autocomplete="new-password": Chrome NO autocompleta contraseÃ±as
-                     guardadas en campos de "crear" nueva contraseÃ±a. -->
+                <label class="block text-[11px] font-black text-gray-500 uppercase tracking-widest mb-1.5">PIN (4 dígitos)</label>
+                <!-- autocomplete="new-password": Chrome NO autocompleta contraseñas
+                     guardadas en campos de "crear" nueva contraseña. -->
                 <input type="password" name="pin" required inputmode="numeric" pattern="\d{4}" maxlength="4" minlength="4"
-                    autocomplete="new-password" placeholder="â€¢â€¢â€¢â€¢"
+                    autocomplete="new-password" placeholder="••••"
                     class="w-full px-3.5 py-3 bg-gray-100 dark:bg-[#0a0a0a] border border-gray-200 dark:border-[#262626] rounded-xl text-sm text-gray-900 dark:text-white outline-none focus:border-amber-400 transition-colors">
             </div>
             <button type="submit"
@@ -203,7 +203,7 @@
     </div>
     {% endif %}
 
-    <!-- Modal de confirmaciÃ³n (reemplaza los confirm() nativos) -->
+    <!-- Modal de confirmación (reemplaza los confirm() nativos) -->
     <div id="confirm-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 overflow-y-auto">
         <div class="absolute inset-0 bg-black/60 backdrop-blur-sm" onclick="closeConfirmModal()"></div>
         <div class="relative w-full max-w-sm bg-white dark:bg-[#141414] rounded-2xl border border-gray-200 dark:border-[#262626] shadow-2xl p-6">
@@ -263,7 +263,7 @@
             document.execCommand('copy');
         } catch (e) { /* fallback */ }
         const original = btn.textContent;
-        btn.textContent = 'Copiado âœ“';
+        btn.textContent = 'Copiado ✓';
         setTimeout(function () { btn.textContent = original; }, 1500);
     }
 
@@ -277,15 +277,15 @@
         if (form) form.classList.toggle('hidden');
     }
 
-    // â”€â”€ Modal de confirmaciÃ³n (Desactivar / Reactivar) â”€â”€
+    // ── Modal de confirmación (Desactivar / Reactivar) ──
     let confirmForm = null;
 
     function openConfirmModal(formId, opts) {
         confirmForm = document.getElementById(formId);
         document.getElementById('confirm-title').textContent = opts.title;
         document.getElementById('confirm-message').textContent = opts.variant === 'success'
-            ? `Â¿Reactivar a ${opts.name}? VolverÃ¡ a poder entrar con su PIN de siempre.`
-            : `Â¿Desactivar a ${opts.name}? Ya no podrÃ¡ entrar con su PIN. Puedes reactivarlo cuando quieras.`;
+            ? `¿Reactivar a ${opts.name}? Volverá a poder entrar con su PIN de siempre.`
+            : `¿Desactivar a ${opts.name}? Ya no podrá entrar con su PIN. Puedes reactivarlo cuando quieras.`;
 
         const action = document.getElementById('confirm-action');
         action.textContent = opts.confirmText;
