@@ -1,7 +1,7 @@
 # Rediseño Warm-Dark Veylix — Handoff de estado
 
-**Rama:** `main` · **Estado:** commits locales (push pendiente a `origin/main`)
-**Último commit incluido:** `118ce0d` — handoff actualizado
+**Rama:** `main` · **Estado:** rediseño en curso (Mesas terminada, ver §5)
+**Último commit incluido:** `9443e8e` — Mesas warm-dark (KPI row, bento 8/4, visor QR)
 **Fecha:** 2026-10-26
 
 > Este documento es el punto de entrada para cualquier agente o persona que retome
@@ -115,7 +115,15 @@ Iconografía: **Material Symbols Outlined** (`<span class="material-symbols-outl
 - Botón flotante "Cerrar caja" + modal de cierre con resumen y advertencia de irreversibilidad.
 - FAB "Asistente" (Copilot de Caja) en `cash-register-copilot.js` + `.css`.
 
-### 4.4 Shell global
+### 4.4 Mesas — `tables.html` + `js/tables-qr.js`
+
+- **KPI row de 4**: Mesas (ámbar, `tables|length`) · Capacidad total (verde, suma de `table.capacity`, muestra `—` + "Sin capacidad definida" si ninguna la tiene) · Pedidos por QR ("Activado" / "Bloqueado" según `has_table_qr_access`) · Menú digital (enlace al menú público Astro, `target="_blank"`; si no hay mesas, tarjeta informativa sin enlace).
+- **Bento 8/4**: izquierda = grid de tarjetas de mesa (1 col móvil, 2 desde `sm`), cada una con nombre, `Mesa nº id`, capacidad si existe, chip verde "Activa", botón `Ver QR` y `Eliminar`. Derecha = visor QR (`#qr-section`, sticky) con placeholder y tarjeta activa: QR **sobre fondo blanco** (es lo que lo hace escaneable), enlace del menú copiable y descarga.
+- **Móvil (< lg)**: el visor no existe; `handleQRClick` en `tables-qr.js` corta en `window.innerWidth < 1024` y navega a `tables.qr`.
+- **Sin plan**: se mantiene el blur + overlay de upsell (`premium-lock-container`), ahora warm-dark; el botón `Eliminar` queda inerte por `pointer-events-none` (igual que antes).
+- **Refactor incluido**: `handleQRClick`, `clearTableQR` y `copiarURLMenu` salieron del `<script>` inline a `app/static/js/tables-qr.js` (mismos nombres, expuestos en `window` para los `onclick`), y se eliminó el `<style>` que forzaba `#qr-section` — ahora basta `hidden lg:block` (verificado en `output.css`). También se corrigió el markup del botón `Eliminar`, que tenía el `>` de cierre ausente y el icono duplicado.
+
+### 4.5 Shell global
 
 - `base.html` reducido de 569 → 380 líneas (`3e8254e`): CSS movido a `app/static/CSS/base.css`, viewport fix a `viewport-fix.js`. Hoy son 380 líneas.
 - Sidebar flotante `rounded-2xl` con margen interno estilo Veylix; activo por `.nav-active` (desacoplado de clases Tailwind) en `sidebar.js`.
@@ -128,7 +136,6 @@ Iconografía: **Material Symbols Outlined** (`<span class="material-symbols-outl
 | Pantalla | Archivo | Por qué cuesta |
 |----------|---------|----------------|
 | **Productos** | `products.html` (502 líneas) + `products_category.html` (345) + `product_form.html` (289) + `CSS/dashboard/products.css` | Arrastra `bg-white dark:bg-[#141414]` (doble tema) y el naranja legacy en `products.css`; `product_form.html` aún tiene clases `orange-*`. **>500 líneas → pedir confirmación antes de tocar (regla AGENTS.md).** |
-| **Mesas / QR** | `tables.html` (233) | Doble tema claro/oscuro completo, tarjetas de mesa, visor QR, modal de creación. Aureola ámbar ya migrada, fondos no. |
 | **Categorías** | `categories.html` (221) + `category_form.html` (89) | Header sticky blanco, cards de categoría con drag/orden, panel lateral de detalle. |
 | **Suscripción** | `subscription.html` (384) | Depende de `plans.css` / `subscription.css`, todavía en naranja legacy. |
 | **Formularios de pedido** | `order_create.html` (222), `order_edit.html` (151), `order_detail.html` (271), `_order_detail_fragment.html` (189) | Siguen con `#0f0f10`/`#262626`. El fragmento alimenta el panel AJAX de Pedidos: si lo cambias, revisa `order-detail-panel.js`. |
@@ -201,14 +208,14 @@ clases nuevas en el navegador.
 
 ## 7. Antes de cerrar el portátil
 
-1. **`git push origin main`** — los 18 commits están solo en local. Sin push, el
-   trabajo no sobrevive a un cambio de máquina (sí sobrevive a un cambio de
-   herramienta en la misma máquina).
+1. **`git push origin main`** si `git status` muestra commits adelante de `origin/main`.
+   Los commits sin pushear no sobreviven a un cambio de máquina (sí sobreviven a un
+   cambio de herramienta en la misma máquina).
 2. `.playwright-mcp/` (capturas de Playwright MCP) está **sin trackear** y no
    debería entrar al commit: añadirlo a `.gitignore` o borrar los archivos.
 3. `Documentacion/` también está sin trackear — decidir si entra al repo.
 4. Verificar que `npm run build:css` corrió después del último cambio de clases
-   (`app/static/CSS/output.css` con fecha 26-oct 12:53).
+   (revisa la fecha de `app/static/CSS/output.css`).
 
 ---
 
@@ -231,6 +238,7 @@ clases nuevas en el navegador.
 | `1a721ce` | Order Book de Caja (KPI row, tabla, bento 8/4, modal) |
 | `01d6f85`→`6e1389e` | Diagnóstico (logs) + fix del `<tbody>` faltante en Caja |
 | `cdcee5d` | Emojis de grupos del menú → Material Symbols |
+| `9443e8e` | Fase 4 — Mesas warm-dark (KPI row, bento 8/4, visor QR, JS a `tables-qr.js`) |
 
 ---
 
