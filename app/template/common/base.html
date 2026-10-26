@@ -69,7 +69,7 @@
 
     <!-- Sidebar Desktop (hidden on mobile) -->
     <aside id="desktop-sidebar"
-      class="hidden lg:flex flex-col fixed inset-y-0 left-0 z-50 w-14 sidebar-expanded:w-56 bg-[#0a0a0a] border-r border-white/5 transition-all duration-300 ease-in-out">
+      class="hidden lg:flex flex-col fixed inset-y-3 left-3 z-50 w-16 sidebar-expanded:w-60 bg-[#1d1913] border border-white/[0.06] rounded-2xl shadow-[0_8px_32px_-12px_rgba(0,0,0,0.6)] transition-all duration-300 ease-in-out overflow-hidden">
       <!-- Toggle + Logo -->
       <div class="border-b border-white/5">
         <button id="sidebar-toggle"
@@ -95,37 +95,37 @@
           <div class="nav-group-items overflow-hidden transition-[max-height] duration-200 ease-in-out" style="max-height: 0px;">
             <div class="group/tip relative">
               <a href="{{ url_for('dashboard.index') }}"
-                class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-bold transition-all duration-200 {{ 'bg-amber-400/10 text-amber-400' if request.endpoint == 'dashboard.index' else 'text-gray-500 hover:text-white hover:bg-white/5' }}">
+                class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-bold transition-all duration-200 {{ 'nav-active bg-amber-400/15 text-amber-300' if request.endpoint == 'dashboard.index' else 'text-gray-500 hover:text-white hover:bg-white/5' }}">
                 <span class="material-symbols-outlined text-[20px] flex-shrink-0">home</span>
                 <span class="hidden sidebar-expanded:inline sidebar-link-text transition-all duration-300">Inicio</span>
               </a>
-              <span class="lg:group-hover/tip:opacity-100 lg:group-hover/tip:translate-x-0 lg:group-hover/tip:pointer-events-auto pointer-events-none opacity-0 translate-x-1 absolute left-full top-1/2 -translate-y-1/2 ml-3 px-2 py-1 bg-[#1a1a1a] text-xs text-white rounded-lg whitespace-nowrap z-50 transition-all duration-150">Inicio</span>
+              <span class="lg:group-hover/tip:opacity-100 lg:group-hover/tip:translate-x-0 lg:group-hover/tip:pointer-events-auto pointer-events-none opacity-0 translate-x-1 absolute left-full top-1/2 -translate-y-1/2 ml-3 px-2 py-1 bg-[#262019] text-xs text-[#efe9dc] rounded-lg whitespace-nowrap z-50 transition-all duration-150">Inicio</span>
             </div>
             <div class="group/tip relative">
               <a href="{{ url_for('orders.index') }}"
-                class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-bold transition-all duration-200 relative {{ 'bg-amber-400/10 text-amber-400' if request.endpoint == 'orders.index' else 'text-gray-500 hover:text-white hover:bg-white/5' }}">
+                class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-bold transition-all duration-200 relative {{ 'nav-active bg-amber-400/15 text-amber-300' if request.endpoint == 'orders.index' else 'text-gray-500 hover:text-white hover:bg-white/5' }}">
                 <span class="material-symbols-outlined text-[20px] flex-shrink-0">receipt_long</span>
                 <span class="hidden sidebar-expanded:inline sidebar-link-text transition-all duration-300">Pedidos</span>
                 <span id="sidebar-orders-badge"
                   class="hidden absolute right-3 w-2 h-2 bg-amber-400 rounded-full shadow-[0_0_10px_rgba(238,191,78,0.8)] animate-pulse sidebar-expanded:right-3"></span>
               </a>
-              <span class="lg:group-hover/tip:opacity-100 lg:group-hover/tip:translate-x-0 lg:group-hover/tip:pointer-events-auto pointer-events-none opacity-0 translate-x-1 absolute left-full top-1/2 -translate-y-1/2 ml-3 px-2 py-1 bg-[#1a1a1a] text-xs text-white rounded-lg whitespace-nowrap z-50 transition-all duration-150">Pedidos</span>
+              <span class="lg:group-hover/tip:opacity-100 lg:group-hover/tip:translate-x-0 lg:group-hover/tip:pointer-events-auto pointer-events-none opacity-0 translate-x-1 absolute left-full top-1/2 -translate-y-1/2 ml-3 px-2 py-1 bg-[#262019] text-xs text-[#efe9dc] rounded-lg whitespace-nowrap z-50 transition-all duration-150">Pedidos</span>
             </div>
             <div class="group/tip relative">
               <a href="{{ url_for('cash_register.index') }}"
-                class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-bold transition-all duration-200 {{ 'bg-amber-400/10 text-amber-400' if request.endpoint == 'cash_register.index' else 'text-gray-500 hover:text-white hover:bg-white/5' }}">
+                class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-bold transition-all duration-200 {{ 'nav-active bg-amber-400/15 text-amber-300' if request.endpoint == 'cash_register.index' else 'text-gray-500 hover:text-white hover:bg-white/5' }}">
                 <span class="material-symbols-outlined text-[20px] flex-shrink-0">account_balance_wallet</span>
                 <span class="hidden sidebar-expanded:inline sidebar-link-text transition-all duration-300">Caja</span>
               </a>
-              <span class="lg:group-hover/tip:opacity-100 lg:group-hover/tip:translate-x-0 lg:group-hover/tip:pointer-events-auto pointer-events-none opacity-0 translate-x-1 absolute left-full top-1/2 -translate-y-1/2 ml-3 px-2 py-1 bg-[#1a1a1a] text-xs text-white rounded-lg whitespace-nowrap z-50 transition-all duration-150">Caja</span>
+              <span class="lg:group-hover/tip:opacity-100 lg:group-hover/tip:translate-x-0 lg:group-hover/tip:pointer-events-auto pointer-events-none opacity-0 translate-x-1 absolute left-full top-1/2 -translate-y-1/2 ml-3 px-2 py-1 bg-[#262019] text-xs text-[#efe9dc] rounded-lg whitespace-nowrap z-50 transition-all duration-150">Caja</span>
             </div>
             <div class="group/tip relative">
               <a href="{{ url_for('reservations.index') }}"
-                class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-bold transition-all duration-200 {{ 'bg-amber-400/10 text-amber-400' if request.endpoint and request.endpoint.startswith('reservations.') else 'text-gray-500 hover:text-white hover:bg-white/5' }}">
+                class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-bold transition-all duration-200 {{ 'nav-active bg-amber-400/15 text-amber-300' if request.endpoint and request.endpoint.startswith('reservations.') else 'text-gray-500 hover:text-white hover:bg-white/5' }}">
                 <span class="material-symbols-outlined text-[20px] flex-shrink-0">event_available</span>
                 <span class="hidden sidebar-expanded:inline sidebar-link-text transition-all duration-300">Reservas</span>
               </a>
-              <span class="lg:group-hover/tip:opacity-100 lg:group-hover/tip:translate-x-0 lg:group-hover/tip:pointer-events-auto pointer-events-none opacity-0 translate-x-1 absolute left-full top-1/2 -translate-y-1/2 ml-3 px-2 py-1 bg-[#1a1a1a] text-xs text-white rounded-lg whitespace-nowrap z-50 transition-all duration-150">Reservas</span>
+              <span class="lg:group-hover/tip:opacity-100 lg:group-hover/tip:translate-x-0 lg:group-hover/tip:pointer-events-auto pointer-events-none opacity-0 translate-x-1 absolute left-full top-1/2 -translate-y-1/2 ml-3 px-2 py-1 bg-[#262019] text-xs text-[#efe9dc] rounded-lg whitespace-nowrap z-50 transition-all duration-150">Reservas</span>
             </div>
             {% if config.SCANNER_IA_URL and config.SCANNER_IA_URL != 'http://localhost:3000' %}
             <div class="group/tip relative">
@@ -134,7 +134,7 @@
                 <span class="material-symbols-outlined text-[20px] flex-shrink-0">document_scanner</span>
                 <span class="hidden sidebar-expanded:inline sidebar-link-text transition-all duration-300">Escanear tus compras</span>
               </a>
-              <span class="lg:group-hover/tip:opacity-100 lg:group-hover/tip:translate-x-0 lg:group-hover/tip:pointer-events-auto pointer-events-none opacity-0 translate-x-1 absolute left-full top-1/2 -translate-y-1/2 ml-3 px-2 py-1 bg-[#1a1a1a] text-xs text-white rounded-lg whitespace-nowrap z-50 transition-all duration-150">Escanear tus compras</span>
+              <span class="lg:group-hover/tip:opacity-100 lg:group-hover/tip:translate-x-0 lg:group-hover/tip:pointer-events-auto pointer-events-none opacity-0 translate-x-1 absolute left-full top-1/2 -translate-y-1/2 ml-3 px-2 py-1 bg-[#262019] text-xs text-[#efe9dc] rounded-lg whitespace-nowrap z-50 transition-all duration-150">Escanear tus compras</span>
             </div>
             {% endif %}
           </div>
@@ -151,27 +151,27 @@
           <div class="nav-group-items overflow-hidden transition-[max-height] duration-200 ease-in-out" style="max-height: 0px;">
             <div class="group/tip relative">
               <a href="{{ url_for('categories.index') }}"
-                class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-bold transition-all duration-200 {{ 'bg-amber-400/10 text-amber-400' if request.endpoint == 'categories.index' else 'text-gray-500 hover:text-white hover:bg-white/5' }}">
+                class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-bold transition-all duration-200 {{ 'nav-active bg-amber-400/15 text-amber-300' if request.endpoint == 'categories.index' else 'text-gray-500 hover:text-white hover:bg-white/5' }}">
                 <span class="material-symbols-outlined text-[20px] flex-shrink-0">category</span>
                 <span class="hidden sidebar-expanded:inline sidebar-link-text transition-all duration-300">Categorías</span>
               </a>
-              <span class="lg:group-hover/tip:opacity-100 lg:group-hover/tip:translate-x-0 lg:group-hover/tip:pointer-events-auto pointer-events-none opacity-0 translate-x-1 absolute left-full top-1/2 -translate-y-1/2 ml-3 px-2 py-1 bg-[#1a1a1a] text-xs text-white rounded-lg whitespace-nowrap z-50 transition-all duration-150">Categorías</span>
+              <span class="lg:group-hover/tip:opacity-100 lg:group-hover/tip:translate-x-0 lg:group-hover/tip:pointer-events-auto pointer-events-none opacity-0 translate-x-1 absolute left-full top-1/2 -translate-y-1/2 ml-3 px-2 py-1 bg-[#262019] text-xs text-[#efe9dc] rounded-lg whitespace-nowrap z-50 transition-all duration-150">Categorías</span>
             </div>
             <div class="group/tip relative">
               <a href="{{ url_for('products.index') }}"
-                class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-bold transition-all duration-200 {{ 'bg-amber-400/10 text-amber-400' if request.endpoint == 'products.index' else 'text-gray-500 hover:text-white hover:bg-white/5' }}">
+                class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-bold transition-all duration-200 {{ 'nav-active bg-amber-400/15 text-amber-300' if request.endpoint == 'products.index' else 'text-gray-500 hover:text-white hover:bg-white/5' }}">
                 <span class="material-symbols-outlined text-[20px] flex-shrink-0">inventory_2</span>
                 <span class="hidden sidebar-expanded:inline sidebar-link-text transition-all duration-300">Productos</span>
               </a>
-              <span class="lg:group-hover/tip:opacity-100 lg:group-hover/tip:translate-x-0 lg:group-hover/tip:pointer-events-auto pointer-events-none opacity-0 translate-x-1 absolute left-full top-1/2 -translate-y-1/2 ml-3 px-2 py-1 bg-[#1a1a1a] text-xs text-white rounded-lg whitespace-nowrap z-50 transition-all duration-150">Productos</span>
+              <span class="lg:group-hover/tip:opacity-100 lg:group-hover/tip:translate-x-0 lg:group-hover/tip:pointer-events-auto pointer-events-none opacity-0 translate-x-1 absolute left-full top-1/2 -translate-y-1/2 ml-3 px-2 py-1 bg-[#262019] text-xs text-[#efe9dc] rounded-lg whitespace-nowrap z-50 transition-all duration-150">Productos</span>
             </div>
             <div class="group/tip relative">
               <a href="{{ url_for('tables.index') }}"
-                class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-bold transition-all duration-200 {{ 'bg-amber-400/10 text-amber-400' if request.endpoint == 'tables.index' else 'text-gray-500 hover:text-white hover:bg-white/5' }}">
+                class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-bold transition-all duration-200 {{ 'nav-active bg-amber-400/15 text-amber-300' if request.endpoint == 'tables.index' else 'text-gray-500 hover:text-white hover:bg-white/5' }}">
                 <span class="material-symbols-outlined text-[20px] flex-shrink-0">table_restaurant</span>
                 <span class="hidden sidebar-expanded:inline sidebar-link-text transition-all duration-300">Mesas</span>
               </a>
-              <span class="lg:group-hover/tip:opacity-100 lg:group-hover/tip:translate-x-0 lg:group-hover/tip:pointer-events-auto pointer-events-none opacity-0 translate-x-1 absolute left-full top-1/2 -translate-y-1/2 ml-3 px-2 py-1 bg-[#1a1a1a] text-xs text-white rounded-lg whitespace-nowrap z-50 transition-all duration-150">Mesas</span>
+              <span class="lg:group-hover/tip:opacity-100 lg:group-hover/tip:translate-x-0 lg:group-hover/tip:pointer-events-auto pointer-events-none opacity-0 translate-x-1 absolute left-full top-1/2 -translate-y-1/2 ml-3 px-2 py-1 bg-[#262019] text-xs text-[#efe9dc] rounded-lg whitespace-nowrap z-50 transition-all duration-150">Mesas</span>
             </div>
           </div>
         </div>
@@ -187,7 +187,7 @@
           <div class="nav-group-items overflow-hidden transition-[max-height] duration-200 ease-in-out" style="max-height: 0px;">
             <div class="group/tip relative">
               <a href="{{ url_for('insights.index') }}"
-                class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-bold transition-all duration-200 relative {{ 'bg-amber-400/10 text-amber-400' if request.endpoint and request.endpoint.startswith('insights.') else 'text-gray-500 hover:text-white hover:bg-white/5' }}">
+                class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-bold transition-all duration-200 relative {{ 'nav-active bg-amber-400/15 text-amber-300' if request.endpoint and request.endpoint.startswith('insights.') else 'text-gray-500 hover:text-white hover:bg-white/5' }}">
                 <span class="material-symbols-outlined text-[20px] flex-shrink-0">insights</span>
                 <span class="hidden sidebar-expanded:flex sidebar-link-text flex flex-col transition-all duration-300">
                   Copilot Estratégico
@@ -196,15 +196,15 @@
                 <span id="sidebar-insights-badge"
                   class="hidden absolute right-3 w-2 h-2 bg-amber-400 rounded-full shadow-[0_0_10px_rgba(238,191,78,0.8)] animate-pulse sidebar-expanded:right-3"></span>
               </a>
-              <span class="lg:group-hover/tip:opacity-100 lg:group-hover/tip:translate-x-0 lg:group-hover/tip:pointer-events-auto pointer-events-none opacity-0 translate-x-1 absolute left-full top-1/2 -translate-y-1/2 ml-3 px-2 py-1 bg-[#1a1a1a] text-xs text-white rounded-lg whitespace-nowrap z-50 transition-all duration-150">Copilot Estratégico</span>
+              <span class="lg:group-hover/tip:opacity-100 lg:group-hover/tip:translate-x-0 lg:group-hover/tip:pointer-events-auto pointer-events-none opacity-0 translate-x-1 absolute left-full top-1/2 -translate-y-1/2 ml-3 px-2 py-1 bg-[#262019] text-xs text-[#efe9dc] rounded-lg whitespace-nowrap z-50 transition-all duration-150">Copilot Estratégico</span>
             </div>
             <div class="group/tip relative">
               <a href="{{ url_for('dashboard.achievements') }}"
-                class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-bold transition-all duration-200 {{ 'bg-amber-400/10 text-amber-400' if request.endpoint == 'dashboard.achievements' else 'text-gray-500 hover:text-white hover:bg-white/5' }}">
+                class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-bold transition-all duration-200 {{ 'nav-active bg-amber-400/15 text-amber-300' if request.endpoint == 'dashboard.achievements' else 'text-gray-500 hover:text-white hover:bg-white/5' }}">
                 <span class="material-symbols-outlined text-[20px] flex-shrink-0">emoji_events</span>
                 <span class="hidden sidebar-expanded:inline sidebar-link-text transition-all duration-300">Logros</span>
               </a>
-              <span class="lg:group-hover/tip:opacity-100 lg:group-hover/tip:translate-x-0 lg:group-hover/tip:pointer-events-auto pointer-events-none opacity-0 translate-x-1 absolute left-full top-1/2 -translate-y-1/2 ml-3 px-2 py-1 bg-[#1a1a1a] text-xs text-white rounded-lg whitespace-nowrap z-50 transition-all duration-150">Logros</span>
+              <span class="lg:group-hover/tip:opacity-100 lg:group-hover/tip:translate-x-0 lg:group-hover/tip:pointer-events-auto pointer-events-none opacity-0 translate-x-1 absolute left-full top-1/2 -translate-y-1/2 ml-3 px-2 py-1 bg-[#262019] text-xs text-[#efe9dc] rounded-lg whitespace-nowrap z-50 transition-all duration-150">Logros</span>
             </div>
           </div>
         </div>
@@ -220,11 +220,11 @@
           <div class="nav-group-items overflow-hidden transition-[max-height] duration-200 ease-in-out" style="max-height: 0px;">
             <div class="group/tip relative">
               <a href="{{ url_for('employees.team') }}"
-                class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-bold transition-all duration-200 {{ 'bg-amber-400/10 text-amber-400' if request.endpoint == 'employees.team' else 'text-gray-500 hover:text-white hover:bg-white/5' }}">
+                class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-bold transition-all duration-200 {{ 'nav-active bg-amber-400/15 text-amber-300' if request.endpoint == 'employees.team' else 'text-gray-500 hover:text-white hover:bg-white/5' }}">
                 <span class="material-symbols-outlined text-[20px] flex-shrink-0">group</span>
                 <span class="hidden sidebar-expanded:inline sidebar-link-text transition-all duration-300">Equipo</span>
               </a>
-              <span class="lg:group-hover/tip:opacity-100 lg:group-hover/tip:translate-x-0 lg:group-hover/tip:pointer-events-auto pointer-events-none opacity-0 translate-x-1 absolute left-full top-1/2 -translate-y-1/2 ml-3 px-2 py-1 bg-[#1a1a1a] text-xs text-white rounded-lg whitespace-nowrap z-50 transition-all duration-150">Equipo</span>
+              <span class="lg:group-hover/tip:opacity-100 lg:group-hover/tip:translate-x-0 lg:group-hover/tip:pointer-events-auto pointer-events-none opacity-0 translate-x-1 absolute left-full top-1/2 -translate-y-1/2 ml-3 px-2 py-1 bg-[#262019] text-xs text-[#efe9dc] rounded-lg whitespace-nowrap z-50 transition-all duration-150">Equipo</span>
             </div>
           </div>
         </div>
@@ -244,7 +244,7 @@
               <p class="text-[11px] text-gray-500 font-medium">Plan {{ {'emprendedor': 'Emprendedor', 'crecimiento': 'Crecimiento', 'elite': 'Élite', 'trial': 'Prueba gratis'}.get(restaurant.plan_type if restaurant else session.get('plan_type', 'emprendedor'), restaurant.plan_type if restaurant else 'Emprendedor') }}</p>
             </div>
           </button>
-          <div id="sidebar-dropdown" class="hidden absolute bottom-full left-full mb-2 ml-2 w-56 bg-[#1a1a1a]/90 backdrop-blur-xl border border-white/10 rounded-xl shadow-2xl z-[60] py-2">
+          <div id="sidebar-dropdown" class="hidden absolute bottom-full left-full mb-2 ml-2 w-56 bg-[#262019]/95 backdrop-blur-xl border border-white/10 rounded-xl shadow-2xl z-[60] py-2">
             <div class="px-4 py-3 border-b border-white/10">
               <p class="text-sm font-bold text-white">{{ restaurant.name if restaurant else session.get('restaurant_name', 'Restaurante') }}</p>
               <p class="text-xs text-gray-400">Plan {{ {'emprendedor': 'Emprendedor', 'crecimiento': 'Crecimiento', 'elite': 'Élite', 'trial': 'Prueba gratis'}.get(restaurant.plan_type if restaurant else session.get('plan_type', 'emprendedor'), restaurant.plan_type if restaurant else 'Emprendedor') }}</p>
@@ -294,7 +294,7 @@
     </aside>
 
     <!-- Main Content Area -->
-    <div id="main-content" class="flex-1 min-w-0 transition-all duration-300 ease-in-out lg:ml-14">
+    <div id="main-content" class="flex-1 min-w-0 transition-all duration-300 ease-in-out lg:ml-[88px]">
       {% if sub_status.status in ['expiring_soon_neutral','expiring_soon_warning','expiring_soon_urgent'] %}
       <div id="status-banner"
         class="relative w-full z-40 bg-[#0a0a0a] border-b border-[#262626] transition-transform duration-300">

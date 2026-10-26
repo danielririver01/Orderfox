@@ -21,12 +21,12 @@
         if (!aside || !content) return;
         if (isExpanded()) {
             aside.classList.add(EXPANDED_CLASS);
-            content.classList.remove('lg:ml-14');
-            content.classList.add('lg:ml-56');
+            content.classList.remove('lg:ml-[88px]');
+            content.classList.add('lg:ml-[252px]');
         } else {
             aside.classList.remove(EXPANDED_CLASS);
-            content.classList.remove('lg:ml-56');
-            content.classList.add('lg:ml-14');
+            content.classList.remove('lg:ml-[252px]');
+            content.classList.add('lg:ml-[88px]');
             collapseAllItems();
         }
         closeDropdown();
@@ -54,7 +54,7 @@
             var name = group.getAttribute('data-group');
             var items = group.querySelector('.nav-group-items');
             var chevron = group.querySelector('.nav-chevron');
-            var hasActive = items.querySelector('.bg-orange-500\\/10') !== null;
+            var hasActive = items.querySelector('.nav-active') !== null;
             var shouldOpen;
             if (state.hasOwnProperty(name)) shouldOpen = state[name];
             else if (name === 'operacion') shouldOpen = true;
