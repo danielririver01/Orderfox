@@ -90,6 +90,21 @@
     };
 
     /* ── Avatar Dropdown ── */
+    /**
+     * El <aside> del sidebar tiene `overflow-hidden` (es una tarjeta flotante
+     * redondeada), así que un dropdown `absolute left-full` quedaba recortado
+     * fuera de la tarjeta: el botón parecía muerto. Ahora es `fixed` y aquí se
+     * le calculan las coordenadas respecto al avatar.
+     */
+    function positionDropdown() {
+        if (!dropdown || !avatarBtn) return;
+        var rect = avatarBtn.getBoundingClientRect();
+        var width = dropdown.offsetWidth || 224;   /* w-56 */
+        var left = Math.min(rect.right + 8, window.innerWidth - width - 8);
+        dropdown.style.left = Math.max(8, left) + 'px';
+        dropdown.style.bottom = Math.max(8, window.innerHeight - rect.bottom) + 'px';
+    }
+
     function toggleDropdown(e) {
         e.stopPropagation();
         if (!dropdown) return;
@@ -98,6 +113,7 @@
             closeDropdown();
         } else {
             dropdown.classList.remove('hidden');
+            positionDropdown();
             dropdown.style.opacity = '0';
             dropdown.style.transform = 'scale(0.95)';
             requestAnimationFrame(function () {
@@ -132,6 +148,11 @@
 
         document.addEventListener('keydown', function (e) {
             if (e.key === 'Escape') closeDropdown();
+        });
+
+        /* Mantiene el menú pegado al avatar si cambia el tamaño de la ventana. */
+        window.addEventListener('resize', function () {
+            if (dropdown && !dropdown.classList.contains('hidden')) positionDropdown();
         });
     });
 })();

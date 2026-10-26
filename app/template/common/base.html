@@ -244,7 +244,8 @@
               <p class="text-[11px] text-gray-500 font-medium">Plan {{ {'emprendedor': 'Emprendedor', 'crecimiento': 'Crecimiento', 'elite': 'Élite', 'trial': 'Prueba gratis'}.get(restaurant.plan_type if restaurant else session.get('plan_type', 'emprendedor'), restaurant.plan_type if restaurant else 'Emprendedor') }}</p>
             </div>
           </button>
-          <div id="sidebar-dropdown" class="hidden absolute bottom-full left-full mb-2 ml-2 w-56 bg-[#262019]/95 backdrop-blur-xl border border-white/10 rounded-xl shadow-2xl z-[60] py-2">
+          {# fixed (no absolute): el <aside> tiene overflow-hidden y recortaba el menú #}
+          <div id="sidebar-dropdown" class="hidden fixed w-56 bg-[#262019]/95 backdrop-blur-xl border border-white/10 rounded-xl shadow-2xl z-[60] py-2">
             <div class="px-4 py-3 border-b border-white/10">
               <p class="text-sm font-bold text-white">{{ restaurant.name if restaurant else session.get('restaurant_name', 'Restaurante') }}</p>
               <p class="text-xs text-gray-400">Plan {{ {'emprendedor': 'Emprendedor', 'crecimiento': 'Crecimiento', 'elite': 'Élite', 'trial': 'Prueba gratis'}.get(restaurant.plan_type if restaurant else session.get('plan_type', 'emprendedor'), restaurant.plan_type if restaurant else 'Emprendedor') }}</p>
