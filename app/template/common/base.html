@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="{{ url_for('static', filename='CSS/design_tokens.css') }}?v={{ APP_VERSION }}">
   <link rel="stylesheet" href="{{ url_for('static', filename='CSS/output.css') }}?v={{ APP_VERSION }}">
   <link rel="stylesheet" href="{{ url_for('static', filename='CSS/toast.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='CSS/base.css') }}?v={{ APP_VERSION }}">
   <script>
     window.tailwind = window.tailwind || {};
     tailwind.config = {
@@ -19,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800;900&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800;900&display=swap"
     rel="stylesheet" />
   <!-- Material Symbols -->
   <link
@@ -28,70 +29,6 @@
 
 
 
-  <style>
-    /* 0. MOBILE VIEWPORT FIX — elimina espacio negro al abrir/cerrar teclado */
-    .min-h-dynamic {
-      min-height: var(--app-height, 100vh);
-    }
-    @supports (height: 100dvh) {
-      .min-h-dynamic {
-        min-height: 100dvh;
-      }
-    }
-
-    /* 0b. MOBILE PERFORMANCE — reduce efectos pesados en celulares */
-    @media (max-width: 768px) {
-      .toast {
-        -webkit-backdrop-filter: blur(4px) !important;
-        backdrop-filter: blur(4px) !important;
-      }
-      .lock-overlay {
-        -webkit-backdrop-filter: blur(2px) !important;
-        backdrop-filter: blur(2px) !important;
-      }
-      .animate-pulse {
-        animation-duration: 3s !important;
-      }
-      .shadow-\[0_0_22px_rgba\(255\,122\,26\,0\.45\)\],
-      .shadow-\[0_10px_28px_-10px_rgba\(249\,115\,22\,0\.65\)\] {
-        box-shadow: none !important;
-      }
-    }
-
-    /* 1. DEFINICIÓN DE COLORES (Obsidian Dark Only) */
-    :root {
-      --autofill-bg: #0a0a0a;
-      --autofill-text: #ffffff;
-    }
-
-    /* 2. APLICACIÓN DEL AUTOFILL DINÁMICO */
-    input:-webkit-autofill,
-    input:-webkit-autofill:hover,
-    input:-webkit-autofill:focus,
-    input:-webkit-autofill:active {
-      /* Usamos las variables para que el color cambie solo */
-      -webkit-box-shadow: 0 0 0 30px var(--autofill-bg) inset !important;
-      -webkit-text-fill-color: var(--autofill-text) !important;
-      transition: background-color 5000s ease-in-out 0s;
-      border-radius: inherit;
-      /* Mantiene la estética de tus bordes redondeados */
-    }
-
-    /* 3. LIMPIEZA DE ICONOS NATIVOS (Mantenemos tu lógica) */
-    input::-ms-reveal,
-    input::-ms-clear {
-      display: none;
-    }
-
-    input::-webkit-contacts-auto-fill-button,
-    input::-webkit-credentials-auto-fill-button {
-      visibility: hidden;
-      display: none !important;
-      pointer-events: none;
-      position: absolute;
-      right: 0;
-    }
-  </style>
   <script src="{{ url_for('static', filename='js/toast.js') }}"></script>
   <script src="{{ url_for('static', filename='js/auth-common.js') }}"></script>
   <script src="{{ url_for('static', filename='js/ui-utils.js') }}"></script>
@@ -105,7 +42,7 @@
   {% endif %}
 </head>
 
-<body class="bg-[#050505] text-white antialiased min-h-dynamic pb-8 md:pb-24 selection:bg-orange-500/30 overflow-x-hidden">
+<body class="bg-[#14110c] text-[#efe9dc] antialiased min-h-dynamic pb-8 md:pb-24 selection:bg-amber-400/25 overflow-x-hidden">
   <!-- Toast Notifications Container (posicionado 100% por CSS/toast.css) -->
   <div id="toast-container"></div>
 
@@ -114,10 +51,10 @@
     <div
       class="flex items-center gap-3 bg-[#0a0a0a] text-white px-5 py-3 rounded-2xl shadow-2xl border border-white/10 animate-bounce-in">
       <span
-        class="material-symbols-outlined text-[20px] text-orange-400 dark:text-orange-600">notifications_active</span>
+        class="material-symbols-outlined text-[20px] text-amber-400">notifications_active</span>
       <span class="text-sm font-bold" id="new-orders-toast-msg">¡Nuevo pedido!</span>
       <button onclick="refreshOrderList()"
-        class="ml-2 bg-[#f97316] hover:bg-[#fb923c] text-[#0a0a0a] text-[11px] font-black uppercase tracking-widest px-3 py-1.5 rounded-xl transition-all active:scale-95">
+        class="ml-2 bg-[#eebf4e] hover:bg-[#f2ca6b] text-[#1f1809] text-[11px] font-black uppercase tracking-widest px-3 py-1.5 rounded-xl transition-all active:scale-95">
         Ver ahora
       </button>
       <button onclick="dismissNewOrdersToast()"
@@ -158,7 +95,7 @@
           <div class="nav-group-items overflow-hidden transition-[max-height] duration-200 ease-in-out" style="max-height: 0px;">
             <div class="group/tip relative">
               <a href="{{ url_for('dashboard.index') }}"
-                class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-bold transition-all duration-200 {{ 'bg-orange-500/10 text-orange-500' if request.endpoint == 'dashboard.index' else 'text-gray-500 hover:text-white hover:bg-white/5' }}">
+                class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-bold transition-all duration-200 {{ 'bg-amber-400/10 text-amber-400' if request.endpoint == 'dashboard.index' else 'text-gray-500 hover:text-white hover:bg-white/5' }}">
                 <span class="material-symbols-outlined text-[20px] flex-shrink-0">home</span>
                 <span class="hidden sidebar-expanded:inline sidebar-link-text transition-all duration-300">Inicio</span>
               </a>
@@ -166,17 +103,17 @@
             </div>
             <div class="group/tip relative">
               <a href="{{ url_for('orders.index') }}"
-                class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-bold transition-all duration-200 relative {{ 'bg-orange-500/10 text-orange-500' if request.endpoint == 'orders.index' else 'text-gray-500 hover:text-white hover:bg-white/5' }}">
+                class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-bold transition-all duration-200 relative {{ 'bg-amber-400/10 text-amber-400' if request.endpoint == 'orders.index' else 'text-gray-500 hover:text-white hover:bg-white/5' }}">
                 <span class="material-symbols-outlined text-[20px] flex-shrink-0">receipt_long</span>
                 <span class="hidden sidebar-expanded:inline sidebar-link-text transition-all duration-300">Pedidos</span>
                 <span id="sidebar-orders-badge"
-                  class="hidden absolute right-3 w-2 h-2 bg-orange-500 rounded-full shadow-[0_0_10px_rgba(249,115,22,0.8)] animate-pulse sidebar-expanded:right-3"></span>
+                  class="hidden absolute right-3 w-2 h-2 bg-amber-400 rounded-full shadow-[0_0_10px_rgba(238,191,78,0.8)] animate-pulse sidebar-expanded:right-3"></span>
               </a>
               <span class="lg:group-hover/tip:opacity-100 lg:group-hover/tip:translate-x-0 lg:group-hover/tip:pointer-events-auto pointer-events-none opacity-0 translate-x-1 absolute left-full top-1/2 -translate-y-1/2 ml-3 px-2 py-1 bg-[#1a1a1a] text-xs text-white rounded-lg whitespace-nowrap z-50 transition-all duration-150">Pedidos</span>
             </div>
             <div class="group/tip relative">
               <a href="{{ url_for('cash_register.index') }}"
-                class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-bold transition-all duration-200 {{ 'bg-orange-500/10 text-orange-500' if request.endpoint == 'cash_register.index' else 'text-gray-500 hover:text-white hover:bg-white/5' }}">
+                class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-bold transition-all duration-200 {{ 'bg-amber-400/10 text-amber-400' if request.endpoint == 'cash_register.index' else 'text-gray-500 hover:text-white hover:bg-white/5' }}">
                 <span class="material-symbols-outlined text-[20px] flex-shrink-0">account_balance_wallet</span>
                 <span class="hidden sidebar-expanded:inline sidebar-link-text transition-all duration-300">Caja</span>
               </a>
@@ -184,7 +121,7 @@
             </div>
             <div class="group/tip relative">
               <a href="{{ url_for('reservations.index') }}"
-                class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-bold transition-all duration-200 {{ 'bg-orange-500/10 text-orange-500' if request.endpoint and request.endpoint.startswith('reservations.') else 'text-gray-500 hover:text-white hover:bg-white/5' }}">
+                class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-bold transition-all duration-200 {{ 'bg-amber-400/10 text-amber-400' if request.endpoint and request.endpoint.startswith('reservations.') else 'text-gray-500 hover:text-white hover:bg-white/5' }}">
                 <span class="material-symbols-outlined text-[20px] flex-shrink-0">event_available</span>
                 <span class="hidden sidebar-expanded:inline sidebar-link-text transition-all duration-300">Reservas</span>
               </a>
@@ -214,7 +151,7 @@
           <div class="nav-group-items overflow-hidden transition-[max-height] duration-200 ease-in-out" style="max-height: 0px;">
             <div class="group/tip relative">
               <a href="{{ url_for('categories.index') }}"
-                class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-bold transition-all duration-200 {{ 'bg-orange-500/10 text-orange-500' if request.endpoint == 'categories.index' else 'text-gray-500 hover:text-white hover:bg-white/5' }}">
+                class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-bold transition-all duration-200 {{ 'bg-amber-400/10 text-amber-400' if request.endpoint == 'categories.index' else 'text-gray-500 hover:text-white hover:bg-white/5' }}">
                 <span class="material-symbols-outlined text-[20px] flex-shrink-0">category</span>
                 <span class="hidden sidebar-expanded:inline sidebar-link-text transition-all duration-300">Categorías</span>
               </a>
@@ -222,7 +159,7 @@
             </div>
             <div class="group/tip relative">
               <a href="{{ url_for('products.index') }}"
-                class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-bold transition-all duration-200 {{ 'bg-orange-500/10 text-orange-500' if request.endpoint == 'products.index' else 'text-gray-500 hover:text-white hover:bg-white/5' }}">
+                class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-bold transition-all duration-200 {{ 'bg-amber-400/10 text-amber-400' if request.endpoint == 'products.index' else 'text-gray-500 hover:text-white hover:bg-white/5' }}">
                 <span class="material-symbols-outlined text-[20px] flex-shrink-0">inventory_2</span>
                 <span class="hidden sidebar-expanded:inline sidebar-link-text transition-all duration-300">Productos</span>
               </a>
@@ -230,7 +167,7 @@
             </div>
             <div class="group/tip relative">
               <a href="{{ url_for('tables.index') }}"
-                class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-bold transition-all duration-200 {{ 'bg-orange-500/10 text-orange-500' if request.endpoint == 'tables.index' else 'text-gray-500 hover:text-white hover:bg-white/5' }}">
+                class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-bold transition-all duration-200 {{ 'bg-amber-400/10 text-amber-400' if request.endpoint == 'tables.index' else 'text-gray-500 hover:text-white hover:bg-white/5' }}">
                 <span class="material-symbols-outlined text-[20px] flex-shrink-0">table_restaurant</span>
                 <span class="hidden sidebar-expanded:inline sidebar-link-text transition-all duration-300">Mesas</span>
               </a>
@@ -250,20 +187,20 @@
           <div class="nav-group-items overflow-hidden transition-[max-height] duration-200 ease-in-out" style="max-height: 0px;">
             <div class="group/tip relative">
               <a href="{{ url_for('insights.index') }}"
-                class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-bold transition-all duration-200 relative {{ 'bg-orange-500/10 text-orange-500' if request.endpoint and request.endpoint.startswith('insights.') else 'text-gray-500 hover:text-white hover:bg-white/5' }}">
+                class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-bold transition-all duration-200 relative {{ 'bg-amber-400/10 text-amber-400' if request.endpoint and request.endpoint.startswith('insights.') else 'text-gray-500 hover:text-white hover:bg-white/5' }}">
                 <span class="material-symbols-outlined text-[20px] flex-shrink-0">insights</span>
                 <span class="hidden sidebar-expanded:flex sidebar-link-text flex flex-col transition-all duration-300">
                   Copilot Estratégico
                   <span class="text-[11px] text-gray-500">Ventas, rentabilidad y tendencias</span>
                 </span>
                 <span id="sidebar-insights-badge"
-                  class="hidden absolute right-3 w-2 h-2 bg-orange-500 rounded-full shadow-[0_0_10px_rgba(249,115,22,0.8)] animate-pulse sidebar-expanded:right-3"></span>
+                  class="hidden absolute right-3 w-2 h-2 bg-amber-400 rounded-full shadow-[0_0_10px_rgba(238,191,78,0.8)] animate-pulse sidebar-expanded:right-3"></span>
               </a>
               <span class="lg:group-hover/tip:opacity-100 lg:group-hover/tip:translate-x-0 lg:group-hover/tip:pointer-events-auto pointer-events-none opacity-0 translate-x-1 absolute left-full top-1/2 -translate-y-1/2 ml-3 px-2 py-1 bg-[#1a1a1a] text-xs text-white rounded-lg whitespace-nowrap z-50 transition-all duration-150">Copilot Estratégico</span>
             </div>
             <div class="group/tip relative">
               <a href="{{ url_for('dashboard.achievements') }}"
-                class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-bold transition-all duration-200 {{ 'bg-orange-500/10 text-orange-500' if request.endpoint == 'dashboard.achievements' else 'text-gray-500 hover:text-white hover:bg-white/5' }}">
+                class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-bold transition-all duration-200 {{ 'bg-amber-400/10 text-amber-400' if request.endpoint == 'dashboard.achievements' else 'text-gray-500 hover:text-white hover:bg-white/5' }}">
                 <span class="material-symbols-outlined text-[20px] flex-shrink-0">emoji_events</span>
                 <span class="hidden sidebar-expanded:inline sidebar-link-text transition-all duration-300">Logros</span>
               </a>
@@ -283,7 +220,7 @@
           <div class="nav-group-items overflow-hidden transition-[max-height] duration-200 ease-in-out" style="max-height: 0px;">
             <div class="group/tip relative">
               <a href="{{ url_for('employees.team') }}"
-                class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-bold transition-all duration-200 {{ 'bg-orange-500/10 text-orange-500' if request.endpoint == 'employees.team' else 'text-gray-500 hover:text-white hover:bg-white/5' }}">
+                class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-bold transition-all duration-200 {{ 'bg-amber-400/10 text-amber-400' if request.endpoint == 'employees.team' else 'text-gray-500 hover:text-white hover:bg-white/5' }}">
                 <span class="material-symbols-outlined text-[20px] flex-shrink-0">group</span>
                 <span class="hidden sidebar-expanded:inline sidebar-link-text transition-all duration-300">Equipo</span>
               </a>
@@ -299,7 +236,7 @@
         <!-- Avatar + Dropdown -->
         <div class="relative px-2 py-3">
           <button id="sidebar-avatar-btn" class="w-full flex items-center gap-3 px-2 py-2 rounded-xl hover:bg-white/5 transition-colors">
-            <div class="w-9 h-9 rounded-xl bg-[#f97316] flex items-center justify-center text-[#0a0a0a] text-sm font-black shadow-lg flex-shrink-0">
+            <div class="w-9 h-9 rounded-xl bg-[#eebf4e] flex items-center justify-center text-[#1f1809] text-sm font-black shadow-lg flex-shrink-0">
               {{ session.get('restaurant_name', 'R')[0] | upper }}
             </div>
             <div class="hidden sidebar-expanded:block sidebar-link-text flex-1 min-w-0 text-left transition-all duration-300">
@@ -339,8 +276,8 @@
         <div class="px-2 pb-3 sidebar-expanded:px-4 transition-all duration-300">
           <button onclick="openTokenModal()" id="sidebar-token-section"
             class="w-full px-2 py-2.5 rounded-xl bg-white/[0.03] border border-white/[0.05] hover:bg-white/[0.06] hover:border-white/[0.1] transition-all group flex items-center gap-3 sidebar-expanded:px-3">
-            <div class="w-7 h-7 rounded-lg bg-orange-500/10 flex items-center justify-center flex-shrink-0">
-              <span class="material-symbols-outlined text-orange-500 text-[16px]">bolt</span>
+            <div class="w-7 h-7 rounded-lg bg-amber-400/10 flex items-center justify-center flex-shrink-0">
+              <span class="material-symbols-outlined text-amber-400 text-[16px]">bolt</span>
             </div>
             <div class="hidden sidebar-expanded:block sidebar-link-text flex-1 min-w-0 transition-all duration-300">
               <div class="flex items-center justify-between mb-1">
@@ -348,7 +285,7 @@
                 <span id="sidebar-token-count" class="text-xs font-black text-white">--</span>
               </div>
               <div class="w-full h-1 bg-white/[0.06] rounded-full overflow-hidden">
-                <div id="sidebar-token-bar" class="h-full bg-orange-500 rounded-full transition-all duration-700" style="width: 0%"></div>
+                <div id="sidebar-token-bar" class="h-full bg-amber-400 rounded-full transition-all duration-700" style="width: 0%"></div>
               </div>
             </div>
           </button>
@@ -474,96 +411,7 @@
   {% endblock %}
 
   <script src="{{ url_for('static', filename='js/orders-realtime.js') }}"></script>
-
-  <script>
-    /* Mobile viewport fix (suavizado, sin stutter) */
-    (function () {
-      'use strict';
-
-      var root = document.documentElement;
-      var body = document.body;
-      var lastHeight = 0;
-      var lastWidth = 0;
-      var lastKeyboard = null;
-      var rafId = 0;
-      var targetHeight = 0;
-      var currentHeight = 0;
-
-      function detectKeyboard(vvh, ih) {
-        if (!vvh) return false;
-        var diff = ih - vvh;
-        return diff> 120 && vvh < ih * 0.85;
-      }
-
-      function setAppHeight(h, w) {
-        if (h === lastHeight && w === lastWidth) return;
-        lastHeight = h;
-        lastWidth = w;
-        root.style.setProperty('--app-height', h + 'px');
-        root.style.setProperty('--app-width', w + 'px');
-      }
-
-      function setKeyboard(on) {
-        if (on === lastKeyboard) return;
-        lastKeyboard = on;
-        root.classList.toggle('kb-open', on);
-        body.classList.toggle('kb-open', on);
-        body.style.overflow = on ? 'hidden' : '';
-      }
-
-      function tick() {
-        rafId = 0;
-        var diff = targetHeight - currentHeight;
-        if (Math.abs(diff) < 0.5) {
-          currentHeight = targetHeight;
-        } else {
-          currentHeight += diff * 0.35;
-        }
-        var vv = window.visualViewport;
-        var w = vv ? vv.width : window.innerWidth;
-        setAppHeight(currentHeight, w);
-        if (vv) setKeyboard(detectKeyboard(vv.height, window.innerHeight));
-        if (Math.abs(diff)>= 0.5) schedule();
-      }
-
-      function schedule() {
-        if (rafId) return;
-        rafId = requestAnimationFrame(tick);
-      }
-
-      function onViewport() {
-        var vv = window.visualViewport;
-        if (!vv) {
-          setAppHeight(window.innerHeight, window.innerWidth);
-          return;
-        }
-        targetHeight = vv.height;
-        schedule();
-      }
-
-      if (window.visualViewport) {
-        window.visualViewport.addEventListener('resize', onViewport, { passive: true });
-        window.visualViewport.addEventListener('scroll', onViewport, { passive: true });
-      }
-      window.addEventListener('resize', onViewport, { passive: true });
-      window.addEventListener('orientationchange', function () {
-        setTimeout(onViewport, 250);
-      }, { passive: true });
-
-      document.addEventListener('focusin', function (e) {
-        if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) {
-          setTimeout(onViewport, 350);
-        }
-      });
-      document.addEventListener('focusout', function (e) {
-        if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) {
-          setTimeout(onViewport, 350);
-        }
-      });
-
-      onViewport();
-    })();
-  </script>
+  <script src="{{ url_for('static', filename='js/viewport-fix.js') }}"></script>
 </body>
 
 </html>
