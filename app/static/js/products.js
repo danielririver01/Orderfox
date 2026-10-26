@@ -3,34 +3,25 @@
  */
 
 // Toggle Product Status
+// El chip se busca por data-attribute, no por id: la misma fila se renderiza
+// dos veces (búsqueda + vista "Todos") y con getElementById solo se
+// actualizaba la copia que está oculta.
 async function toggleProduct(id, newState, url = null) {
-    const badge = document.getElementById(`status-badge-${id}`);
-    const dot = document.getElementById(`status-dot-${id}`);
-    const text = document.getElementById(`status-text-${id}`);
+    const badges = document.querySelectorAll(`[data-product-status="${id}"]`);
     const toggles = document.querySelectorAll(`input[data-product-id="${id}"]`);
     const endpoint = url || `/products/${id}/status`;
-    
-    // Guardar estado anterior por si falla
-    let oldClasses, oldDotClasses, oldText;
-    if (badge) {
-        oldClasses = badge.className;
-        oldDotClasses = dot.className;
-        oldText = text.textContent;
 
-        // Actualización inmediata (Optimista)
-        if (newState) {
-            badge.className = "flex items-center gap-1 px-2 py-0.5 rounded-md text-[9px] font-black uppercase tracking-widest border transition-all duration-300 bg-emerald-50 dark:bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-100 dark:border-emerald-500/20";
-            dot.className = "w-1 h-1 rounded-full bg-emerald-500 shadow-[0_0_5px_rgba(16,185,129,0.4)]";
-            text.textContent = 'Activo';
-        } else {
-            badge.className = "flex items-center gap-1 px-2 py-0.5 rounded-md text-[9px] font-black uppercase tracking-widest border transition-all duration-300 bg-rose-50 dark:bg-rose-500/10 text-rose-600 dark:text-rose-400 border-rose-100 dark:border-rose-500/20";
-            dot.className = "w-1 h-1 rounded-full bg-rose-500 opacity-20";
-            text.textContent = 'Inactivo';
-        }
-    }
+    // Actualización inmediata (Optimista) en TODAS las copias del chip
+    const apply = (active) => {
+        badges.forEach((badge) => {
+            badge.className = active ? 'vz-chip vz-chip--on' : 'vz-chip vz-chip--off';
+            const text = badge.querySelector('[data-product-status-text]');
+            if (text) text.textContent = active ? 'Activo' : 'Inactivo';
+        });
+        toggles.forEach(t => t.checked = active);
+    };
 
-    // Sincronizar todos los toggles del mismo producto (ej: en búsqueda y en lista)
-    toggles.forEach(t => t.checked = newState);
+    apply(newState);
 
     try {
         const response = await fetch(endpoint, {
@@ -46,17 +37,10 @@ async function toggleProduct(id, newState, url = null) {
         if (!response.ok) {
             throw new Error(data.message || 'Error al actualizar');
         }
-        
+
     } catch (error) {
-        // Revertir UI
-        if (badge) {
-            badge.className = oldClasses;
-            dot.className = oldDotClasses;
-            text.textContent = oldText;
-        }
-        
-        toggles.forEach(t => t.checked = !newState);
-        
+        apply(!newState); // revertir UI
+
         if (window.showToast) {
             window.showToast(error.message || 'Error de conexión. Intenta de nuevo.', 'error');
         }
@@ -286,13 +270,15 @@ async function swapProductPhoto(productId, event) {
         event.preventDefault();
         event.stopPropagation();
     }
-    const btn = document.getElementById(`swap-btn-${productId}`);
-    const img = document.getElementById(`product-img-${productId}`);
+    // Un producto puede estar en la vista de búsqueda y en la lista a la vez.
+    const btns = document.querySelectorAll(`[data-swap-btn="${productId}"]`);
+    const imgs = document.querySelectorAll(`[data-product-img="${productId}"]`);
+    const btn = (event && event.currentTarget) || btns[0];
     if (!btn) return;
 
     const originalContent = btn.innerHTML;
     btn.disabled = true;
-    btn.innerHTML = '⏳';
+    btn.innerHTML = '<span class="material-symbols-outlined text-[13px]">hourglass_top</span>';
 
     try {
         const response = await fetch(`/products/${productId}/swap-photo`, {
@@ -315,12 +301,12 @@ async function swapProductPhoto(productId, event) {
             throw new Error(data.error || data.message || 'Error al cambiar la foto');
         }
 
-        if (img && data.image_url) {
-            img.src = data.image_url;
+        if (data.image_url) {
+            imgs.forEach((img) => { img.src = data.image_url; });
         }
 
         if (data.pool_remaining === 0) {
-            btn.remove();
+            btns.forEach((b) => b.remove());
         } else {
             btn.innerHTML = originalContent;
             btn.disabled = false;

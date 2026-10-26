@@ -1,0 +1,114 @@
+{# ───────────────────────────────────────────────────────────────────────────
+  Fila de producto COMPARTIDA por la búsqueda (#searchResults) y la vista
+  "Todos" (#allProductsView). Una sola copia del markup: antes estaba escrita
+  dos veces y se desincronizaba.
+
+  Contexto requerido:
+    product  — el producto
+    row_key  — 'search' | 'all'  (solo para que el id del form de borrado
+               sea único: la página renderiza las dos vistas a la vez)
+
+  Hooks que usa products.js / products-dashboard.js (NO renombrar):
+    .product-result-item            → buscador de la vista
+    [data-product-status=id]        → chip Activo/Inactivo
+    [data-product-status-text]      → texto del chip
+    [data-product-img=id]           → <img> de la foto
+    [data-swap-btn=id]              → botón de cambiar foto sugerida
+    [data-sold-out-chip=id]         → chip "Agotado"
+    .sold-out-btn[data-pid]         → botón Se acabó / Ya hay
+      .sold-out-icon / .sold-out-label
+  ─────────────────────────────────────────────────────────────────────── #}
+<div class="product-result-item flex items-start gap-3 md:gap-4 p-3 md:p-4 bg-[#1d1913] rounded-[18px] border border-white/[0.06] shadow-lg shadow-black/10 hover:border-white/[0.12] transition-all min-w-0 overflow-hidden">
+
+  <!-- Foto -->
+  <div class="w-14 h-14 rounded-xl overflow-hidden flex-shrink-0 bg-[#14110c] border border-white/[0.06] relative">
+    {% if product.image_url %}
+    <img data-product-img="{{ product.id }}" src="{{ get_image_url(product.image_url) }}" alt=""
+      class="w-full h-full object-cover">
+    {% else %}
+    <div class="w-full h-full flex items-center justify-center font-black text-xl"
+      style="background: rgba(238,191,78,0.12); color: #eebf4e;">{{ product.name[0] }}</div>
+    {% endif %}
+
+    {% if product.is_auto_image %}
+    <span class="absolute top-0.5 left-0.5 bg-black/70 text-white/90 text-[8px] font-black px-1 rounded leading-tight">AI</span>
+    {% if product.suggested_image_pool and product.suggested_image_pool != '[]' %}
+    <button type="button" data-swap-btn="{{ product.id }}" onclick="swapProductPhoto({{ product.id }}, event)"
+      title="Ver otra foto sugerida" aria-label="Ver otra foto sugerida"
+      class="absolute bottom-0.5 right-0.5 bg-black/70 hover:bg-[#eebf4e] hover:text-[#1f1809] text-white w-5 h-5 rounded-md flex items-center justify-center transition-all">
+      <span class="material-symbols-outlined text-[13px]">casino</span>
+    </button>
+    {% endif %}
+    {% endif %}
+  </div>
+
+  <!-- Info + acciones -->
+  <div class="flex-1 min-w-0 flex flex-col md:flex-row md:items-center md:justify-between gap-2 md:gap-3">
+
+    <div class="min-w-0">
+      <h3 class="font-black text-white tracking-tight text-sm md:text-base truncate">{{ product.name }}</h3>
+      {% if product.description %}
+      <p class="text-[11px] md:text-xs text-gray-500 truncate mt-0.5">{{ product.description }}</p>
+      {% endif %}
+
+      <div class="flex items-center gap-2 flex-wrap mt-1.5">
+        <span class="vz-chip {{ 'vz-chip--on' if product.is_active else 'vz-chip--off' }}"
+          data-product-status="{{ product.id }}">
+          <span class="vz-chip__dot" aria-hidden="true"></span>
+          <span data-product-status-text>{{ 'Activo' if product.is_active else 'Inactivo' }}</span>
+        </span>
+        <span class="vz-chip vz-chip--warn{{ ' hidden' if not product.is_sold_out else '' }}"
+          data-sold-out-chip="{{ product.id }}">
+          <span class="material-symbols-outlined text-[12px]" aria-hidden="true">no_meals</span>
+          Agotado
+        </span>
+      </div>
+
+      <span class="block text-base md:text-lg font-black text-white tracking-tight mt-1.5">${{ '{:,}'.format(product.price) }}</span>
+    </div>
+
+    <!-- Acciones -->
+    <div class="flex items-center gap-1.5 md:gap-2 flex-shrink-0 flex-wrap">
+
+      <label class="relative inline-flex items-center cursor-pointer" title="Mostrar u ocultar en el menú">
+        <input type="checkbox" data-product-id="{{ product.id }}" class="sr-only peer"
+          {% if product.is_active %}checked{% endif %} aria-label="Mostrar {{ product.name }} en el menú"
+          onchange="toggleProduct({{ product.id }}, this.checked)">
+        <div class="relative w-11 h-6 rounded-full bg-[#14110c] border border-white/[0.08] transition-colors peer-checked:bg-[#3ecf8e] peer-checked:border-[#3ecf8e] after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:h-[18px] after:w-[18px] after:rounded-full after:bg-[#efe9dc] after:transition-all peer-checked:after:translate-x-5"></div>
+      </label>
+
+      <button type="button" onclick="toggleSoldOut({{ product.id }}, this)"
+        data-sold-out="{{ 'true' if product.is_sold_out else 'false' }}"
+        data-pid="{{ product.id }}"
+        class="sold-out-btn flex items-center gap-1 px-2.5 h-10 rounded-lg text-[11px] font-black uppercase tracking-wider border border-white/[0.06] text-gray-400 hover:text-white hover:bg-white/[0.06] transition-all"
+        title="{% if product.is_sold_out %}Volvió a haber: tus clientes podrán pedirlo otra vez{% else %}Hoy no hay: tus clientes lo verán tachado en el menú{% endif %}">
+        <span class="sold-out-icon material-symbols-outlined text-[16px]">{% if product.is_sold_out %}check_circle{% else %}no_meals{% endif %}</span>
+        <span class="sold-out-label">{% if product.is_sold_out %}Ya hay{% else %}Se acabó{% endif %}</span>
+      </button>
+
+      <a href="{{ url_for('products.edit', id=product.id) }}"
+        class="w-10 h-10 flex items-center justify-center text-gray-400 hover:text-[#eebf4e] hover:bg-[#eebf4e]/10 border border-white/[0.06] hover:border-[#eebf4e]/40 rounded-lg transition-all active:scale-90"
+        aria-label="Editar {{ product.name }}" title="Editar producto">
+        <span class="material-symbols-outlined text-[18px]">edit</span>
+      </a>
+
+      <button onclick="openModifiersModal({{ product.id }}, '{{ product.name|e }}')"
+        class="w-10 h-10 flex items-center justify-center text-gray-400 hover:text-[#7cc0f0] hover:bg-[#7cc0f0]/10 border border-white/[0.06] hover:border-[#7cc0f0]/40 rounded-lg transition-all active:scale-90"
+        aria-label="Gestionar combos de {{ product.name }}" title="Gestionar combos">
+        <span class="material-symbols-outlined text-[18px]">tune</span>
+      </button>
+
+      <form action="{{ url_for('products.delete', id=product.id) }}" method="POST" class="hidden"
+        id="delete-form-{{ row_key }}-{{ product.id }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      </form>
+      <button
+        onclick="openDeleteModal(document.getElementById('delete-form-{{ row_key }}-{{ product.id }}'), 'Ya no aparecerá en tus ventas ni en el menú de tus clientes. Si te arrepientes, puedes volver a crearlo.', '¿Borrar {{ product.name }}?')"
+        class="w-10 h-10 flex items-center justify-center text-gray-500 hover:text-[#e8785a] hover:bg-[#e8785a]/10 border border-white/[0.06] hover:border-[#e8785a]/40 rounded-lg transition-all active:scale-90"
+        aria-label="Eliminar {{ product.name }}" title="Eliminar producto">
+        <span class="material-symbols-outlined text-[18px]">delete</span>
+      </button>
+
+    </div>
+  </div>
+</div>

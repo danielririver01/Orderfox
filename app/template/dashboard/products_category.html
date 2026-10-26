@@ -38,7 +38,7 @@
           <!-- Imagen -->
           <div class="w-12 h-12 md:w-16 md:h-16 rounded-lg overflow-hidden flex-shrink-0 bg-gray-100 relative group/img">
             {% if product.image_url %}
-            <img id="product-img-{{ product.id }}" src="{{ get_image_url(product.image_url) }}" class="w-full h-full object-cover">
+            <img data-product-img="{{ product.id }}" id="product-img-{{ product.id }}" src="{{ get_image_url(product.image_url) }}" class="w-full h-full object-cover">
             {% else %}
             <div id="product-placeholder-{{ product.id }}" class="w-full h-full flex items-center justify-center font-black text-2xl text-[#eebf4e]">
               {{ product.name[0] }}
@@ -48,7 +48,7 @@
             {% if product.is_auto_image %}
             <span id="auto-badge-{{ product.id }}" class="absolute top-0.5 left-0.5 bg-black/60 text-white text-[8px] font-bold px-1 rounded backdrop-blur-xs leading-tight">AI</span>
             {% if product.suggested_image_pool and product.suggested_image_pool != '[]' %}
-            <button type="button" id="swap-btn-{{ product.id }}" onclick="swapProductPhoto({{ product.id }}, event)" title="Ver otra foto sugerida"
+            <button type="button" data-swap-btn="{{ product.id }}" id="swap-btn-{{ product.id }}" onclick="swapProductPhoto({{ product.id }}, event)" title="Ver otra foto sugerida"
               class="absolute bottom-0.5 right-0.5 bg-black/70 hover:bg-white/20 text-white w-5 h-5 rounded-md flex items-center justify-center text-[11px] shadow transition-all">
               🎲
             </button>
@@ -70,7 +70,7 @@
                 <span class="text-sm md:text-lg font-black text-gray-900 dark:text-white block">${{
                   "{:,.0f}".format(product.price) }}</span>
                 <div class="flex mt-1">
-                  <div id="status-badge-{{ product.id }}" class="flex items-center gap-1 px-2 py-0.5 rounded-md text-[8px] md:text-[11px] font-black uppercase tracking-widest border transition-all duration-300
+                  <div data-product-status="{{ product.id }}" id="status-badge-{{ product.id }}" class="flex items-center gap-1 px-2 py-0.5 rounded-md text-[8px] md:text-[11px] font-black uppercase tracking-widest border transition-all duration-300
                     {% if product.is_active %}
                       bg-emerald-500/10 text-emerald-500 border-emerald-500/20
                     {% else %}
@@ -78,7 +78,7 @@
                     {% endif %}">
                     <span id="status-dot-{{ product.id }}"
                       class="w-1 h-1 rounded-full {% if product.is_active %}bg-emerald-500 shadow-[0_0_5px_rgba(16,185,129,0.4)]{% else %}bg-rose-500 opacity-20{% endif %}"></span>
-                    <span id="status-text-{{ product.id }}">{{ 'Activo' if product.is_active else
+                    <span data-product-status-text id="status-text-{{ product.id }}">{{ 'Activo' if product.is_active else
                       'Inactivo' }}</span>
                   </div>
                   <span data-sold-out-chip="{{ product.id }}" class="{% if not product.is_sold_out %}hidden {% endif %}inline-flex items-center gap-1 ml-2 px-2 py-0.5 rounded-md text-[8px] md:text-[11px] font-black uppercase tracking-widest bg-amber-500/10 text-amber-400 border border-amber-500/20">

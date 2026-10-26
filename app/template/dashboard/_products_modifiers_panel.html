@@ -1,65 +1,75 @@
-    <!-- RIGHT COLUMN: Modifiers Panel (Desktop only) -->
-    <div class="hidden w-full md:w-[380px] md:flex-shrink-0" id="desktop-modifiers-panel-wrapper" style="z-index: 40;">
-      <div class="sticky top-[28vh] bg-[#141414] border border-[#262626] rounded-2xl shadow-2xl flex flex-col relative" style="max-height: calc(100vh - 8rem); overflow: hidden;">
+{# ───────────────────────────────────────────────────────────────────────────
+  Panel de combos (escritorio, md+). modifiers-modal.js lo abre añadiendo
+  `md:block` y expandiendo #products-grid a md:grid-cols-[1fr_380px].
+  Ids que usa el JS: #desktop-modifiers-panel-wrapper, #desktop-product-name,
+  #desktop-modifiers-list, #desktop-modifier-add-form, #desktop-modifier-name,
+  #desktop-modifier-price, #desktop-modifier-add-btn.
+  ─────────────────────────────────────────────────────────────────────── #}
+<div class="hidden w-full md:w-[380px] md:flex-shrink-0" id="desktop-modifiers-panel-wrapper" style="z-index: 40;">
+  <div class="sticky top-[28vh] bg-[#1d1913] border border-white/[0.06] rounded-[18px] shadow-lg shadow-black/10 flex flex-col relative"
+    style="max-height: calc(100vh - 8rem); overflow: hidden;">
 
-        <!-- Header -->
-        <div class="flex items-center justify-between px-5 py-4 border-b border-[#262626]">
-          <div class="flex-1 min-w-0">
-            <p class="text-[11px] font-black text-gray-500 uppercase tracking-[0.2em] mb-1">Combos de</p>
-            <h2 id="desktop-product-name" class="text-lg font-black text-white truncate">Selecciona un producto</h2>
-          </div>
-          <button onclick="closeModifiersModal()" class="w-9 h-9 flex items-center justify-center text-gray-500 hover:text-white hover:bg-white/5 rounded-xl transition-all ml-3">
-            <span class="material-symbols-outlined text-[20px]">close</span>
-          </button>
-        </div>
+    <!-- Header -->
+    <div class="flex items-center justify-between px-4 md:px-5 py-4 border-b border-white/[0.06]">
+      <div class="flex-1 min-w-0">
+        <p class="text-[11px] font-black text-[#eebf4e] uppercase tracking-[0.2em] mb-1">Combos de</p>
+        <h2 id="desktop-product-name" class="text-lg font-black text-white tracking-tight truncate">Selecciona un producto</h2>
+      </div>
+      <button onclick="closeModifiersModal()" aria-label="Cerrar panel de combos"
+        class="w-9 h-9 flex-shrink-0 flex items-center justify-center text-gray-500 hover:text-white hover:bg-white/5 rounded-xl transition-all ml-3">
+        <span class="material-symbols-outlined text-[20px]">close</span>
+      </button>
+    </div>
 
-        {% if has_modifiers_access %}
-        <!-- Tip -->
-        <div class="flex items-start gap-2.5 px-5 py-3 bg-blue-500/5 border-b border-blue-500/10">
-          <span class="material-symbols-outlined text-blue-400 text-[16px] mt-0.5">lightbulb</span>
-          <p class="text-[11px] text-blue-400 font-medium leading-relaxed">Los combos aumentan el ticket promedio. Ej: "Doble Carne +$5.000"</p>
-        </div>
+    {% if has_modifiers_access %}
+    <!-- Tip -->
+    <div class="flex items-start gap-2.5 px-4 md:px-5 py-3 border-b border-white/[0.06]" style="background: rgba(124,192,240,0.06);">
+      <span class="material-symbols-outlined text-[16px] mt-0.5 flex-shrink-0" style="color: #7cc0f0;" aria-hidden="true">lightbulb</span>
+      <p class="text-[11px] font-medium leading-relaxed" style="color: #7cc0f0;">Los combos aumentan el ticket promedio. Ej: "Doble Carne +$5.000"</p>
+    </div>
 
-        <!-- Modifiers List -->
-        <div id="desktop-modifiers-list" class="flex-1 overflow-y-auto px-5 py-4 space-y-2" style="overscroll-behavior: contain;">
-          <div class="text-center py-12">
-            <span class="material-symbols-outlined text-gray-600 text-[40px] mb-3">touch_app</span>
-            <p class="text-gray-500 text-sm font-medium">Sin producto seleccionado</p>
-            <p class="text-[11px] text-gray-600 mt-1 uppercase tracking-widest font-bold">Toca el ícono tune de un producto</p>
-          </div>
-        </div>
-
-        <!-- Add Form -->
-        <div id="desktop-modifier-add-form" class="hidden border-t border-[#262626] px-5 py-4 space-y-3">
-          <p class="text-[11px] font-black text-gray-500 uppercase tracking-[0.2em]">Agregar Combo</p>
-          <div class="grid grid-cols-1 sm:grid-cols-[1fr_100px] gap-2">
-            <input type="text" id="desktop-modifier-name" placeholder="Ej: Doble carne"
-              class="w-full px-4 py-3 bg-[#0a0a0a] border border-[#262626] rounded-xl text-sm text-white font-bold placeholder-gray-600 focus:outline-none focus:border-[#eebf4e] transition-colors"
-              onkeydown="if(event.key==='Enter'){event.preventDefault();addModifier()}">
-            <input type="number" id="desktop-modifier-price" placeholder="Precio" min="0"
-              class="w-full px-4 py-3 bg-[#0a0a0a] border border-[#262626] rounded-xl text-sm text-white font-bold placeholder-gray-600 focus:outline-none focus:border-[#eebf4e] transition-colors"
-              onkeydown="if(event.key==='Enter'){event.preventDefault();addModifier()}">
-          </div>
-          <button id="desktop-modifier-add-btn" onclick="addModifier()"
-            class="w-full bg-[#eebf4e] hover:bg-[#f2ca6b] text-[#1f1809] font-black py-3 rounded-xl flex items-center justify-center gap-2 transition-all active:scale-95 uppercase tracking-widest text-[11px]">
-            <span class="material-symbols-outlined text-[18px]">add</span>
-            Agregar Combo
-          </button>
-        </div>
-        {% else %}
-        <!-- Premium Lock Overlay -->
-        <div class="flex-1 flex items-center justify-center p-6">
-          <div class="text-center max-w-[260px]">
-            <div class="w-16 h-16 bg-amber-50 dark:bg-amber-500/10 rounded-2xl flex items-center justify-center mx-auto mb-5">
-              <span class="material-symbols-outlined text-amber-600 dark:text-amber-500 text-[32px]">workspace_premium</span>
-            </div>
-            <h3 class="text-lg font-black text-white mb-2 tracking-tight">Función Plan Élite</h3>
-            <p class="text-[11px] text-gray-400 font-medium leading-relaxed mb-6">Personaliza productos con combos y modificadores ilimitados para tus clientes.</p>
-            <a href="{{ url_for('auth.renew', plan='elite') }}" class="inline-block w-full border border-[#eebf4e]/40 text-[#eebf4e] hover:bg-[#eebf4e]/10 font-black uppercase tracking-widest text-[11px] py-3.5 rounded-xl shadow-lg hover:0/40 active:scale-95 transition-all">
-              Desbloquear Ahora
-            </a>
-          </div>
-        </div>
-        {% endif %}
+    <!-- Lista -->
+    <div id="desktop-modifiers-list" class="flex-1 overflow-y-auto px-4 md:px-5 py-4 space-y-2" style="overscroll-behavior: contain;">
+      <div class="text-center py-12">
+        <span class="material-symbols-outlined text-gray-600 text-[40px] mb-3" aria-hidden="true">touch_app</span>
+        <p class="text-gray-400 text-sm font-bold">Sin producto seleccionado</p>
+        <p class="text-[11px] text-gray-600 mt-1 uppercase tracking-widest font-black">Toca el ícono tune de un producto</p>
       </div>
     </div>
+
+    <!-- Agregar -->
+    <div id="desktop-modifier-add-form" class="hidden border-t border-white/[0.06] px-4 md:px-5 py-4 space-y-3">
+      <p class="text-[11px] font-black text-gray-500 uppercase tracking-[0.2em]">Agregar combo</p>
+      <div class="grid grid-cols-1 sm:grid-cols-[1fr_100px] gap-2">
+        <input type="text" id="desktop-modifier-name" placeholder="Ej: Doble carne" aria-label="Nombre del combo"
+          class="w-full min-h-[44px] px-4 py-3 bg-[#14110c] border border-white/[0.06] rounded-xl text-sm text-white font-bold placeholder-gray-600 focus:outline-none focus:border-[#eebf4e] transition-colors"
+          onkeydown="if(event.key==='Enter'){event.preventDefault();addModifier()}">
+        <input type="number" id="desktop-modifier-price" placeholder="Precio" min="0" aria-label="Precio extra del combo"
+          class="w-full min-h-[44px] px-4 py-3 bg-[#14110c] border border-white/[0.06] rounded-xl text-sm text-white font-bold placeholder-gray-600 focus:outline-none focus:border-[#eebf4e] transition-colors"
+          onkeydown="if(event.key==='Enter'){event.preventDefault();addModifier()}">
+      </div>
+      <button id="desktop-modifier-add-btn" onclick="addModifier()"
+        class="w-full min-h-[44px] bg-[#eebf4e] hover:bg-[#f2ca6b] text-[#1f1809] font-black py-3 rounded-xl flex items-center justify-center gap-2 transition-all active:scale-95 uppercase tracking-widest text-[11px]">
+        <span class="material-symbols-outlined text-[18px]">add</span>
+        Agregar combo
+      </button>
+    </div>
+
+    {% else %}
+    <!-- Upsell Plan Élite -->
+    <div class="flex-1 flex items-center justify-center p-6">
+      <div class="text-center max-w-[260px]">
+        <div class="w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-5" style="background: rgba(238,191,78,0.12);">
+          <span class="material-symbols-outlined text-[32px]" style="color: #eebf4e;" aria-hidden="true">workspace_premium</span>
+        </div>
+        <h3 class="text-lg font-black text-white mb-2 tracking-tight">Función Plan Élite</h3>
+        <p class="text-[11px] text-gray-400 font-medium leading-relaxed mb-6">Personaliza productos con combos y modificadores ilimitados para tus clientes.</p>
+        <a href="{{ url_for('auth.renew', plan='elite') }}"
+          class="inline-block w-full border border-[#eebf4e]/40 text-[#eebf4e] hover:bg-[#eebf4e]/10 font-black uppercase tracking-widest text-[11px] py-3.5 rounded-xl transition-all active:scale-95">
+          Desbloquear ahora
+        </a>
+      </div>
+    </div>
+    {% endif %}
+  </div>
+</div>

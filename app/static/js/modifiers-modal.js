@@ -190,30 +190,30 @@ async function loadModifiers() {
             els.listEl.innerHTML = `
                 <div class="text-center py-12">
                     <span class="material-symbols-outlined text-gray-600 text-[40px] mb-3">add_circle</span>
-                    <p class="text-gray-500 text-sm font-medium">Sin combos aún</p>
-                    <p class="text-[10px] text-gray-600 mt-1 uppercase tracking-widest font-bold">Agrega el primero abajo</p>
+                    <p class="text-gray-400 text-sm font-bold">Sin combos todavía</p>
+                    <p class="text-[10px] text-gray-600 mt-1 uppercase tracking-widest font-black">Agrega el primero abajo</p>
                 </div>`;
             return;
         }
 
         els.listEl.innerHTML = modifiers.map(m => `
-            <div class="modifier-item flex items-center gap-3 p-3.5 bg-[#0a0a0a] rounded-xl border border-[#262626] hover:border-[#333] transition-all" data-id="${m.id}">
-                <label class="relative inline-flex items-center cursor-pointer flex-shrink-0">
-                    <input type="checkbox" class="sr-only peer" ${m.is_active ? 'checked' : ''} onchange="toggleModifier(${m.id}, this.checked)">
-                    <div class="w-10 h-5 bg-gray-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-5 peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-600 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-emerald-600"></div>
+            <div class="modifier-item flex items-center gap-3 p-3 bg-[#14110c] rounded-xl border border-white/[0.06] hover:border-white/[0.12] transition-all" data-id="${m.id}">
+                <label class="relative inline-flex items-center cursor-pointer flex-shrink-0" title="Activar o desactivar el combo">
+                    <input type="checkbox" class="sr-only peer" ${m.is_active ? 'checked' : ''} aria-label="Activar combo" onchange="toggleModifier(${m.id}, this.checked)">
+                    <div class="relative w-10 h-5 rounded-full bg-[#1d1913] border border-white/[0.08] transition-colors peer-checked:bg-[#3ecf8e] peer-checked:border-[#3ecf8e] after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:h-[14px] after:w-[14px] after:rounded-full after:bg-[#efe9dc] after:transition-all peer-checked:after:translate-x-5"></div>
                 </label>
                 <div class="flex-1 min-w-0">
-                    <p class="text-sm font-bold text-white truncate">${escapeHtml(m.name)}</p>
-                    <p class="text-[11px] text-amber-400 font-black mt-0.5">${m.extra_price === 0 ? 'Gratis' : '+$' + formatNumber(m.extra_price)}</p>
+                    <p class="text-sm font-black text-white truncate">${escapeHtml(m.name)}</p>
+                    <p class="text-[11px] font-black mt-0.5" style="color: #eebf4e;">${m.extra_price === 0 ? 'Gratis' : '+$' + formatNumber(m.extra_price)}</p>
                 </div>
-                <button onclick="deleteModifier(${m.id})" class="w-8 h-8 flex items-center justify-center text-gray-500 hover:text-red-400 hover:bg-red-500/10 rounded-lg transition-all flex-shrink-0">
+                <button onclick="deleteModifier(${m.id})" aria-label="Eliminar combo" class="w-9 h-9 flex items-center justify-center text-gray-500 hover:text-[#e8785a] hover:bg-[#e8785a]/10 rounded-lg transition-all flex-shrink-0">
                     <span class="material-symbols-outlined text-[18px]">delete</span>
                 </button>
             </div>
         `).join('');
 
     } catch (err) {
-        els.listEl.innerHTML = `<div class="text-center py-8"><p class="text-red-400 text-sm">${err.message}</p></div>`;
+        els.listEl.innerHTML = `<div class="text-center py-8"><p class="text-sm font-bold" style="color: #e8785a;">${err.message}</p></div>`;
     }
 }
 
