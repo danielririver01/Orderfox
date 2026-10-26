@@ -1,6 +1,6 @@
 /* Velzia Obsidian - Dashboard Enhancements */
 :root {
-    --primary: #f97316;
+    --primary: #eebf4e;
 }
 
 /* Toast Notifications - Obsidian Style */
@@ -92,14 +92,14 @@
     width: 6px;
 }
 ::-webkit-scrollbar-track {
-    background: #050505;
+    background: #14110c;
 }
 ::-webkit-scrollbar-thumb {
-    background: #1a1a1c;
+    background: #2a241b;
     border-radius: 10px;
 }
 ::-webkit-scrollbar-thumb:hover {
-    background: #262629;
+    background: #3a3226;
 }
 
 /* Date inputs: icono de calendario + picker en tema oscuro (blanco sobre dark) */
@@ -160,12 +160,12 @@ input[type="date"]::-webkit-calendar-picker-indicator:hover {
 .vz-help:hover,
 .vz-help[aria-expanded="true"] {
     color: #ffffff;
-    border-color: rgba(249, 115, 22, 0.6);
-    background: rgba(249, 115, 22, 0.12);
+    border-color: rgba(238, 191, 78, 0.6);
+    background: rgba(238, 191, 78, 0.12);
 }
 
 .vz-help:focus-visible {
-    outline: 2px solid #f97316;
+    outline: 2px solid #eebf4e;
     outline-offset: 2px;
 }
 
@@ -187,7 +187,7 @@ input[type="date"]::-webkit-calendar-picker-indicator:hover {
 }
 
 .vz-help-bubble .material-symbols-outlined {
-    color: #f97316;
+    color: #eebf4e;
     font-size: 1.15rem;
     line-height: 1.3;
     flex: 0 0 auto;
@@ -214,17 +214,17 @@ input[type="date"]::-webkit-calendar-picker-indicator:hover {
     min-width: 5.5rem;
     min-height: 4.25rem;          /* 68px: se toca con el dedo sin apuntar */
     border-radius: 1.15rem;
-    background: #f97316;          /* texto oscuro encima = 7.06:1 (AAA) */
-    color: #0a0a0a;
+    background: #eebf4e;          /* texto oscuro encima = alto contraste (AAA) */
+    color: #1f1809;
     font-weight: 900;
     line-height: 1;
     text-align: center;
-    box-shadow: 0 14px 32px -10px rgba(249, 115, 22, 0.7);
+    box-shadow: 0 14px 32px -10px rgba(238, 191, 78, 0.55);
     transition: transform 0.15s ease, background-color 0.15s ease;
 }
 
 .vz-fab:hover {
-    background: #fb923c;
+    background: #f2ca6b;
     transform: translateY(-1px);
 }
 
@@ -233,7 +233,7 @@ input[type="date"]::-webkit-calendar-picker-indicator:hover {
 }
 
 .vz-fab:focus-visible {
-    outline: 3px solid #f97316;
+    outline: 3px solid #eebf4e;
     outline-offset: 3px;
 }
 
