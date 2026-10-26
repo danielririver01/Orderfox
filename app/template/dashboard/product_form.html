@@ -1,319 +1,228 @@
-{% extends 'common/base.html' %} {% block title %}{{ title }}{% endblock %} {%
-block content %}
+{% extends 'common/base.html' %}
+{% block title %}{{ title }}{% endblock %}
+
 {% from 'components/field_help.html' import help %}
+{% from 'components/field_toggle.html' import field_toggle %}
 
-<header
- class="bg-white dark:bg-[#0a0a0a] border-b border-gray-200 dark:border-[#262626] sticky top-0 z-10 transition-colors">
- <div class="max-w-md md:max-w-2xl lg:max-w-3xl mx-auto px-4 md:px-10 py-4 flex items-center gap-3">
-  <a href="{{ url_for('products.by_category', category_id=product.category_id) if product else (url_for('products.by_category', category_id=form.category_id.data) if form.category_id.data else url_for('products.index')) }}"
-   class="text-gray-400 hover:text-gray-900 dark:hover:text-white transition-all">
-   <span class="material-symbols-outlined">arrow_back</span>
-   <span class="text-sm font-bold hidden sm:inline">Volver</span>
-  </a>
-  <div>
-   <h1 class="text-xl md:text-2xl font-bold dark:text-white">
-    {{ 'Cambiar producto' if product else 'Nuevo producto' }}
-   </h1>
-   <p class="text-xs md:text-sm text-gray-500 dark:text-gray-400 mt-0.5">
-    {% if product %}Cambia lo que necesites. Nada se guarda hasta el final.
-    {% else %}Solo necesitas el nombre y el precio. La foto es opcional.{% endif %}
-   </p>
-  </div>
- </div>
-</header>
+{# A dónde vuelve "Volver"/"Cancelar": a la categoría del producto si existe,
+   si no a la que se eligió en el select, si no al listado general. #}
+{% set back_url = url_for('products.by_category', category_id=product.category_id)
+   if product else (url_for('products.by_category', category_id=form.category_id.data)
+   if form.category_id.data else url_for('products.index')) %}
 
-<div class="max-w-md md:max-w-2xl lg:max-w-3xl mx-auto px-4 md:px-10 py-8 md:pb-16">
- <form method="POST" enctype="multipart/form-data" onsubmit="
-   var p = this.querySelector('[name=price]');
-   if (p) p.value = p.value.replace(/\./g, '');
-   if (this.submitted) return false;
-   this.submitted = true;
-   let b = this.querySelector('input[type=submit], button[type=submit]');
-   b.disabled = true;
-   b.innerHTML = b.dataset.savingLabel || 'Guardando…';
-  "
-  class="bg-white dark:bg-[#141414] rounded-3xl border border-gray-100 dark:border-[#262626] shadow-sm p-6 md:p-8 space-y-6 transition-colors">
-  {{ form.hidden_tag() }}
+{# Clases compartidas por todos los campos de texto: un solo lugar para el look. #}
+{% set field_class = "w-full px-4 py-3.5 bg-[#14110c] border border-white/[0.08] rounded-xl
+  focus:ring-2 focus:ring-[#eebf4e]/20 focus:border-[#eebf4e] outline-none transition-all
+  text-white placeholder-gray-600" %}
 
-  <!-- Desktop: 2 columnas para imagen + nombre -->
-  <div class="md:grid md:grid-cols-2 md:gap-6 md:space-y-0 space-y-6">
+{% block content %}
+<div class="px-4 pb-16 pt-6 md:px-8 md:pt-8 lg:px-10 max-w-5xl mx-auto overflow-x-hidden">
 
-   <!-- Imagen del Producto -->
-   <div class="space-y-3">
-    <div class="flex items-center gap-2 ml-1">
-     <label for="product_image" class="block text-xs font-black text-gray-600 dark:text-gray-500 uppercase tracking-widest">IMAGEN
-      DEL PRODUCTO (OPCIONAL)</label>
-     {{ help('Una foto ayuda a vender más, pero puedes agregarla después. Se recomienda cuadrada (800x800) y máximo 5 MB.') }}
+  <!-- Header -->
+  <header class="flex flex-wrap items-start justify-between gap-3 mb-6 md:mb-8">
+    <div class="min-w-0">
+      <a href="{{ back_url }}"
+        class="inline-flex items-center gap-1 text-[11px] font-black uppercase tracking-widest text-gray-400 hover:text-[#eebf4e] transition-colors mb-3">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+        Volver
+      </a>
+      <h1 class="text-2xl md:text-3xl font-black tracking-[-0.02em] text-white leading-none">
+        {{ 'Editar producto' if product else 'Nuevo producto' }}
+      </h1>
+      <p class="text-sm md:text-base text-zinc-400 mt-2">
+        {% if product %}Cambia lo que necesites. Nada se guarda hasta el final.
+        {% else %}Solo necesitas el nombre y el precio. La foto es opcional.{% endif %}
+      </p>
     </div>
+    <a href="{{ back_url }}"
+      class="w-11 h-11 flex items-center justify-center text-gray-400 hover:text-white bg-white/[0.03] hover:bg-white/[0.06] border border-white/[0.06] rounded-xl transition-all active:scale-95 flex-shrink-0"
+      aria-label="Cerrar sin guardar" title="Cerrar sin guardar">
+      <span class="material-symbols-outlined text-[20px]">close</span>
+    </a>
+  </header>
 
-    <div class="relative group">
-     <input type="file" name="image" id="product_image" class="hidden" accept="image/*"
-      onchange="previewImage(this)">
+  <form method="POST" enctype="multipart/form-data" id="product-form"
+    onsubmit="
+      var p = this.querySelector('[name=price]');
+      if (p) p.value = p.value.replace(/\./g, '');
+      if (this.submitted) return false;
+      this.submitted = true;
+      let b = this.querySelector('input[type=submit], button[type=submit]');
+      b.disabled = true;
+      b.innerHTML = b.dataset.savingLabel || 'Guardando…';
+    ">
+    {{ form.hidden_tag() }}
 
-     <div id="image_preview_container" onclick="document.getElementById('product_image').click()"
-      class="relative w-full aspect-square rounded-2xl bg-gray-50 dark:bg-[#0a0a0a] border-2 {{ 'border-dashed' if not (product and product.image_url) else '' }} border-gray-200 dark:border-[#262626] overflow-hidden cursor-pointer hover:border-[#eebf4e] transition-all flex flex-col items-center justify-center text-gray-400">
+    <div class="md:grid md:grid-cols-[minmax(0,260px)_minmax(0,1fr)] md:gap-6 space-y-5 md:space-y-0">
 
-      {% if product and product.image_url %}
-      <img id="original_img" src="{{ get_image_url(product.image_url) }}" class="w-full h-full object-cover object-[center_40%]">
-      <div id="edit_overlay"
-       class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-       <span class="material-symbols-outlined text-white text-3xl">edit</span>
+      <!-- ================= Columna izquierda: foto ================= -->
+      <section class="bg-[#1d1913] border border-white/[0.06] rounded-[18px] p-5 md:self-start">
+        <div class="flex items-center gap-2 mb-3">
+          <span class="text-[11px] font-black text-gray-400 uppercase tracking-widest">Foto del producto</span>
+          {{ help('Una foto ayuda a vender más, pero puedes agregarla después. Se recomienda cuadrada (800x800) y máximo 5 MB.') }}
+        </div>
+
+        <div class="relative group">
+          <input type="file" name="image" id="product_image" class="hidden" accept="image/*"
+            onchange="previewImage(this)">
+
+          <div id="image_preview_container" onclick="document.getElementById('product_image').click()"
+            class="relative w-full aspect-square rounded-xl bg-[#14110c] {{ 'border-2 border-dashed' if not (product and product.image_url) else 'border' }} border-white/[0.08] overflow-hidden cursor-pointer hover:border-[#eebf4e] transition-all flex flex-col items-center justify-center text-gray-500">
+
+            {% if product and product.image_url %}
+            <img id="original_img" src="{{ get_image_url(product.image_url) }}"
+              alt="{{ product.name }}" class="w-full h-full object-cover object-[center_40%]">
+            <div id="edit_overlay"
+              class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+              <span class="material-symbols-outlined text-white text-3xl">edit</span>
+            </div>
+            {% else %}
+            <div id="placeholder_icon" class="flex flex-col items-center gap-2">
+              <span class="material-symbols-outlined text-[32px]" aria-hidden="true">add_a_photo</span>
+              <span class="text-[10px] font-black uppercase tracking-widest">Subir imagen</span>
+            </div>
+            {% endif %}
+
+            <img id="new_preview" alt="" class="hidden w-full h-full object-cover object-[center_40%] absolute inset-0">
+
+            <div class="absolute inset-0 pointer-events-none"
+              style="background: linear-gradient(to bottom, rgba(0,0,0,0.3) 0%, transparent 20%, transparent 80%, rgba(0,0,0,0.4) 100%);"></div>
+          </div>
+
+          <input type="hidden" name="delete_image" id="delete_image_input" value="false">
+
+          <button type="button" id="remove_image_btn" onclick="removeImage()"
+            class="{{ 'hidden' if not (product and product.image_url) else '' }} absolute -top-2 -right-2 w-8 h-8 flex items-center justify-center bg-[#e8785a] text-[#1f1809] rounded-full shadow-lg hover:brightness-110 transition-all z-10"
+            aria-label="Quitar foto">
+            <span class="material-symbols-outlined text-[18px]">close</span>
+          </button>
+        </div>
+
+        <p class="text-[11px] text-gray-500 font-medium mt-2.5">Recomendado: 800x800px. Máx 5 MB.</p>
+
+        {% if not (product and product.image_url) %}
+        <div class="flex items-start gap-2 rounded-xl bg-[#eebf4e]/10 border border-[#eebf4e]/20 px-3 py-2.5 mt-3">
+          <span class="material-symbols-outlined text-[#eebf4e] text-[16px] mt-0.5" aria-hidden="true">lightbulb</span>
+          <p class="text-[11px] text-[#eebf4e] font-medium leading-relaxed">
+            Los platos con foto generan hasta 3x más pedidos
+          </p>
+        </div>
+        {% endif %}
+      </section>
+
+      <!-- ================= Columna derecha: datos ================= -->
+      <div class="space-y-5 min-w-0">
+
+        <section class="bg-[#1d1913] border border-white/[0.06] rounded-[18px] p-5 md:p-6 space-y-5">
+          <h2 class="text-[11px] font-black text-gray-400 uppercase tracking-[0.2em]">Datos del producto</h2>
+
+          <!-- Nombre -->
+          <div>
+            <div class="flex items-center gap-2 mb-2">
+              <label for="name" class="text-[11px] font-black text-gray-400 uppercase tracking-widest">Nombre</label>
+              {{ help('Así aparecerá en tus ventas y en el menú que ven tus clientes. Usa el nombre normal, no una clave interna.') }}
+            </div>
+            {{ form.name(class=field_class + " font-bold", placeholder="Ej: Hamburguesa Clásica") }}
+            {% if form.name.errors %}
+            <p class="text-[#e8785a] text-sm mt-2 font-semibold">{{ form.name.errors[0] }}</p>
+            {% endif %}
+          </div>
+
+          <!-- Categoría + Precio -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <div class="flex items-center gap-2 mb-2">
+                <label for="category_id" class="text-[11px] font-black text-gray-400 uppercase tracking-widest">Categoría</label>
+                {{ help('Las categorías ordenan tu menú: Entradas, Platos fuertes, Bebidas… Si no estás seguro, elige una y cámbiala después.') }}
+              </div>
+              {{ form.category_id(class=field_class + " font-bold") }}
+              {% if form.category_id.errors %}
+              <p class="text-[#e8785a] text-sm mt-2 font-semibold">{{ form.category_id.errors[0] }}</p>
+              {% endif %}
+            </div>
+
+            <div>
+              <div class="flex items-center gap-2 mb-2">
+                <label for="price" class="text-[11px] font-black text-gray-400 uppercase tracking-widest">Precio de venta</label>
+                {{ help('Es lo que le cobras al cliente. Escribe solo números, sin puntos ni comas: escribe 12000 y Velzia lo muestra como $12.000.') }}
+              </div>
+              <div class="relative">
+                <span class="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500 font-bold">$</span>
+                {{ form.price(class=field_class + " pl-9 font-black tabular-nums", placeholder="15000", type="number", min="1") }}
+              </div>
+              {% if form.price.errors %}
+              <p class="text-[#e8785a] text-sm mt-2 font-semibold">{{ form.price.errors[0] }}</p>
+              {% endif %}
+              <p class="text-[11px] text-gray-500 mt-2">Solo números, sin puntos ni comas. Ejemplo: <strong class="text-gray-300">12000</strong></p>
+            </div>
+          </div>
+
+          <!-- Descripción -->
+          <div>
+            <div class="flex items-center gap-2 mb-2">
+              <label for="description" class="text-[11px] font-black text-gray-400 uppercase tracking-widest">Descripción</label>
+              <span class="text-[10px] font-bold text-gray-600 uppercase tracking-widest">Opcional</span>
+              {{ help('Cuéntale al cliente qué lleva. Ejemplo: "Con queso, lechuga y salsa de la casa".') }}
+            </div>
+            {{ form.description(class=field_class + " font-medium resize-none", rows="3",
+              placeholder="Describe los ingredientes o detalles...") }}
+          </div>
+        </section>
+
+        <!-- Estado y etiquetas -->
+        <section class="bg-[#1d1913] border border-white/[0.06] rounded-[18px] p-5 md:p-6">
+          <h2 class="text-[11px] font-black text-gray-400 uppercase tracking-[0.2em] mb-4">Estado y etiquetas</h2>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            {{ field_toggle(form.is_active, 'Mostrar en el menú',
+              'Si lo apagas, el producto queda guardado pero tus clientes no lo ven en el menú.') }}
+
+            {{ field_toggle(form.is_sold_out, 'Agotado (hoy no hay)',
+              'Márcalo cuando se te acabe hoy. Tus clientes lo siguen viendo en el menú, marcado como «Agotado», en vez de desaparecer sin explicación.',
+              variant='warn') }}
+
+            {{ field_toggle(form.is_vegetarian, 'Vegetariano',
+              'En el menú aparecerá una etiqueta verde de "Vegetariano".') }}
+
+            {{ field_toggle(form.is_spicy, 'Picante',
+              'Muestra una etiqueta de picante para que el cliente sepa antes de pedir.') }}
+
+            {{ field_toggle(form.is_featured, 'Destacado (más pedido)',
+              'Lo resaltamos en el menú como "Más pedido" para llamar la atención del cliente.') }}
+          </div>
+        </section>
+
+        <!-- Botones -->
+        <div class="flex flex-col sm:flex-row gap-3">
+          <a href="{{ back_url }}"
+            class="flex-1 flex items-center justify-center min-h-[48px] bg-white/[0.03] hover:bg-white/[0.06] border border-white/[0.06] text-gray-300 font-black uppercase tracking-widest text-[11px] rounded-xl transition-all active:scale-95">
+            Cancelar
+          </a>
+          <button type="submit" id="product-submit"
+            data-saving-label="{{ 'Guardando cambios…' if product else 'Creando producto…' }}"
+            class="flex-1 min-h-[48px] bg-[#eebf4e] hover:bg-[#f2ca6b] text-[#1f1809] font-black uppercase tracking-widest text-[11px] rounded-xl shadow-lg shadow-amber-400/20 transition-all active:scale-95">
+            {{ 'Guardar cambios' if product else 'Crear producto' }}
+          </button>
+        </div>
       </div>
-      {% else %}
-      <div id="placeholder_icon" class="flex flex-col items-center gap-2">
-       <span class="material-symbols-outlined text-4xl">add_a_photo</span>
-       <span class="text-xs font-bold uppercase tracking-widest">Subir Imagen</span>
-      </div>
-      {% endif %}
-
-      <img id="new_preview" class="hidden w-full h-full object-cover object-[center_40%] absolute inset-0">
-      
-      <div class="absolute inset-0 pointer-events-none" style="background: linear-gradient(to bottom, rgba(0,0,0,0.3) 0%, transparent 20%, transparent 80%, rgba(0,0,0,0.4) 100%);"></div>
-     </div>
-
-     <input type="hidden" name="delete_image" id="delete_image_input" value="false">
-
-     <button type="button" id="remove_image_btn" onclick="removeImage()"
-      class="{{ 'hidden' if not (product and product.image_url) else '' }} absolute -top-2 -right-2 bg-red-500 text-white rounded-full p-1 shadow-lg hover:bg-red-600 transition-all z-10">
-      <span class="material-symbols-outlined text-sm">close</span>
-     </button>
     </div>
+  </form>
 
-    <p class="text-xs text-gray-400 dark:text-gray-500 font-medium ml-1">
-     * Recomendado: 800x800px. Máx 5MB.
-    </p>
-
-    {% if not (product and product.image_url) %}
-    <div class="flex items-start gap-2.5 rounded-xl bg-amber-50 dark:bg-amber-400/15 border border-amber-200 dark:border-amber-400/20 px-4 py-3">
-     <span class="material-symbols-outlined text-amber-400 text-lg mt-0.5">lightbulb</span>
-     <p class="text-[11px] text-orange-700 dark:text-amber-300 font-medium leading-relaxed">
-      Los platos con foto generan hasta 3x más pedidos — sube una foto para destacarlo
-     </p>
-    </div>
-    {% endif %}
-   </div>
-
-   <!-- Nombre y Categoría -->
-   <div class="space-y-6">
-    <!-- Nombre -->
-    <div>
-     <div class="flex items-center gap-2 mb-2.5 ml-1">
-      <label for="name" class="block text-xs font-black text-gray-600 dark:text-gray-500 uppercase tracking-widest">NOMBRE
-       DEL PRODUCTO</label>
-      {{ help('Así aparecerá en tus ventas y en el menú que ven tus clientes. Usa el nombre normal, no una clave interna.') }}
-     </div>
-     {{ form.name(class="w-full px-5 py-4 bg-gray-50 dark:bg-[#0a0a0a] border
-     border-gray-100 dark:border-[#262626] rounded-2xl focus:ring-2
-     focus:ring-[#eebf4e]/20 focus:border-[#eebf4e] outline-none transition-all
-     font-bold text-gray-900 dark:text-white", placeholder="Ej: Hamburguesa Clásica") }} {% if form.name.errors %}
-     <p class="text-red-500 dark:text-red-400 text-sm mt-2 font-semibold ml-1">
-      {{ form.name.errors[0] }}
-     </p>
-     {% endif %}
-    </div>
-
-    <!-- Categoría -->
-    <div>
-     <div class="flex items-center gap-2 mb-2.5 ml-1">
-      <label for="category_id" class="block text-xs font-black text-gray-600 dark:text-gray-500 uppercase tracking-widest">CATEGORÍA</label>
-      {{ help('Las categorías ordenan tu menú: Entradas, Platos fuertes, Bebidas… Si no estás seguro, elige una y cámbiala después.') }}
-     </div>
-     {{ form.category_id(class="w-full px-5 py-4 bg-gray-50 dark:bg-[#0a0a0a]
-     border border-gray-100 dark:border-[#262626] rounded-2xl focus:ring-2
-     focus:ring-[#eebf4e]/20 focus:border-[#eebf4e] outline-none transition-all
-     font-bold text-gray-900 dark:text-white text-base") }} {% if
-     form.category_id.errors %}
-     <p class="text-red-500 dark:text-red-400 text-sm mt-2 font-semibold ml-1">
-      {{ form.category_id.errors[0] }}
-     </p>
-     {% endif %}
-    </div>
-   </div>
-  </div>
-
-  <script src="{{ url_for('static', filename='js/image-upload.js') }}"></script>
-  <script>
-   function previewImage(input) {
-    const container = document.getElementById('image_preview_container');
-    const placeholder = document.getElementById('placeholder_icon');
-    const preview = document.getElementById('new_preview');
-    const removeBtn = document.getElementById('remove_image_btn');
-    const deleteInput = document.getElementById('delete_image_input');
-    const originalImg = document.getElementById('original_img');
-    const editOverlay = document.getElementById('edit_overlay');
-
-    prepareImageUpload(input, function (dataUrl) {
-     preview.src = dataUrl;
-     preview.classList.remove('hidden');
-     if (placeholder) placeholder.classList.add('hidden');
-     if (originalImg) originalImg.classList.add('hidden');
-     if (editOverlay) editOverlay.classList.add('hidden');
-     removeBtn.classList.remove('hidden');
-     container.classList.remove('border-dashed');
-     deleteInput.value = 'false';
-    });
-   }
-
-   function removeImage() {
-    const input = document.getElementById('product_image');
-    const preview = document.getElementById('new_preview');
-    const placeholder = document.getElementById('placeholder_icon');
-    const removeBtn = document.getElementById('remove_image_btn');
-    const deleteInput = document.getElementById('delete_image_input');
-    const originalImg = document.getElementById('original_img');
-    const editOverlay = document.getElementById('edit_overlay');
-    const container = document.getElementById('image_preview_container');
-
-    input.value = '';
-    preview.classList.add('hidden');
-    preview.src = '';
-
-    if (originalImg) {
-     originalImg.classList.add('hidden');
-     if (editOverlay) editOverlay.classList.add('hidden');
-     deleteInput.value = 'true';
-    }
-
-    if (placeholder) placeholder.classList.remove('hidden');
-    removeBtn.classList.add('hidden');
-    container.classList.add('border-dashed');
-   }
-  </script>
-
-  <!-- Precio y Descripción -->
-  <div class="md:grid md:grid-cols-2 md:gap-6 md:space-y-0 space-y-6">
-   <!-- Precio -->
-   <div>
-    <div class="flex items-center gap-2 mb-2.5 ml-1">
-     <label for="price" class="block text-xs font-black text-gray-600 dark:text-gray-500 uppercase tracking-widest">PRECIO
-      DE VENTA</label>
-     {{ help('Es lo que le cobras al cliente. Escribe solo números, sin puntos ni comas: escribe 12000 y Velzia lo muestra como $12.000.') }}
-    </div>
-    <div class="relative">
-     <span class="absolute left-5 top-1/2 -translate-y-1/2 text-gray-400 font-bold">$</span>
-     {{ form.price(class="w-full pl-10 pr-5 py-4 bg-gray-50 dark:bg-[#0a0a0a]
-     border border-gray-100 dark:border-[#262626] rounded-2xl focus:ring-2
-     focus:ring-[#eebf4e]/20 focus:border-[#eebf4e] outline-none
-     transition-all font-black text-gray-900 dark:text-white",
-     placeholder="15000", type="number", min="1") }}
-    </div>
-    {% if form.price.errors %}
-    <p class="text-red-500 dark:text-red-400 text-sm mt-2 font-semibold ml-1">
-     {{ form.price.errors[0] }}
-    </p>
-    {% endif %}
-    <p class="text-xs text-gray-500 dark:text-gray-400 mt-2 ml-1">
-     Escribe solo números, sin puntos ni comas. Ejemplo: <strong class="text-gray-700 dark:text-gray-300">12000</strong>
-    </p>
-   </div>
-
-   <!-- Descripción -->
-   <div>
-    <div class="flex items-center gap-2 mb-2.5 ml-1">
-     <label for="description" class="block text-xs font-black text-gray-600 dark:text-gray-500 uppercase tracking-widest">DESCRIPCIÓN
-      (OPCIONAL)</label>
-     {{ help('Cuéntale al cliente qué lleva. Ejemplo: "Con queso, lechuga y salsa de la casa".') }}
-    </div>
-    {{ form.description(class="w-full px-5 py-4 bg-gray-50 dark:bg-[#0a0a0a]
-    border border-gray-100 dark:border-[#262626] rounded-2xl focus:ring-2
-    focus:ring-[#eebf4e]/20 focus:border-[#eebf4e] outline-none transition-all
-    font-medium text-gray-700 dark:text-gray-300", rows="3",
-    placeholder="Describe los ingredientes o detalles...") }}
-   </div>
-  </div>
-
-  <!-- Toggles -->
-  <div class="md:grid md:grid-cols-2 md:gap-6 md:space-y-0 space-y-4">
-   <!-- Activo -->
-   <div class="flex items-center gap-3 px-1">
-    <label class="relative inline-flex items-center cursor-pointer flex-shrink-0"
-     style="flex-shrink: 0; min-width: 48px;">
-     {{ form.is_active(class="sr-only peer") }}
-     <div
-      class="w-12 h-6 bg-red-500/10 dark:bg-red-500/20 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-6 peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 dark:after:border-gray-600 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-emerald-600 peer-checked:shadow-[0_0:15px_rgba(5,150,105,0.4)] shadow-inner"
-      style="flex-shrink: 0; min-width: 48px;"></div>
-    </label>
-    <span class="ml-5 text-xs font-black text-gray-600 dark:text-gray-500 uppercase tracking-widest">MOSTRAR EN EL MENÚ</span>
-    {{ help('Si lo apagas, el producto queda guardado pero tus clientes no lo ven en el menú.') }}
-   </div>
-
-   <!-- Agotado (hoy no hay) -->
-   <div class="flex items-center gap-3 px-1">
-    <label class="relative inline-flex items-center cursor-pointer flex-shrink-0"
-     style="flex-shrink: 0; min-width: 48px;">
-     {{ form.is_sold_out(class="sr-only peer") }}
-     <div
-      class="w-12 h-6 bg-red-500/10 dark:bg-red-500/20 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-6 peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 dark:after:border-gray-600 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-amber-500 peer-checked:shadow-[0_0_15px_rgba(245,158,11,0.4)] shadow-inner"
-      style="flex-shrink: 0; min-width: 48px;"></div>
-    </label>
-    <span class="ml-5 text-xs font-black text-gray-600 dark:text-gray-500 uppercase tracking-widest">AGOTADO (HOY NO HAY)</span>
-    {{ help('Márcalo cuando se te acabe hoy. Tus clientes lo seguirán viendo en el menú, tachado con la palabra «Agotado», en vez de desaparecer sin explicación. Quítalo cuando vuelva a haber.') }}
-   </div>
-
-   <!-- Badges menú público -->
-   <div class="flex items-center gap-3 px-1">
-    <label class="relative inline-flex items-center cursor-pointer flex-shrink-0"
-     style="flex-shrink: 0; min-width: 48px;">
-     {{ form.is_vegetarian(class="sr-only peer") }}
-     <div
-      class="w-12 h-6 bg-red-500/10 dark:bg-red-500/20 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-6 peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 dark:after:border-gray-600 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-emerald-600 shadow-inner"
-      style="flex-shrink: 0; min-width: 48px;"></div>
-    </label>
-    <span class="ml-5 text-xs font-black text-gray-600 dark:text-gray-500 uppercase tracking-widest">VEGETARIANO</span>
-    {{ help('Marca esta opción y en el menú aparecerá una etiqueta verde de "Vegetariano".') }}
-   </div>
-
-   <div class="flex items-center gap-3 px-1">
-    <label class="relative inline-flex items-center cursor-pointer flex-shrink-0"
-     style="flex-shrink: 0; min-width: 48px;">
-     {{ form.is_spicy(class="sr-only peer") }}
-     <div
-      class="w-12 h-6 bg-red-500/10 dark:bg-red-500/20 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-6 peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 dark:after:border-gray-600 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-emerald-600 shadow-inner"
-      style="flex-shrink: 0; min-width: 48px;"></div>
-    </label>
-    <span class="ml-5 text-xs font-black text-gray-600 dark:text-gray-500 uppercase tracking-widest">PICANTE</span>
-    {{ help('Muestra una etiqueta de picante para que el cliente sepa antes de pedir.') }}
-   </div>
-
-   <div class="flex items-center gap-3 px-1">
-    <label class="relative inline-flex items-center cursor-pointer flex-shrink-0"
-     style="flex-shrink: 0; min-width: 48px;">
-     {{ form.is_featured(class="sr-only peer") }}
-     <div
-      class="w-12 h-6 bg-red-500/10 dark:bg-red-500/20 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-6 peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 dark:after:border-gray-600 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-emerald-600 shadow-inner"
-      style="flex-shrink: 0; min-width: 48px;"></div>
-    </label>
-    <span class="ml-5 text-xs font-black text-gray-600 dark:text-gray-500 uppercase tracking-widest">DESTACADO
-     (MÁS PEDIDO)</span>
-    {{ help('Lo resaltamos en el menú como "Más pedido" para llamar la atención del cliente.') }}
-   </div>
-
-  </div>
-
-  <!-- Botones -->
-  <div class="flex gap-3 pt-4">
-   <a href="{{ url_for('products.by_category', category_id=product.category_id) if product else (url_for('products.by_category', category_id=form.category_id.data) if form.category_id.data else url_for('products.index')) }}"
-    class="flex-1 bg-gray-50 dark:bg-[#0a0a0a] text-gray-500 dark:text-gray-400 font-black uppercase tracking-widest text-xs rounded-2xl py-4 hover:bg-gray-100 dark:hover:bg-[#1a1a1a] transition-all text-center">
-    Cancelar
-   </a>
-   <button type="submit" id="product-submit"
-    data-saving-label="{{ 'Guardando cambios…' if product else 'Creando producto…' }}"
-    class="flex-1 bg-[#eebf4e] hover:bg-[#f2ca6b] text-[#1f1809] font-black uppercase tracking-widest text-xs rounded-2xl py-4 shadow-lg active:scale-95 transition-all">
-    {{ 'Guardar cambios' if product else 'Crear producto' }}
-   </button>
-  </div>
- </form>
-
- <!-- Botón de Eliminar con Modal -->
- {% if product %}
- <form id="deleteProductForm" method="POST" action="{{ url_for('products.delete', id=product.id) }}" class="mt-6">
-  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
-  <button type="button"
-   onclick="openDeleteModal(document.getElementById('deleteProductForm'), 'Ya no aparecerá en tus ventas ni en el menú de tus clientes. Si te arrepientes, puedes volver a crearlo.', '¿Borrar «{{ product.name }}»?')"
-   class="w-full bg-white dark:bg-[#141414] hover:bg-red-50 dark:hover:bg-red-500/10 text-red-600 dark:text-red-400 font-black py-4 rounded-2xl border border-gray-100 dark:border-[#262626] transition-all active:scale-95 uppercase tracking-widest text-xs">
-   Borrar este producto
-  </button>
- </form>
- {% endif %}
+  <!-- Eliminar (solo al editar) -->
+  {% if product %}
+  <form id="deleteProductForm" method="POST" action="{{ url_for('products.delete', id=product.id) }}" class="mt-4">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+    <button type="button"
+      onclick="openDeleteModal(document.getElementById('deleteProductForm'), 'Ya no aparecerá en tus ventas ni en el menú de tus clientes. Si te arrepientes, puedes volver a crearlo.', '¿Borrar «{{ product.name }}»?')"
+      class="w-full min-h-[48px] bg-transparent hover:bg-[#e8785a]/10 text-[#e8785a] font-black rounded-xl border border-white/[0.06] hover:border-[#e8785a]/30 transition-all active:scale-95 uppercase tracking-widest text-[11px]">
+      Borrar este producto
+    </button>
+  </form>
+  {% endif %}
 </div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/image-upload.js') }}"></script>
+<script src="{{ url_for('static', filename='js/product-form.js') }}"></script>
 {% endblock %}

@@ -18,7 +18,7 @@
     .sold-out-btn[data-pid]         → botón Se acabó / Ya hay
       .sold-out-icon / .sold-out-label
   ─────────────────────────────────────────────────────────────────────── #}
-<div class="product-result-item flex items-start gap-3 md:gap-4 p-3 md:p-4 bg-[#1d1913] rounded-[18px] border border-white/[0.06] shadow-lg shadow-black/10 hover:border-white/[0.12] transition-all min-w-0 overflow-hidden">
+<div class="product-result-item flex items-start gap-3 md:gap-4 p-3 md:p-4 bg-[#1d1913] rounded-[18px] border border-white/[0.06] shadow-lg shadow-black/10 hover:border-white/[0.12] transition-all min-w-0 overflow-hidden{{ ' opacity-50' if row_blocked else '' }}">
 
   <!-- Foto -->
   <div class="w-14 h-14 rounded-xl overflow-hidden flex-shrink-0 bg-[#14110c] border border-white/[0.06] relative">
@@ -72,7 +72,8 @@
 
       <label class="relative inline-flex items-center cursor-pointer" title="Mostrar u ocultar en el menú">
         <input type="checkbox" data-product-id="{{ product.id }}" class="sr-only peer"
-          {% if product.is_active %}checked{% endif %} aria-label="Mostrar {{ product.name }} en el menú"
+          {% if product.is_active %}checked{% endif %} {% if row_blocked %}disabled{% endif %}
+          aria-label="Mostrar {{ product.name }} en el menú"
           onchange="toggleProduct({{ product.id }}, this.checked)">
         <div class="relative w-11 h-6 rounded-full bg-[#14110c] border border-white/[0.08] transition-colors peer-checked:bg-[#3ecf8e] peer-checked:border-[#3ecf8e] after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:h-[18px] after:w-[18px] after:rounded-full after:bg-[#efe9dc] after:transition-all peer-checked:after:translate-x-5"></div>
       </label>

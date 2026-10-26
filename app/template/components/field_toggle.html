@@ -1,0 +1,25 @@
+{# ───────────────────────────────────────────────────────────────────────────
+  Toggle de formulario: switch + etiqueta + ayuda.
+  Uso:  {% from 'components/field_toggle.html' import field_toggle %}
+        {{ field_toggle(form.is_active, 'Mostrar en el menú', 'Texto de ayuda') }}
+  variant: 'ok' (verde, por defecto) | 'warn' (ámbar, estados tipo "agotado")
+  ─────────────────────────────────────────────────────────────────────── #}
+{% from 'components/field_help.html' import help %}
+
+{% macro field_toggle(field, label, help_text=None, variant='ok') %}
+<div class="flex items-start gap-3">
+  <label class="relative inline-flex items-center cursor-pointer flex-shrink-0 mt-0.5">
+    {{ field(class="sr-only peer") }}
+    <div class="relative w-12 h-6 rounded-full bg-[#14110c] border border-white/[0.08] transition-colors
+      {{ 'peer-checked:bg-[#eebf4e] peer-checked:border-[#eebf4e]' if variant == 'warn' else 'peer-checked:bg-[#3ecf8e] peer-checked:border-[#3ecf8e]' }}
+      after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:h-[18px] after:w-[18px]
+      after:rounded-full after:bg-[#efe9dc] after:transition-all peer-checked:after:translate-x-6"></div>
+  </label>
+  <div class="min-w-0 flex-1">
+    <div class="flex items-center gap-2 flex-wrap">
+      <span class="text-[11px] font-black text-gray-400 uppercase tracking-widest">{{ label }}</span>
+      {% if help_text %}{{ help(help_text) }}{% endif %}
+    </div>
+  </div>
+</div>
+{% endmacro %}

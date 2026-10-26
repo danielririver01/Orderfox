@@ -136,7 +136,16 @@ Iconografía: **Material Symbols Outlined** (`<span class="material-symbols-outl
 - **KPIs en vivo**: `updateCategoryCount()` recalcula total/activas/inactivas/con foto desde el DOM, así que crear, borrar o apagar una categoría no deja números viejos.
 - `category_form.html` (página aparte, la usa el móvil) quedó con header sticky, card `#1d1913` e inputs `#14110c`.
 
-### 4.6 Shell global
+### 4.6 Productos — `products.html` + `products_category.html` + `product_form.html` + 8 parciales
+
+- **`products.html` 536 → 86 líneas** (`f6079b6`), sin cambiar una sola clase (se comparó el HTML renderizado normalizado de los 4 estados: con productos, búsqueda, vacío y categorías). Parciales: `_products_kpi`, `_products_toolbar`, `_products_category_grid`, `_products_search_results`, `_products_list`, `_product_row`, `_products_empty_state`, `_products_modifiers_panel`, `_product_modifiers_modal`.
+- **Una sola fila de producto**: `_product_row.html` la usan la búsqueda (`row_key='search'`), la vista Todos (`row_key='all'`) y `products_category.html` (`row_key='cat'`). `row_blocked` (cupo del plan lleno) la atenúa y deshabilita el switch.
+- **KPI row de 4**: Productos · Activos · Agotados · Del plan (usa `current_active_count` / `plan_limits.max_products`).
+- **Chips `.vz-chip`** promovidos a `CSS/dashboard.css` (`--on` / `--off` / `--warn`) porque los comparten Productos, Categorías y próximamente Mesas.
+- **`product_form.html`**: header con volver arriba (`arrow_back`), columna de foto 260 px + card de datos, card «Estado y etiquetas» con los **5 toggles** vía el macro `components/field_toggle.html`, y eliminar como botón fantasma rojo. El `<script>` inline de la vista previa salió a `js/product-form.js`; `CSS/dashboard/products.css` (el viejo, huérfano y en naranja) **no se usa** en ninguna parte.
+- **`products_category.html` 373 → 133 líneas**: header, misma fila compartida, paginación y FABs.
+
+### 4.7 Shell global
 
 - `base.html` reducido de 569 → 380 líneas (`3e8254e`): CSS movido a `app/static/CSS/base.css`, viewport fix a `viewport-fix.js`. Hoy son 380 líneas.
 - Sidebar flotante `rounded-2xl` con margen interno estilo Veylix; activo por `.nav-active` (desacoplado de clases Tailwind) en `sidebar.js`.
@@ -148,7 +157,6 @@ Iconografía: **Material Symbols Outlined** (`<span class="material-symbols-outl
 
 | Pantalla | Archivo | Por qué cuesta |
 |----------|---------|----------------|
-| **Productos** | `products.html` (502 líneas) + `products_category.html` (345) + `product_form.html` (289) + `CSS/dashboard/products.css` | Arrastra `bg-white dark:bg-[#141414]` (doble tema) y el naranja legacy en `products.css`; `product_form.html` aún tiene clases `orange-*`. **>500 líneas → pedir confirmación antes de tocar (regla AGENTS.md).** |
 | **Suscripción** | `subscription.html` (384) | Depende de `plans.css` / `subscription.css`, todavía en naranja legacy. |
 | **Formularios de pedido** | `order_create.html` (222), `order_edit.html` (151), `order_detail.html` (271), `_order_detail_fragment.html` (189) | Siguen con `#0f0f10`/`#262626`. El fragmento alimenta el panel AJAX de Pedidos: si lo cambias, revisa `order-detail-panel.js`. |
 | **Ajustes / equipo / perfil** | `settings.html`, `settings_layout.html`, `team.html`, `profile_form.html`, `change_email.html`, `notifications.html`, `logros.html`, `qr_page.html` | Doble tema, inputs claros. |
@@ -220,8 +228,8 @@ nuevo y la tarjeta nueva aparecía clara.
 **Regla:** una pantalla no está terminada hasta que el JS que genera markup
 tiene exactamente el mismo markup que Jinja. Antes de dar por buena la pantalla,
 busca en su JS las plantillas literales (`const html = \`...\``) y los
-`className =` con colores. Aplica ya a `products.js`, `modifiers-modal.js` y
-`products-dashboard.js` (pendientes).
+`className =` con colores. Se corrigió en `products.js`, `modifiers-modal.js` y
+`products-dashboard.js` durante Productos E3.
 
 ### 6.9 `overflow-hidden` en el sidebar recorta lo que sale de la tarjeta
 
@@ -245,6 +253,19 @@ Ahora también son `fixed`, `sidebar.js` les pasa las coordenadas del enlace
 `pointer-events-none` hace invisible el elemento para `elementFromPoint`) y
 devuelve `getBoundingClientRect()` + `elementFromPoint()` en un `<pre>`.
 Con eso se comprueba que el elemento sale del aside y que se pinta encima.
+
+### 6.11 IDs duplicados en el DOM: `getElementById` actualiza la copia oculta
+
+`products.html` renderiza la búsqueda y la vista "Todos" **a la vez** (una
+oculta). Con IDs como `status-badge-{{ id }}` o `product-img-{{ id }}` había dos
+nodos con el mismo id y `getElementById` devolvía el primero: al guardar el
+toggle el chip cambiaba en la lista que el usuario **no** estaba viendo.
+
+Se migró a hooks por atributo —`data-product-status`, `data-product-img`,
+`data-sold-out-chip`— que el JS resuelve con `querySelector`.
+
+**Regla:** dentro de un template que renderiza dos variantes del mismo dato, un
+`id` solo puede vivir en el contenedor único; para lo repetido, `data-*`.
 
 ### 6.10 CSS/JS nunca inline
 
@@ -290,6 +311,11 @@ clases nuevas en el navegador.
 | `45fac12` | Fase 5 — Categorías warm-dark (KPI row, cards, panel, chips `cz-chip`, `categories.css`) + modal de borrado global |
 | `f9cccdf` | Fix — menú del perfil: dropdown a `fixed` (el `overflow-hidden` del sidebar lo recortaba) |
 | `898a329` | Fix — Categorías permite subir/quitar foto (el KPI "Con foto" era siempre 0) |
+| `f6079b6` | Fase 6a — `products.html` 536→86 en 8 parciales (refactor puro, HTML idéntico) |
+| `1f80fb2` | Fase 6b — Productos: header, KPI row de 4 y tarjetas de categoría |
+| `e85dafb` | `.vz-chip` compartido en `dashboard.css` |
+| `ede305a` | Fase 6c — fila de producto única, panel de combos y modal en warm-dark |
+| (E4) | Fase 6d — `product_form.html` y `products_category.html` en warm-dark, `js/product-form.js` |
 
 ---
 
