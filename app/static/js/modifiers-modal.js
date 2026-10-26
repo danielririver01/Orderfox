@@ -136,7 +136,7 @@ async function openMobile(productId, productName) {
     document.body.style.overflow = 'hidden';
     panel.style.transform = 'translateX(0)';
 
-    // Ocultar FAB móvil
+    // Ocultar FAB mÃ³vil
     const mobileFab = document.getElementById('mobile-add-product-btn');
     if (mobileFab) mobileFab.classList.add('hidden');
 
@@ -161,7 +161,7 @@ function closeMobile() {
         modal.classList.add('hidden');
         document.body.style.overflow = '';
         
-        // Mostrar FAB móvil
+        // Mostrar FAB mÃ³vil
         const mobileFab = document.getElementById('mobile-add-product-btn');
         if (mobileFab) mobileFab.classList.remove('hidden');
 
@@ -171,7 +171,7 @@ function closeMobile() {
 }
 
 function loader() {
-    return `<div class="flex justify-center py-8"><div class="w-6 h-6 border-2 border-orange-500 border-t-transparent rounded-full animate-spin"></div></div>`;
+    return `<div class="flex justify-center py-8"><div class="w-6 h-6 border-2 border-amber-400 border-t-transparent rounded-full animate-spin"></div></div>`;
 }
 
 async function loadModifiers() {
@@ -190,7 +190,7 @@ async function loadModifiers() {
             els.listEl.innerHTML = `
                 <div class="text-center py-12">
                     <span class="material-symbols-outlined text-gray-600 text-[40px] mb-3">add_circle</span>
-                    <p class="text-gray-500 text-sm font-medium">Sin combos aún</p>
+                    <p class="text-gray-500 text-sm font-medium">Sin combos aÃºn</p>
                     <p class="text-[10px] text-gray-600 mt-1 uppercase tracking-widest font-bold">Agrega el primero abajo</p>
                 </div>`;
             return;
@@ -204,7 +204,7 @@ async function loadModifiers() {
                 </label>
                 <div class="flex-1 min-w-0">
                     <p class="text-sm font-bold text-white truncate">${escapeHtml(m.name)}</p>
-                    <p class="text-[11px] text-orange-400 font-black mt-0.5">${m.extra_price === 0 ? 'Gratis' : '+$' + formatNumber(m.extra_price)}</p>
+                    <p class="text-[11px] text-amber-400 font-black mt-0.5">${m.extra_price === 0 ? 'Gratis' : '+$' + formatNumber(m.extra_price)}</p>
                 </div>
                 <button onclick="deleteModifier(${m.id})" class="w-8 h-8 flex items-center justify-center text-gray-500 hover:text-red-400 hover:bg-red-500/10 rounded-lg transition-all flex-shrink-0">
                     <span class="material-symbols-outlined text-[18px]">delete</span>
@@ -288,7 +288,7 @@ async function deleteModifier(id) {
 
     openDeleteModal(
         null,
-        `¿Eliminar "${name}"? Esta acción no se puede deshacer.`,
+        `Â¿Eliminar "${name}"? Esta acciÃ³n no se puede deshacer.`,
         'Eliminar combo',
         async () => {
             try {

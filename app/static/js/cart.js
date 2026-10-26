@@ -50,11 +50,11 @@ function saveCart() {
 
 function updateQty(id, delta) {
     if (!window.menuAvailable) {
-        showToast('El menú no está recibiendo pedidos ahora', 'info');
+        showToast('El menÃº no estÃ¡ recibiendo pedidos ahora', 'info');
         return;
     }
 
-    // Si el producto no está en el carrito, intentamos obtener sus datos del DOM
+    // Si el producto no estÃ¡ en el carrito, intentamos obtener sus datos del DOM
     if (!cart[id]) {
         const productElement = document.querySelector(`.product-card[data-id="${id}"]`);
         if (!productElement) return;
@@ -71,7 +71,7 @@ function updateQty(id, delta) {
             imageUrl: imageUrl
         };
         
-        // Capturar extras si el usuario los seleccionó antes de presionar '+'
+        // Capturar extras si el usuario los seleccionÃ³ antes de presionar '+'
         const extrasContainer = document.getElementById(`extras-${id}`);
         if (extrasContainer) {
             extrasContainer.querySelectorAll('.extra-checkbox:checked').forEach(checkbox => {
@@ -133,7 +133,7 @@ function clearCart(silent = false) {
 
     updateDisplay();
 
-    // Cerrar sidebar si está abierto al vaciar
+    // Cerrar sidebar si estÃ¡ abierto al vaciar
     const sidebar = document.getElementById('cart-sidebar');
     if (sidebar && sidebar.classList.contains('open')) {
         toggleCart();
@@ -194,13 +194,13 @@ function updateDisplay() {
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-16 w-16" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
                 </svg>
-                <p class="font-bold uppercase tracking-widest text-xs">El carrito está vacío</p>
+                <p class="font-bold uppercase tracking-widest text-xs">El carrito estÃ¡ vacÃ­o</p>
             </div>
         `;
         if (cartBtn) cartBtn.classList.add('hidden');
         if (sidebarTotal) sidebarTotal.textContent = '$0';
         
-        // Cerrar sidebar si se vacía y está abierto
+        // Cerrar sidebar si se vacÃ­a y estÃ¡ abierto
         const sidebar = document.getElementById('cart-sidebar');
         if (sidebar && sidebar.classList.contains('open')) {
             // toggleCart(); // Comentado para no molestar al usuario si lo acaba de vaciar
@@ -254,7 +254,7 @@ function updateDisplay() {
     }
 }
 
-// Modal de Dirección
+// Modal de DirecciÃ³n
 function openAddressModal() {
     const modal = document.getElementById('address-modal');
     const stickyCart = document.getElementById('sticky-cart');
@@ -292,9 +292,9 @@ function closeAddressModal() {
 async function processOrderWithAddress() {
     const fields = {
         'delivery-name': 'Nombre',
-        'delivery-phone': 'Teléfono',
+        'delivery-phone': 'TelÃ©fono',
         'delivery-city': 'Ciudad',
-        'delivery-address': 'Dirección'
+        'delivery-address': 'DirecciÃ³n'
     };
 
     let hasError = false;
@@ -304,7 +304,7 @@ async function processOrderWithAddress() {
         const el = document.getElementById(id);
         if (el) {
             let val = el.value.trim();
-            // Si es teléfono, quitar espacios o guiones
+            // Si es telÃ©fono, quitar espacios o guiones
             if (id === 'delivery-phone') {
                 val = val.replace(/[-\s]/g, '');
             }
@@ -312,11 +312,11 @@ async function processOrderWithAddress() {
             
             let isValid = val !== '';
             
-            // Validación estricta para teléfonos móviles de Colombia (Inicia en 3, 10 dígitos)
+            // ValidaciÃ³n estricta para telÃ©fonos mÃ³viles de Colombia (Inicia en 3, 10 dÃ­gitos)
             if (id === 'delivery-phone' && val) {
                 isValid = /^3\d{9}$/.test(val);
                 if (!isValid) {
-                    showToast('El teléfono debe tener 10 dígitos y comenzar con 3', 'error');
+                    showToast('El telÃ©fono debe tener 10 dÃ­gitos y comenzar con 3', 'error');
                 }
             }
 
@@ -326,7 +326,7 @@ async function processOrderWithAddress() {
                 el.classList.remove('border-gray-100', 'dark:border-[#262626]');
                 el.classList.add('border-red-500', 'dark:border-red-500', 'animate-pulse');
                 
-                // Quitar resalto después de 3s
+                // Quitar resalto despuÃ©s de 3s
                 setTimeout(() => {
                     el.classList.remove('border-red-500', 'dark:border-red-500', 'animate-pulse');
                     el.classList.add('border-gray-100', 'dark:border-[#262626]');
@@ -419,7 +419,7 @@ async function performCheckout(city = null, address = null, customerName = null,
         }
 
         if (result.init_point) {
-            showToast('¡Pedido creado! Redirigiendo al pago...', 'success');
+            showToast('Â¡Pedido creado! Redirigiendo al pago...', 'success');
             clearCart(true);
             window.location.href = result.init_point;
         } else {
@@ -437,7 +437,7 @@ async function performCheckout(city = null, address = null, customerName = null,
     }
 }
 
-// Variables temporales para el modal de éxito
+// Variables temporales para el modal de Ã©xito
 let currentOrderData = null;
 
 function showOrderSuccessModal(result) {
@@ -447,21 +447,21 @@ function showOrderSuccessModal(result) {
     const orderBadge = document.getElementById('success-order-number');
     const totalDisplay = document.getElementById('success-order-total');
     
-    // Configuración dinámica para pedidos desde mesa
+    // ConfiguraciÃ³n dinÃ¡mica para pedidos desde mesa
     const description = document.getElementById('success-modal-description');
     const whatsappBtn = document.getElementById('btn-confirm-whatsapp');
     const backBtn = document.getElementById('btn-volver-menu');
 
     if (window.isTableOrder) {
         if (description) {
-            description.innerHTML = `Tu pedido ha sido enviado a la cocina. <br><strong class="text-orange-600 dark:text-orange-400">¡Lo traeremos a tu mesa pronto!</strong>`;
+            description.innerHTML = `Tu pedido ha sido enviado a la cocina. <br><strong class="text-amber-500 dark:text-amber-400">Â¡Lo traeremos a tu mesa pronto!</strong>`;
         }
         if (whatsappBtn) {
             whatsappBtn.style.display = 'none';
         }
         if (backBtn) {
-            backBtn.textContent = 'Volver al Menú / Pedir más';
-            // Aplicar estilo de botón primario para resaltar la acción
+            backBtn.textContent = 'Volver al MenÃº / Pedir mÃ¡s';
+            // Aplicar estilo de botÃ³n primario para resaltar la acciÃ³n
             backBtn.className = "w-full flex items-center justify-center gap-2 bg-gray-900 dark:bg-white dark:text-black text-white py-4 px-6 rounded-full font-black text-sm uppercase tracking-widest transition-all duration-300 shadow-xl active:scale-95 outline-none";
         }
     } else {
@@ -483,7 +483,7 @@ function confirmAndRedirectWhatsApp() {
 
     const data = currentOrderData;
     const customerName = data.customer_name || 'un cliente';
-    const message = `Hola, soy ${customerName}. Pedido Nº ${data.order_number} realizado. ¿Me confirmas por favor?`;
+    const message = `Hola, soy ${customerName}. Pedido NÂº ${data.order_number} realizado. Â¿Me confirmas por favor?`;
 
     const businessPhone = window.businessPhone;
     const url = `https://wa.me/${businessPhone}?text=${encodeURIComponent(message)}`;
@@ -492,4 +492,4 @@ function confirmAndRedirectWhatsApp() {
     location.reload();
 }
 
-/* showToast — defined in toast.js */
+/* showToast â€” defined in toast.js */

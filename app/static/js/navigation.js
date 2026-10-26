@@ -62,7 +62,7 @@
     var name = group.getAttribute('data-group');
     var items = group.querySelector('.nav-group-items');
     var chevron = group.querySelector('.nav-chevron');
-    var hasActive = items.querySelector('.bg-orange-500\\/10') !== null;
+    var hasActive = items.querySelector('.nav-active') !== null;
     var shouldOpen;
     if (state.hasOwnProperty(name)) { shouldOpen = state[name]; }
     else if (name === 'operacion') { shouldOpen = true; }

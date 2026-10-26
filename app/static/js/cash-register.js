@@ -1,9 +1,9 @@
 /**
- * cash-register.js — Centro de Caja (/cash-register)
+ * cash-register.js â€” Centro de Caja (/cash-register)
  *
- * Carga resumen + desglose por método + pedidos pagados + pendientes + cierres
- * vía fetch. El "Registrar pago" de pendientes reutiliza payment-modal.js en
- * mode='register' (POST /orders/<id>/payment); al confirmar, recarga la página
+ * Carga resumen + desglose por mÃ©todo + pedidos pagados + pendientes + cierres
+ * vÃ­a fetch. El "Registrar pago" de pendientes reutiliza payment-modal.js en
+ * mode='register' (POST /orders/<id>/payment); al confirmar, recarga la pÃ¡gina
  * para refrescar todo.
  */
 
@@ -11,7 +11,7 @@ let crState = {
     range: 'today',
     customFrom: '',
     customTo: '',
-    method: null,   // filtro activo por método de pago
+    method: null,   // filtro activo por mÃ©todo de pago
     search: '',
     requestInFlight: false,
     summaryAll: null,  // total del periodo sin filtro (para el modal de cierre)
@@ -45,9 +45,9 @@ function crRangeParams() {
     return p;
 }
 
-/* Rango custom válido = ambas fechas seleccionadas y orden correcto.
-   Sin esto, loadSummary/loadOrders dispararían un 400 con range=custom
-   vacío al hacer clic en un método, buscar o refrescar. */
+/* Rango custom vÃ¡lido = ambas fechas seleccionadas y orden correcto.
+   Sin esto, loadSummary/loadOrders dispararÃ­an un 400 con range=custom
+   vacÃ­o al hacer clic en un mÃ©todo, buscar o refrescar. */
 function crCustomRangeComplete() {
     if (crState.range !== 'custom') return true;
     return !!(crState.customFrom && crState.customTo && crState.customFrom <= crState.customTo);
@@ -56,12 +56,12 @@ function crCustomRangeComplete() {
 function crShowCustomRangeError() {
     const err = crEl('custom-range-error');
     if (err) {
-        err.textContent = 'Selecciona las fechas y pulsa "Aplicar" para ver este método en el rango personalizado.';
+        err.textContent = 'Selecciona las fechas y pulsa "Aplicar" para ver este mÃ©todo en el rango personalizado.';
         err.classList.remove('hidden');
     }
 }
 
-/* ── Carga de datos ────────────────────────────────────────────────────── */
+/* â”€â”€ Carga de datos â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 
 async function loadSummary() {
     if (!crCustomRangeComplete()) {
@@ -76,7 +76,7 @@ async function loadSummary() {
         const d = body.data;
         crState.summaryAll = d;  // total del periodo (sin filtro) para el modal de cierre
 
-        // Tarjetas de resumen: si hay un método activo, muestran SOLO ese método
+        // Tarjetas de resumen: si hay un mÃ©todo activo, muestran SOLO ese mÃ©todo
         let sales = d.total_sales;
         let orders = d.total_orders;
         if (crState.method) {
@@ -88,7 +88,7 @@ async function loadSummary() {
         crEl('stat-orders').textContent = orders;
         crEl('stat-avg').textContent = formatCOP(orders ? Math.round(sales / orders) : 0);
 
-        // Desglose por método
+        // Desglose por mÃ©todo
         document.querySelectorAll('[data-method-total]').forEach((el) => {
             const method = el.closest('[data-method]').dataset.method;
             el.textContent = formatCOP(d.breakdown[method]?.total || 0);
@@ -99,7 +99,7 @@ async function loadSummary() {
             el.textContent = n + (n === 1 ? ' pedido' : ' pedidos');
         });
 
-        // Resumen del modal de cierre → SIEMPRE el total del periodo completo
+        // Resumen del modal de cierre â†’ SIEMPRE el total del periodo completo
         crEl('close-summary-sales').textContent = formatCOP(d.total_sales);
         crEl('close-summary-orders').textContent = d.total_orders;
     } catch (err) {
@@ -113,7 +113,7 @@ async function loadOrders() {
         return;
     }
     const list = crEl('orders-list');
-    list.innerHTML = '<div class="text-center text-gray-600 text-sm py-8">Cargando pedidos…</div>';
+    list.innerHTML = '<div class="text-center text-gray-600 text-sm py-8">Cargando pedidosâ€¦</div>';
     try {
         const res = await fetch(crUrl('/cash-register/api/orders', {
             ...crRangeParams(),
@@ -139,11 +139,11 @@ function renderOrders(list, orders) {
         const who = actor.name
             ? `${escapeHtml(actor.name)} (${escapeHtml(actor.role_label)})`
             : `(${escapeHtml(actor.role_label)})`;
-        const when = actor.time ? ` · ${localTime(actor.time)}` : '';
+        const when = actor.time ? ` Â· ${localTime(actor.time)}` : '';
         return `<p class="text-[9px] text-gray-600 font-bold mt-0.5">${prefix}: ${who}${when}</p>`;
     };
     list.innerHTML = orders.map((o) => `
-        <a href="/orders/${o.id}" class="flex items-center justify-between gap-3 p-3.5 rounded-xl bg-[#141414] border border-[#262626] hover:border-[#f97316]/40 transition-all">
+        <a href="/orders/${o.id}" class="flex items-center justify-between gap-3 p-3.5 rounded-xl bg-[#141414] border border-[#262626] hover:border-[#eebf4e]/40 transition-all">
             <div class="flex-1 min-w-0">
                 <div class="flex items-center gap-2">
                     <span class="text-sm font-black text-white tracking-tight">${o.order_number}</span>
@@ -154,29 +154,29 @@ function renderOrders(list, orders) {
                 ${actorLine(o.paid_by, 'Cobrado por')}
                 <p class="text-[9px] text-gray-600 font-bold mt-0.5">${o.paid_at ? localTime(o.paid_at) : ''}</p>
             </div>
-            <span class="text-sm font-black text-[#f97316] tracking-tighter flex-shrink-0">${formatCOP(o.total)}</span>
+            <span class="text-sm font-black text-[#eebf4e] tracking-tighter flex-shrink-0">${formatCOP(o.total)}</span>
         </a>
     `).join('');
 }
 
 async function loadPending() {
     const list = crEl('pending-list');
-    list.innerHTML = '<div class="text-center text-gray-600 text-sm py-6">Cargando…</div>';
+    list.innerHTML = '<div class="text-center text-gray-600 text-sm py-6">Cargandoâ€¦</div>';
     try {
         const res = await fetch('/cash-register/api/pending');
         const body = await res.json();
         if (!res.ok || !body.success) throw new Error(body.error || 'Error');
 
         if (!body.data.length) {
-            list.innerHTML = '<div class="text-center text-gray-500 text-sm py-6 px-4">¡Todo cobrado! No queda nada pendiente 🎉</div>';
+            list.innerHTML = '<div class="text-center text-gray-500 text-sm py-6 px-4">Â¡Todo cobrado! No queda nada pendiente ðŸŽ‰</div>';
             return;
         }
         list.innerHTML = body.data.map((o) => `
-            <div class="flex items-center justify-between gap-3 p-3.5 rounded-xl bg-[#141414] border border-orange-500/10">
+            <div class="flex items-center justify-between gap-3 p-3.5 rounded-xl bg-[#141414] border border-amber-400/10">
                 <div class="flex-1 min-w-0">
                     <div class="flex items-center gap-2">
                         <span class="text-sm font-black text-white tracking-tight">${o.order_number}</span>
-                        <span class="px-2 py-0.5 rounded-md text-[9px] font-black uppercase tracking-widest border border-orange-500/20 text-orange-400">${o.status === 'confirmed' ? 'Confirmado' : 'Pendiente'}</span>
+                        <span class="px-2 py-0.5 rounded-md text-[9px] font-black uppercase tracking-widest border border-amber-400/20 text-amber-400">${o.status === 'confirmed' ? 'Confirmado' : 'Pendiente'}</span>
                     </div>
                     ${o.customer_name ? `<p class="text-[11px] text-gray-500 font-medium mt-0.5 truncate">${escapeHtml(o.customer_name)}</p>` : ''}
                 </div>
@@ -196,21 +196,21 @@ async function loadPending() {
 
 async function loadCloses() {
     const list = crEl('closes-list');
-    list.innerHTML = '<div class="text-center text-gray-600 text-sm py-6">Cargando…</div>';
+    list.innerHTML = '<div class="text-center text-gray-600 text-sm py-6">Cargandoâ€¦</div>';
     try {
         const res = await fetch('/cash-register/api/closes');
         const body = await res.json();
         if (!res.ok || !body.success) throw new Error(body.error || 'Error');
 
         if (!body.data.length) {
-            list.innerHTML = '<div class="text-center text-gray-500 text-sm py-6 px-4">Todavía no has cerrado la caja.<br><span class="text-xs text-gray-600">Cuando lo hagas, cada día queda guardado aquí.</span></div>';
+            list.innerHTML = '<div class="text-center text-gray-500 text-sm py-6 px-4">TodavÃ­a no has cerrado la caja.<br><span class="text-xs text-gray-600">Cuando lo hagas, cada dÃ­a queda guardado aquÃ­.</span></div>';
             return;
         }
         list.innerHTML = body.data.map((c) => `
             <div class="flex items-center justify-between gap-3 p-3.5 rounded-xl bg-[#141414] border border-[#262626]">
                 <div class="flex-1 min-w-0">
-                    <p class="text-[11px] font-black text-white tracking-tight">${formatCOP(c.total_sales)} · ${c.total_orders} pedidos</p>
-                    <p class="text-[9px] text-gray-600 font-bold mt-0.5">${c.period_start ? localTime(c.period_start) : ''}${c.closed_by ? ' · ' + c.closed_by : ''}</p>
+                    <p class="text-[11px] font-black text-white tracking-tight">${formatCOP(c.total_sales)} Â· ${c.total_orders} pedidos</p>
+                    <p class="text-[9px] text-gray-600 font-bold mt-0.5">${c.period_start ? localTime(c.period_start) : ''}${c.closed_by ? ' Â· ' + c.closed_by : ''}</p>
                 </div>
                 <a href="/cash-register/close/${c.id}/print" target="_blank"
                     class="px-3 py-2 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] text-gray-300 text-[9px] font-black uppercase tracking-widest transition-all flex items-center gap-1">
@@ -224,7 +224,7 @@ async function loadCloses() {
     }
 }
 
-/* ── Filtros de rango / método / búsqueda ──────────────────────────────── */
+/* â”€â”€ Filtros de rango / mÃ©todo / bÃºsqueda â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 
 function setRange(key) {
     crState.range = key;
@@ -232,17 +232,17 @@ function setRange(key) {
         const active = btn.dataset.range === key;
         btn.className = 'range-btn flex-shrink-0 px-4 py-2 rounded-xl text-[10px] font-black uppercase tracking-wider transition-all border ' +
             (active
-                ? 'bg-[#f97316] text-[#0a0a0a] border-[#f97316] shadow-lg shadow-orange-500/20'
+                ? 'bg-[#eebf4e] text-[#1f1809] border-[#eebf4e] shadow-lg shadow-amber-400/20'
                 : 'bg-white/[0.03] text-gray-400 border-white/[0.06] hover:text-white hover:bg-white/[0.06]');
     });
     const customRange = crEl('custom-range');
     if (customRange) customRange.classList.toggle('hidden', key !== 'custom');
-    // Limpiar error al salir de custom o al volver a un rango válido
+    // Limpiar error al salir de custom o al volver a un rango vÃ¡lido
     if (key !== 'custom') {
         const err = crEl('custom-range-error');
         if (err) err.classList.add('hidden');
     }
-    // Custom sin fechas → esperar a que el usuario presione "Aplicar" (evita 400)
+    // Custom sin fechas â†’ esperar a que el usuario presione "Aplicar" (evita 400)
     if (key === 'custom') {
         if (!crState.customFrom || !crState.customTo) return;
     }
@@ -277,7 +277,7 @@ function selectMethod(method) {
     document.querySelectorAll('.method-card').forEach((card) => {
         const active = crState.method && card.dataset.method === crState.method;
         card.className = 'method-card text-left p-2.5 md:p-4 rounded-xl bg-[#141414] border transition-all active:scale-[0.98] min-w-0 ' +
-            (active ? 'border-[#f97316] ring-1 ring-[#f97316]/30' : 'border-[#262626] hover:border-[#f97316]/40');
+            (active ? 'border-[#eebf4e] ring-1 ring-[#eebf4e]/30' : 'border-[#262626] hover:border-[#eebf4e]/40');
     });
     const clearBtn = crEl('clear-method-filter');
     if (clearBtn) clearBtn.classList.toggle('hidden', !crState.method);
@@ -287,17 +287,17 @@ function selectMethod(method) {
 function clearMethodFilter() {
     crState.method = null;
     document.querySelectorAll('.method-card').forEach((card) => {
-        card.className = 'method-card text-left p-2.5 md:p-4 rounded-xl bg-[#141414] border border-[#262626] hover:border-[#f97316]/40 transition-all active:scale-[0.98] min-w-0';
+        card.className = 'method-card text-left p-2.5 md:p-4 rounded-xl bg-[#141414] border border-[#262626] hover:border-[#eebf4e]/40 transition-all active:scale-[0.98] min-w-0';
     });
     crEl('clear-method-filter').classList.add('hidden');
     refresh();
 }
 
-/* ── Modal de cierre ───────────────────────────────────────────────────── */
+/* â”€â”€ Modal de cierre â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 
 function openCloseModal() {
     const subtitle = crEl('close-modal-subtitle');
-    const labels = { today: 'Hoy', yesterday: 'Ayer', last_7: 'Últimos 7 días', last_30: 'Últimos 30 días', last_month: 'Mes pasado', this_year: 'Este año', custom: 'Personalizado' };
+    const labels = { today: 'Hoy', yesterday: 'Ayer', last_7: 'Ãšltimos 7 dÃ­as', last_30: 'Ãšltimos 30 dÃ­as', last_month: 'Mes pasado', this_year: 'Este aÃ±o', custom: 'Personalizado' };
     subtitle.textContent = labels[crState.range] || 'Personalizado';
     crEl('close-modal-error').classList.add('hidden');
     document.body.style.overflow = 'hidden';
@@ -316,7 +316,7 @@ async function confirmClose() {
     const errorEl = crEl('close-modal-error');
     errorEl.classList.add('hidden');
 
-    // Rango personalizado sin fechas → no tiene sentido cerrar ese periodo
+    // Rango personalizado sin fechas â†’ no tiene sentido cerrar ese periodo
     if (crState.range === 'custom' && (!crState.customFrom || !crState.customTo)) {
         errorEl.textContent = 'Selecciona las fechas del rango personalizado en el selector antes de cerrar caja.';
         errorEl.classList.remove('hidden');
@@ -328,7 +328,7 @@ async function confirmClose() {
         return;
     }
 
-    // No hay ventas en el periodo → no tiene sentido cerrar caja
+    // No hay ventas en el periodo â†’ no tiene sentido cerrar caja
     if (crState.summaryAll && crState.summaryAll.total_sales === 0) {
         errorEl.textContent = 'No hay ventas en este periodo, no puedes cerrar caja.';
         errorEl.classList.remove('hidden');
@@ -337,7 +337,7 @@ async function confirmClose() {
 
     crState.requestInFlight = true;
     confirmBtn.disabled = true;
-    confirmBtn.textContent = 'Cerrando…';
+    confirmBtn.textContent = 'Cerrandoâ€¦';
 
     try {
         const res = await fetch('/cash-register/close', {
@@ -351,7 +351,7 @@ async function confirmClose() {
         const body = await res.json().catch(() => ({}));
 
         if (res.status === 409) {
-            // Solapamiento o duplicado → ya existe un cierre. Mostrar el error
+            // Solapamiento o duplicado â†’ ya existe un cierre. Mostrar el error
             // y dejar el modal abierto para que el usuario lo lea con calma;
             // solo se refresca el historial para que vea el cierre existente.
             errorEl.textContent = body.error || 'Este periodo ya fue cerrado. Revisa el historial de cierres.';
@@ -361,7 +361,7 @@ async function confirmClose() {
         }
         if (!res.ok) throw new Error(body.error || 'Error al cerrar caja');
 
-        // Éxito → imprimir y recargar
+        // Ã‰xito â†’ imprimir y recargar
         window.open(`/cash-register/close/${body.data.id}/print`, '_blank');
         window.location.reload();
     } catch (err) {
@@ -374,7 +374,7 @@ async function confirmClose() {
     }
 }
 
-/* ── Helpers ───────────────────────────────────────────────────────────── */
+/* â”€â”€ Helpers â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 
 function methodLabel(method) {
     return { cash: 'Efectivo', nequi: 'Nequi', bancolombia: 'Bancolombia', card: 'Tarjeta' }[method] || method;
@@ -411,7 +411,7 @@ function refresh() {
     loadOrders();
 }
 
-/* ── Init ──────────────────────────────────────────────────────────────── */
+/* â”€â”€ Init â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 
 document.addEventListener('DOMContentLoaded', () => {
     // Range selector
@@ -422,7 +422,7 @@ document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('.method-card').forEach((card) => {
         card.addEventListener('click', () => selectMethod(card.dataset.method));
     });
-    // Búsqueda (debounce)
+    // BÃºsqueda (debounce)
     const searchInput = crEl('search-input');
     if (searchInput) {
         let timer = null;

@@ -1,6 +1,6 @@
 /**
  * Categories Dashboard - Panel de formulario (Desktop/Tablet)
- * Patrón: products.html + modifiers-modal.js
+ * PatrÃ³n: products.html + modifiers-modal.js
  */
 
 let editingCategoryId = null;
@@ -27,7 +27,7 @@ function openCategoryForm(categoryId = null) {
         addBtn.classList.remove('md:flex');
     }
 
-    // Bloquear scroll del body en desktop para que no se mueva la lista de atrás
+    // Bloquear scroll del body en desktop para que no se mueva la lista de atrÃ¡s
     document.body.style.overflow = 'hidden';
 
     // Enfocar el panel para que las flechas del teclado funcionen
@@ -41,13 +41,13 @@ function openCategoryForm(categoryId = null) {
     if (categoryId) {
         editingCategoryId = categoryId;
         document.getElementById('form-subtitle').textContent = 'Editando';
-        document.getElementById('form-title').textContent = 'Editar Categoría';
+        document.getElementById('form-title').textContent = 'Editar CategorÃ­a';
         document.getElementById('form-delete-btn').classList.remove('hidden');
         loadCategoryData(categoryId);
     } else {
         editingCategoryId = null;
-        document.getElementById('form-subtitle').textContent = 'Nueva Categoría';
-        document.getElementById('form-title').textContent = 'Crear Categoría';
+        document.getElementById('form-subtitle').textContent = 'Nueva CategorÃ­a';
+        document.getElementById('form-title').textContent = 'Crear CategorÃ­a';
         document.getElementById('form-delete-btn').classList.add('hidden');
     }
 
@@ -118,7 +118,7 @@ async function loadCategoryData(id) {
         document.getElementById('form-description').value = cat.description || '';
         document.getElementById('form-is-active').checked = cat.is_active;
     } catch (err) {
-        showToast(err.message || 'Error al cargar categoría', 'error');
+        showToast(err.message || 'Error al cargar categorÃ­a', 'error');
     } finally {
         saveBtn.disabled = false;
         saveBtn.innerHTML = 'Guardar';
@@ -173,16 +173,16 @@ async function saveCategory(e) {
 
         if (editingCategoryId) {
             updateCategoryInList(data.data);
-            showToast('Categoría actualizada', 'success');
+            showToast('CategorÃ­a actualizada', 'success');
         } else {
             addCategoryToList(data.data);
-            showToast('Categoría creada', 'success');
+            showToast('CategorÃ­a creada', 'success');
         }
 
         resetForm();
         editingCategoryId = null;
-        document.getElementById('form-subtitle').textContent = 'Nueva Categoría';
-        document.getElementById('form-title').textContent = 'Crear Categoría';
+        document.getElementById('form-subtitle').textContent = 'Nueva CategorÃ­a';
+        document.getElementById('form-title').textContent = 'Crear CategorÃ­a';
         document.getElementById('form-delete-btn').classList.add('hidden');
 
         updateCategoryCount();
@@ -204,12 +204,12 @@ function addCategoryToList(cat) {
     const initial = cat.name ? cat.name[0].toUpperCase() : '?';
 
     const html = `
-    <div class="category-card flex items-center gap-4 p-4 bg-white dark:bg-[#141414] rounded-2xl border border-gray-200 dark:border-[#262626] hover:border-[#f97316] transition-all min-w-0 overflow-hidden"
+    <div class="category-card flex items-center gap-4 p-4 bg-white dark:bg-[#141414] rounded-2xl border border-gray-200 dark:border-[#262626] hover:border-[#eebf4e] transition-all min-w-0 overflow-hidden"
         data-category-id="${cat.id}" data-name="${cat.name.toLowerCase()}">
         <div class="w-12 h-12 rounded-xl bg-gray-50 dark:bg-[#0a0a0a] border border-gray-100 dark:border-[#262626] overflow-hidden flex-shrink-0">
             ${imageUrl
                 ? `<img src="${imageUrl}" class="w-full h-full object-cover">`
-                : `<div class="w-full h-full flex items-center justify-center text-[#f97316] font-black text-lg bg-orange-50 dark:bg-orange-500/10 uppercase">${initial}</div>`
+                : `<div class="w-full h-full flex items-center justify-center text-[#eebf4e] font-black text-lg bg-amber-50 dark:bg-amber-400/15 uppercase">${initial}</div>`
             }
         </div>
         <div class="flex-1 min-w-0">
@@ -235,13 +235,13 @@ function addCategoryToList(cat) {
                 </div>
             </label>
             <button onclick="openCategoryForm(${cat.id})"
-                class="hidden md:flex w-9 h-9 items-center justify-center text-gray-400 dark:text-gray-500 hover:text-[#f97316] dark:hover:text-[#f97316] hover:bg-orange-50 dark:hover:bg-orange-500/10 rounded-xl transition-all active:scale-90"
-                title="Editar Categoría">
+                class="hidden md:flex w-9 h-9 items-center justify-center text-gray-400 dark:text-gray-500 hover:text-[#eebf4e] dark:hover:text-[#eebf4e] hover:bg-amber-50 dark:hover:bg-amber-400/15 rounded-xl transition-all active:scale-90"
+                title="Editar CategorÃ­a">
                 <span class="material-symbols-outlined text-[20px]">edit</span>
             </button>
             <a href="/categories/${cat.id}/edit"
-                class="md:hidden w-9 h-9 flex items-center justify-center text-gray-400 dark:text-gray-500 hover:text-[#f97316] dark:hover:text-[#f97316] hover:bg-orange-50 dark:hover:bg-orange-500/10 rounded-xl transition-all active:scale-90"
-                title="Editar Categoría">
+                class="md:hidden w-9 h-9 flex items-center justify-center text-gray-400 dark:text-gray-500 hover:text-[#eebf4e] dark:hover:text-[#eebf4e] hover:bg-amber-50 dark:hover:bg-amber-400/15 rounded-xl transition-all active:scale-90"
+                title="Editar CategorÃ­a">
                 <span class="material-symbols-outlined text-[20px]">edit</span>
             </a>
             <form action="/categories/${cat.id}/delete" method="POST" class="hidden" id="delete-form-${cat.id}">
@@ -249,7 +249,7 @@ function addCategoryToList(cat) {
             </form>
             <button onclick="deleteCategory(${cat.id}, '${escapeHtml(cat.name)}', '/categories/${cat.id}/delete')"
                 class="w-9 h-9 flex items-center justify-center text-gray-500 dark:text-gray-500 hover:text-red-600 dark:hover:text-red-400 hover:bg-red-50 dark:hover:bg-red-500/10 rounded-xl transition-all active:scale-90"
-                title="Eliminar Categoría">
+                title="Eliminar CategorÃ­a">
                 <span class="material-symbols-outlined text-[20px]">delete</span>
             </button>
         </div>
@@ -271,7 +271,7 @@ function updateCategoryInList(cat) {
     if (thumb) {
         thumb.innerHTML = imageUrl
             ? `<img src="${imageUrl}" class="w-full h-full object-cover">`
-            : `<div class="w-full h-full flex items-center justify-center text-[#f97316] font-black text-lg bg-orange-50 dark:bg-orange-500/10 uppercase">${initial}</div>`;
+            : `<div class="w-full h-full flex items-center justify-center text-[#eebf4e] font-black text-lg bg-amber-50 dark:bg-amber-400/15 uppercase">${initial}</div>`;
     }
 
     const nameEl = card.querySelector('.category-name');
@@ -306,8 +306,8 @@ function removeCategoryFromList(id) {
                 list.innerHTML = `
                 <div class="text-center py-20 bg-white dark:bg-[#141414] rounded-3xl border border-dashed border-gray-200 dark:border-[#262626]">
                     <span class="material-symbols-outlined text-gray-300 dark:text-gray-600 text-[48px] mb-4">category</span>
-                    <p class="text-gray-500 dark:text-gray-400 font-medium">No hay categorías aún</p>
-                    <button onclick="openCategoryForm()" class="text-[#f97316] font-bold text-sm mt-2 inline-block transition-colors cursor-pointer">Crea tu primera categoría</button>
+                    <p class="text-gray-500 dark:text-gray-400 font-medium">No hay categorÃ­as aÃºn</p>
+                    <button onclick="openCategoryForm()" class="text-[#eebf4e] font-bold text-sm mt-2 inline-block transition-colors cursor-pointer">Crea tu primera categorÃ­a</button>
                 </div>`;
             }
         }, 300);
@@ -317,7 +317,7 @@ function removeCategoryFromList(id) {
 function updateCategoryCount() {
     const count = document.querySelectorAll('.category-card').length;
     const counter = document.querySelector('header p.text-xs');
-    if (counter) counter.textContent = `${count} categorías`;
+    if (counter) counter.textContent = `${count} categorÃ­as`;
 }
 
 function confirmDeleteCategory() {
@@ -325,8 +325,8 @@ function confirmDeleteCategory() {
     const name = document.getElementById('form-name').value;
     openDeleteModal(
         null,
-        `¿Eliminar "${name}"? Se eliminarán también todos los productos asociados.`,
-        `Eliminar categoría`,
+        `Â¿Eliminar "${name}"? Se eliminarÃ¡n tambiÃ©n todos los productos asociados.`,
+        `Eliminar categorÃ­a`,
         () => executeDelete(editingCategoryId)
     );
 }
@@ -334,8 +334,8 @@ function confirmDeleteCategory() {
 async function deleteCategory(id, name, fallbackUrl) {
     openDeleteModal(
         null,
-        `¿Eliminar "${name}"? Esta acción no se puede deshacer.`,
-        `Eliminar categoría`,
+        `Â¿Eliminar "${name}"? Esta acciÃ³n no se puede deshacer.`,
+        `Eliminar categorÃ­a`,
         async () => {
             try {
                 const res = await fetch(`/api/categories/${id}`, {
@@ -353,7 +353,7 @@ async function deleteCategory(id, name, fallbackUrl) {
                 }
 
                 removeCategoryFromList(id);
-                showToast('Categoría eliminada', 'success');
+                showToast('CategorÃ­a eliminada', 'success');
 
                 if (editingCategoryId === id) {
                     closeCategoryForm();
@@ -383,7 +383,7 @@ async function executeDelete(id) {
         if (!data.success) throw new Error(data.error);
 
         removeCategoryFromList(id);
-        showToast('Categoría eliminada', 'success');
+        showToast('CategorÃ­a eliminada', 'success');
         closeCategoryForm();
     } catch (err) {
         showToast(err.message || 'Error al eliminar', 'error');
