@@ -124,8 +124,8 @@
           <div class="flex-1 min-w-0">
             <h3 class="category-name font-black text-white tracking-tight text-base truncate">{{ category.name }}</h3>
             <div class="flex items-center gap-2 mt-1 flex-wrap">
-              <span id="status-badge-{{ category.id }}" class="cz-chip {{ 'cz-chip--on' if category.is_active else 'cz-chip--off' }}">
-                <span id="status-dot-{{ category.id }}" class="cz-chip__dot" aria-hidden="true"></span>
+              <span id="status-badge-{{ category.id }}" class="vz-chip {{ 'vz-chip--on' if category.is_active else 'vz-chip--off' }}">
+                <span id="status-dot-{{ category.id }}" class="vz-chip__dot" aria-hidden="true"></span>
                 <span id="status-text-{{ category.id }}">{{ 'Activa' if category.is_active else 'Inactiva' }}</span>
               </span>
             </div>

@@ -253,8 +253,8 @@ function addCategoryToList(cat) {
         <div class="flex-1 min-w-0">
             <h3 class="category-name font-black text-white tracking-tight text-base truncate">${escapeHtml(cat.name)}</h3>
             <div class="flex items-center gap-2 mt-1 flex-wrap">
-                <span id="status-badge-${cat.id}" class="cz-chip ${cat.is_active ? 'cz-chip--on' : 'cz-chip--off'}">
-                    <span id="status-dot-${cat.id}" class="cz-chip__dot" aria-hidden="true"></span>
+                <span id="status-badge-${cat.id}" class="vz-chip ${cat.is_active ? 'vz-chip--on' : 'vz-chip--off'}">
+                    <span id="status-dot-${cat.id}" class="vz-chip__dot" aria-hidden="true"></span>
                     <span id="status-text-${cat.id}">${cat.is_active ? 'Activa' : 'Inactiva'}</span>
                 </span>
             </div>
@@ -312,7 +312,7 @@ function updateCategoryInList(cat) {
     const badge = document.getElementById(`status-badge-${cat.id}`);
     const text = document.getElementById(`status-text-${cat.id}`);
     if (badge) {
-        badge.className = cat.is_active ? 'cz-chip cz-chip--on' : 'cz-chip cz-chip--off';
+        badge.className = cat.is_active ? 'vz-chip vz-chip--on' : 'vz-chip vz-chip--off';
     }
     if (text) text.textContent = cat.is_active ? 'Activa' : 'Inactiva';
 

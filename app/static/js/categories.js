@@ -10,9 +10,9 @@ async function toggleCategory(id, newState, url = null) {
         oldClasses = badge.className;
         oldText = text ? text.textContent : '';
 
-        // Los colores del chip viven en CSS (.cz-chip--on / --off): aquí solo
+        // Los colores del chip viven en CSS (.vz-chip--on / --off): aquí solo
         // se intercambia la variante, no una lista de utilidades de Tailwind.
-        badge.className = newState ? 'cz-chip cz-chip--on' : 'cz-chip cz-chip--off';
+        badge.className = newState ? 'vz-chip vz-chip--on' : 'vz-chip vz-chip--off';
         if (text) text.textContent = newState ? 'Activa' : 'Inactiva';
     }
 
