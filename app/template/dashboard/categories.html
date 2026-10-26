@@ -231,6 +231,30 @@
                 placeholder="Breve detalle de la categoría…"></textarea>
             </div>
 
+            <!-- Foto (portada de la categoría en el menú) -->
+            <div class="mb-5">
+              <span class="block text-[11px] font-black text-gray-500 uppercase tracking-widest mb-2 ml-1">Foto <span class="text-gray-600">(opcional)</span></span>
+              <div class="flex items-center gap-3">
+                <div id="form-image-preview"
+                  class="w-14 h-14 rounded-xl bg-[#14110c] border border-dashed border-white/[0.12] overflow-hidden flex items-center justify-center flex-shrink-0">
+                  <span class="material-symbols-outlined text-gray-600 text-[22px]" aria-hidden="true">image</span>
+                </div>
+                <div class="flex-1 min-w-0 flex flex-wrap items-center gap-2">
+                  <label for="form-image"
+                    class="inline-flex items-center gap-1.5 min-h-[44px] px-3 rounded-xl bg-white/[0.03] hover:bg-white/[0.06] border border-white/[0.06] hover:border-[#eebf4e]/40 text-gray-300 hover:text-[#eebf4e] text-[11px] font-black uppercase tracking-widest cursor-pointer transition-all active:scale-95">
+                    <span class="material-symbols-outlined text-[18px]">upload</span>
+                    Subir foto
+                  </label>
+                  <input type="file" id="form-image" name="image" accept="image/jpeg,image/png,image/webp" class="sr-only">
+                  <button type="button" id="form-image-clear"
+                    class="hidden min-h-[44px] px-2 text-[11px] font-black uppercase tracking-widest text-gray-500 hover:text-[#e8785a] underline decoration-dotted underline-offset-4 transition-colors">
+                    Quitar
+                  </button>
+                </div>
+              </div>
+              <p class="text-[10px] font-bold text-gray-600 mt-2 ml-1">JPG, PNG o WebP. Se recorta como portada de la categoría.</p>
+            </div>
+
             <!-- Visible -->
             <div class="flex items-center gap-3 px-1">
               <label class="relative inline-flex items-center cursor-pointer flex-shrink-0">

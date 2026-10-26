@@ -48,6 +48,27 @@
                             rows="4", placeholder="Breve detalle de la categoría…") }}
       </div>
 
+      <!-- Foto -->
+      <div>
+        <label for="image" class="block text-[11px] font-black text-gray-500 uppercase tracking-[0.2em] mb-2 ml-1">Foto <span class="text-gray-600">(opcional)</span></label>
+        <div class="flex items-center gap-3">
+          <div class="w-14 h-14 rounded-xl bg-[#14110c] border border-white/[0.06] overflow-hidden flex items-center justify-center flex-shrink-0">
+            {% if category and category.image_url %}
+            <img src="{{ get_image_url(category.image_url) }}" alt="{{ category.name }}" class="w-full h-full object-cover">
+            {% else %}
+            <span class="material-symbols-outlined text-gray-600 text-[22px]" aria-hidden="true">image</span>
+            {% endif %}
+          </div>
+          <div class="flex-1 min-w-0">
+            {{ form.image(class="w-full text-[11px] text-gray-400 rounded-xl bg-[#14110c] border border-white/[0.06] px-3 py-2.5 file:mr-3 file:rounded-lg file:border-0 file:bg-[#eebf4e] file:text-[#1f1809] file:font-black file:uppercase file:tracking-widest file:text-[10px] file:px-3 file:py-2.5 file:cursor-pointer cursor-pointer") }}
+          </div>
+        </div>
+        {% if form.image.errors %}
+        <p class="text-[#e8785a] text-[11px] mt-2 font-bold uppercase tracking-wider ml-1">{{ form.image.errors[0] }}</p>
+        {% endif %}
+        <p class="text-[10px] font-bold text-gray-600 mt-2 ml-1">JPG, PNG o WebP.{% if category and category.image_url %} Subir otra reemplaza la actual.{% endif %}</p>
+      </div>
+
       <!-- Visible -->
       <div class="flex items-center gap-3 px-1">
         <label class="relative inline-flex items-center cursor-pointer flex-shrink-0" title="Mostrar u ocultar en el menú">

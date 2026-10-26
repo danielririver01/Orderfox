@@ -4,6 +4,26 @@
  */
 
 let editingCategoryId = null;
+// true cuando el usuario pulsó "Quitar" en la foto: al guardar se manda
+// delete_image=true para que el backend borre la imagen de la categoría.
+let pendingImageClear = false;
+
+/** Pinta la vista previa de la foto (data URL o URL de la categoría). */
+function setImagePreview(url) {
+    const box = document.getElementById('form-image-preview');
+    const clearBtn = document.getElementById('form-image-clear');
+    if (!box) return;
+
+    if (url) {
+        box.innerHTML = `<img src="${url}" alt="" class="w-full h-full object-cover">`;
+        box.classList.remove('border-dashed');
+        if (clearBtn) clearBtn.classList.remove('hidden');
+    } else {
+        box.innerHTML = '<span class="material-symbols-outlined text-gray-600 text-[22px]" aria-hidden="true">image</span>';
+        box.classList.add('border-dashed');
+        if (clearBtn) clearBtn.classList.add('hidden');
+    }
+}
 
 function openCategoryForm(categoryId = null) {
     const grid = document.getElementById('categories-grid');
@@ -94,6 +114,11 @@ function resetForm() {
     document.getElementById('form-name-error').classList.add('hidden');
     document.getElementById('form-name-error').textContent = '';
 
+    const imageInput = document.getElementById('form-image');
+    if (imageInput) imageInput.value = '';
+    pendingImageClear = false;
+    setImagePreview(null);
+
     const saveBtn = document.getElementById('form-save-btn');
     saveBtn.disabled = false;
     saveBtn.innerHTML = 'Guardar';
@@ -117,6 +142,8 @@ async function loadCategoryData(id) {
         document.getElementById('form-name').value = cat.name;
         document.getElementById('form-description').value = cat.description || '';
         document.getElementById('form-is-active').checked = cat.is_active;
+        pendingImageClear = false;
+        setImagePreview(cat.image_url ? getFullImageUrl(cat.image_url) : null);
     } catch (err) {
         showToast(err.message || 'Error al cargar categoría', 'error');
     } finally {
@@ -152,6 +179,15 @@ async function saveCategory(e) {
         formData.append('description', description);
         formData.append('is_active', isActive);
         formData.append('csrf_token', csrfToken);
+
+        // La foto viaja en el mismo multipart: 'image' para subir/reemplazar,
+        // 'delete_image' cuando se pulsó "Quitar" en una categoría existente.
+        const imageInput = document.getElementById('form-image');
+        if (imageInput && imageInput.files && imageInput.files[0]) {
+            formData.append('image', imageInput.files[0]);
+        } else if (pendingImageClear) {
+            formData.append('delete_image', 'true');
+        }
 
         let res;
         if (editingCategoryId) {
@@ -431,5 +467,34 @@ document.addEventListener('keydown', (e) => {
         if (panel && !panel.classList.contains('hidden')) {
             closeCategoryForm();
         }
+    }
+});
+
+/* ── Foto de la categoría ──────────────────────────────────────────────── */
+document.addEventListener('DOMContentLoaded', () => {
+    const imageInput = document.getElementById('form-image');
+    const clearBtn = document.getElementById('form-image-clear');
+
+    if (imageInput) {
+        imageInput.addEventListener('change', () => {
+            if (!imageInput.files || !imageInput.files[0]) return;
+            pendingImageClear = false;
+            // prepareImageUpload() comprime y devuelve un data URL para la vista previa.
+            if (typeof prepareImageUpload === 'function') {
+                prepareImageUpload(imageInput, (dataUrl) => setImagePreview(dataUrl));
+            } else {
+                const reader = new FileReader();
+                reader.onload = (e) => setImagePreview(e.target.result);
+                reader.readAsDataURL(imageInput.files[0]);
+            }
+        });
+    }
+
+    if (clearBtn) {
+        clearBtn.addEventListener('click', () => {
+            if (imageInput) imageInput.value = '';
+            pendingImageClear = true;
+            setImagePreview(null);
+        });
     }
 });
