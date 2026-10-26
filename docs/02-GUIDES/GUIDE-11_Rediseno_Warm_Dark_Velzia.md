@@ -1,0 +1,232 @@
+# Rediseño Warm-Dark Veylix — Handoff de estado
+
+**Rama:** `main` · **Estado:** 18 commits locales **sin pushear** (`ahead 18` vs `origin/main`)
+**Último commit:** `cdcee5d` — emojis de grupos reemplazados por Material Symbols
+**Fecha:** 2026-10-26
+
+> Este documento es el punto de entrada para cualquier agente o persona que retome
+> el rediseño. Describe **qué está hecho, con qué reglas, qué falta y qué trampas
+> ya nos costaron un bug**. Todas las reglas de proyecto siguen en
+> [AGENTS.md](../../AGENTS.md).
+
+---
+
+## 1. Cómo retomar en otra herramienta
+
+El trabajo vive en el repo, no en el editor. Basta con:
+
+```
+Lee AGENTS.md y docs/02-GUIDES/GUIDE-11_Rediseno_Warm_Dark_Velzia.md.
+Continúa el rediseño warm-dark Veylix por los últimos commits de main,
+respetando los tokens de app/static/CSS/design_tokens.css y la anatomía
+descrita (KPI row + bento 12-col + cards #1d1913).
+```
+
+Si cambias de **máquina**, primero `git push origin main` (ver §7).
+
+---
+
+## 2. Paleta exacta
+
+Todo sale de `app/static/CSS/design_tokens.css` (Fase 0, commit `b2c3e0d`).
+Los **nombres** de variables son los legacy a propósito: 78 templates las leen.
+
+| Token | Valor | Uso |
+|-------|-------|-----|
+| `--bg-deep` | `#14110c` | Fondo de página, headers sticky (`bg-[#14110c]/90 backdrop-blur`) |
+| `--bg-surface` | `#1d1913` | **Toda card.** Es el color que más se repite en el rediseño |
+| `--bg-surface-hover` | `#262019` | Hover de superficies |
+| `--primary` | `#eebf4e` | Ámbar. Acento único: labels, iconos, botón primario |
+| `--primary-strong` | `#d9a12e` | Hover/estado activo del ámbar |
+| `--on-primary` | `#1f1809` | Texto sobre ámbar |
+| `--success` | `#3ecf8e` | Confirmado, cobrado, caja abierta |
+| `--danger` | `#e8785a` | Cancelado, error |
+| `--info` | `#7cc0f0` | Entregado, promedio por pedido |
+| `--text-main` | `#efe9dc` | Texto principal (crema, no blanco puro) |
+| `--text-muted` | `#b3aa97` | Texto secundario |
+| `--text-dim` | `#8a8272` | Texto terciario |
+| `--border-subtle` | `rgba(239,233,220,0.06)` | Borde de cards (`border-white/[0.06]`, mismo valor) |
+| `--radius-card` | `18px` | Cards |
+| `--radius-inner` | `9px` | Elementos internos (en la práctica se usan `rounded-lg`/`rounded-xl`) |
+
+**Chips translúcidos** (fondo 12–14 % + texto sólido, nunca relleno):
+
+```html
+style="background: rgba(238,191,78,0.12); color: #eebf4e;"   <!-- ámbar / pendiente -->
+style="background: rgba(62,207,142,0.12); color: #3ecf8e;"   <!-- verde / confirmado -->
+style="background: rgba(124,192,240,0.12); color: #7cc0f0;"  <!-- azul / entregado -->
+style="background: rgba(232,120,90,0.12); color: #e8785a;"   <!-- rojo / cancelado -->
+```
+
+Tipografía: `Manrope` para todo (headings 800, cifras `font-black tracking-tight`).
+Iconografía: **Material Symbols Outlined** (`<span class="material-symbols-outlined">`), nunca emojis.
+
+---
+
+## 3. Anatomía compartida (aplicar a toda pantalla)
+
+1. **Contenedor**
+   `max-w-[1600px] mx-auto px-4 md:px-8 lg:px-10 pb-16 pt-6 md:pt-8`
+2. **Header** — H1 `text-xl md:text-2xl lg:text-3xl font-black tracking-[-0.04em] text-white`
+   + subtítulo `text-sm text-zinc-400`. En Pedidos va en `<header>` sticky
+   `bg-[#14110c]/90 backdrop-blur border-b border-white/[0.06]`.
+3. **KPI row** — `grid grid-cols-2 lg:grid-cols-4 gap-3 mb-6`, cada card con
+   icono en cuadro tintado `w-8 h-8 rounded-lg` + label `text-[11px] font-black uppercase tracking-widest text-gray-500`
+   + cifra `text-3xl md:text-4xl font-black text-white tracking-tight`.
+4. **Bento grid** — `grid grid-cols-1 lg:grid-cols-12 gap-3 md:gap-4 lg:gap-5`.
+   Toda sección dentro del grid **debe** declarar su `lg:col-span-N`
+   (omitirlo la colapsa a 1/12 → bug ya corregido en `507309a`).
+5. **Card** — `bg-[#1d1913] rounded-[18px] border border-white/[0.06] p-4 md:p-5 shadow-lg shadow-black/10`.
+   Sin gradientes, sin glassmorphism salvo el `.glass-surface` legacy.
+6. **Estados** — siempre **texto + color**, nunca solo color (accesibilidad).
+7. **Botón primario** — `bg-[#eebf4e] hover:bg-[#f2ca6b] text-[#1f1809] font-black`
+   con `min-h-[44px]` en móvil.
+8. **FAB** — usa `.vz-fab` de `app/static/CSS/dashboard.css` (icono + label, no icono mudo).
+
+---
+
+## 4. Pantallas terminadas
+
+### 4.1 Inicio — `app/template/dashboard/index.html` (509 líneas)
+
+- Hero con saludo (`narrative`) + veredicto comparativo (`comparative`), chips de rango Hoy/Este mes y toggle de tienda abierta/cerrada.
+- **KPI row de 4**: Has vendido hoy (ámbar) · Cobrado hoy (verde, con alerta "Falta cobrar $X" → Caja) · Por confirmar (ámbar, ancla `#atencion`) · Entregados hoy (azul → Pedidos).
+- **Se eliminaron** los 3 contadores redundantes que duplicaban el KPI row.
+- Bento 12-col: primeros pasos (solo si `first_steps.completo == false`), gráficas asimétricas 3:2 (`lg:col-span-8` / `lg:col-span-4`), pedidos por estado.
+- Charts en `app/static/js/` con paleta nueva (commit `f421339`).
+
+### 4.2 Pedidos — `orders.html` + `_orders_list.html` + `_orders_table.html`
+
+- **Desktop (`lg+`)**: "Order Book" — card `#1d1913` con header (label ámbar `Order Book` + `Pedidos de hoy` + contador), tabla con columnas Pedido · Cliente · Productos · Total · Estado · Acción.
+  - Fila clickeable: `tr[data-order-id]` + `data-search="#pedido cliente"` → abre `openOrderDetail(id)`.
+  - Chip de estado por fila; acciones **contextuales**: `Confirmar` (pendiente) / `Entregar` (confirmado) / `Reabrir` (cancelado) / `Completado` (entregado).
+  - Fila atenuada según estado: cancelado `opacity-60` + `line-through`, entregado `opacity-75 hover:opacity-100`.
+- **Móvil (`< lg`)**: listas por estado (`_orders_list.html`), no tabla.
+- **Buscador live** en el header (`#orders-search` → `filterOrdersTable()` en `orders-page.js`) que filtra filas por `data-search`.
+- **Panel de detalle** (`#order-detail-panel`, 380 px, `md:flex` + `sticky top-24`) cargado por AJAX (`order-detail-panel.js`).
+- Botón de orden (`#sort-toggle-btn`) y de sonido (`#sound-toggle-btn`) **dicen su estado** ("Más antiguos", "Sin sonido"), no son iconos mudos.
+- Modal de confirmación propio (`#order-confirm-modal`) reemplaza `confirm()` nativo.
+
+### 4.3 Caja — `cash_register.html` + `_cash_orders_table.html`
+
+- **KPI row de 4**: Cobrado · Pedidos cobrados · Promedio por pedido · Pendientes de cobro.
+- **Bento 8/4**: izquierda = filtros (7 rangos: Hoy, Ayer, 7 días, 30 días, Mes pasado, Este año, Personalizado, con validación `#custom-range-error`) + Order Book de cobrados (Pedido · Cliente · Método · Total · Detalle) + lista móvil; derecha = Pendientes de cobro (con badge y "Registrar pago") + Cierres anteriores.
+- El `<tbody>` lo llena **el JS** (`cash-register.js` → `renderOrders`); el HTML es solo un shell.
+- Botón flotante "Cerrar caja" + modal de cierre con resumen y advertencia de irreversibilidad.
+- FAB "Asistente" (Copilot de Caja) en `cash-register-copilot.js` + `.css`.
+
+### 4.4 Shell global
+
+- `base.html` reducido de 569 → 380 líneas (`3e8254e`): CSS movido a `app/static/CSS/base.css`, viewport fix a `viewport-fix.js`. Hoy son 416 líneas (creció con los iconos del menú).
+- Sidebar flotante `rounded-2xl` con margen interno estilo Veylix; activo por `.nav-active` (desacoplado de clases Tailwind) en `sidebar.js`.
+- Navegación móvil warm-dark; grupos del menú con **Material Symbols** en vez de emojis (`cdcee5d`).
+
+---
+
+## 5. Pantallas pendientes
+
+| Pantalla | Archivo | Por qué cuesta |
+|----------|---------|----------------|
+| **Productos** | `products.html` (536 líneas) + `products_category.html` (372) + `product_form.html` (318) + `CSS/dashboard/products.css` | Arrastra `bg-white dark:bg-[#141414]` (doble tema) y el naranja legacy en `products.css`; `product_form.html` aún tiene clases `orange-*`. **>500 líneas → pedir confirmación antes de tocar (regla AGENTS.md).** |
+| **Mesas / QR** | `tables.html` (255) | Doble tema claro/oscuro completo, tarjetas de mesa, visor QR, modal de creación. Aureola ámbar ya migrada, fondos no. |
+| **Categorías** | `categories.html` (241) + `category_form.html` (95) | Header sticky blanco, cards de categoría con drag/orden, panel lateral de detalle. |
+| **Suscripción** | `subscription.html` (408) | Depende de `plans.css` / `subscription.css`, todavía en naranja legacy. |
+| **Formularios de pedido** | `order_create.html` (235), `order_edit.html` (162), `order_detail.html` (289), `_order_detail_fragment.html` (196) | Siguen con `#0f0f10`/`#262626`. El fragmento alimenta el panel AJAX de Pedidos: si lo cambias, revisa `order-detail-panel.js`. |
+| **Ajustes / equipo / perfil** | `settings.html`, `settings_layout.html`, `team.html`, `profile_form.html`, `change_email.html`, `notifications.html`, `logros.html`, `qr_page.html` | Doble tema, inputs claros. |
+| **Público / auth / emails** | `app/template/auth/*`, `email/*`, `rewards/*`, `app/static/CSS/auth.css`, `plans.css`, `legal.css` | **Fuera del alcance del rediseño del dashboard.** Siguen con `#f97316` (naranja original). Tocarlos es un ticket aparte. |
+
+**Detalle residual dentro de pantallas ya hechas** (polish, no urgente): `index.html` conserva `#0f0f10` en el selector Hoy/Este mes y en el toggle de tienda; `cash_register.html` conserva `#0a0a0a`/`#262626` en inputs de fecha y buscador. Son neutros del tema viejo, se ven "más fríos" que `#14110c`/`#1d1913`.
+
+---
+
+## 6. Trampas ya pagadas (no repetirlas)
+
+### 6.1 Encoding UTF-8 en batches PowerShell
+
+Los reemplazos masivos con `Get-Content`/`Set-Content` de PowerShell en Windows
+guardaron **CP-1252** y rompieron acentos y emojis en 61 archivos (`f0a024c`):
+`Vacío` → `VacÃ­o`, `—` → `â€"`.
+
+**Regla:** para editar en lote usar `-Encoding utf8` explícito, o mejor
+`python -c` / `perl -i` / el editor. Verificar después con
+`git diff --stat` + buscar `Ã`, `â€`, `Â` en el diff. Los archivos actuales ya
+usan entidades HTML (`&#x00ED;`, `&#x2014;`, `&#x00F1;`) en texto Jinja sensible.
+
+### 6.2 Tablas Jinja: `<tbody>` fijo para el JS
+
+Bug de Caja (`6e1389e`): la tabla vivía dentro de un `{% if %}` y, con la lista
+vacía, el `{% include %}` no emitía `<tbody>` → `querySelector('tbody')` devolvía
+`null` y la pantalla se quedaba en "Cargando pedidos…" para siempre.
+
+**Regla:** si el JS inyecta filas, la tabla debe ser un **shell estático**
+(card + `thead` + `tbody` con una fila "Cargando…"), y el `{% if %}` va **dentro
+del render del JS** o en la lista móvil, nunca envolviendo la tabla.
+Y los helpers JS no se escriben inline en Jinja: archivos en `app/static/js/`.
+
+### 6.3 Emojis → Material Symbols
+
+Emojis en navegación y grupos del menú se ven distintos en cada SO y rompen el
+look premium. Migrados a `<span class="material-symbols-outlined">` (`cdcee5d`).
+Quedan emojis en textos narrativos del dashboard (`&#x1F195;`, `▲`, `⚠`) — ahí
+están bien, son contenido, no chrome.
+
+### 6.4 El AJAX de Pedidos no debe destruir el panel de detalle
+
+`_orders_list.html` se re-renderiza completo en cada refresh en tiempo real.
+Si el panel `#order-detail-panel` queda **dentro** del fragmento, el refresh lo
+borra con el detalle abierto (`49af84d`). El panel vive en `orders.html`, fuera
+del contenedor que refresca.
+
+### 6.5 Archivos de 500+ líneas
+
+`products.html` (536) e `index.html` (509) superan el umbral. Antes de
+modificarlos: reportar tamaño, proponer división y **esperar confirmación**
+(AGENTS.md, "⚠️ REGLA: Archivos de 500+ líneas"). En la práctica lo natural es
+extraer parciales `_products_*` siguiendo el patrón de `_orders_table.html` /
+`_cash_orders_table.html`.
+
+### 6.6 Comillas y em-dash en Jinja
+
+`—` literal dentro de una expresión Jinja puede auto-escaparse a `&#x2014;`
+(`d8674df`). Usar la entidad directamente o `| safe` con criterio.
+
+### 6.7 CSS/JS nunca inline
+
+Todo el rediseño usa clases Tailwind en el HTML + archivos en `app/static/CSS|js`.
+Recordar `npm run build:css` (Tailwind 4, sin `tailwind.config.js`) antes de ver
+clases nuevas en el navegador.
+
+---
+
+## 7. Antes de cerrar el portátil
+
+1. **`git push origin main`** — los 18 commits están solo en local. Sin push, el
+   trabajo no sobrevive a un cambio de máquina (sí sobrevive a un cambio de
+   herramienta en la misma máquina).
+2. `.playwright-mcp/` (capturas de Playwright MCP) está **sin trackear** y no
+   debería entrar al commit: añadirlo a `.gitignore` o borrar los archivos.
+3. `Documentacion/` también está sin trackear — decidir si entra al repo.
+4. Verificar que `npm run build:css` corrió después del último cambio de clases
+   (`app/static/CSS/output.css` con fecha 26-oct 12:53).
+
+---
+
+## 8. Historial del rediseño (referencia rápida)
+
+| Commit | Qué hizo |
+|--------|----------|
+| `b2c3e0d` | Fase 0 — tokens warm-dark (vars backward-compatible) |
+| `3e8254e` | Fase 1 — `base.html` 569→380, extrae `base.css` y `viewport-fix.js` |
+| `cc4fb43` | Fase 1 — sidebar flotante + nav móvil + `.nav-active` |
+| `f421339` | Fase 2a — dashboard index a warm-dark, Chart.js con paleta nueva |
+| `6aaab75` | Fase 2b — migración naranja→ámbar en 51 templates |
+| `d909680` | Fase 2c — migración en 15 JS + fix `.nav-active` |
+| `f0a024c` | Fix mojibake UTF-8/CP-1252 en 61 archivos |
+| `1c71fac` | Fase 3 — bento grid del index |
+| `507309a` | Fix sección sin `lg:col-span-12` colapsada a 1/12 |
+| `49af84d` | Order Book en Pedidos + fix AJAX que borraba el panel de detalle |
+| `ba094f9` | KPI row de Inicio, fuera contadores redundantes |
+| `7426287` | Rediseño warm-dark completo (13 commits agrupados) |
+| `1a721ce` | Order Book de Caja (KPI row, tabla, bento 8/4, modal) |
+| `1a721ce`→`6e1389e` | Diagnóstico + fix del `<tbody>` faltante en Caja |
+| `cdcee5d` | Emojis de grupos del menú → Material Symbols |
