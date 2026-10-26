@@ -99,7 +99,7 @@
                 <span class="material-symbols-outlined text-[20px] flex-shrink-0">home</span>
                 <span class="hidden sidebar-expanded:inline sidebar-link-text transition-all duration-300">Inicio</span>
               </a>
-              <span class="lg:group-hover/tip:opacity-100 lg:group-hover/tip:translate-x-0 lg:group-hover/tip:pointer-events-auto pointer-events-none opacity-0 translate-x-1 absolute left-full top-1/2 -translate-y-1/2 ml-3 px-2 py-1 bg-[#262019] text-xs text-[#efe9dc] rounded-lg whitespace-nowrap z-50 transition-all duration-150">Inicio</span>
+              <span data-sidebar-tip class="sidebar-expanded:hidden lg:group-hover/tip:opacity-100 lg:group-hover/tip:translate-x-0 lg:group-hover/tip:pointer-events-auto pointer-events-none opacity-0 translate-x-1 fixed top-1/2 -translate-y-1/2 px-2 py-1 bg-[#262019] text-xs text-[#efe9dc] rounded-lg whitespace-nowrap z-50 transition-all duration-150">Inicio</span>
             </div>
             <div class="group/tip relative">
               <a href="{{ url_for('orders.index') }}"
@@ -109,7 +109,7 @@
                 <span id="sidebar-orders-badge"
                   class="hidden absolute right-3 w-2 h-2 bg-amber-400 rounded-full shadow-[0_0_10px_rgba(238,191,78,0.8)] animate-pulse sidebar-expanded:right-3"></span>
               </a>
-              <span class="lg:group-hover/tip:opacity-100 lg:group-hover/tip:translate-x-0 lg:group-hover/tip:pointer-events-auto pointer-events-none opacity-0 translate-x-1 absolute left-full top-1/2 -translate-y-1/2 ml-3 px-2 py-1 bg-[#262019] text-xs text-[#efe9dc] rounded-lg whitespace-nowrap z-50 transition-all duration-150">Pedidos</span>
+              <span data-sidebar-tip class="sidebar-expanded:hidden lg:group-hover/tip:opacity-100 lg:group-hover/tip:translate-x-0 lg:group-hover/tip:pointer-events-auto pointer-events-none opacity-0 translate-x-1 fixed top-1/2 -translate-y-1/2 px-2 py-1 bg-[#262019] text-xs text-[#efe9dc] rounded-lg whitespace-nowrap z-50 transition-all duration-150">Pedidos</span>
             </div>
             <div class="group/tip relative">
               <a href="{{ url_for('cash_register.index') }}"
@@ -117,7 +117,7 @@
                 <span class="material-symbols-outlined text-[20px] flex-shrink-0">account_balance_wallet</span>
                 <span class="hidden sidebar-expanded:inline sidebar-link-text transition-all duration-300">Caja</span>
               </a>
-              <span class="lg:group-hover/tip:opacity-100 lg:group-hover/tip:translate-x-0 lg:group-hover/tip:pointer-events-auto pointer-events-none opacity-0 translate-x-1 absolute left-full top-1/2 -translate-y-1/2 ml-3 px-2 py-1 bg-[#262019] text-xs text-[#efe9dc] rounded-lg whitespace-nowrap z-50 transition-all duration-150">Caja</span>
+              <span data-sidebar-tip class="sidebar-expanded:hidden lg:group-hover/tip:opacity-100 lg:group-hover/tip:translate-x-0 lg:group-hover/tip:pointer-events-auto pointer-events-none opacity-0 translate-x-1 fixed top-1/2 -translate-y-1/2 px-2 py-1 bg-[#262019] text-xs text-[#efe9dc] rounded-lg whitespace-nowrap z-50 transition-all duration-150">Caja</span>
             </div>
             <div class="group/tip relative">
               <a href="{{ url_for('reservations.index') }}"
@@ -125,7 +125,7 @@
                 <span class="material-symbols-outlined text-[20px] flex-shrink-0">event_available</span>
                 <span class="hidden sidebar-expanded:inline sidebar-link-text transition-all duration-300">Reservas</span>
               </a>
-              <span class="lg:group-hover/tip:opacity-100 lg:group-hover/tip:translate-x-0 lg:group-hover/tip:pointer-events-auto pointer-events-none opacity-0 translate-x-1 absolute left-full top-1/2 -translate-y-1/2 ml-3 px-2 py-1 bg-[#262019] text-xs text-[#efe9dc] rounded-lg whitespace-nowrap z-50 transition-all duration-150">Reservas</span>
+              <span data-sidebar-tip class="sidebar-expanded:hidden lg:group-hover/tip:opacity-100 lg:group-hover/tip:translate-x-0 lg:group-hover/tip:pointer-events-auto pointer-events-none opacity-0 translate-x-1 fixed top-1/2 -translate-y-1/2 px-2 py-1 bg-[#262019] text-xs text-[#efe9dc] rounded-lg whitespace-nowrap z-50 transition-all duration-150">Reservas</span>
             </div>
             {% if config.SCANNER_IA_URL and config.SCANNER_IA_URL != 'http://localhost:3000' %}
             <div class="group/tip relative">
@@ -134,7 +134,7 @@
                 <span class="material-symbols-outlined text-[20px] flex-shrink-0">document_scanner</span>
                 <span class="hidden sidebar-expanded:inline sidebar-link-text transition-all duration-300">Escanear tus compras</span>
               </a>
-              <span class="lg:group-hover/tip:opacity-100 lg:group-hover/tip:translate-x-0 lg:group-hover/tip:pointer-events-auto pointer-events-none opacity-0 translate-x-1 absolute left-full top-1/2 -translate-y-1/2 ml-3 px-2 py-1 bg-[#262019] text-xs text-[#efe9dc] rounded-lg whitespace-nowrap z-50 transition-all duration-150">Escanear tus compras</span>
+              <span data-sidebar-tip class="sidebar-expanded:hidden lg:group-hover/tip:opacity-100 lg:group-hover/tip:translate-x-0 lg:group-hover/tip:pointer-events-auto pointer-events-none opacity-0 translate-x-1 fixed top-1/2 -translate-y-1/2 px-2 py-1 bg-[#262019] text-xs text-[#efe9dc] rounded-lg whitespace-nowrap z-50 transition-all duration-150">Escanear tus compras</span>
             </div>
             {% endif %}
           </div>
@@ -155,7 +155,7 @@
                 <span class="material-symbols-outlined text-[20px] flex-shrink-0">category</span>
                 <span class="hidden sidebar-expanded:inline sidebar-link-text transition-all duration-300">Categorías</span>
               </a>
-              <span class="lg:group-hover/tip:opacity-100 lg:group-hover/tip:translate-x-0 lg:group-hover/tip:pointer-events-auto pointer-events-none opacity-0 translate-x-1 absolute left-full top-1/2 -translate-y-1/2 ml-3 px-2 py-1 bg-[#262019] text-xs text-[#efe9dc] rounded-lg whitespace-nowrap z-50 transition-all duration-150">Categorías</span>
+              <span data-sidebar-tip class="sidebar-expanded:hidden lg:group-hover/tip:opacity-100 lg:group-hover/tip:translate-x-0 lg:group-hover/tip:pointer-events-auto pointer-events-none opacity-0 translate-x-1 fixed top-1/2 -translate-y-1/2 px-2 py-1 bg-[#262019] text-xs text-[#efe9dc] rounded-lg whitespace-nowrap z-50 transition-all duration-150">Categorías</span>
             </div>
             <div class="group/tip relative">
               <a href="{{ url_for('products.index') }}"
@@ -163,7 +163,7 @@
                 <span class="material-symbols-outlined text-[20px] flex-shrink-0">inventory_2</span>
                 <span class="hidden sidebar-expanded:inline sidebar-link-text transition-all duration-300">Productos</span>
               </a>
-              <span class="lg:group-hover/tip:opacity-100 lg:group-hover/tip:translate-x-0 lg:group-hover/tip:pointer-events-auto pointer-events-none opacity-0 translate-x-1 absolute left-full top-1/2 -translate-y-1/2 ml-3 px-2 py-1 bg-[#262019] text-xs text-[#efe9dc] rounded-lg whitespace-nowrap z-50 transition-all duration-150">Productos</span>
+              <span data-sidebar-tip class="sidebar-expanded:hidden lg:group-hover/tip:opacity-100 lg:group-hover/tip:translate-x-0 lg:group-hover/tip:pointer-events-auto pointer-events-none opacity-0 translate-x-1 fixed top-1/2 -translate-y-1/2 px-2 py-1 bg-[#262019] text-xs text-[#efe9dc] rounded-lg whitespace-nowrap z-50 transition-all duration-150">Productos</span>
             </div>
             <div class="group/tip relative">
               <a href="{{ url_for('tables.index') }}"
@@ -171,7 +171,7 @@
                 <span class="material-symbols-outlined text-[20px] flex-shrink-0">table_restaurant</span>
                 <span class="hidden sidebar-expanded:inline sidebar-link-text transition-all duration-300">Mesas</span>
               </a>
-              <span class="lg:group-hover/tip:opacity-100 lg:group-hover/tip:translate-x-0 lg:group-hover/tip:pointer-events-auto pointer-events-none opacity-0 translate-x-1 absolute left-full top-1/2 -translate-y-1/2 ml-3 px-2 py-1 bg-[#262019] text-xs text-[#efe9dc] rounded-lg whitespace-nowrap z-50 transition-all duration-150">Mesas</span>
+              <span data-sidebar-tip class="sidebar-expanded:hidden lg:group-hover/tip:opacity-100 lg:group-hover/tip:translate-x-0 lg:group-hover/tip:pointer-events-auto pointer-events-none opacity-0 translate-x-1 fixed top-1/2 -translate-y-1/2 px-2 py-1 bg-[#262019] text-xs text-[#efe9dc] rounded-lg whitespace-nowrap z-50 transition-all duration-150">Mesas</span>
             </div>
           </div>
         </div>
@@ -196,7 +196,7 @@
                 <span id="sidebar-insights-badge"
                   class="hidden absolute right-3 w-2 h-2 bg-amber-400 rounded-full shadow-[0_0_10px_rgba(238,191,78,0.8)] animate-pulse sidebar-expanded:right-3"></span>
               </a>
-              <span class="lg:group-hover/tip:opacity-100 lg:group-hover/tip:translate-x-0 lg:group-hover/tip:pointer-events-auto pointer-events-none opacity-0 translate-x-1 absolute left-full top-1/2 -translate-y-1/2 ml-3 px-2 py-1 bg-[#262019] text-xs text-[#efe9dc] rounded-lg whitespace-nowrap z-50 transition-all duration-150">Copilot Estratégico</span>
+              <span data-sidebar-tip class="sidebar-expanded:hidden lg:group-hover/tip:opacity-100 lg:group-hover/tip:translate-x-0 lg:group-hover/tip:pointer-events-auto pointer-events-none opacity-0 translate-x-1 fixed top-1/2 -translate-y-1/2 px-2 py-1 bg-[#262019] text-xs text-[#efe9dc] rounded-lg whitespace-nowrap z-50 transition-all duration-150">Copilot Estratégico</span>
             </div>
             <div class="group/tip relative">
               <a href="{{ url_for('dashboard.achievements') }}"
@@ -204,7 +204,7 @@
                 <span class="material-symbols-outlined text-[20px] flex-shrink-0">emoji_events</span>
                 <span class="hidden sidebar-expanded:inline sidebar-link-text transition-all duration-300">Logros</span>
               </a>
-              <span class="lg:group-hover/tip:opacity-100 lg:group-hover/tip:translate-x-0 lg:group-hover/tip:pointer-events-auto pointer-events-none opacity-0 translate-x-1 absolute left-full top-1/2 -translate-y-1/2 ml-3 px-2 py-1 bg-[#262019] text-xs text-[#efe9dc] rounded-lg whitespace-nowrap z-50 transition-all duration-150">Logros</span>
+              <span data-sidebar-tip class="sidebar-expanded:hidden lg:group-hover/tip:opacity-100 lg:group-hover/tip:translate-x-0 lg:group-hover/tip:pointer-events-auto pointer-events-none opacity-0 translate-x-1 fixed top-1/2 -translate-y-1/2 px-2 py-1 bg-[#262019] text-xs text-[#efe9dc] rounded-lg whitespace-nowrap z-50 transition-all duration-150">Logros</span>
             </div>
           </div>
         </div>
@@ -224,7 +224,7 @@
                 <span class="material-symbols-outlined text-[20px] flex-shrink-0">group</span>
                 <span class="hidden sidebar-expanded:inline sidebar-link-text transition-all duration-300">Equipo</span>
               </a>
-              <span class="lg:group-hover/tip:opacity-100 lg:group-hover/tip:translate-x-0 lg:group-hover/tip:pointer-events-auto pointer-events-none opacity-0 translate-x-1 absolute left-full top-1/2 -translate-y-1/2 ml-3 px-2 py-1 bg-[#262019] text-xs text-[#efe9dc] rounded-lg whitespace-nowrap z-50 transition-all duration-150">Equipo</span>
+              <span data-sidebar-tip class="sidebar-expanded:hidden lg:group-hover/tip:opacity-100 lg:group-hover/tip:translate-x-0 lg:group-hover/tip:pointer-events-auto pointer-events-none opacity-0 translate-x-1 fixed top-1/2 -translate-y-1/2 px-2 py-1 bg-[#262019] text-xs text-[#efe9dc] rounded-lg whitespace-nowrap z-50 transition-all duration-150">Equipo</span>
             </div>
           </div>
         </div>

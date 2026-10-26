@@ -131,9 +131,37 @@
         setTimeout(function () { dropdown.classList.add('hidden'); }, 150);
     }
 
+    /**
+     * Tooltips de los ítems del menú.
+     * Tienen que ser `fixed`: el <aside> y el <nav> usan overflow-hidden/auto y
+     * recortaban el `absolute left-full` (los nombres no se veían al colapsar).
+     * Aquí solo se les pasan las coordenadas del enlace que los dispara.
+     */
+    function positionTip(tip) {
+        var anchor = tip.parentElement ? tip.parentElement.querySelector('a, button') : null;
+        if (!anchor) return;
+        var rect = anchor.getBoundingClientRect();
+        var half = (tip.offsetHeight || 24) / 2;
+        var top = rect.top + rect.height / 2;
+        top = Math.min(Math.max(top, half + 8), window.innerHeight - half - 8);
+        tip.style.left = (rect.right + 12) + 'px';
+        tip.style.top = top + 'px';
+    }
+
+    function initNavTooltips() {
+        document.querySelectorAll('#desktop-sidebar [data-sidebar-tip]').forEach(function (tip) {
+            var anchor = tip.parentElement ? tip.parentElement.querySelector('a, button') : null;
+            if (!anchor) return;
+            var show = function () { positionTip(tip); };
+            anchor.addEventListener('mouseenter', show);
+            anchor.addEventListener('focus', show);
+        });
+    }
+
     /* ── Init ── */
     document.addEventListener('DOMContentLoaded', function () {
         applyState();
+        initNavTooltips();
         if (isExpanded()) initAccordion();
 
         if (toggleBtn) toggleBtn.addEventListener('click', toggleSidebar);
