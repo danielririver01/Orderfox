@@ -75,6 +75,7 @@ async function loadSummary() {
         console.log('[Caja] loadSummary response:', res.status, res.statusText);
         const body = await res.json();
         console.log('[Caja] loadSummary body:', body);
+        console.log('[Caja] loadSummary data:', body.data);
         if (!res.ok || !body.success) throw new Error(body.error || 'Error al cargar resumen');
 
         const d = body.data;
@@ -136,6 +137,7 @@ async function loadOrders() {
         console.log('[Caja] loadOrders response:', res.status, res.statusText);
         const body = await res.json();
         console.log('[Caja] loadOrders body:', body);
+        console.log('[Caja] loadOrders data length:', body.data ? body.data.length : 'no data');
         if (!res.ok || !body.success) throw new Error(body.error || 'Error al cargar pedidos');
 
         renderOrders(wrapper, body.data);
