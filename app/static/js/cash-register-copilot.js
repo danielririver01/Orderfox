@@ -160,10 +160,12 @@
         m.scrollTop = m.scrollHeight;
     }
 
-    // Markdown mínimo y seguro: siempre escapa primero, luego aplica formato.
+    // Markdown seguro: escapa primero, luego aplica formato. Soporta
+    // encabezados, negrita/cursiva, código inline, listas y tablas.
     function renderMarkdown(src) {
         let s = escapeHtml(src || '');
         s = s
+            .replace(/(?:^\s*\|.*\|[ \t]*$)+/gm, (block) => buildCrcTable(block))
             .replace(/^###\s+(.+)$/gm, '<h3 class="crc-md-h">$1</h3>')
             .replace(/^##\s+(.+)$/gm, '<h2 class="crc-md-h">$1</h2>')
             .replace(/^#\s+(.+)$/gm, '<h1 class="crc-md-h">$1</h1>')
@@ -174,11 +176,29 @@
             .replace(/`([^`]+)`/g, '<code class="crc-md-code">$1</code>')
             .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g,
                 '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>')
-            .replace(/^\s*[-*]\s+(.+)$/gm, '<li>$1</li>')
-            .replace(/(<li>[\s\S]*?<\/li>)(?:\s*<li>[\s\S]*?<\/li>)*/g,
+            .replace(/^\s*[-*]\s+(.+)$/gm, '<li class="u">$1</li>')
+            .replace(/^\s*\d+[.)]\s+(.+)$/gm, '<li class="o">$1</li>')
+            .replace(/(<li class="u">[\s\S]*?<\/li>)(?:\s*<li class="u">[\s\S]*?<\/li>)*/g,
                 (m) => '<ul class="crc-md-ul">' + m + '</ul>')
+            .replace(/(<li class="o">[\s\S]*?<\/li>)(?:\s*<li class="o">[\s\S]*?<\/li>)*/g,
+                (m) => '<ol class="crc-md-ol">' + m + '</ol>')
             .replace(/\n/g, '<br>');
         return s;
+    }
+
+    function buildCrcTable(block) {
+        const rows = block.trim().split('\n')
+            .map((l) => l.trim().replace(/^\||\|$/g, '').split('|').map((c) => c.trim()));
+        if (rows.length < 2) return block;
+        const isSep = (r) => r.every((c) => /^:?-{2,}:?$/.test(c || '-'));
+        const head = rows[0];
+        const body = rows.slice(1).filter((r) => !isSep(r));
+        let html = '<div class="crc-md-table-wrap"><table class="crc-md-table"><thead><tr>' +
+            head.map((c) => '<th>' + c + '</th>').join('') + '</tr></thead><tbody>';
+        body.forEach((r) => {
+            html += '<tr>' + r.map((c) => '<td>' + c + '</td>').join('') + '</tr>';
+        });
+        return html + '</tbody></table></div>';
     }
 
     function appendTyping() {
