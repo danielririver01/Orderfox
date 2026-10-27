@@ -8,7 +8,7 @@
     <link rel="icon" href="{{ url_for('static', filename='img/velzia_robot_chef.png') }}" type="image/png">
     <link href="https://fonts.googleapis.com" rel="preconnect" />
     <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
         rel="stylesheet" />
     <link href="{{ url_for('static', filename='CSS/material-symbols.css') }}"
         rel="stylesheet" />
@@ -36,16 +36,16 @@
                 xmlns="http://www.w3.org/2000/svg">
                 <defs>
                     <linearGradient id="trailGrad1" x1="0%" y1="0%" x2="100%" y2="0%">
-                        <stop offset="0%" style="stop-color:#f97316;stop-opacity:0" />
-                        <stop offset="40%" style="stop-color:#f97316;stop-opacity:1" />
+                        <stop offset="0%" style="stop-color:#eebf4e;stop-opacity:0" />
+                        <stop offset="40%" style="stop-color:#eebf4e;stop-opacity:1" />
                         <stop offset="70%" style="stop-color:#fbbf24;stop-opacity:1" />
                         <stop offset="100%" style="stop-color:#fbbf24;stop-opacity:0" />
                     </linearGradient>
                     <linearGradient id="trailGrad2" x1="0%" y1="0%" x2="100%" y2="0%">
                         <stop offset="0%" style="stop-color:#fbbf24;stop-opacity:0" />
                         <stop offset="35%" style="stop-color:#fbbf24;stop-opacity:0.8" />
-                        <stop offset="65%" style="stop-color:#f97316;stop-opacity:0.8" />
-                        <stop offset="100%" style="stop-color:#f97316;stop-opacity:0" />
+                        <stop offset="65%" style="stop-color:#eebf4e;stop-opacity:0.8" />
+                        <stop offset="100%" style="stop-color:#eebf4e;stop-opacity:0" />
                     </linearGradient>
                 </defs>
                 <!-- Upper swooping trail -->
@@ -116,10 +116,10 @@
 
                     <!-- Plan badge -->
                     <div class="flex items-center gap-3 p-3.5 rounded-xl mb-5"
-                        style="background: rgba(249,115,22,0.08); border: 1px solid rgba(249,115,22,0.2);">
+                        style="background: rgba(238,191,78,0.08); border: 1px solid rgba(238,191,78,0.2);">
                         <div class="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0"
-                            style="background: rgba(249,115,22,0.15);">
-                            <span class="material-symbols-outlined text-orange-400 text-[18px]">
+                            style="background: rgba(238,191,78,0.15);">
+                            <span class="material-symbols-outlined text-amber-400 text-[18px]">
                                 {% if plan == 'trial' %}rocket_launch
                                 {% elif plan == 'emprendedor' %}store
                                 {% elif plan == 'crecimiento' %}trending_up
@@ -128,9 +128,9 @@
                         </div>
                         <div class="flex-1 min-w-0">
                             <p
-                                class="text-[10px] font-bold uppercase tracking-widest text-orange-400/70 leading-none mb-0.5">
+                                class="text-[10px] font-bold uppercase tracking-widest text-amber-400/70 leading-none mb-0.5">
                                 Plan seleccionado</p>
-                            <p class="text-sm font-bold text-orange-300 capitalize leading-none">{{ plan }}
+                            <p class="text-sm font-bold text-amber-300 capitalize leading-none">{{ plan }}
                                 <span class="text-gray-500 font-normal text-xs ml-1">
                                     {% if plan == 'trial' %}· 60 días gratis
                                     {% elif plan == 'emprendedor' %}· $30.000/mes
@@ -149,11 +149,11 @@
                     {% if session.get('clerk_id') %}
                     <!-- Clerk mode — identity verified banner -->
                     <div class="flex items-start gap-3 p-3.5 rounded-xl mb-5"
-                        style="background: rgba(249,115,22,0.06); border: 1px solid rgba(249,115,22,0.15);">
+                        style="background: rgba(238,191,78,0.06); border: 1px solid rgba(238,191,78,0.15);">
                         <span
-                            class="material-symbols-outlined text-orange-400 text-[18px] mt-0.5 flex-shrink-0">verified</span>
+                            class="material-symbols-outlined text-amber-400 text-[18px] mt-0.5 flex-shrink-0">verified</span>
                         <div>
-                            <p class="text-[10px] font-bold text-orange-400 uppercase tracking-widest mb-1">Identidad
+                            <p class="text-[10px] font-bold text-amber-400 uppercase tracking-widest mb-1">Identidad
                                 verificada</p>
                             <p class="text-[11px] text-gray-500 leading-relaxed">
                                 Sincronizamos tu cuenta de <span class="font-bold text-gray-400">Google/Facebook</span>.
@@ -188,22 +188,22 @@
                         <!-- Aceptación de términos -->
                         <label class="flex items-start gap-2.5 cursor-pointer select-none"
                             style="background: rgba(20,16,12,0.8); border: 1px solid rgba(255,255,255,0.05); border-radius: 0.75rem; padding: 0.85rem 1rem;">
-                            {{ form.accept_terms(id="accept_terms", class="mt-0.5 w-4 h-4 accent-[#f97316] flex-shrink-0 cursor-pointer") }}
+                            {{ form.accept_terms(id="accept_terms", class="mt-0.5 w-4 h-4 accent-[#eebf4e] flex-shrink-0 cursor-pointer") }}
                             <span class="text-[12px] leading-relaxed text-gray-500">
                                 Acepto los
                                 <a href="{{ url_for('auth.legal') }}#terminos" target="_blank" rel="noopener"
-                                    class="text-orange-400 font-bold hover:underline">Términos y Condiciones</a>
+                                    class="text-amber-400 font-bold hover:underline">Términos y Condiciones</a>
                                 y la
                                 <a href="{{ url_for('auth.legal') }}#privacidad" target="_blank" rel="noopener"
-                                    class="text-orange-400 font-bold hover:underline">Política de Tratamiento de Datos</a>.
+                                    class="text-amber-400 font-bold hover:underline">Política de Tratamiento de Datos</a>.
                             </span>
                         </label>
 
                         <button id="submitBtn" disabled type="submit"
                             class="mt-2 w-full flex items-center justify-center gap-2 font-bold h-12 rounded-xl transition-all duration-200 active:scale-[0.98] disabled:cursor-not-allowed"
-                            style="background: #f97316; color: white; box-shadow: 0 10px 28px -10px rgba(249,115,22,0.65);"
+                            style="background: #eebf4e; color: white; "
                             onmouseover="if(!this.disabled) this.style.background='#ea6c0a'"
-                            onmouseout="if(!this.disabled) this.style.background='#f97316'">
+                            onmouseout="if(!this.disabled) this.style.background='#eebf4e'">
                             {% if plan == 'trial' %}
                             <span>Comenzar Prueba Premium</span>
                             <span class="material-symbols-outlined text-[20px]">rocket_launch</span>
@@ -246,7 +246,7 @@
                                 {{ form.password(id="password", class="reg-field", style="padding-right:2.75rem;",
                                 placeholder="••••••••") }}
                                 <button type="button" onclick="togglePass('password', 'eyeIcon')"
-                                    class="absolute inset-y-0 right-3 flex items-center text-gray-600 hover:text-orange-400 transition-colors">
+                                    class="absolute inset-y-0 right-3 flex items-center text-gray-600 hover:text-amber-400 transition-colors">
                                     <span class="material-symbols-outlined text-[20px]" id="eyeIcon">visibility</span>
                                 </button>
                             </div>
@@ -259,7 +259,7 @@
                                 {{ form.confirm_password(id="confirm_password", class="reg-field",
                                 style="padding-right:2.75rem;", placeholder="••••••••") }}
                                 <button type="button" onclick="togglePass('confirm_password', 'eyeIcon2')"
-                                    class="absolute inset-y-0 right-3 flex items-center text-gray-600 hover:text-orange-400 transition-colors">
+                                    class="absolute inset-y-0 right-3 flex items-center text-gray-600 hover:text-amber-400 transition-colors">
                                     <span class="material-symbols-outlined text-[20px]" id="eyeIcon2">visibility</span>
                                 </button>
                             </div>
@@ -293,22 +293,22 @@
                         <!-- Aceptación de términos -->
                         <label class="flex items-start gap-2.5 cursor-pointer select-none"
                             style="background: rgba(20,16,12,0.8); border: 1px solid rgba(255,255,255,0.05); border-radius: 0.75rem; padding: 0.85rem 1rem;">
-                            {{ form.accept_terms(id="accept_terms", class="mt-0.5 w-4 h-4 accent-[#f97316] flex-shrink-0 cursor-pointer") }}
+                            {{ form.accept_terms(id="accept_terms", class="mt-0.5 w-4 h-4 accent-[#eebf4e] flex-shrink-0 cursor-pointer") }}
                             <span class="text-[12px] leading-relaxed text-gray-500">
                                 Acepto los
                                 <a href="{{ url_for('auth.legal') }}#terminos" target="_blank" rel="noopener"
-                                    class="text-orange-400 font-bold hover:underline">Términos y Condiciones</a>
+                                    class="text-amber-400 font-bold hover:underline">Términos y Condiciones</a>
                                 y la
                                 <a href="{{ url_for('auth.legal') }}#privacidad" target="_blank" rel="noopener"
-                                    class="text-orange-400 font-bold hover:underline">Política de Tratamiento de Datos</a>.
+                                    class="text-amber-400 font-bold hover:underline">Política de Tratamiento de Datos</a>.
                             </span>
                         </label>
 
                         <button id="submitBtn" disabled type="submit"
                             class="mt-1 w-full flex items-center justify-center gap-2 font-bold h-12 rounded-xl transition-all duration-200 active:scale-[0.98] disabled:cursor-not-allowed"
-                            style="background: #f97316; color: white; box-shadow: 0 10px 28px -10px rgba(249,115,22,0.65);"
+                            style="background: #eebf4e; color: white; "
                             onmouseover="if(!this.disabled) this.style.background='#ea6c0a'"
-                            onmouseout="if(!this.disabled) this.style.background='#f97316'">
+                            onmouseout="if(!this.disabled) this.style.background='#eebf4e'">
                             {% if plan == 'trial' %}
                             <span>Comenzar Prueba Premium</span>
                             <span class="material-symbols-outlined text-[20px]">rocket_launch</span>
@@ -326,7 +326,7 @@
                         <span>
                             ¿Problemas?
                             <a href="{{ url_for('auth.legal') }}#faq"
-                                class="auth-link-soft ml-1 font-bold" style="color: #f97316;">Contáctanos</a>
+                                class="auth-link-soft ml-1 font-bold" style="color: #eebf4e;">Contáctanos</a>
                         </span>
                     </div>
 

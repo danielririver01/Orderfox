@@ -21,12 +21,12 @@
         if (!aside || !content) return;
         if (isExpanded()) {
             aside.classList.add(EXPANDED_CLASS);
-            content.classList.remove('lg:ml-14');
-            content.classList.add('lg:ml-56');
+            content.classList.remove('lg:ml-[88px]');
+            content.classList.add('lg:ml-[252px]');
         } else {
             aside.classList.remove(EXPANDED_CLASS);
-            content.classList.remove('lg:ml-56');
-            content.classList.add('lg:ml-14');
+            content.classList.remove('lg:ml-[252px]');
+            content.classList.add('lg:ml-[88px]');
             collapseAllItems();
         }
         closeDropdown();
@@ -54,7 +54,7 @@
             var name = group.getAttribute('data-group');
             var items = group.querySelector('.nav-group-items');
             var chevron = group.querySelector('.nav-chevron');
-            var hasActive = items.querySelector('.bg-orange-500\\/10') !== null;
+            var hasActive = items.querySelector('.nav-active') !== null;
             var shouldOpen;
             if (state.hasOwnProperty(name)) shouldOpen = state[name];
             else if (name === 'operacion') shouldOpen = true;
@@ -90,6 +90,21 @@
     };
 
     /* ── Avatar Dropdown ── */
+    /**
+     * El <aside> del sidebar tiene `overflow-hidden` (es una tarjeta flotante
+     * redondeada), así que un dropdown `absolute left-full` quedaba recortado
+     * fuera de la tarjeta: el botón parecía muerto. Ahora es `fixed` y aquí se
+     * le calculan las coordenadas respecto al avatar.
+     */
+    function positionDropdown() {
+        if (!dropdown || !avatarBtn) return;
+        var rect = avatarBtn.getBoundingClientRect();
+        var width = dropdown.offsetWidth || 224;   /* w-56 */
+        var left = Math.min(rect.right + 8, window.innerWidth - width - 8);
+        dropdown.style.left = Math.max(8, left) + 'px';
+        dropdown.style.bottom = Math.max(8, window.innerHeight - rect.bottom) + 'px';
+    }
+
     function toggleDropdown(e) {
         e.stopPropagation();
         if (!dropdown) return;
@@ -98,6 +113,7 @@
             closeDropdown();
         } else {
             dropdown.classList.remove('hidden');
+            positionDropdown();
             dropdown.style.opacity = '0';
             dropdown.style.transform = 'scale(0.95)';
             requestAnimationFrame(function () {
@@ -115,9 +131,37 @@
         setTimeout(function () { dropdown.classList.add('hidden'); }, 150);
     }
 
+    /**
+     * Tooltips de los ítems del menú.
+     * Tienen que ser `fixed`: el <aside> y el <nav> usan overflow-hidden/auto y
+     * recortaban el `absolute left-full` (los nombres no se veían al colapsar).
+     * Aquí solo se les pasan las coordenadas del enlace que los dispara.
+     */
+    function positionTip(tip) {
+        var anchor = tip.parentElement ? tip.parentElement.querySelector('a, button') : null;
+        if (!anchor) return;
+        var rect = anchor.getBoundingClientRect();
+        var half = (tip.offsetHeight || 24) / 2;
+        var top = rect.top + rect.height / 2;
+        top = Math.min(Math.max(top, half + 8), window.innerHeight - half - 8);
+        tip.style.left = (rect.right + 12) + 'px';
+        tip.style.top = top + 'px';
+    }
+
+    function initNavTooltips() {
+        document.querySelectorAll('#desktop-sidebar [data-sidebar-tip]').forEach(function (tip) {
+            var anchor = tip.parentElement ? tip.parentElement.querySelector('a, button') : null;
+            if (!anchor) return;
+            var show = function () { positionTip(tip); };
+            anchor.addEventListener('mouseenter', show);
+            anchor.addEventListener('focus', show);
+        });
+    }
+
     /* ── Init ── */
     document.addEventListener('DOMContentLoaded', function () {
         applyState();
+        initNavTooltips();
         if (isExpanded()) initAccordion();
 
         if (toggleBtn) toggleBtn.addEventListener('click', toggleSidebar);
@@ -132,6 +176,11 @@
 
         document.addEventListener('keydown', function (e) {
             if (e.key === 'Escape') closeDropdown();
+        });
+
+        /* Mantiene el menú pegado al avatar si cambia el tamaño de la ventana. */
+        window.addEventListener('resize', function () {
+            if (dropdown && !dropdown.classList.contains('hidden')) positionDropdown();
         });
     });
 })();

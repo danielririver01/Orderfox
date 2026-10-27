@@ -1,6 +1,10 @@
 # Documentación de Orderfox
 
-**Versión del proyecto:** 1.3.0 | **Última actualización:** 2026-07-15
+**Versión del proyecto:** 1.6.0 | **Última actualización:** 2026-10-01
+
+> **Fuente única de versionado:** el último **tag de Git** (`v1.6.0` hoy).
+> `settings.APP_VERSION`, la spec OpenAPI, `docs/README.md` y ambos
+> `package.json` se alinean a ese tag al publicar una versión — nunca al revés.
 
 Mapa de navegación de toda la documentación técnica del proyecto.
 
@@ -43,6 +47,7 @@ Documentos de implementación y referencia.
 | [GUIDE-05: Estrategia PWA](02-GUIDES/GUIDE-05_Estrategia_Offline_PWA.md) | Estrategia offline, carrito y service workers |
 | [GUIDE-06: Env Vars](02-GUIDES/GUIDE-06_Referencia_Env_Vars.md) | Referencia completa de variables de entorno |
 | [GUIDE-07: Copilot VZ](02-GUIDES/GUIDE-07_Copilot_VZ.md) | Analista de negocios IA — arquitectura, flujo, API y componentes |
+| [GUIDE-11: Rediseño Warm-Dark Veylix](02-GUIDES/GUIDE-11_Rediseno_Warm_Dark_Velzia.md) | Handoff del rediseño: paleta exacta, anatomía de Inicio/Pedidos/Caja, pantallas pendientes y trampas conocidas |
 
 ---
 

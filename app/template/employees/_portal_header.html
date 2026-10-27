@@ -1,0 +1,29 @@
+{# Barra superior compartida del portal de empleado.
+   Contexto: portal_back_url, portal_subtitle
+   Opcional: portal_width ('max-w-5xl' por defecto, 'max-w-3xl' en el detalle) #}
+<header class="sticky top-0 z-20 bg-[#14110c]/95 backdrop-blur border-b border-white/[0.06]">
+    <div class="{{ portal_width|default('max-w-5xl') }} mx-auto px-4 py-3 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+            {% if portal_back_url %}
+            <a href="{{ portal_back_url }}"
+                class="w-10 h-10 rounded-xl bg-white/[0.03] border border-white/[0.08] flex items-center justify-center text-[#b3aa97] hover:text-white hover:border-white/25 transition-colors flex-shrink-0"
+                aria-label="Volver">
+                <span class="material-symbols-outlined text-[18px]">arrow_back</span>
+            </a>
+            {% else %}
+            <div class="w-10 h-10 rounded-xl bg-[#eebf4e]/10 border border-[#eebf4e]/25 flex items-center justify-center flex-shrink-0">
+                <span class="material-symbols-outlined text-[#eebf4e] text-[20px]">{{ portal_icon|default('receipt_long') }}</span>
+            </div>
+            {% endif %}
+            <div class="min-w-0">
+                <p class="text-sm font-extrabold text-[#efe9dc] truncate tracking-tight">{{ restaurant.name }}</p>
+                <p class="ep-label truncate">{{ portal_subtitle }}</p>
+            </div>
+        </div>
+        <a href="{{ url_for('employee_portal.logout') }}"
+            class="flex items-center gap-1.5 px-3 min-h-[40px] rounded-xl text-[11px] font-black uppercase tracking-[0.14em] text-[#e8785a] bg-white/[0.02] hover:bg-[#e8785a]/10 border border-white/[0.06] hover:border-[#e8785a]/25 transition-colors flex-shrink-0">
+            <span class="material-symbols-outlined text-[15px]">logout</span>
+            Salir
+        </a>
+    </div>
+</header>

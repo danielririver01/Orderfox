@@ -1,0 +1,17 @@
+{# <head> compartido del portal de empleado (login, POS y detalle).
+   Contexto requerido: portal_title
+   Tailwind va por CDN porque estas pantallas no cargan output.css; los
+   colores y componentes viven en CSS/employee-portal.css. #}
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{ portal_title }}</title>
+<meta name="csrf-token" content="{{ csrf_token() }}">
+<link rel="icon" href="{{ url_for('static', filename='img/velzia_robot_chef.png') }}" type="image/png">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
+<link
+    href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+<link href="{{ url_for('static', filename='CSS/material-symbols.css') }}" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='CSS/employee-portal.css') }}">

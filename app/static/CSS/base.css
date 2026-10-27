@@ -1,0 +1,65 @@
+/* Velzia Warm Dark - Estilos base del layout (extraidos de base.html) */
+/* Fase 0/1 del rediseño: paleta adaptada de Veylix a tema oscuro cálido. */
+
+/* 0. MOBILE VIEWPORT FIX — elimina espacio negro al abrir/cerrar teclado */
+.min-h-dynamic {
+  min-height: var(--app-height, 100vh);
+}
+@supports (height: 100dvh) {
+  .min-h-dynamic {
+    min-height: 100dvh;
+  }
+}
+
+/* 0b. MOBILE PERFORMANCE — reduce efectos pesados en celulares */
+@media (max-width: 768px) {
+  .toast {
+    -webkit-backdrop-filter: blur(4px) !important;
+    backdrop-filter: blur(4px) !important;
+  }
+  .lock-overlay {
+    -webkit-backdrop-filter: blur(2px) !important;
+    backdrop-filter: blur(2px) !important;
+  }
+  .animate-pulse {
+    animation-duration: 3s !important;
+  }
+  .shadow-\[0_0_22px_rgba\(238\,191\,78\,0\.45\)\],
+  .shadow-\[0_10px_28px_-10px_rgba\(238\,191\,78\,0\.65\)\] {
+    box-shadow: none !important;
+  }
+}
+
+/* 1. DEFINICIÓN DE COLORES (Warm Dark Only) */
+:root {
+  --autofill-bg: #14110c;
+  --autofill-text: #efe9dc;
+}
+
+/* 2. APLICACIÓN DEL AUTOFILL DINÁMICO */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active {
+  /* Usamos las variables para que el color cambie solo */
+  -webkit-box-shadow: 0 0 0 30px var(--autofill-bg) inset !important;
+  -webkit-text-fill-color: var(--autofill-text) !important;
+  transition: background-color 5000s ease-in-out 0s;
+  border-radius: inherit;
+  /* Mantiene la estética de tus bordes redondeados */
+}
+
+/* 3. LIMPIEZA DE ICONOS NATIVOS (Mantenemos tu lógica) */
+input::-ms-reveal,
+input::-ms-clear {
+  display: none;
+}
+
+input::-webkit-contacts-auto-fill-button,
+input::-webkit-credentials-auto-fill-button {
+  visibility: hidden;
+  display: none !important;
+  pointer-events: none;
+  position: absolute;
+  right: 0;
+}

@@ -13,7 +13,7 @@ from flask import (
     current_app
 )
 from app.utils.auth import require_auth, require_active, require_role
-from app.models import db, Restaurant, User
+from app.models import db, Restaurant, User, Product, Order
 from datetime import datetime, timezone, timedelta
 import qrcode
 import re
@@ -98,6 +98,20 @@ def index():
     # Plato estrella 30d
     top_product = DashboardService.get_top_product_30d(restaurant.id)
 
+    # Primeros pasos: cuántos pasos completó ya (para la tarjeta de arranque)
+    productos_creados = Product.query.filter_by(restaurant_id=restaurant.id).count()
+    pedidos_creados = db.session.query(Order.id).filter_by(
+        restaurant_id=restaurant.id).first() is not None
+    pasos_hechos = (1 if productos_creados > 0 else 0) + (1 if pedidos_creados else 0)
+    first_steps = {
+        'hay_productos': productos_creados > 0,
+        'hay_pedidos': pedidos_creados,
+        # El "paso actual" es el primero que le falta (máx. 3).
+        'paso': min(pasos_hechos + 1, 3),
+        'hechos': pasos_hechos,
+        'completo': pasos_hechos >= 2,
+    }
+
     return render_template('dashboard/index.html',
                          restaurant=restaurant,
                          pending_count=stats['pending'],
@@ -112,7 +126,9 @@ def index():
                          recent_pending=recent_pending,
                          pending_total_count=pending_total_count,
                          comparative=comparative,
-                         top_product=top_product)
+                         top_product=top_product,
+                         first_steps=first_steps,
+                         pay_breakdown=summary.get('breakdown') or {})
 
 @dashboard_bp.route('/toggle-status', methods=['POST'])
 @require_auth
@@ -176,6 +192,7 @@ def api_stats():
             'avg_order_value': data['avg_order_value_cop'],
             'range': range_type,
             'previous_period_sales': comparative['previous_sales'],
+            'previous_period_orders': comparative.get('previous_orders', 0),
             'delta_pct': comparative['delta_pct'],
             'verdict': comparative['verdict'],
         })
@@ -428,13 +445,31 @@ def subscription():
         created_date = f"{dt.day} de {meses_es[dt.month]} de {dt.year}"
     
     # Ya está en sub_status['formatted_expiration']
-    
+
+    # Tarjetas de "elegir plan": se arman desde PLAN_LIMITS / AI_TOKEN_LIMITS
+    # para que precios y créditos no queden duplicados (y desincronizados) en
+    # el HTML.
+    plans = []
+    for plan_key in ('emprendedor', 'crecimiento', 'elite'):
+        limits = PLAN_LIMITS[plan_key]
+        max_products = limits['max_products']
+        plans.append({
+            'key': plan_key,
+            'name': limits['name'],
+            'price': '${:,.0f}'.format(limits['price_cop']).replace(',', '.'),
+            'credits': AI_TOKEN_LIMITS.get(plan_key, 0),
+            'max_products': None if max_products == float('inf') else max_products,
+            'has_qr': limits['has_qr'],
+            'has_modifiers': limits['has_modifiers'],
+        })
+
     return render_template(
         'dashboard/subscription.html',
         restaurant=restaurant,
         user=user,
         sub_status=sub_status,
         plan_info=plan_info,
+        plans=plans,
         created_date=created_date
     )
 

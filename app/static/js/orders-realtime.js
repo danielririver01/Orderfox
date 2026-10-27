@@ -145,7 +145,9 @@ async function requestNotificationPermission() {
 async function refreshOrderList() {
     dismissNewOrdersToast();
 
-    const container = document.getElementById('orders-container');
+    // Apuntamos al wrapper de la lista, NO a #orders-container: asi el panel
+    // de detalle (que vive fuera del wrapper) sobrevive al refresh.
+    const container = document.getElementById('orders-list-wrapper');
     if (!container) {
         // Si no estamos en la pantalla de pedidos, redirigimos
         window.location.href = '/orders/';
@@ -167,8 +169,19 @@ async function refreshOrderList() {
 
         const countEl = document.getElementById('orders-count');
         if (countEl) {
-            const cards = container.querySelectorAll('[data-order-id]').length;
-            countEl.textContent = `${cards} pedidos`;
+            // La tabla (Order Book) tiene 1 fila por pedido; sin tabla, las listas movil.
+            let cards = container.querySelectorAll('#orders-book tbody tr[data-order-id]');
+            if (cards.length === 0) cards = container.querySelectorAll('[data-order-id]');
+            countEl.textContent = `${cards.length} pedidos`;
+        }
+
+        // Reaplicar el filtro del buscador si quedaba texto (esto también
+        // reaplica la paginación sobre las filas nuevas del fragmento)
+        const searchEl = document.getElementById('orders-search');
+        if (searchEl && searchEl.value && typeof window.filterOrdersTable === 'function') {
+            window.filterOrdersTable(searchEl.value);
+        } else if (typeof window.applyOrdersView === 'function') {
+            window.applyOrdersView();
         }
 
         if (typeof showToast === 'function') {
@@ -268,6 +281,13 @@ function playNotificationSound() {
 }
 
 // ─── Toggle de sonido y notificaciones ────────────────────────────────────────
+
+/** El botón dice en palabras si los avisos con sonido están encendidos. */
+function setSoundLabel(enabled) {
+    const label = document.getElementById('sound-label');
+    if (label) label.textContent = enabled ? 'Con sonido' : 'Sin sonido';
+}
+
 async function toggleSound() {
     soundEnabled = !soundEnabled;
     localStorage.setItem('velzia_sound_enabled', soundEnabled ? '1' : '0');
@@ -282,22 +302,26 @@ async function toggleSound() {
 
         if (icon) icon.textContent = 'notifications_active';
         if (btn) {
-            btn.classList.add('bg-orange-100', 'dark:bg-orange-500/10', 'text-orange-500');
+            btn.classList.add('bg-amber-100', 'dark:bg-amber-400/15', 'text-amber-400');
             btn.classList.remove('text-gray-400', 'dark:text-gray-500');
+            btn.setAttribute('aria-pressed', 'true');
         }
+        setSoundLabel(true);
 
         playNotificationSound();
         if (typeof showToast === 'function') {
-            showToast(' Alertas y notificaciones activadas', 'success');
+            showToast('Sonido encendido. Te avisamos cuando entre un pedido.', 'success');
         }
     } else {
         if (icon) icon.textContent = 'notifications_off';
         if (btn) {
-            btn.classList.remove('bg-orange-100', 'dark:bg-orange-500/10', 'text-orange-500');
+            btn.classList.remove('bg-amber-100', 'dark:bg-amber-400/15', 'text-amber-400');
             btn.classList.add('text-gray-400', 'dark:text-gray-500');
+            btn.setAttribute('aria-pressed', 'false');
         }
+        setSoundLabel(false);
         if (typeof showToast === 'function') {
-            showToast(' Alertas desactivadas', 'default');
+            showToast('Sonido apagado. Los pedidos siguen llegando, pero sin aviso.', 'default');
         }
     }
 }
@@ -310,8 +334,10 @@ function restoreSoundPreference() {
         const btn = document.getElementById('sound-toggle-btn');
         if (icon) icon.textContent = 'notifications_active';
         if (btn) {
-            btn.classList.add('bg-orange-100', 'dark:bg-orange-500/10', 'text-orange-500');
+            btn.classList.add('bg-amber-100', 'dark:bg-amber-400/15', 'text-amber-400');
             btn.classList.remove('text-gray-400', 'dark:text-gray-500');
+            btn.setAttribute('aria-pressed', 'true');
         }
+        setSoundLabel(true);
     }
 }

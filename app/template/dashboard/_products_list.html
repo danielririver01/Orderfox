@@ -1,0 +1,38 @@
+{# ───────────────────────────────────────────────────────────────────────────
+  Vista "Todos los productos" (`#allProductsView`). products-dashboard.js la
+  muestra u oculta según el modo de vista: no cambiar el id.
+  ─────────────────────────────────────────────────────────────────────── #}
+{% set row_key = 'all' %}
+
+<div id="allProductsView" class="hidden space-y-6 md:space-y-8">
+  {% if categories %}
+  {% for category in categories %}
+  {% set category_products = products | selectattr('category_id', 'equalto', category.id) | list %}
+  {% if category_products %}
+  <section>
+    <div class="flex items-center gap-2 mb-2 md:mb-3 px-1">
+      <h2 class="font-black text-sm md:text-base text-[#eebf4e] uppercase tracking-widest truncate">{{ category.name }}</h2>
+      <span class="vz-chip" style="background: rgba(238,191,78,0.12); color: #eebf4e; border-color: rgba(238,191,78,0.24);">{{ category_products|length }}</span>
+    </div>
+
+    <div class="space-y-2.5 md:space-y-3">
+      {% for product in category_products %}
+      {% include 'dashboard/_product_row.html' %}
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+  {% endfor %}
+
+  {% else %}
+  <div class="text-center py-16 bg-[#1d1913] rounded-[18px] border border-dashed border-white/[0.12] px-6">
+    <span class="material-symbols-outlined text-gray-600 text-[48px] mb-3" aria-hidden="true">inventory_2</span>
+    <p class="text-gray-400 font-bold">No hay productos</p>
+    <a href="{{ url_for('products.create') }}"
+      class="mt-4 inline-flex items-center gap-1.5 bg-[#eebf4e] hover:bg-[#f2ca6b] text-[#1f1809] font-black min-h-[44px] px-5 py-2.5 rounded-xl shadow-lg shadow-amber-400/20 transition-all active:scale-95 uppercase tracking-widest text-[11px]">
+      <span class="material-symbols-outlined text-[18px]">add</span>
+      Crear producto
+    </a>
+  </div>
+  {% endif %}
+</div>

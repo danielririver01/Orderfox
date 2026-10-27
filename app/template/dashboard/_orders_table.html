@@ -1,0 +1,118 @@
+{# ───────────────────────────────────────────────────────────────────────────
+  Order Book (solo desktop, lg+): tabla de pedidos estilo Veylix.
+  Lo incluye _orders_list.html; el fragmento AJAX lo re-renderiza completo,
+  así que sobrevive al refresh en tiempo real.
+
+  NO cambiar: tr[data-order-id], data-search, openOrderDetail(),
+  changeStatus(). El buscador (orders-page.js) filtra por data-search.
+  ─────────────────────────────────────────────────────────────────────── #}
+{% set all_orders = (pending + confirmed + delivered + cancelled) | sort(attribute='created_at', reverse=True) %}
+
+<div id="orders-book" class="hidden lg:block bg-[#1d1913] rounded-[18px] border border-white/[0.06] shadow-lg shadow-black/10 overflow-hidden">
+  <div class="flex items-center justify-between px-6 py-4 border-b border-white/[0.06]">
+    <div>
+      <span class="text-[11px] font-black uppercase tracking-[0.2em] text-[#eebf4e]">Order Book</span>
+      <h2 class="text-lg font-extrabold text-white tracking-tight">Pedidos de hoy</h2>
+    </div>
+    <span class="text-[11px] font-bold text-gray-500">{{ all_orders|length }} pedidos</span>
+  </div>
+
+  {% if all_orders %}
+  <table class="w-full text-left border-collapse">
+    <thead>
+      <tr class="text-[11px] font-black uppercase tracking-widest text-gray-500 border-b border-white/[0.06]">
+        <th class="px-6 py-3 font-black">Pedido</th>
+        <th class="px-4 py-3 font-black">Cliente</th>
+        <th class="px-4 py-3 font-black">Productos</th>
+        <th class="px-4 py-3 text-right font-black">Total</th>
+        <th class="px-4 py-3 font-black">Estado</th>
+        <th class="px-6 py-3 text-right font-black">Acci&#x00F3;n</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for order in all_orders %}
+      <tr data-order-id="{{ order.id }}"
+        data-search="{{ order.order_number|lower }} {{ (order.customer_name or '')|lower }}"
+        onclick="openOrderDetail({{ order.id }})"
+        class="border-b border-white/[0.04] hover:bg-white/[0.03] cursor-pointer transition-colors {{ 'opacity-60' if order.status == 'cancelled' else ('opacity-75 hover:opacity-100' if order.status == 'delivered' else 'opacity-100') }}">
+        <td class="px-6 py-3.5">
+          <span class="font-black text-white tracking-tight {{ 'line-through' if order.status == 'cancelled' }}">{{ order.order_number }}</span>
+          <span class="block text-[11px] text-gray-500 font-bold mt-0.5">{{ order.created_at | local_time('%I:%M %p') }}</span>
+        </td>
+        <td class="px-4 py-3.5 text-sm font-bold text-gray-300 max-w-[180px] truncate">
+          {{ order.customer_name if order.customer_name else '—' }}
+        </td>
+        <td class="px-4 py-3.5 text-sm text-gray-400">
+          {{ order.items|length }} producto{{ 's' if order.items|length != 1 else '' }}
+        </td>
+        <td class="px-4 py-3.5 text-right font-black text-white whitespace-nowrap {{ 'text-gray-500 line-through' if order.status == 'cancelled' }}">{{ order.total | currency }}</td>
+        <td class="px-4 py-3.5">
+          {% if order.status == 'pending' %}
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-black uppercase tracking-wider" style="background: rgba(238,191,78,0.12); color: #eebf4e;">
+            <span class="w-1.5 h-1.5 rounded-full" style="background: #eebf4e;"></span>Por confirmar
+          </span>
+          {% elif order.status == 'confirmed' %}
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-black uppercase tracking-wider" style="background: rgba(62,207,142,0.12); color: #3ecf8e;">
+            <span class="w-1.5 h-1.5 rounded-full" style="background: #3ecf8e;"></span>Confirmado
+          </span>
+          {% elif order.status == 'delivered' %}
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-black uppercase tracking-wider" style="background: rgba(124,192,240,0.12); color: #7cc0f0;">
+            <span class="w-1.5 h-1.5 rounded-full" style="background: #7cc0f0;"></span>Entregado
+          </span>
+          {% else %}
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-black uppercase tracking-wider" style="background: rgba(232,120,90,0.12); color: #e8785a;">
+            <span class="w-1.5 h-1.5 rounded-full" style="background: #e8785a;"></span>Cancelado
+          </span>
+          {% endif %}
+        </td>
+        <td class="px-6 py-3.5 text-right whitespace-nowrap">
+          {% if order.status == 'pending' %}
+          <button type="button" onclick="event.stopPropagation(); changeStatus({{ order.id }}, 'confirmed')"
+            class="px-3 py-1.5 rounded-lg text-[11px] font-black uppercase tracking-wider bg-[#3ecf8e]/15 text-[#3ecf8e] border border-[#3ecf8e]/30 hover:bg-[#3ecf8e]/25 transition-all active:scale-95">
+            Confirmar
+          </button>
+          {% elif order.status == 'confirmed' %}
+          <button type="button" onclick="event.stopPropagation(); changeStatus({{ order.id }}, 'delivered')"
+            class="px-3 py-1.5 rounded-lg text-[11px] font-black uppercase tracking-wider bg-[#7cc0f0]/15 text-[#7cc0f0] border border-[#7cc0f0]/30 hover:bg-[#7cc0f0]/25 transition-all active:scale-95">
+            Entregar
+          </button>
+          {% elif order.status == 'cancelled' %}
+          <button type="button" onclick="event.stopPropagation(); changeStatus({{ order.id }}, 'pending')"
+            title="Devolver este pedido a la lista de por confirmar"
+            class="px-3 py-1.5 rounded-lg text-[11px] font-black uppercase tracking-wider bg-[#eebf4e]/15 text-[#eebf4e] border border-[#eebf4e]/30 hover:bg-[#eebf4e]/25 transition-all active:scale-95">
+            <span class="material-symbols-outlined text-[14px] align-middle">undo</span>
+            Reabrir
+          </button>
+          {% else %}
+          <span class="text-[11px] text-gray-500 font-bold uppercase tracking-wider">Completado</span>
+          {% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <!-- Paginación client-side (orders-page.js la llena; estilo Veylix: "1-15 de 42") -->
+  <div id="orders-pagination" class="hidden flex items-center justify-between px-6 py-3 border-t border-white/[0.06]">
+    <span id="orders-pagination-info" class="text-[11px] font-bold text-gray-500"></span>
+    <div class="flex items-center gap-1.5">
+      <button type="button" id="orders-pagination-prev" onclick="ordersGotoPage(ordersPage - 1)"
+        class="w-8 h-8 flex items-center justify-center rounded-lg bg-white/[0.03] border border-white/[0.06] text-gray-400 hover:text-white hover:bg-white/[0.06] transition-all disabled:opacity-30 disabled:cursor-not-allowed"
+        aria-label="Página anterior">
+        <span class="material-symbols-outlined text-[16px]">chevron_left</span>
+      </button>
+      <span id="orders-pagination-page" class="text-[11px] font-black text-gray-400 px-2"></span>
+      <button type="button" id="orders-pagination-next" onclick="ordersGotoPage(ordersPage + 1)"
+        class="w-8 h-8 flex items-center justify-center rounded-lg bg-white/[0.03] border border-white/[0.06] text-gray-400 hover:text-white hover:bg-white/[0.06] transition-all disabled:opacity-30 disabled:cursor-not-allowed"
+        aria-label="Página siguiente">
+        <span class="material-symbols-outlined text-[16px]">chevron_right</span>
+      </button>
+    </div>
+  </div>
+  {% else %}
+  <div class="text-center py-12">
+    <span class="material-symbols-outlined text-4xl text-gray-600 block mb-2">receipt_long</span>
+    <p class="text-sm font-bold text-gray-400">Todav&#x00ED;a no hay pedidos hoy</p>
+    <p class="text-xs text-gray-500 mt-1">Cuando llegue uno, aparecer&#x00E1; aqu&#x00ED; en tiempo real.</p>
+  </div>
+  {% endif %}
+</div>

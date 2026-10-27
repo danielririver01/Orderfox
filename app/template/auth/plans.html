@@ -8,7 +8,9 @@
     <link rel="icon" href="{{ url_for('static', filename='img/velzia_robot_chef.png') }}" type="image/png">
     <link href="https://fonts.googleapis.com" rel="preconnect" />
     <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet" />
     <link href="{{ url_for('static', filename='CSS/material-symbols.css') }}" rel="stylesheet" />
     <script src="{{ url_for('static', filename='js/tailwind.login.js') }}"></script>
     <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
@@ -23,17 +25,20 @@
 
     {% set scanner_available = config.SCANNER_IA_URL and config.SCANNER_IA_URL != 'http://localhost:3000' %}
 
-    <!-- Ambient -->
+    {# Un usuario en trial vencido ya consumió la prueba: no se le ofrece de nuevo. #}
+    {% set trial_hidden = session.get('user_id') and sub_status and not sub_status.active and sub_status.plan == 'trial' %}
+
+    <!-- Ambiente -->
     <div class="plans-ambient">
         <div class="plans-orb plans-orb--1"></div>
         <div class="plans-orb plans-orb--2"></div>
         <div class="plans-orb plans-orb--3"></div>
     </div>
 
-    <main style="position:relative; z-index:1; max-width:72rem; margin:0 auto; padding:3rem 1.5rem 5rem;">
+    <main class="relative z-[1] max-w-[80rem] mx-auto px-4 md:px-8 pb-16 md:pb-20 pt-4 md:pt-8">
 
-        <!-- Top nav -->
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:3.5rem;">
+        <!-- Barra superior -->
+        <div class="flex items-center justify-between gap-4 mb-10 md:mb-14">
             {% if 'user_id' in session %}
             <a href="{{ url_for('dashboard.index') }}" class="back-link">
                 <span class="material-symbols-outlined">arrow_back</span>
@@ -48,24 +53,20 @@
 
             {% if 'user_id' in session or 'clerk_id' in session %}
             <a href="{{ url_for('auth.logout') }}"
-                style="font-size:0.75rem; font-weight:700; color:#e07070; text-decoration:none; display:flex; align-items:center; gap:0.3rem;">
-                <span class="material-symbols-outlined" style="font-size:1rem;">logout</span>
+                class="inline-flex items-center gap-1 min-h-[44px] px-2 text-xs font-bold text-[#e8785a] hover:text-white transition-colors">
+                <span class="material-symbols-outlined text-[16px]">logout</span>
                 Salir
             </a>
             {% endif %}
         </div>
 
-        <!-- Flash messages (ej: "Ya usaste tu período de prueba gratuito. Elige un plan para continuar.") -->
+        <!-- Avisos (ej: "Ya usaste tu período de prueba gratuito…") -->
         {% with messages = get_flashed_messages(with_categories=true) %}
             {% if messages %}
-            <div style="max-width:34rem; margin:0 auto 2.5rem;">
+            <div class="max-w-[34rem] mx-auto mb-8 md:mb-10 space-y-2">
                 {% for category, message in messages %}
-                <div
-                    style="display:flex; align-items:flex-start; gap:0.6rem; padding:0.85rem 1.1rem; border-radius:0.9rem; font-size:0.85rem; font-weight:600; line-height:1.5;
-                           {% if category == 'warning' %}background:rgba(249,115,22,0.12); border:1px solid rgba(249,115,22,0.35); color:#fbbf24;
-                           {% elif category == 'error' or category == 'danger' %}background:rgba(220,38,38,0.12); border:1px solid rgba(220,38,38,0.35); color:#f87171;
-                           {% else %}background:rgba(59,130,246,0.12); border:1px solid rgba(59,130,246,0.35); color:#93c5fd;{% endif %}">
-                    <span class="material-symbols-outlined" style="font-size:1.1rem; margin-top:0.1rem;">
+                <div class="plan-flash {% if category == 'warning' %}plan-flash--warn{% elif category == 'error' or category == 'danger' %}plan-flash--error{% else %}plan-flash--info{% endif %}">
+                    <span class="material-symbols-outlined text-[18px] shrink-0 mt-0.5">
                         {% if category == 'warning' %}warning{% elif category == 'error' or category == 'danger' %}error{% else %}info{% endif %}
                     </span>
                     <span>{{ message }}</span>
@@ -75,78 +76,66 @@
             {% endif %}
         {% endwith %}
 
-        <!-- Header -->
-        <div style="text-align:center; margin-bottom:4rem;">
-            <!-- Robot icon -->
-            <div style="display:inline-flex; align-items:center; justify-content:center; width:3.5rem; height:3.5rem; border-radius:1.2rem; background:rgba(249,115,22,0.1); border:1px solid rgba(249,115,22,0.2); margin-bottom:1.5rem;">
+        <!-- Encabezado -->
+        <header class="text-center mb-10 md:mb-14">
+            <div
+                class="inline-flex items-center justify-center w-14 h-14 rounded-[14px] bg-[#eebf4e]/10 border border-[#eebf4e]/20 mb-5">
                 <img src="{{ url_for('static', filename='img/velzia_robot_chef.png') }}" alt="Velzia"
-                    style="width:2.4rem; height:2.4rem; object-fit:contain; filter:drop-shadow(0 0 8px rgba(249,115,22,0.4));">
+                    class="w-9 h-9 object-contain">
             </div>
 
-            <h1 style="font-size:clamp(2rem,5vw,3.2rem); font-weight:800; letter-spacing:-0.03em; line-height:1.1; margin:0 0 1rem; color:#f5f0eb;">
+            <h1 class="text-[2rem] sm:text-[2.5rem] lg:text-[3rem] font-black tracking-[-0.04em] leading-[1.1] text-[#efe9dc]">
                 Elige el plan que impulsará<br>
-                <span style="background:linear-gradient(90deg,#f97316,#fbbf24); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;">
-                    tu negocio gastronómico
-                </span>
+                <span class="text-[#eebf4e]">tu negocio gastronómico</span>
             </h1>
-            <p style="font-size:1rem; color:#7a6f67; max-width:32rem; margin:0 auto;">
+            <p class="mt-4 text-sm md:text-base text-[#b3aa97] max-w-[32rem] mx-auto leading-relaxed">
                 Soluciones reales, sin letras pequeñas. Escala tu restaurante a tu propio ritmo.
             </p>
-        </div>
+        </header>
 
-        <!-- Cards grid -->
-        <div class="{% if session.get('user_id') and sub_status and not sub_status.active and sub_status.plan == 'trial' %}grid-3{% else %}grid-4{% endif %}"
-            style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:1.25rem; align-items:center;">
+        <!-- Tarjetas -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-5 items-stretch pt-3 {% if trial_hidden %}lg:grid-cols-3{% else %}lg:grid-cols-4{% endif %}">
 
             <!-- ── Plan Trial ── -->
-            {% if not (session.get('user_id') and sub_status and not sub_status.active and sub_status.plan == 'trial') %}
+            {% if not trial_hidden %}
             <div class="plan-card">
-                <div style="margin-bottom:1.25rem;">
-                    <span class="plan-tag plan-tag--free">
-                        <span class="material-symbols-outlined" style="font-size:0.8rem;">rocket_launch</span>
-                        Sin compromiso
-                    </span>
+                <h2 class="text-base font-extrabold tracking-tight text-[#efe9dc] mb-1">Empieza hoy</h2>
+                <p class="text-xs text-[#b3aa97] leading-relaxed mb-4">60 días con todo incluido. Sin tarjeta, sin compromiso.</p>
+                <div class="flex items-baseline gap-1">
+                    <span class="plan-price plan-price--zero">$0</span>
                 </div>
-
-                <div style="margin-bottom:1.5rem;">
-                    <h2 style="font-size:1.05rem; font-weight:700; color:#f0ebe4; margin:0 0 0.4rem;">Empieza hoy</h2>
-                    <p style="font-size:0.78rem; color:#6b6058; margin:0 0 1rem;">60 días incluidos, prueba todo sin tarjeta.</p>
-                    <div style="display:flex; align-items:baseline; gap:0.25rem;">
-                        <span class="plan-price plan-price--zero">$0</span>
-                    </div>
-                    <p style="font-size:0.68rem; font-weight:700; color:#9a5a30; margin:0.4rem 0 0; text-transform:uppercase; letter-spacing:0.06em;">
-                        Luego $50.000/mes
-                    </p>
-                </div>
+                <p class="text-[0.65rem] font-black text-[#8a8272] uppercase tracking-[0.08em] mt-2 mb-4">
+                    Luego $50.000/mes
+                </p>
 
                 <div class="plan-divider"></div>
 
-                <ul style="list-style:none; padding:0; margin:1rem 0 1.5rem; display:flex; flex-direction:column; gap:0.75rem; flex:1;">
+                <ul class="list-none p-0 m-0 mb-5 flex flex-col gap-3 flex-1">
                     <li class="plan-feature">
-                        <span class="material-symbols-outlined" style="color:#9a9088;">check_circle</span>
+                        <span class="material-symbols-outlined">check_circle</span>
                         Mesas digitales con QR inteligente
                     </li>
                     <li class="plan-feature">
-                        <span class="material-symbols-outlined" style="color:#f97316;">check_circle</span>
+                        <span class="material-symbols-outlined">check_circle</span>
                         Control Operativo Total
                     </li>
                     <li class="plan-feature">
-                        <span class="material-symbols-outlined" style="color:#22c55e;">group</span>
+                        <span class="material-symbols-outlined">group</span>
                         Equipo ilimitado (cajeros y meseros)
                     </li>
-                    <li class="plan-feature" style="flex-direction:column; align-items:flex-start; gap:0.3rem;">
-                        <span style="display:flex; align-items:center; gap:0.5rem;">
-                            <span class="material-symbols-outlined" style="color:#fbbf24;">auto_awesome</span>
+                    <li class="plan-feature plan-feature--accent">
+                        <span class="material-symbols-outlined">auto_awesome</span>
+                        <span class="flex flex-col gap-1">
                             <strong>50 créditos IA incluidos</strong>
+                            <span class="plan-feature__note">Para Copilot VZ{% if scanner_available %} y Escanear tus compras{% endif %}</span>
                         </span>
-                        <span style="font-size:0.62rem; color:#a8968a; font-weight:600; padding-left:1.7rem;">Para Copilot VZ{% if scanner_available %} y Escanear tus compras{% endif %}</span>
                     </li>
                 </ul>
 
                 {% if 'user_id' in session or 'clerk_id' in session %}
-                <span class="btn-disabled">{% if session.get('trial_blocked') %}Ya usaste tu prueba{% else %}Solo nuevos usuarios{% endif %}</span>
+                <span class="btn-disabled mt-auto">{% if session.get('trial_blocked') %}Ya usaste tu prueba{% else %}Solo nuevos usuarios{% endif %}</span>
                 {% else %}
-                <a href="{{ url_for('auth.register', plan='trial') }}" class="btn-primary">
+                <a href="{{ url_for('auth.register', plan='trial') }}" class="btn-secondary mt-auto">
                     Comenzar prueba gratis
                 </a>
                 {% endif %}
@@ -155,99 +144,100 @@
 
             <!-- ── Plan Emprendedor ── -->
             <div class="plan-card">
-                <div style="margin-bottom:1.5rem;">
-                    <h2 style="font-size:1.1rem; font-weight:700; color:#f0ebe4; margin:0 0 0.4rem;">Emprendedor</h2>
-                    <p style="font-size:0.78rem; color:#6b6058; margin:0 0 1rem;">Ideal para empezar a vender por delivery hoy mismo.</p>
-                    <div style="display:flex; align-items:baseline; gap:0.25rem;">
-                        <span class="plan-price">$30.000</span>
-                        <span style="font-size:0.82rem; color:#6b6058; font-weight:500;">/mes</span>
-                    </div>
+                <h2 class="text-base font-extrabold tracking-tight text-[#efe9dc] mb-1">Emprendedor</h2>
+                <p class="text-xs text-[#b3aa97] leading-relaxed mb-4">Ideal para empezar a vender por delivery hoy mismo.</p>
+                <div class="flex items-baseline gap-1">
+                    <span class="plan-price">$30.000</span>
+                    <span class="text-xs text-[#8a8272] font-semibold">/mes</span>
                 </div>
+                <div class="h-[1.55em] text-[0.65rem] mt-2 mb-4" aria-hidden="true"></div>
 
                 <div class="plan-divider"></div>
 
-                <p style="font-size:0.65rem; font-weight:700; color:#6b6058; text-transform:uppercase; letter-spacing:0.1em; margin:1rem 0 0.75rem;">Lo que obtienes:</p>
-                <ul style="list-style:none; padding:0; margin:0 0 1.5rem; display:flex; flex-direction:column; gap:0.75rem; flex:1;">
+                <p class="text-[0.65rem] font-black text-[#8a8272] uppercase tracking-[0.1em] m-0 mb-3">Lo que obtienes:</p>
+                <ul class="list-none p-0 m-0 mb-5 flex flex-col gap-3 flex-1">
                     <li class="plan-feature">
-                        <span class="material-symbols-outlined" style="color:#22c55e;">check_circle</span>
-                        Menú Digital (Link compartible)
+                        <span class="material-symbols-outlined">check_circle</span>
+                        Menú Digital (link compartible)
                     </li>
                     <li class="plan-feature">
-                        <span class="material-symbols-outlined" style="color:#22c55e;">check_circle</span>
+                        <span class="material-symbols-outlined">check_circle</span>
                         Pedidos ilimitados a WhatsApp
                     </li>
                     <li class="plan-feature">
-                        <span class="material-symbols-outlined" style="color:#22c55e;">qr_code_2</span>
+                        <span class="material-symbols-outlined">qr_code_2</span>
                         Menú Digital Inteligente
                     </li>
                     <li class="plan-feature">
-                        <span class="material-symbols-outlined" style="color:#22c55e;">group</span>
+                        <span class="material-symbols-outlined">group</span>
                         1 empleado (cajero o mesero)
                     </li>
-                    <li class="plan-feature" style="padding-top:0.75rem; border-top:1px solid rgba(255,255,255,0.05); flex-direction:column; align-items:flex-start; gap:0.3rem;">
-                        <span style="display:flex; align-items:center; gap:0.5rem;">
-                            <span class="material-symbols-outlined" style="color:#fbbf24;">auto_awesome</span>
+                    <li class="plan-feature plan-feature--accent pt-3 border-t border-white/[0.06]">
+                        <span class="material-symbols-outlined">auto_awesome</span>
+                        <span class="flex flex-col gap-1">
                             <strong>150 créditos IA incluidos</strong>
+                            <span class="plan-feature__note">Para Copilot VZ{% if scanner_available %} y Escanear tus compras{% endif %}</span>
                         </span>
-                        <span style="font-size:0.62rem; color:#a8968a; font-weight:600; padding-left:1.7rem;">Para Copilot VZ{% if scanner_available %} y Escanear tus compras{% endif %}</span>
                     </li>
                 </ul>
 
                 {% if has_restaurant %}
-                <a href="{{ url_for('auth.renew', plan='emprendedor') }}" class="btn-secondary">
+                <a href="{{ url_for('auth.renew', plan='emprendedor') }}" class="btn-secondary mt-auto">
                     Elegir Emprendedor
                 </a>
                 {% else %}
-                <a href="{{ url_for('auth.register', plan='emprendedor') }}" class="btn-secondary">
+                <a href="{{ url_for('auth.register', plan='emprendedor') }}" class="btn-secondary mt-auto">
                     Iniciar hoy
                 </a>
                 {% endif %}
             </div>
 
-            <!-- ── Plan Crecimiento (FEATURED) ── -->
+            <!-- ── Plan Crecimiento (destacado) ── -->
             <div class="plan-card plan-card--featured">
-                <div class="popular-badge">⭐ Más Popular</div>
-
-                <div style="margin-bottom:1.5rem; margin-top:0.5rem;">
-                    <h2 style="font-size:1.1rem; font-weight:700; color:#f0ebe4; margin:0 0 0.4rem;">Crecimiento</h2>
-                    <p style="font-size:0.78rem; color:#9a9088; margin:0 0 1rem;">Para locales físicos que quieren tráfico desde las mesas.</p>
-                    <div style="display:flex; align-items:baseline; gap:0.25rem;">
-                        <span class="plan-price" style="background:linear-gradient(90deg,#f97316,#fbbf24);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">$40.000</span>
-                        <span style="font-size:0.82rem; color:#6b6058; font-weight:500;">/mes</span>
-                    </div>
+                <div class="popular-badge">
+                    <span class="material-symbols-outlined">star</span>
+                    Más popular
                 </div>
+
+                <h2 class="text-base font-extrabold tracking-tight text-[#efe9dc] mb-1">Crecimiento</h2>
+                <p class="text-xs text-[#b3aa97] leading-relaxed mb-4">Para locales físicos que quieren tráfico desde las mesas.</p>
+                <div class="flex items-baseline gap-1">
+                    <span class="plan-price">$40.000</span>
+                    <span class="text-xs text-[#8a8272] font-semibold">/mes</span>
+                </div>
+                <div class="h-[1.55em] text-[0.65rem] mt-2 mb-4" aria-hidden="true"></div>
 
                 <div class="plan-divider"></div>
 
-                <p style="font-size:0.65rem; font-weight:700; color:#9a7060; text-transform:uppercase; letter-spacing:0.1em; margin:1rem 0 0.75rem;">Lo de Emprendedor +</p>
-                <ul style="list-style:none; padding:0; margin:0 0 1.5rem; display:flex; flex-direction:column; gap:0.75rem; flex:1;">
+                <p class="text-[0.65rem] font-black text-[#8a8272] uppercase tracking-[0.1em] m-0 mb-3">Lo de Emprendedor +</p>
+                <ul class="list-none p-0 m-0 mb-5 flex flex-col gap-3 flex-1">
                     <li class="plan-feature">
-                        <span class="material-symbols-outlined" style="color:#f97316;">qr_code_scanner</span>
+                        <span class="material-symbols-outlined">qr_code_scanner</span>
                         <strong>Mesas digitales con QR inteligente</strong>
                     </li>
                     <li class="plan-feature">
-                        <span class="material-symbols-outlined" style="color:#f97316;">format_list_bulleted</span>
-                        Catálogo: 100 Productos Activos
+                        <span class="material-symbols-outlined">format_list_bulleted</span>
+                        Catálogo: 100 productos activos
                     </li>
                     <li class="plan-feature">
-                        <span class="material-symbols-outlined" style="color:#f97316;">group</span>
+                        <span class="material-symbols-outlined">group</span>
                         Hasta 5 empleados (cajeros y meseros)
                     </li>
-                    <li class="plan-feature" style="padding-top:0.75rem; border-top:1px solid rgba(249,115,22,0.15); flex-direction:column; align-items:flex-start; gap:0.3rem;">
-                        <span style="display:flex; align-items:center; gap:0.5rem;">
-                            <span class="material-symbols-outlined" style="color:#fbbf24;">auto_awesome</span>
+                    <li class="plan-feature plan-feature--accent pt-3 border-t border-[#eebf4e]/[0.15]">
+                        <span class="material-symbols-outlined">auto_awesome</span>
+                        <span class="flex flex-col gap-1">
                             <strong>400 créditos IA incluidos</strong>
+                            <span class="plan-feature__note">Para Copilot VZ{% if scanner_available %} y Escanear tus compras{% endif %}</span>
                         </span>
-                        <span style="font-size:0.62rem; color:#a8968a; font-weight:600; padding-left:1.7rem;">Para Copilot VZ{% if scanner_available %} y Escanear tus compras{% endif %}</span>
                     </li>
                 </ul>
 
                 {% if has_restaurant %}
-                <a href="{{ url_for('auth.renew', plan='crecimiento') }}" class="btn-primary">
+                <a href="{{ url_for('auth.renew', plan='crecimiento') }}" class="btn-primary mt-auto">
                     Elegir Crecimiento
                 </a>
                 {% else %}
-                <a href="{{ url_for('auth.register', plan='crecimiento') }}" class="btn-primary">
+                <a href="{{ url_for('auth.register', plan='crecimiento') }}" class="btn-primary mt-auto">
                     Elegir Crecimiento
                 </a>
                 {% endif %}
@@ -255,50 +245,49 @@
 
             <!-- ── Plan Élite ── -->
             <div class="plan-card">
-                <div style="margin-bottom:1.5rem;">
-                    <h2 style="font-size:1.1rem; font-weight:700; color:#f0ebe4; margin:0 0 0.4rem;">Élite</h2>
-                    <p style="font-size:0.78rem; color:#6b6058; margin:0 0 1rem;">Menús complejos y alta personalización operativa.</p>
-                    <div style="display:flex; align-items:baseline; gap:0.25rem;">
-                        <span class="plan-price">$50.000</span>
-                        <span style="font-size:0.82rem; color:#6b6058; font-weight:500;">/mes</span>
-                    </div>
+                <h2 class="text-base font-extrabold tracking-tight text-[#efe9dc] mb-1">Élite</h2>
+                <p class="text-xs text-[#b3aa97] leading-relaxed mb-4">Menús complejos y alta personalización operativa.</p>
+                <div class="flex items-baseline gap-1">
+                    <span class="plan-price">$50.000</span>
+                    <span class="text-xs text-[#8a8272] font-semibold">/mes</span>
                 </div>
+                <div class="h-[1.55em] text-[0.65rem] mt-2 mb-4" aria-hidden="true"></div>
 
                 <div class="plan-divider"></div>
 
-                <p style="font-size:0.65rem; font-weight:700; color:#6b6058; text-transform:uppercase; letter-spacing:0.1em; margin:1rem 0 0.75rem;">Lo de Crecimiento +</p>
-                <ul style="list-style:none; padding:0; margin:0 0 1.5rem; display:flex; flex-direction:column; gap:0.75rem; flex:1;">
+                <p class="text-[0.65rem] font-black text-[#8a8272] uppercase tracking-[0.1em] m-0 mb-3">Lo de Crecimiento +</p>
+                <ul class="list-none p-0 m-0 mb-5 flex flex-col gap-3 flex-1">
                     <li class="plan-feature">
-                        <span class="material-symbols-outlined" style="color:#a78bfa;">add_task</span>
-                        <strong style="color:#c4b5fd;">Personalización Avanzada de Menú</strong>
+                        <span class="material-symbols-outlined">add_task</span>
+                        <strong>Personalización avanzada de menú</strong>
                     </li>
                     <li class="plan-feature">
-                        <span class="material-symbols-outlined" style="color:#a78bfa;">all_out</span>
-                        Catálogo e Inventario Ilimitado
+                        <span class="material-symbols-outlined">all_out</span>
+                        Catálogo e inventario ilimitado
                     </li>
                     <li class="plan-feature">
-                        <span class="material-symbols-outlined" style="color:#a78bfa;">qr_code_scanner</span>
-                        <strong style="color:#c4b5fd;">Mesas digitales con QR inteligente</strong>
+                        <span class="material-symbols-outlined">qr_code_scanner</span>
+                        <strong>Mesas digitales con QR inteligente</strong>
                     </li>
                     <li class="plan-feature">
-                        <span class="material-symbols-outlined" style="color:#a78bfa;">group</span>
-                        <strong style="color:#c4b5fd;">Equipo ilimitado</strong>
+                        <span class="material-symbols-outlined">group</span>
+                        <strong>Equipo ilimitado</strong>
                     </li>
-                    <li class="plan-feature" style="padding-top:0.75rem; border-top:1px solid rgba(167,139,250,0.15); flex-direction:column; align-items:flex-start; gap:0.3rem;">
-                        <span style="display:flex; align-items:center; gap:0.5rem;">
-                            <span class="material-symbols-outlined" style="color:#a78bfa;">auto_awesome</span>
-                            <strong style="color:#c4b5fd;">1000 créditos IA incluidos</strong>
+                    <li class="plan-feature plan-feature--accent pt-3 border-t border-white/[0.06]">
+                        <span class="material-symbols-outlined">auto_awesome</span>
+                        <span class="flex flex-col gap-1">
+                            <strong>1000 créditos IA incluidos</strong>
+                            <span class="plan-feature__note">Para Copilot VZ{% if scanner_available %} y Escanear tus compras{% endif %}</span>
                         </span>
-                        <span style="font-size:0.62rem; color:#b3a6d9; font-weight:600; padding-left:1.7rem;">Para Copilot VZ{% if scanner_available %} y Escanear tus compras{% endif %}</span>
                     </li>
                 </ul>
 
                 {% if has_restaurant %}
-                <a href="{{ url_for('auth.renew', plan='elite') }}" class="btn-secondary">
+                <a href="{{ url_for('auth.renew', plan='elite') }}" class="btn-secondary mt-auto">
                     Elegir Élite
                 </a>
                 {% else %}
-                <a href="{{ url_for('auth.register', plan='elite') }}" class="btn-secondary">
+                <a href="{{ url_for('auth.register', plan='elite') }}" class="btn-secondary mt-auto">
                     Obtener Plan Élite
                 </a>
                 {% endif %}
@@ -306,12 +295,10 @@
 
         </div>
 
-        <!-- Footer note -->
-        <div style="margin-top:4rem; text-align:center;">
-            <p style="font-size:0.78rem; color:#4b4440; font-style:italic;">
-                * Precios en Pesos Colombianos (COP). Activación inmediata tras confirmación.
-            </p>
-        </div>
+        <!-- Nota al pie -->
+        <p class="mt-10 md:mt-14 text-center text-xs text-[#8a8272] italic">
+            * Precios en Pesos Colombianos (COP). Activación inmediata tras confirmación.
+        </p>
 
     </main>
 

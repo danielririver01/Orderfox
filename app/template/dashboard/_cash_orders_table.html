@@ -1,0 +1,37 @@
+{# ───────────────────────────────────────────────────────────────────────────
+  Order Book para Caja — shell de tabla (desktop lg+).
+  El JS (cash-register.js → renderOrders) llena el <tbody> con las filas.
+  NO cambiar: #cash-orders-book, tbody, #orders-count-book.
+  ─────────────────────────────────────────────────────────────────────── #}
+<div id="cash-orders-book" class="hidden lg:block bg-[#1d1913] rounded-[18px] border border-white/[0.06] shadow-lg shadow-black/10 overflow-hidden">
+  <div class="flex items-center justify-between px-6 py-4 border-b border-white/[0.06]">
+    <div>
+      <span class="text-[11px] font-black uppercase tracking-[0.2em] text-[#eebf4e]">Order Book</span>
+      <h2 class="text-lg font-extrabold text-white tracking-tight">Pedidos cobrados</h2>
+    </div>
+    <span class="text-[11px] font-bold text-gray-500" id="orders-count-book">0 pedidos</span>
+  </div>
+
+  <table class="w-full text-left border-collapse">
+    <thead>
+      <tr class="text-[11px] font-black uppercase tracking-widest text-gray-500 border-b border-white/[0.06]">
+        <th class="px-6 py-3 font-black">Pedido</th>
+        <th class="px-4 py-3 font-black">Cliente</th>
+        <th class="px-4 py-3 font-black">Método</th>
+        <th class="px-4 py-3 text-right font-black">Total</th>
+        <th class="px-6 py-3 text-right font-black">Detalle</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td colspan="5" class="text-center py-8 text-gray-600 text-sm">Cargando pedidos…</td></tr>
+    </tbody>
+  </table>
+  <div id="cash-pagination" class="hidden flex items-center justify-between px-6 py-3 border-t border-white/[0.06]">
+    <span id="cash-pagination-info" class="text-[11px] font-bold text-gray-500"></span>
+    <div class="flex items-center gap-1.5">
+      <button onclick="crState.page=Math.max(1,crState.page-1);loadOrders();" class="w-8 h-8 rounded-lg bg-white/[0.03] border border-white/[0.06] text-gray-400 hover:text-white text-[14px] leading-none" aria-label="Anterior">‹</button>
+      <span id="cash-pagination-page" class="text-[11px] font-black text-gray-400 px-1"></span>
+      <button onclick="crState.page++;loadOrders();" class="w-8 h-8 rounded-lg bg-white/[0.03] border border-white/[0.06] text-gray-400 hover:text-white text-[14px] leading-none" aria-label="Siguiente">›</button>
+    </div>
+  </div>
+</div>

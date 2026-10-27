@@ -1,13 +1,15 @@
 /**
  * cash-register.js — Centro de Caja (/cash-register)
  *
- * Carga resumen + desglose por método + pedidos pagados + pendientes + cierres
- * vía fetch. El "Registrar pago" de pendientes reutiliza payment-modal.js en
- * mode='register' (POST /orders/<id>/payment); al confirmar, recarga la página
- * para refrescar todo.
+ * Carga resumen + desglose por método + pedidos pagados (Order Book tabla) +
+ * pendientes + cierres vía fetch. El "Registrar pago" de pendientes reutiliza
+ * payment-modal.js en mode='register' (POST /orders/<id>/payment); al confirmar,
+ * recarga la página para refrescar todo.
  */
 
 let crState = {
+    page: 1,
+    pageSize: 15,
     range: 'today',
     customFrom: '',
     customTo: '',
@@ -99,11 +101,17 @@ async function loadSummary() {
             el.textContent = n + (n === 1 ? ' pedido' : ' pedidos');
         });
 
+        // Badge de pendientes en el resumen
+        const pendingBadge = crEl('stat-pending-badge');
+        if (pendingBadge && d.pending_count !== undefined) {
+            pendingBadge.textContent = d.pending_count;
+        }
+
         // Resumen del modal de cierre → SIEMPRE el total del periodo completo
         crEl('close-summary-sales').textContent = formatCOP(d.total_sales);
         crEl('close-summary-orders').textContent = d.total_orders;
     } catch (err) {
-        console.error('loadSummary:', err);
+        console.error('[Caja] loadSummary error:', err);
     }
 }
 
@@ -112,51 +120,121 @@ async function loadOrders() {
         crShowCustomRangeError();
         return;
     }
-    const list = crEl('orders-list');
-    list.innerHTML = '<div class="text-center text-gray-600 text-sm py-8">Cargando pedidos…</div>';
+    const wrapper = crEl('orders-list-wrapper');
+    const tbody = wrapper.querySelector('#cash-orders-book tbody');
+    const mobileLoad = wrapper.querySelector('#orders-list-mobile');
+    if (tbody) {
+        tbody.innerHTML = '<tr><td colspan="5" class="text-center py-8 text-gray-600 text-sm">Cargando pedidos…</td></tr>';
+    }
+    if (mobileLoad) {
+        mobileLoad.innerHTML = '<div class="text-center text-gray-600 text-sm py-8">Cargando pedidos…</div>';
+    }
     try {
-        const res = await fetch(crUrl('/cash-register/api/orders', {
-            ...crRangeParams(),
-            method: crState.method || null,
-            q: crState.search || null,
-        }));
+        const params = { ...crRangeParams(), method: crState.method || null, q: crState.search || null };
+        const res = await fetch(crUrl('/cash-register/api/orders', params));
         const body = await res.json();
         if (!res.ok || !body.success) throw new Error(body.error || 'Error al cargar pedidos');
 
-        renderOrders(list, body.data);
+    // Reset paginación cuando cambia filtro (buscador o método)
+    crState.page = 1;
+    renderOrders(wrapper, body.data);
     } catch (err) {
-        list.innerHTML = '<div class="text-center text-red-400 text-sm py-8">No se pudieron cargar los pedidos</div>';
+        console.error('[Caja] loadOrders error:', err);
+        const tbody2 = wrapper.querySelector('#cash-orders-book tbody');
+        const mobile2 = wrapper.querySelector('#orders-list-mobile');
+        if (tbody2) {
+            tbody2.innerHTML = '<tr><td colspan="5" class="text-center text-red-400 text-sm py-8">No se pudieron cargar los pedidos</td></tr>';
+        }
+        if (mobile2) {
+            mobile2.innerHTML = '<div class="text-center text-red-400 text-sm py-8">No se pudieron cargar los pedidos</div>';
+        }
     }
 }
 
-function renderOrders(list, orders) {
+function renderOrders(wrapper, orders) {
+    // El wrapper contiene la tabla desktop (#cash-orders-book tbody) y la
+    // lista simple móvil (#orders-list-mobile).
+    const tbody = wrapper.querySelector('#cash-orders-book tbody');
+    const mobile = wrapper.querySelector('#orders-list-mobile');
+    const countEl = crEl('orders-count-book');
+
     if (!orders.length) {
-        list.innerHTML = '<div class="text-center text-gray-600 text-sm py-8">Sin pedidos en este periodo</div>';
+        if (tbody) tbody.innerHTML = `
+            <tr>
+                <td colspan="5" class="text-center py-12">
+                    <span class="material-symbols-outlined text-4xl text-gray-600 block mb-2">receipt_long</span>
+                    <p class="text-sm font-bold text-gray-400">No hay pedidos cobrados en este periodo</p>
+                    <p class="text-xs text-gray-500 mt-1">Prueba con otro rango de fechas o quita el filtro de método.</p>
+                </td>
+            </tr>`;
+        if (mobile) mobile.innerHTML = '<div class="text-center text-gray-500 text-sm py-8 px-4">No hay pedidos cobrados en este periodo.<br><span class="text-xs text-gray-600">Prueba con otro rango de fechas, arriba.</span></div>';
+        if (countEl) countEl.textContent = '0 pedidos';
         return;
     }
-    const actorLine = (actor, prefix) => {
-        if (!actor) return '';
-        const who = actor.name
-            ? `${escapeHtml(actor.name)} (${escapeHtml(actor.role_label)})`
-            : `(${escapeHtml(actor.role_label)})`;
-        const when = actor.time ? ` · ${localTime(actor.time)}` : '';
-        return `<p class="text-[9px] text-gray-600 font-bold mt-0.5">${prefix}: ${who}${when}</p>`;
-    };
-    list.innerHTML = orders.map((o) => `
-        <a href="/orders/${o.id}" class="flex items-center justify-between gap-3 p-3.5 rounded-xl bg-[#141414] border border-[#262626] hover:border-[#f2460d]/40 transition-all">
-            <div class="flex-1 min-w-0">
-                <div class="flex items-center gap-2">
-                    <span class="text-sm font-black text-white tracking-tight">${o.order_number}</span>
-                    <span class="px-2 py-0.5 rounded-md text-[9px] font-black uppercase tracking-widest border ${methodBadgeClasses(o.payment_method)}">${methodLabel(o.payment_method)}</span>
+
+    if (tbody) {
+        // Paginación client-side: muestra 15 por página
+        var perPage = crState.pageSize || 15;
+        var paginated = orders.slice((crState.page - 1) * perPage, crState.page * perPage);
+        tbody.innerHTML = paginated.map((o) => `
+            <tr data-order-id="${o.id}"
+              data-search="${o.order_number.toLowerCase()} ${(o.customer_name || '').toLowerCase()} ${methodLabel(o.payment_method).toLowerCase()}"
+              onclick="window.location.href='/orders/${o.id}'"
+              class="border-b border-white/[0.04] hover:bg-white/[0.03] cursor-pointer transition-colors">
+                <td class="px-6 py-3.5">
+                    <span class="font-black text-white tracking-tight">${o.order_number}</span>
+                    <span class="block text-[11px] text-gray-500 font-bold mt-0.5">${o.paid_at ? localTime(o.paid_at) : ''}</span>
+                </td>
+                <td class="px-4 py-3.5 text-sm font-bold text-gray-300 max-w-[180px] truncate">
+                    ${o.customer_name ? escapeHtml(o.customer_name) : '—'}
+                </td>
+                <td class="px-4 py-3.5">
+                    <span class="px-2.5 py-1 rounded-full text-[10px] font-black uppercase tracking-wider border ${methodBadgeClasses(o.payment_method)}">${methodLabel(o.payment_method)}</span>
+                </td>
+                <td class="px-4 py-3.5 text-right font-black text-[#eebf4e] whitespace-nowrap">${formatCOP(o.total)}</td>
+                <td class="px-6 py-3.5 text-right whitespace-nowrap">
+                    <span class="text-[11px] text-gray-500 font-bold">Ver pedido</span>
+                    <span class="material-symbols-outlined text-[16px] text-gray-400 ml-1 align-middle">arrow_forward_ios</span>
+                </td>
+            </tr>
+        `).join('');
+    }
+
+    if (mobile) {
+        mobile.innerHTML = orders.map((o) => `
+            <a href="/orders/${o.id}" class="flex items-center justify-between gap-3 p-3.5 rounded-xl bg-[#141414] border border-[#262626] hover:border-[#eebf4e]/40 transition-all">
+                <div class="flex-1 min-w-0">
+                    <div class="flex items-center gap-2">
+                        <span class="text-sm font-black text-white tracking-tight">${o.order_number}</span>
+                        <span class="px-2 py-0.5 rounded-md text-[9px] font-black uppercase tracking-widest border ${methodBadgeClasses(o.payment_method)}">${methodLabel(o.payment_method)}</span>
+                    </div>
+                    ${o.customer_name ? `<p class="text-[11px] text-gray-500 font-medium mt-0.5 truncate">${escapeHtml(o.customer_name)}</p>` : ''}
+                    <p class="text-[9px] text-gray-600 font-bold mt-0.5">${o.paid_at ? localTime(o.paid_at) : ''}</p>
                 </div>
-                ${o.customer_name ? `<p class="text-[11px] text-gray-500 font-medium mt-0.5 truncate">${escapeHtml(o.customer_name)}</p>` : ''}
-                ${actorLine(o.created_by, 'Creado por')}
-                ${actorLine(o.paid_by, 'Cobrado por')}
-                <p class="text-[9px] text-gray-600 font-bold mt-0.5">${o.paid_at ? localTime(o.paid_at) : ''}</p>
-            </div>
-            <span class="text-sm font-black text-[#f2460d] tracking-tighter flex-shrink-0">${formatCOP(o.total)}</span>
-        </a>
-    `).join('');
+                <span class="text-sm font-black text-[#eebf4e] tracking-tighter flex-shrink-0">${formatCOP(o.total)}</span>
+            </a>
+        `).join('');
+    }
+
+    if (countEl) countEl.textContent = `${orders.length} pedido${orders.length !== 1 ? 's' : ''}`;
+
+    // Actualiza controles de paginación (footer de la tabla)
+    const pagInfo = document.getElementById('cash-pagination-info');
+    const pagPrev = document.getElementById('cash-pagination-prev');
+    const pagNext = document.getElementById('cash-pagination-next');
+    const pagPage = document.getElementById('cash-pagination-page');
+    if (pagInfo) {
+        var perPage = crState.pageSize || 15;
+        var totalPages = Math.max(1, Math.ceil(orders.length / perPage));
+        if (crState.page > totalPages) crState.page = totalPages;
+        var s = (crState.page - 1) * perPage + 1;
+        var e = Math.min(crState.page * perPage, orders.length);
+        pagInfo.textContent = orders.length > 0 ? (s + '\u2013' + e + ' de ' + orders.length) : '0 pedidos';
+        if (pagPage) pagPage.textContent = crState.page + ' / ' + totalPages;
+        if (pagPrev) pagPrev.disabled = crState.page <= 1;
+        if (pagNext) pagNext.disabled = crState.page >= totalPages || orders.length === 0;
+        document.getElementById('cash-pagination').classList.toggle('hidden', orders.length <= perPage);
+    }
 }
 
 async function loadPending() {
@@ -167,16 +245,23 @@ async function loadPending() {
         const body = await res.json();
         if (!res.ok || !body.success) throw new Error(body.error || 'Error');
 
-        if (!body.data.length) {
-            list.innerHTML = '<div class="text-center text-gray-600 text-sm py-6">Sin pedidos pendientes de cobro 🎉</div>';
+        // Actualizar KPI de pendientes
+        const pendingCount = body.data.length;
+        const pendingKpi = crEl('stat-pending');
+        if (pendingKpi) pendingKpi.textContent = pendingCount;
+        const pendingBadge = crEl('stat-pending-badge');
+        if (pendingBadge) pendingBadge.textContent = pendingCount;
+
+        if (!pendingCount) {
+            list.innerHTML = '<div class="text-center text-gray-500 text-sm py-6 px-4">¡Todo cobrado! No queda nada pendiente 🎉</div>';
             return;
         }
         list.innerHTML = body.data.map((o) => `
-            <div class="flex items-center justify-between gap-3 p-3.5 rounded-xl bg-[#141414] border border-orange-500/10">
+            <div class="flex items-center justify-between gap-3 p-3.5 rounded-xl bg-[#141414] border border-amber-400/10">
                 <div class="flex-1 min-w-0">
                     <div class="flex items-center gap-2">
                         <span class="text-sm font-black text-white tracking-tight">${o.order_number}</span>
-                        <span class="px-2 py-0.5 rounded-md text-[9px] font-black uppercase tracking-widest border border-orange-500/20 text-orange-400">${o.status === 'confirmed' ? 'Confirmado' : 'Pendiente'}</span>
+                        <span class="px-2 py-0.5 rounded-md text-[9px] font-black uppercase tracking-widest border border-amber-400/20 text-amber-400">${o.status === 'confirmed' ? 'Confirmado' : 'Pendiente'}</span>
                     </div>
                     ${o.customer_name ? `<p class="text-[11px] text-gray-500 font-medium mt-0.5 truncate">${escapeHtml(o.customer_name)}</p>` : ''}
                 </div>
@@ -203,7 +288,7 @@ async function loadCloses() {
         if (!res.ok || !body.success) throw new Error(body.error || 'Error');
 
         if (!body.data.length) {
-            list.innerHTML = '<div class="text-center text-gray-600 text-sm py-6">Aún no hay cierres registrados</div>';
+            list.innerHTML = '<div class="text-center text-gray-500 text-sm py-6 px-4">Todavía no has cerrado la caja.<br><span class="text-xs text-gray-600">Cuando lo hagas, cada día queda guardado aquí.</span></div>';
             return;
         }
         list.innerHTML = body.data.map((c) => `
@@ -232,7 +317,7 @@ function setRange(key) {
         const active = btn.dataset.range === key;
         btn.className = 'range-btn flex-shrink-0 px-4 py-2 rounded-xl text-[10px] font-black uppercase tracking-wider transition-all border ' +
             (active
-                ? 'bg-[#f2460d] text-white border-[#f2460d] shadow-lg shadow-orange-500/20'
+                ? 'bg-[#eebf4e] text-[#1f1809] border-[#eebf4e] shadow-lg shadow-amber-400/20'
                 : 'bg-white/[0.03] text-gray-400 border-white/[0.06] hover:text-white hover:bg-white/[0.06]');
     });
     const customRange = crEl('custom-range');
@@ -277,7 +362,7 @@ function selectMethod(method) {
     document.querySelectorAll('.method-card').forEach((card) => {
         const active = crState.method && card.dataset.method === crState.method;
         card.className = 'method-card text-left p-2.5 md:p-4 rounded-xl bg-[#141414] border transition-all active:scale-[0.98] min-w-0 ' +
-            (active ? 'border-[#f2460d] ring-1 ring-[#f2460d]/30' : 'border-[#262626] hover:border-[#f2460d]/40');
+            (active ? 'border-[#eebf4e] ring-1 ring-[#eebf4e]/30' : 'border-[#262626] hover:border-[#eebf4e]/40');
     });
     const clearBtn = crEl('clear-method-filter');
     if (clearBtn) clearBtn.classList.toggle('hidden', !crState.method);
@@ -287,7 +372,7 @@ function selectMethod(method) {
 function clearMethodFilter() {
     crState.method = null;
     document.querySelectorAll('.method-card').forEach((card) => {
-        card.className = 'method-card text-left p-2.5 md:p-4 rounded-xl bg-[#141414] border border-[#262626] hover:border-[#f2460d]/40 transition-all active:scale-[0.98] min-w-0';
+        card.className = 'method-card text-left p-2.5 md:p-4 rounded-xl bg-[#141414] border border-[#262626] hover:border-[#eebf4e]/40 transition-all active:scale-[0.98] min-w-0';
     });
     crEl('clear-method-filter').classList.add('hidden');
     refresh();

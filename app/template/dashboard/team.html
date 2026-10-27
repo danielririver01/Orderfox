@@ -3,327 +3,339 @@
 
 {% block content %}
 {% set login_url = url_for('employee_portal.login', slug=restaurant.slug, _external=true) %}
-{% set brand = restaurant.brand_color or '#FF7A29' %}
 
-<style>
-    /* El hamburguesa se oculta porque esta pantalla tiene navegación propia:
-       flecha atrás en el header + barra inferior (incluida al final). */
-    #mobile-nav-toggle {
-        display: none !important;
-    }
-</style>
+{# KPIs calculados desde la lista que ya manda el route (sin tocar services). #}
+{% set kpi = namespace(meseros=0, cajeros=0, bloqueados=0) %}
+{% for emp in employees or [] %}
+  {% if emp.role == 'cashier' %}
+    {% set kpi.cajeros = kpi.cajeros + 1 %}
+  {% else %}
+    {% set kpi.meseros = kpi.meseros + 1 %}
+  {% endif %}
+  {% if emp.id in locked_ids %}
+    {% set kpi.bloqueados = kpi.bloqueados + 1 %}
+  {% endif %}
+{% endfor %}
 
-<header class="bg-white dark:bg-[#0a0a0a] border-b border-gray-200 dark:border-[#262626] sticky top-0 z-10">
-    <div class="w-full max-w-full mx-auto px-4 md:px-10 py-4 flex items-center gap-3">
-        <a href="{{ url_for('dashboard.index') }}" aria-label="Volver al dashboard"
-            class="p-2 hover:bg-white dark:hover:bg-[#141414] rounded-full transition-all text-gray-600 dark:text-gray-400 flex-shrink-0">
-            <span class="material-symbols-outlined">arrow_back</span>
-        </a>
-        <div class="min-w-0">
-            <h1 class="text-xl md:text-2xl font-bold text-gray-900 dark:text-white">Equipo</h1>
-            <p class="text-xs text-gray-500 dark:text-gray-400 break-words">
-                Empleados con acceso por PIN ({{ current_count }}{% if max_employees %} de {{ max_employees }}{% endif %} del plan {{ plan_name }})
-            </p>
-        </div>
+{# El hamburguesa del shell sobra: la pantalla trae su propia navegación. #}
+<link rel="stylesheet" href="{{ url_for('static', filename='CSS/team.css') }}">
+
+<div class="px-4 pb-16 pt-6 md:px-8 md:pt-8 lg:px-10 max-w-[1600px] mx-auto overflow-hidden">
+
+  <!-- Header -->
+  <header class="flex flex-wrap items-start justify-between gap-4 mb-6 md:mb-8">
+    <div class="min-w-0">
+      <h1 class="text-2xl md:text-3xl font-black tracking-[-0.02em] text-white leading-none">Equipo</h1>
+      <p class="text-sm md:text-base text-zinc-400 mt-2 max-w-2xl">
+        Tu equipo entra con un PIN de 4 dígitos: sin correo y sin crear cuenta.
+      </p>
     </div>
-</header>
+    <div class="flex items-center gap-2 flex-shrink-0">
+      {% if not limit_reached %}
+      <button type="button" onclick="toggleAddForm()"
+        class="bg-[#eebf4e] hover:bg-[#f2ca6b] text-[#1f1809] font-black min-h-[44px] px-4 py-2.5 rounded-xl shadow-lg shadow-amber-400/20 transition-all active:scale-95 flex items-center gap-2 uppercase tracking-widest text-[11px]">
+        <span class="material-symbols-outlined text-[20px]">person_add</span>
+        Agregar empleado
+      </button>
+      {% endif %}
+      <a href="{{ url_for('dashboard.index') }}" aria-label="Volver al inicio" title="Volver al inicio"
+        class="w-11 h-11 flex items-center justify-center text-gray-400 hover:text-white bg-white/[0.03] hover:bg-white/[0.06] border border-white/[0.06] rounded-xl transition-all active:scale-95">
+        <span class="material-symbols-outlined text-[20px]">close</span>
+      </a>
+    </div>
+  </header>
 
-<main class="w-full max-w-full mx-auto px-4 md:px-6 py-6 space-y-6 overflow-hidden">
+  <!-- KPI ROW: el equipo en 4 tarjetas -->
+  <section class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-6" aria-label="Resumen del equipo">
 
-    <!-- Lista de empleados (primero) -->
-    <div class="bg-white dark:bg-[#141414] rounded-2xl border border-gray-200 dark:border-[#262626] overflow-hidden">
-        <div class="px-5 py-4 border-b border-gray-200 dark:border-[#262626] overflow-hidden">
-            <div class="flex items-center justify-between gap-2 min-w-0">
-                <h2 class="text-sm font-black text-gray-900 dark:text-white truncate">Empleados</h2>
-                <span class="text-[10px] font-black text-gray-500 uppercase tracking-widest whitespace-nowrap flex-shrink-0">{{ current_count }} total</span>
-            </div>
+    <div class="bg-[#1d1913] rounded-[18px] border border-white/[0.06] p-4 md:p-5 shadow-lg shadow-black/10">
+      <div class="flex items-center gap-2.5 mb-3">
+        <span class="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0" style="background: rgba(238,191,78,0.12);">
+          <span class="material-symbols-outlined text-[18px]" style="color: #eebf4e;">group</span>
+        </span>
+        <span class="text-[11px] font-black uppercase tracking-widest text-gray-500">Empleados</span>
+      </div>
+      <span class="block text-3xl md:text-4xl font-black text-white tracking-tight">{{ current_count }}</span>
+      <p class="text-[11px] font-bold text-gray-500 mt-1">con acceso por PIN</p>
+    </div>
+
+    <div class="bg-[#1d1913] rounded-[18px] border border-white/[0.06] p-4 md:p-5 shadow-lg shadow-black/10">
+      <div class="flex items-center gap-2.5 mb-3">
+        <span class="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0" style="background: rgba(124,192,240,0.12);">
+          <span class="material-symbols-outlined text-[18px]" style="color: #7cc0f0;">room_service</span>
+        </span>
+        <span class="text-[11px] font-black uppercase tracking-widest text-gray-500">Meseros</span>
+      </div>
+      <span class="block text-3xl md:text-4xl font-black {% if kpi.meseros %}text-white{% else %}text-gray-600{% endif %} tracking-tight">{{ kpi.meseros }}</span>
+      <p class="text-[11px] font-bold text-gray-500 mt-1">atienden las mesas</p>
+    </div>
+
+    <div class="bg-[#1d1913] rounded-[18px] border border-white/[0.06] p-4 md:p-5 shadow-lg shadow-black/10">
+      <div class="flex items-center gap-2.5 mb-3">
+        <span class="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0" style="background: rgba(62,207,142,0.12);">
+          <span class="material-symbols-outlined text-[18px]" style="color: #3ecf8e;">point_of_sale</span>
+        </span>
+        <span class="text-[11px] font-black uppercase tracking-widest text-gray-500">Cajeros</span>
+      </div>
+      <span class="block text-3xl md:text-4xl font-black {% if kpi.cajeros %}text-white{% else %}text-gray-600{% endif %} tracking-tight">{{ kpi.cajeros }}</span>
+      <p class="text-[11px] font-bold text-gray-500 mt-1">cobran en caja</p>
+    </div>
+
+    <div class="bg-[#1d1913] rounded-[18px] border border-white/[0.06] p-4 md:p-5 shadow-lg shadow-black/10">
+      <div class="flex items-center gap-2.5 mb-3">
+        <span class="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0"
+          style="background: {{ 'rgba(232,120,90,0.12)' if limit_reached else 'rgba(238,191,78,0.12)' }};">
+          <span class="material-symbols-outlined text-[18px]"
+            style="color: {{ '#e8785a' if limit_reached else '#eebf4e' }};">workspace_premium</span>
+        </span>
+        <span class="text-[11px] font-black uppercase tracking-widest text-gray-500">Cupo del plan</span>
+      </div>
+      {% if max_employees %}
+      <span class="block text-3xl md:text-4xl font-black {% if limit_reached %}text-[#e8785a]{% else %}text-white{% endif %} tracking-tight">
+        {{ current_count }}<span class="text-lg text-gray-500">/{{ max_employees }}</span>
+      </span>
+      <p class="text-[11px] font-bold {% if limit_reached %}text-[#e8785a]{% else %}text-gray-500{% endif %} mt-1">
+        {% if limit_reached %}límite alcanzado{% else %}plan {{ plan_name }}{% endif %}
+      </p>
+      {% else %}
+      <span class="block text-2xl md:text-3xl font-black text-white tracking-tight">Sin límite</span>
+      <p class="text-[11px] font-bold text-gray-500 mt-1">plan {{ plan_name }}</p>
+      {% endif %}
+    </div>
+
+  </section>
+
+  <!-- BENTO GRID: equipo (8/12) + cupo y enlace (4/12) -->
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 md:gap-4 lg:gap-5 items-start">
+
+    <!-- Columna izquierda: alta + lista -->
+    <div class="lg:col-span-8 space-y-3 md:space-y-4">
+
+      {% if not limit_reached %}
+      <!-- Formulario: agregar empleado (oculto por defecto) -->
+      <div id="add-employee-form" class="hidden bg-[#1d1913] rounded-[18px] border border-white/[0.06] p-4 md:p-5 shadow-lg shadow-black/10">
+        <h2 class="text-sm md:text-base font-black text-white flex items-center gap-2">
+          <span class="material-symbols-outlined text-[18px] text-[#eebf4e]">person_add</span>
+          Nuevo empleado
+        </h2>
+        <form method="POST" action="{{ url_for('employees.create_employee') }}"
+          autocomplete="off" class="mt-4 grid gap-3 grid-cols-1 lg:grid-cols-[1fr_150px_140px_auto] items-end">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <div>
+            <label class="block text-[11px] font-black text-gray-500 uppercase tracking-[0.2em] mb-2 ml-1">Nombre</label>
+            <!-- name="employee_name" (no "name"): evita que el autofill del
+                 navegador inyecte el correo/nombre del perfil en este campo. -->
+            <input type="text" name="employee_name" required placeholder="Ej: Juan Mesero" autocomplete="off"
+              class="w-full min-h-[44px] px-3.5 py-3 bg-[#14110c] border border-white/[0.06] rounded-xl text-sm text-white placeholder-gray-600 outline-none focus:ring-2 focus:ring-[#eebf4e]/20 focus:border-[#eebf4e] transition-colors">
+          </div>
+          <div>
+            <label class="block text-[11px] font-black text-gray-500 uppercase tracking-[0.2em] mb-2 ml-1">Rol</label>
+            <select name="role" autocomplete="off"
+              class="w-full min-h-[44px] px-3 py-3 bg-[#14110c] border border-white/[0.06] rounded-xl text-sm text-white outline-none focus:ring-2 focus:ring-[#eebf4e]/20 focus:border-[#eebf4e] transition-colors">
+              <option value="waiter">Mesero</option>
+              <option value="cashier">Cajero</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[11px] font-black text-gray-500 uppercase tracking-[0.2em] mb-2 ml-1">PIN (4 dígitos)</label>
+            <!-- autocomplete="new-password": Chrome NO autocompleta contraseñas
+                 guardadas en campos de "crear" nueva contraseña. -->
+            <input type="password" name="pin" required inputmode="numeric" pattern="\d{4}" maxlength="4" minlength="4"
+              autocomplete="new-password" placeholder="••••"
+              class="w-full min-h-[44px] px-3.5 py-3 bg-[#14110c] border border-white/[0.06] rounded-xl text-sm text-white placeholder-gray-600 outline-none focus:ring-2 focus:ring-[#eebf4e]/20 focus:border-[#eebf4e] transition-colors">
+          </div>
+          <button type="submit"
+            class="min-h-[44px] px-5 py-3 rounded-xl text-[11px] font-black uppercase tracking-widest bg-[#eebf4e] hover:bg-[#f2ca6b] text-[#1f1809] shadow-lg shadow-amber-400/20 transition-all active:scale-95">
+            Crear
+          </button>
+        </form>
+      </div>
+      {% endif %}
+
+      <!-- Lista de empleados -->
+      <div class="bg-[#1d1913] rounded-[18px] border border-white/[0.06] overflow-hidden shadow-lg shadow-black/10">
+        <div class="px-4 md:px-5 py-4 border-b border-white/[0.06]">
+          <div class="flex items-center justify-between gap-2 min-w-0">
+            <h2 class="text-sm md:text-base font-black text-white truncate">Quiénes pueden entrar</h2>
+            <span class="text-[11px] font-black text-gray-500 uppercase tracking-widest whitespace-nowrap flex-shrink-0">{{ current_count }} en total</span>
+          </div>
         </div>
 
         {% if employees %}
-        <div class="divide-y divide-gray-100 dark:divide-[#1f1f1f]">
-            {% for emp in employees %}
-            <div class="px-5 py-4">
-                <div class="flex flex-col sm:flex-row sm:items-center gap-3">
-                    <div class="flex items-center gap-3 flex-1 min-w-0">
-                        <div class="w-9 h-9 rounded-xl bg-gray-100 dark:bg-white/5 flex items-center justify-center flex-shrink-0">
-                            <span class="text-xs font-black text-gray-600 dark:text-gray-300">{{ emp.username[0]|upper }}</span>
-                        </div>
-                        <div class="flex-1 min-w-0">
-                            <p class="text-sm font-bold text-gray-900 dark:text-white truncate">{{ emp.username }}</p>
-                            <div class="flex items-center gap-2 mt-0.5">
-                                <span class="text-[9px] font-black uppercase tracking-widest px-2 py-0.5 rounded-md
-                                    {% if emp.role == 'cashier' %}bg-pink-500/10 text-pink-500
-                                    {% else %}bg-blue-500/10 text-blue-500{% endif %}">
-                                    {{ 'Cajero' if emp.role == 'cashier' else 'Mesero' }}
-                                </span>
-                                <span class="text-[9px] font-black uppercase tracking-widest px-2 py-0.5 rounded-md
-                                    {% if emp.is_active %}bg-emerald-500/10 text-emerald-500
-                                    {% else %}bg-gray-500/10 text-gray-500{% endif %}">
-                                    {{ 'Activo' if emp.is_active else 'Inactivo' }}
-                                </span>
-                                {% if emp.id in locked_ids %}
-                                <span class="text-[9px] font-black uppercase tracking-widest px-2 py-0.5 rounded-md bg-red-500/10 text-red-500">
-                                    Bloqueado
-                                </span>
-                                {% endif %}
-                            </div>
-                        </div>
-                    </div>
-                    <div class="flex items-center gap-2 flex-shrink-0 flex-wrap">
-                        {% if emp.id in locked_ids %}
-                        <form method="POST" id="unlock-form-{{ emp.id }}"
-                            action="{{ url_for('employees.unlock_employee', employee_id=emp.id) }}">
-                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-                            <button type="button"
-                                data-employee-name="{{ emp.username }}"
-                                onclick="openConfirmModal('unlock-form-{{ emp.id }}', { title: 'Desbloquear empleado', name: this.dataset.employeeName, confirmText: 'Desbloquear', variant: 'success' })"
-                                class="px-3 py-2 rounded-xl text-[9px] font-black uppercase tracking-widest bg-orange-500/10 border border-orange-500/20 text-orange-500 hover:bg-orange-500/20 transition-colors whitespace-nowrap">
-                                Desbloquear
-                            </button>
-                        </form>
-                        {% endif %}
-                        <button type="button" onclick="togglePinForm({{ emp.id }})"
-                            class="px-3 py-2 rounded-xl text-[9px] font-black uppercase tracking-widest bg-[#1a1a1a] border border-[#262626] text-gray-300 hover:border-orange-500/40 transition-colors whitespace-nowrap">
-                            Cambiar PIN
-                        </button>
-                        {% if emp.is_active %}
-                        <form method="POST" id="deactivate-form-{{ emp.id }}"
-                            action="{{ url_for('employees.deactivate_employee', employee_id=emp.id) }}">
-                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-                            <button type="button"
-                                data-employee-name="{{ emp.username }}"
-                                onclick="openConfirmModal('deactivate-form-{{ emp.id }}', { title: 'Desactivar empleado', name: this.dataset.employeeName, confirmText: 'Desactivar', variant: 'danger' })"
-                                class="px-3 py-2 rounded-xl text-[9px] font-black uppercase tracking-widest bg-red-500/10 border border-red-500/20 text-red-500 hover:bg-red-500/20 transition-colors whitespace-nowrap">
-                                Desactivar
-                            </button>
-                        </form>
-                        {% else %}
-                        <form method="POST" id="reactivate-form-{{ emp.id }}"
-                            action="{{ url_for('employees.reactivate_employee', employee_id=emp.id) }}">
-                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-                            <button type="button"
-                                data-employee-name="{{ emp.username }}"
-                                onclick="openConfirmModal('reactivate-form-{{ emp.id }}', { title: 'Reactivar empleado', name: this.dataset.employeeName, confirmText: 'Reactivar', variant: 'success' })"
-                                class="px-3 py-2 rounded-xl text-[9px] font-black uppercase tracking-widest bg-emerald-500/10 border border-emerald-500/20 text-emerald-500 hover:bg-emerald-500/20 transition-colors whitespace-nowrap">
-                                Reactivar
-                            </button>
-                        </form>
-                        {% endif %}
-                    </div>
+        <div class="divide-y divide-white/[0.06]">
+          {% for emp in employees %}
+          <div class="px-4 md:px-5 py-4">
+            <div class="flex flex-col sm:flex-row sm:items-center gap-3">
+              <div class="flex items-center gap-3 flex-1 min-w-0">
+                <div class="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0" style="background: rgba(238,191,78,0.12);">
+                  <span class="text-sm font-black" style="color: #eebf4e;">{{ emp.username[0]|upper }}</span>
                 </div>
-
-                <!-- Cambiar PIN (inline, oculto) -->
-                <form method="POST" id="pin-form-{{ emp.id }}"
-                    action="{{ url_for('employees.change_employee_pin', employee_id=emp.id) }}"
-                    class="hidden mt-3 flex gap-2">
-                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-                    <input type="password" name="pin" required inputmode="numeric" pattern="\d{4}" maxlength="4" minlength="4"
-                        placeholder="Nuevo PIN (4 dígitos)"
-                        class="flex-1 px-3.5 py-2.5 bg-gray-100 dark:bg-[#0a0a0a] border border-gray-200 dark:border-[#262626] rounded-xl text-sm text-gray-900 dark:text-white outline-none focus:border-orange-500 transition-colors">
-                    <button type="submit"
-                        class="px-4 py-2.5 rounded-xl text-[9px] font-black uppercase tracking-widest text-white transition-all"
-                        style="background: {{ brand }};">
-                        Guardar
-                    </button>
+                <div class="flex-1 min-w-0">
+                  <p class="text-sm font-bold text-white truncate">{{ emp.username }}</p>
+                  <div class="flex items-center gap-1.5 flex-wrap mt-1.5">
+                    {% if emp.role == 'cashier' %}
+                    <span class="vz-chip" style="background: rgba(62,207,142,0.12); color: #3ecf8e;">Cajero</span>
+                    {% else %}
+                    <span class="vz-chip" style="background: rgba(124,192,240,0.12); color: #7cc0f0;">Mesero</span>
+                    {% endif %}
+                    <span class="vz-chip {{ 'vz-chip--on' if emp.is_active else 'vz-chip--off' }}">
+                      <span class="vz-chip__dot" aria-hidden="true"></span>
+                      {{ 'Activo' if emp.is_active else 'Inactivo' }}
+                    </span>
+                    {% if emp.id in locked_ids %}
+                    <span class="vz-chip" style="background: rgba(232,120,90,0.12); color: #e8785a;">Bloqueado</span>
+                    {% endif %}
+                  </div>
+                </div>
+              </div>
+              <div class="flex items-center gap-2 flex-shrink-0 flex-wrap">
+                {% if emp.id in locked_ids %}
+                <form method="POST" id="unlock-form-{{ emp.id }}"
+                  action="{{ url_for('employees.unlock_employee', employee_id=emp.id) }}">
+                  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                  <button type="button"
+                    data-employee-name="{{ emp.username }}"
+                    onclick="openConfirmModal('unlock-form-{{ emp.id }}', { title: 'Desbloquear empleado', name: this.dataset.employeeName, message: '¿Desbloquear a ' + this.dataset.employeeName + '? Podrá volver a entrar con su PIN.', confirmText: 'Desbloquear', variant: 'success' })"
+                    class="min-h-[44px] px-3 py-2.5 rounded-xl text-[11px] font-black uppercase tracking-widest bg-[#eebf4e]/10 border border-[#eebf4e]/25 text-[#eebf4e] hover:bg-[#eebf4e]/15 transition-colors whitespace-nowrap">
+                    Desbloquear
+                  </button>
                 </form>
+                {% endif %}
+                <button type="button" onclick="togglePinForm({{ emp.id }})"
+                  class="min-h-[44px] px-3 py-2.5 rounded-xl text-[11px] font-black uppercase tracking-widest bg-white/[0.03] border border-white/[0.06] text-gray-300 hover:border-[#eebf4e]/40 hover:text-[#eebf4e] transition-colors whitespace-nowrap">
+                  Cambiar PIN
+                </button>
+                {% if emp.is_active %}
+                <form method="POST" id="deactivate-form-{{ emp.id }}"
+                  action="{{ url_for('employees.deactivate_employee', employee_id=emp.id) }}">
+                  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                  <button type="button"
+                    data-employee-name="{{ emp.username }}"
+                    onclick="openConfirmModal('deactivate-form-{{ emp.id }}', { title: 'Desactivar empleado', name: this.dataset.employeeName, confirmText: 'Desactivar', variant: 'danger' })"
+                    class="min-h-[44px] px-3 py-2.5 rounded-xl text-[11px] font-black uppercase tracking-widest bg-[#e8785a]/10 border border-[#e8785a]/25 text-[#e8785a] hover:bg-[#e8785a]/20 transition-colors whitespace-nowrap">
+                    Desactivar
+                  </button>
+                </form>
+                {% else %}
+                <form method="POST" id="reactivate-form-{{ emp.id }}"
+                  action="{{ url_for('employees.reactivate_employee', employee_id=emp.id) }}">
+                  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                  <button type="button"
+                    data-employee-name="{{ emp.username }}"
+                    onclick="openConfirmModal('reactivate-form-{{ emp.id }}', { title: 'Reactivar empleado', name: this.dataset.employeeName, confirmText: 'Reactivar', variant: 'success' })"
+                    class="min-h-[44px] px-3 py-2.5 rounded-xl text-[11px] font-black uppercase tracking-widest bg-[#3ecf8e]/10 border border-[#3ecf8e]/25 text-[#3ecf8e] hover:bg-[#3ecf8e]/20 transition-colors whitespace-nowrap">
+                    Reactivar
+                  </button>
+                </form>
+                {% endif %}
+              </div>
             </div>
-            {% endfor %}
+
+            <!-- Cambiar PIN (inline, oculto) -->
+            <form method="POST" id="pin-form-{{ emp.id }}"
+              action="{{ url_for('employees.change_employee_pin', employee_id=emp.id) }}"
+              class="hidden mt-3 flex flex-col sm:flex-row gap-2">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+              <input type="password" name="pin" required inputmode="numeric" pattern="\d{4}" maxlength="4" minlength="4"
+                placeholder="Nuevo PIN (4 dígitos)" aria-label="Nuevo PIN de {{ emp.username }}"
+                class="flex-1 min-h-[44px] px-3.5 py-3 bg-[#14110c] border border-white/[0.06] rounded-xl text-sm text-white placeholder-gray-600 outline-none focus:ring-2 focus:ring-[#eebf4e]/20 focus:border-[#eebf4e] transition-colors">
+              <button type="submit"
+                class="min-h-[44px] px-4 py-3 rounded-xl text-[11px] font-black uppercase tracking-widest bg-[#eebf4e] hover:bg-[#f2ca6b] text-[#1f1809] transition-all active:scale-95">
+                Guardar
+              </button>
+            </form>
+          </div>
+          {% endfor %}
         </div>
         {% else %}
-        <div class="px-5 py-10 text-center">
-            <span class="material-symbols-outlined text-[32px] text-gray-400 dark:text-gray-700">group_off</span>
-            <p class="text-sm font-bold text-gray-500 dark:text-gray-400 mt-2">Aún no tienes empleados</p>
-            <p class="text-xs text-gray-400 dark:text-gray-600 mt-1">Usa el botón "Agregar empleado" para crear tu primer mesero o cajero.</p>
+        <div class="px-5 py-12 text-center">
+          <span class="material-symbols-outlined text-[44px] text-gray-600 mb-3" aria-hidden="true">group_off</span>
+          <p class="text-sm font-bold text-white">Todavía no has invitado a nadie</p>
+          <p class="text-xs text-gray-400 mt-1 max-w-xs mx-auto">Crea el acceso de tu primer mesero o cajero: entra con un PIN de 4 dígitos y no necesita correo.</p>
         </div>
         {% endif %}
+      </div>
+
     </div>
 
-    {% if limit_reached %}
-    <!-- Límite del plan alcanzado -->
-    <div class="rounded-2xl border border-orange-500/20 bg-orange-500/10 p-5 flex items-start gap-4">
-        <span class="material-symbols-outlined text-orange-500 flex-shrink-0">upgrade</span>
-        <div>
-            <p class="text-sm font-black text-orange-400">Alcanzaste el límite de tu plan</p>
-            <p class="text-xs text-orange-300/80 mt-1">
-                Tu plan {{ plan_name }} permite máximo {{ max_employees }} empleado(s). Actualiza tu plan para
-                agregar más personal.
+    <!-- Columna derecha: cupo del plan + enlace de acceso -->
+    <div class="lg:col-span-4 space-y-3 md:space-y-4 lg:sticky lg:top-24">
+
+      {% if limit_reached %}
+      <!-- Cupo del plan completo: el CTA del upsell (el dato ya vive en el KPI) -->
+      <div class="bg-[#1d1913] rounded-[18px] border border-[#e8785a]/20 p-4 md:p-5 shadow-lg shadow-black/10">
+        <div class="flex items-start gap-3">
+          <span class="w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0" style="background: rgba(232,120,90,0.12);">
+            <span class="material-symbols-outlined text-[18px]" style="color: #e8785a;">upgrade</span>
+          </span>
+          <div class="min-w-0">
+            <p class="text-sm font-black text-white">Alcanzaste el límite de tu plan</p>
+            <p class="text-xs text-gray-400 mt-1 leading-relaxed">
+              Tu plan {{ plan_name }} incluye {{ max_employees }} usuario{% if max_employees != 1 %}s{% endif %}. Si necesitas más, cambia de plan.
             </p>
-            <a href="{{ url_for('dashboard.subscription') }}"
-                class="inline-flex items-center gap-1.5 mt-3 px-4 py-2 rounded-xl text-[10px] font-black uppercase tracking-widest bg-orange-500 text-white transition-all hover:bg-orange-600">
-                Ver planes
-                <span class="material-symbols-outlined text-[15px]">arrow_forward</span>
-            </a>
+          </div>
         </div>
-    </div>
-    {% else %}
-    <!-- Botón: agregar empleado (despliega el formulario) -->
-    <button type="button" onclick="toggleAddForm()"
-        class="w-full flex items-center justify-center gap-2 px-5 py-4 rounded-2xl border-2 border-dashed border-gray-200 dark:border-[#262626] text-sm font-black text-gray-600 dark:text-gray-300 hover:border-orange-500/40 hover:text-orange-500 transition-colors">
-        <span class="material-symbols-outlined text-[20px]">person_add</span>
-        Agregar empleado
-    </button>
+        <a href="{{ url_for('dashboard.subscription') }}"
+          class="mt-4 w-full min-h-[44px] bg-[#eebf4e] hover:bg-[#f2ca6b] text-[#1f1809] font-black rounded-xl px-4 py-3 shadow-lg shadow-amber-400/20 transition-all active:scale-95 flex items-center justify-center gap-2 uppercase tracking-widest text-[11px]">
+          Ver planes
+          <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+        </a>
+      </div>
+      {% endif %}
 
-    <!-- Formulario: agregar empleado (oculto por defecto) -->
-    <div id="add-employee-form" class="hidden bg-white dark:bg-[#141414] rounded-2xl border border-gray-200 dark:border-[#262626] p-5">
-        <h2 class="text-sm font-black text-gray-900 dark:text-white flex items-center gap-2">
-            <span class="material-symbols-outlined text-[18px]" style="color: {{ brand }};">person_add</span>
-            Nuevo empleado
+      <!-- URL de login del empleado -->
+      <div class="bg-[#1d1913] rounded-[18px] border border-white/[0.06] p-4 md:p-5 shadow-lg shadow-black/10 overflow-hidden">
+        <h2 class="text-sm font-black text-white flex items-center gap-2 min-w-0">
+          <span class="material-symbols-outlined text-[18px] text-[#eebf4e] flex-shrink-0">link</span>
+          <span class="truncate">Enlace para que entre</span>
         </h2>
-        <form method="POST" action="{{ url_for('employees.create_employee') }}"
-            autocomplete="off" class="mt-4 grid gap-3 grid-cols-1 lg:grid-cols-[1fr_150px_140px_auto] items-end">
-            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-            <div>
-                <label class="block text-[10px] font-black text-gray-500 uppercase tracking-widest mb-1.5">Nombre</label>
-                <!-- name="employee_name" (no "name"): evita que el autofill del
-                     navegador inyecte el correo/nombre del perfil en este campo. -->
-                <input type="text" name="employee_name" required placeholder="Ej: Juan Mesero" autocomplete="off"
-                    class="w-full px-3.5 py-3 bg-gray-100 dark:bg-[#0a0a0a] border border-gray-200 dark:border-[#262626] rounded-xl text-sm text-gray-900 dark:text-white outline-none focus:border-orange-500 transition-colors">
-            </div>
-            <div>
-                <label class="block text-[10px] font-black text-gray-500 uppercase tracking-widest mb-1.5">Rol</label>
-                <select name="role" autocomplete="off"
-                    class="w-full px-3 py-3 bg-gray-100 dark:bg-[#0a0a0a] border border-gray-200 dark:border-[#262626] rounded-xl text-sm text-gray-900 dark:text-white outline-none focus:border-orange-500 transition-colors">
-                    <option value="waiter">Mesero</option>
-                    <option value="cashier">Cajero</option>
-                </select>
-            </div>
-            <div>
-                <label class="block text-[10px] font-black text-gray-500 uppercase tracking-widest mb-1.5">PIN (4 dígitos)</label>
-                <!-- autocomplete="new-password": Chrome NO autocompleta contraseñas
-                     guardadas en campos de "crear" nueva contraseña. -->
-                <input type="password" name="pin" required inputmode="numeric" pattern="\d{4}" maxlength="4" minlength="4"
-                    autocomplete="new-password" placeholder="••••"
-                    class="w-full px-3.5 py-3 bg-gray-100 dark:bg-[#0a0a0a] border border-gray-200 dark:border-[#262626] rounded-xl text-sm text-gray-900 dark:text-white outline-none focus:border-orange-500 transition-colors">
-            </div>
-            <button type="submit"
-                class="px-5 py-3 rounded-xl text-[10px] font-black uppercase tracking-widest text-white transition-all active:scale-95"
-                style="background: {{ brand }};">
-                Crear
-            </button>
-        </form>
-    </div>
-    {% endif %}
-
-    <!-- Modal de confirmación (reemplaza los confirm() nativos) -->
-    <div id="confirm-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 overflow-y-auto">
-        <div class="absolute inset-0 bg-black/60 backdrop-blur-sm" onclick="closeConfirmModal()"></div>
-        <div class="relative w-full max-w-sm bg-white dark:bg-[#141414] rounded-2xl border border-gray-200 dark:border-[#262626] shadow-2xl p-6">
-            <div class="flex items-start gap-3">
-                <div id="confirm-icon-wrap"
-                    class="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 bg-red-500/10">
-                    <span id="confirm-icon" class="material-symbols-outlined text-[20px] text-red-500">person_off</span>
-                </div>
-                <div class="min-w-0">
-                    <h3 id="confirm-title" class="text-sm font-black text-gray-900 dark:text-white">Desactivar empleado</h3>
-                    <p id="confirm-message" class="text-xs text-gray-500 dark:text-gray-400 mt-1.5 leading-relaxed"></p>
-                </div>
-            </div>
-            <div class="flex gap-2 mt-5">
-                <button type="button" onclick="closeConfirmModal()"
-                    class="flex-1 px-4 py-3 rounded-xl text-[10px] font-black uppercase tracking-widest bg-[#1a1a1a] border border-[#262626] text-gray-300 hover:border-orange-500/40 transition-colors">
-                    Cancelar
-                </button>
-                <button type="button" id="confirm-action"
-                    class="flex-1 px-4 py-3 rounded-xl text-[10px] font-black uppercase tracking-widest text-white transition-all active:scale-95 bg-red-500 hover:bg-red-600">
-                    Desactivar
-                </button>
-            </div>
-        </div>
-    </div>
-
-    <!-- URL de login del empleado -->
-    <div class="bg-white dark:bg-[#141414] rounded-2xl border border-gray-200 dark:border-[#262626] p-5 overflow-hidden">
-        <h2 class="text-sm font-black text-gray-900 dark:text-white flex items-center gap-2 min-w-0">
-            <span class="material-symbols-outlined text-[18px] text-gray-500 flex-shrink-0">link</span>
-            <span class="truncate">Enlace de acceso del empleado</span>
-        </h2>
-        <p class="text-xs text-gray-500 dark:text-gray-400 mt-1 break-words">
-            Comparte este enlace con tu equipo. Entran con su PIN, sin crear cuenta.
+        <p class="text-xs text-gray-400 mt-1 break-words">
+          Comparte este enlace con tu equipo. Entran con su PIN, sin crear cuenta.
         </p>
-        <div class="mt-3 flex gap-2 min-w-0">
-            <input type="text" readonly value="{{ login_url }}"
-                class="flex-1 min-w-0 px-3.5 py-3 bg-gray-100 dark:bg-[#0a0a0a] border border-gray-200 dark:border-[#262626] rounded-xl text-xs text-gray-600 dark:text-gray-400 outline-none select-all overflow-hidden text-ellipsis whitespace-nowrap">
-            <button type="button" onclick="copyLoginUrl(this)"
-                class="px-4 py-3 rounded-xl text-[10px] font-black uppercase tracking-widest bg-[#1a1a1a] border border-[#262626] text-gray-300 hover:border-orange-500/40 transition-colors whitespace-nowrap flex-shrink-0">
-                Copiar
-            </button>
+        <div class="mt-3 flex flex-col sm:flex-row gap-2 min-w-0">
+          <input type="text" readonly value="{{ login_url }}" aria-label="Enlace de acceso del equipo"
+            class="flex-1 min-w-0 min-h-[44px] px-3.5 py-3 bg-[#14110c] border border-white/[0.06] rounded-xl text-xs text-gray-400 outline-none select-all overflow-hidden text-ellipsis whitespace-nowrap focus:border-[#eebf4e] transition-colors">
+          <button type="button" onclick="copyLoginUrl(this)"
+            class="min-h-[44px] px-4 py-3 rounded-xl text-[11px] font-black uppercase tracking-widest bg-white/[0.03] border border-white/[0.06] text-gray-300 hover:border-[#eebf4e]/40 hover:text-[#eebf4e] transition-colors whitespace-nowrap flex-shrink-0">
+            Copiar
+          </button>
         </div>
+      </div>
+
     </div>
 
-</main>
+  </div><!-- /bento grid -->
+
+</div>
+
+<!-- Modal de confirmación (reemplaza los confirm() nativos) -->
+<div id="confirm-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 overflow-y-auto">
+  <div class="absolute inset-0 bg-black/70 backdrop-blur-sm" onclick="closeConfirmModal()"></div>
+  <div class="relative w-full max-w-sm bg-[#1d1913] rounded-[18px] border border-white/[0.06] shadow-2xl p-5 md:p-6">
+    <div class="flex items-start gap-3">
+      <div id="confirm-icon-wrap"
+        class="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0" style="background: rgba(232,120,90,0.12);">
+        <span id="confirm-icon" class="material-symbols-outlined text-[20px]" style="color: #e8785a;">person_off</span>
+      </div>
+      <div class="min-w-0">
+        <h3 id="confirm-title" class="text-base font-black text-white tracking-tight">Que no pueda entrar</h3>
+        <p id="confirm-message" class="text-xs text-gray-400 mt-1.5 leading-relaxed"></p>
+      </div>
+    </div>
+    <div class="flex gap-2 mt-5">
+      <button type="button" onclick="closeConfirmModal()"
+        class="flex-1 min-h-[44px] px-4 py-3 rounded-xl text-[11px] font-black uppercase tracking-widest bg-white/[0.03] border border-white/[0.06] text-gray-300 hover:bg-white/[0.06] transition-colors">
+        Cancelar
+      </button>
+      <button type="button" id="confirm-action"
+        class="flex-1 min-h-[44px] px-4 py-3 rounded-xl text-[11px] font-black uppercase tracking-widest text-white transition-all active:scale-95 bg-[#e8785a] hover:bg-[#d9694c]">
+        Desactivar
+      </button>
+    </div>
+  </div>
+</div>
 
 {% include 'common/navigation.html' %}
 
-<script>
-    function copyLoginUrl(btn) {
-        const input = btn.previousElementSibling;
-        if (!input) return;
-        input.select();
-        input.setSelectionRange(0, 99999);
-        try {
-            document.execCommand('copy');
-        } catch (e) { /* fallback */ }
-        const original = btn.textContent;
-        btn.textContent = 'Copiado ✓';
-        setTimeout(function () { btn.textContent = original; }, 1500);
-    }
-
-    function togglePinForm(empId) {
-        const form = document.getElementById(`pin-form-${empId}`);
-        if (form) form.classList.toggle('hidden');
-    }
-
-    function toggleAddForm() {
-        const form = document.getElementById('add-employee-form');
-        if (form) form.classList.toggle('hidden');
-    }
-
-    // ── Modal de confirmación (Desactivar / Reactivar) ──
-    let confirmForm = null;
-
-    function openConfirmModal(formId, opts) {
-        confirmForm = document.getElementById(formId);
-        document.getElementById('confirm-title').textContent = opts.title;
-        document.getElementById('confirm-message').textContent = opts.variant === 'success'
-            ? `¿Reactivar a ${opts.name}? Volverá a poder entrar con su PIN de siempre.`
-            : `¿Desactivar a ${opts.name}? Ya no podrá entrar con su PIN. Puedes reactivarlo cuando quieras.`;
-
-        const action = document.getElementById('confirm-action');
-        action.textContent = opts.confirmText;
-        action.className = 'flex-1 px-4 py-3 rounded-xl text-[10px] font-black uppercase tracking-widest text-white transition-all active:scale-95 ' +
-            (opts.variant === 'success' ? 'bg-emerald-500 hover:bg-emerald-600' : 'bg-red-500 hover:bg-red-600');
-
-        const iconWrap = document.getElementById('confirm-icon-wrap');
-        const icon = document.getElementById('confirm-icon');
-        if (opts.variant === 'success') {
-            iconWrap.className = 'w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 bg-emerald-500/10';
-            icon.className = 'material-symbols-outlined text-[20px] text-emerald-500';
-            icon.textContent = 'person_add';
-        } else {
-            iconWrap.className = 'w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 bg-red-500/10';
-            icon.className = 'material-symbols-outlined text-[20px] text-red-500';
-            icon.textContent = 'person_off';
-        }
-
-        const modal = document.getElementById('confirm-modal');
-        modal.classList.remove('hidden');
-        modal.classList.add('flex');
-    }
-
-    function closeConfirmModal() {
-        const modal = document.getElementById('confirm-modal');
-        modal.classList.add('hidden');
-        modal.classList.remove('flex');
-        confirmForm = null;
-    }
-
-    document.getElementById('confirm-action').addEventListener('click', function () {
-        if (confirmForm) confirmForm.submit();
-    });
-
-    // Cerrar con la tecla Escape
-    document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape') closeConfirmModal();
-    });
-</script>
+<script src="{{ url_for('static', filename='js/team.js') }}"></script>
 {% endblock %}

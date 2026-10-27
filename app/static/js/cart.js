@@ -454,7 +454,7 @@ function showOrderSuccessModal(result) {
 
     if (window.isTableOrder) {
         if (description) {
-            description.innerHTML = `Tu pedido ha sido enviado a la cocina. <br><strong class="text-orange-600 dark:text-orange-400">¡Lo traeremos a tu mesa pronto!</strong>`;
+            description.innerHTML = `Tu pedido ha sido enviado a la cocina. <br><strong class="text-amber-500 dark:text-amber-400">¡Lo traeremos a tu mesa pronto!</strong>`;
         }
         if (whatsappBtn) {
             whatsappBtn.style.display = 'none';

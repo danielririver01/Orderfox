@@ -745,6 +745,22 @@ class TestPlansShowsFlash:
         assert 'Ya usaste tu período de prueba gratuito' in html
 
 
+class TestLoginShowsFlash:
+
+    def test_login_renders_flash(self, app, db):
+        """El login pinta los avisos flash (ej. "Tu sesión expiró") con el mismo
+        markup warm-dark del dashboard, para que no aparezca una caja clara
+        sobre la card #1d1913."""
+        client = app.test_client()
+        with client.session_transaction() as sess:
+            sess['_flashes'] = [('error', 'Tu sesión expiró. Vuelve a entrar.')]
+
+        resp = client.get('/login')
+        html = resp.get_data(as_text=True)
+        assert resp.status_code == 200
+        assert 'Tu sesión expiró. Vuelve a entrar.' in html
+
+
 # ───────────── Bug: "secuestro" de sesión Clerk en /login y /setup-account ─────────────
 #
 # Regresión detectada en producción: con una sesión Clerk activa, el login (/) hacía

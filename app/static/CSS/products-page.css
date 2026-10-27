@@ -1,0 +1,14 @@
+/* ==========================================================================
+   Productos — reglas de la pantalla. Antes vivían inline en products.html
+   (AGENTS.md: nada de CSS dentro del HTML). Se carga solo en /products/.
+   ========================================================================== */
+
+/* Esta página trae su propia X de cerrar: el hamburguesa del shell sobra. */
+#mobile-nav-toggle {
+    display: none !important;
+}
+
+/* El panel de combos ocupa todo el ancho en móvil. */
+.modifiers-panel {
+    max-width: 100%;
+}

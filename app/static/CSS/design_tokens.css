@@ -1,35 +1,58 @@
-/* Velzia Obsidian Design System - Tokens */
+/* Velzia Warm Dark Design System - Tokens */
+/* Fase 0 del rediseño: paleta adaptada de Veylix (crema/ámbar) a tema oscuro cálido.
+   Nombres de variables existentes se conservan por compatibilidad con los 78 templates. */
 :root {
-    /* Colors - Dark Mode Primary (Always Dark) */
-    --bg-deep: #050505;
-    --bg-surface: #0f0f10;
-    --bg-surface-hover: #161618;
+    /* Colors - Warm Dark (antes: Obsidian puro #050505/#0f0f10) */
+    --bg-deep: #14110c;
+    --bg-surface: #1d1913;
+    --bg-surface-hover: #262019;
 
-    --primary: #f97316;
-    --primary-glow: rgba(249, 115, 22, 0.2);
+    /* Acento principal: ámbar dorado (antes: naranja #f97316) */
+    --primary: #eebf4e;
+    --primary-strong: #d9a12e;
+    --primary-glow: rgba(238, 191, 78, 0.18);
+    --on-primary: #1f1809;
 
-    --border-subtle: rgba(255, 255, 255, 0.05);
-    --border-glow: rgba(255, 255, 255, 0.1);
+    --border-subtle: rgba(239, 233, 220, 0.06);
+    --border-glow: rgba(239, 233, 220, 0.12);
 
-    --text-main: #ffffff;
-    --text-muted: #a1a1aa;
-    --text-dim: #71717a;
+    /* Texto: crema de Veylix (#E9DFCE) invertido como tinta sobre dark */
+    --text-main: #efe9dc;
+    --text-muted: #b3aa97;
+    --text-dim: #8a8272;
 
-    /* Accents */
-    --accent-cyan: #06b6d4;
-    --accent-purple: #a855f7;
+    /* Estados - de Veylix (#44BF81 / #D35B37 / #95610D) aclarados para dark */
+    --success: #3ecf8e;
+    --warning: #eebf4e;
+    --danger: #e8785a;
+    --info: #7cc0f0;
+
+    /* Chips pastel translúcidos (patrón Veylix: fondos al 65%, aquí al 12% sobre dark) */
+    --chip-green: rgba(62, 207, 142, 0.12);
+    --chip-blue: rgba(124, 192, 240, 0.12);
+    --chip-purple: rgba(192, 132, 252, 0.12);
+    --chip-orange: rgba(238, 191, 78, 0.14);
+
+    /* Accents legacy (se mantienen hasta migrar pantallas que los usen) */
+    --accent-cyan: #22d3ee;
+    --accent-purple: #c084fc;
+
+    /* Shape - geometría Veylix: 9px elementos internos, 18px cards */
+    --radius-inner: 9px;
+    --radius-card: 18px;
 
     /* Effects */
     --glass-blur: blur(20px);
-    --shadow-premium: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    --shadow-premium: 0 25px 50px -12px rgba(0, 0, 0, 0.55);
+    --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px -12px rgba(0, 0, 0, 0.4);
 }
 
-/* Base resets for Always Dark transition */
+/* Base resets for Warm Dark transition */
 html,
 body {
     background-color: var(--bg-deep) !important;
     color: var(--text-main) !important;
-    font-family: 'Inter', sans-serif;
+    font-family: 'Manrope', 'Inter', sans-serif;
     -webkit-font-smoothing: antialiased;
 }
 
@@ -37,7 +60,8 @@ h1,
 h2,
 h3,
 .font-heading {
-    font-family: 'Outfit', sans-serif;
+    font-family: 'Manrope', 'Outfit', sans-serif;
+    font-weight: 800;
 }
 
 /* Glassmorphism Utility */
@@ -45,5 +69,6 @@ h3,
     background: var(--bg-surface);
     backdrop-filter: var(--glass-blur);
     border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-card);
     box-shadow: var(--shadow-premium);
 }

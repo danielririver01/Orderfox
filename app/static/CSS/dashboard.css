@@ -1,6 +1,6 @@
 /* Velzia Obsidian - Dashboard Enhancements */
 :root {
-    --primary: #f97316;
+    --primary: #eebf4e;
 }
 
 /* Toast Notifications - Obsidian Style */
@@ -92,14 +92,14 @@
     width: 6px;
 }
 ::-webkit-scrollbar-track {
-    background: #050505;
+    background: #14110c;
 }
 ::-webkit-scrollbar-thumb {
-    background: #1a1a1c;
+    background: #2a241b;
     border-radius: 10px;
 }
 ::-webkit-scrollbar-thumb:hover {
-    background: #262629;
+    background: #3a3226;
 }
 
 /* Date inputs: icono de calendario + picker en tema oscuro (blanco sobre dark) */
@@ -125,4 +125,197 @@ input[type="date"]::-webkit-calendar-picker-indicator:hover {
 }
 .scrollbar-hide::-webkit-scrollbar {
     display: none;
+}
+/* ==========================================================================
+   Ayudas "[?]" — help-tips.js
+   Pensadas para tocarse con el dedo: 32px visuales con área táctil ampliada
+   a 44px, y estado abierto visible (aria-expanded="true").
+   ========================================================================== */
+.vz-help {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    flex: 0 0 auto;
+    border-radius: 9999px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.04);
+    color: #a1a1aa;
+    font-size: 0.8rem;
+    font-weight: 900;
+    line-height: 1;
+    cursor: pointer;
+    transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+}
+
+/* Área táctil real de 44px sin agrandar el botón visualmente */
+.vz-help::after {
+    content: '';
+    position: absolute;
+    inset: -6px;
+}
+
+.vz-help:hover,
+.vz-help[aria-expanded="true"] {
+    color: #ffffff;
+    border-color: rgba(238, 191, 78, 0.6);
+    background: rgba(238, 191, 78, 0.12);
+}
+
+.vz-help:focus-visible {
+    outline: 2px solid #eebf4e;
+    outline-offset: 2px;
+}
+
+.vz-help-bubble {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+    margin-top: 0.65rem;
+    padding: 0.85rem 1rem;
+    border-radius: 1rem;
+    background: #17171a;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: #b4b4bc;
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.5;
+    max-width: 34rem;
+    animation: vzHelpIn 0.18s ease-out;
+}
+
+.vz-help-bubble .material-symbols-outlined {
+    color: #eebf4e;
+    font-size: 1.15rem;
+    line-height: 1.3;
+    flex: 0 0 auto;
+}
+
+@keyframes vzHelpIn {
+    from { opacity: 0; transform: translateY(-4px); }
+    to   { opacity: 1; transform: none; }
+}
+
+/* ==========================================================================
+   Botones flotantes con NOMBRE — un "+" solo no dice nada.
+   Icono arriba, etiqueta abajo, siempre visible (no depende del hover).
+   OJO: estas reglas NO definen `display`. El mostrar/ocultar lo siguen
+   controlando las utilidades de Tailwind (hidden / flex / md:flex) que usan
+   los JS de la app (modifiers-modal.js, categories-dashboard.js, etc.).
+   ========================================================================== */
+.vz-fab {
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.15rem;
+    padding: 0.5rem 0.9rem;
+    min-width: 5.5rem;
+    min-height: 4.25rem;          /* 68px: se toca con el dedo sin apuntar */
+    border-radius: 1.15rem;
+    background: #eebf4e;          /* texto oscuro encima = alto contraste (AAA) */
+    color: #1f1809;
+    font-weight: 900;
+    line-height: 1;
+    text-align: center;
+    box-shadow: 0 14px 32px -10px rgba(238, 191, 78, 0.55);
+    transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+.vz-fab:hover {
+    background: #f2ca6b;
+    transform: translateY(-1px);
+}
+
+.vz-fab:active {
+    transform: scale(0.96);
+}
+
+.vz-fab:focus-visible {
+    outline: 3px solid #eebf4e;
+    outline-offset: 3px;
+}
+
+.vz-fab .material-symbols-outlined {
+    font-size: 26px;
+    line-height: 1;
+}
+
+.vz-fab__label {
+    font-size: 0.75rem;           /* 12px: legible, no micro-texto */
+    font-weight: 900;
+    letter-spacing: 0.01em;
+}
+
+/* ==========================================================================
+   Chips de estado — compartidos (Categorías, Productos, Mesas…).
+   Fondo al 12 % con texto sólido: legibles sobre #1d1913 y nunca dependen
+   solo del color (siempre llevan texto).
+   El JS intercambia `className` entre las variantes, por eso las clases viven
+   aquí y no como utilidades de Tailwind dentro del template.
+   ========================================================================== */
+.vz-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    padding: 0.25rem 0.625rem;
+    border-radius: 0.5rem;
+    border: 1px solid transparent;
+    font-size: 10px;
+    font-weight: 900;
+    line-height: 1.2;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+/* El `.hidden` de Tailwind (en @layer utilities) NO puede ganarle al
+   `display: inline-flex` de arriba, porque este archivo es CSS sin capa.
+   Sin esto, el chip "Agotado" se quedaba visible aunque el JS le pusiera
+   `hidden` al volver a marcar "Ya hay". */
+.vz-chip.hidden {
+    display: none;
+}
+
+.vz-chip__dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 9999px;
+    flex: 0 0 auto;
+}
+
+/* Activo — verde */
+.vz-chip--on {
+    background: rgba(62, 207, 142, 0.12);
+    color: #3ecf8e;
+    border-color: rgba(62, 207, 142, 0.24);
+}
+
+.vz-chip--on .vz-chip__dot {
+    background: #3ecf8e;
+}
+
+/* Inactivo — rojo cálido apagado */
+.vz-chip--off {
+    background: rgba(232, 120, 90, 0.12);
+    color: #e8785a;
+    border-color: rgba(232, 120, 90, 0.24);
+}
+
+.vz-chip--off .vz-chip__dot {
+    background: #e8785a;
+    opacity: 0.6;
+}
+
+/* Aviso — ámbar (agotado, pendiente) */
+.vz-chip--warn {
+    background: rgba(238, 191, 78, 0.12);
+    color: #eebf4e;
+    border-color: rgba(238, 191, 78, 0.24);
+}
+
+.vz-chip--warn .vz-chip__dot {
+    background: #eebf4e;
 }

@@ -1,0 +1,15 @@
+/* ==========================================================================
+   Categorías — piezas compartidas entre el HTML (Jinja) y el JS
+   (categories.js / categories-dashboard.js). Se carga solo en /categories/.
+   ========================================================================== */
+
+/* Esta página trae su propia X de cerrar: el hamburguesa del shell sobra. */
+#mobile-nav-toggle {
+    display: none !important;
+}
+
+/* Panel lateral del formulario: alto atado al viewport, con scroll interno en
+   #form-scroll-area (el <form> lleva `onsubmit="saveCategory(event)"`). */
+.cz-panel {
+    max-height: calc(100vh - 8rem);
+}

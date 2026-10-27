@@ -8,7 +8,7 @@
     <link rel="icon" href="{{ url_for('static', filename='img/velzia_robot_chef.png') }}" type="image/png">
     <link href="https://fonts.googleapis.com" rel="preconnect" />
     <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
         rel="stylesheet" />
     <link
         href="{{ url_for('static', filename='CSS/material-symbols.css') }}"
@@ -37,16 +37,16 @@
                 xmlns="http://www.w3.org/2000/svg">
                 <defs>
                     <linearGradient id="trailGrad1" x1="0%" y1="0%" x2="100%" y2="0%">
-                        <stop offset="0%" style="stop-color:#f97316;stop-opacity:0" />
-                        <stop offset="40%" style="stop-color:#f97316;stop-opacity:1" />
+                        <stop offset="0%" style="stop-color:#eebf4e;stop-opacity:0" />
+                        <stop offset="40%" style="stop-color:#eebf4e;stop-opacity:1" />
                         <stop offset="70%" style="stop-color:#fbbf24;stop-opacity:1" />
                         <stop offset="100%" style="stop-color:#fbbf24;stop-opacity:0" />
                     </linearGradient>
                     <linearGradient id="trailGrad2" x1="0%" y1="0%" x2="100%" y2="0%">
                         <stop offset="0%" style="stop-color:#fbbf24;stop-opacity:0" />
                         <stop offset="35%" style="stop-color:#fbbf24;stop-opacity:0.8" />
-                        <stop offset="65%" style="stop-color:#f97316;stop-opacity:0.8" />
-                        <stop offset="100%" style="stop-color:#f97316;stop-opacity:0" />
+                        <stop offset="65%" style="stop-color:#eebf4e;stop-opacity:0.8" />
+                        <stop offset="100%" style="stop-color:#eebf4e;stop-opacity:0" />
                     </linearGradient>
                 </defs>
                 <path class="auth-trail auth-trail--1"
@@ -95,10 +95,10 @@
                         <!-- Plan badge (only on sign-up step) -->
                         {% if step != 'otp' %}
                         <div class="flex items-center gap-2.5 p-3 rounded-xl mb-4"
-                            style="background: rgba(249,115,22,0.08); border: 1px solid rgba(249,115,22,0.18);">
+                            style="background: rgba(238,191,78,0.08); border: 1px solid rgba(238,191,78,0.18);">
                             <div class="w-7 h-7 rounded-lg flex items-center justify-center flex-shrink-0"
-                                style="background: rgba(249,115,22,0.15);">
-                                <span class="material-symbols-outlined text-orange-400 text-[15px]">
+                                style="background: rgba(238,191,78,0.15);">
+                                <span class="material-symbols-outlined text-amber-400 text-[15px]">
                                     {% if plan == 'trial' %}rocket_launch
                                     {% elif plan == 'emprendedor' %}store
                                     {% elif plan == 'crecimiento' %}trending_up
@@ -107,9 +107,9 @@
                             </div>
                             <div class="flex-1 min-w-0">
                                 <p
-                                    class="text-[9px] font-bold uppercase tracking-widest text-orange-400/70 leading-none mb-0.5">
+                                    class="text-[9px] font-bold uppercase tracking-widest text-amber-400/70 leading-none mb-0.5">
                                     Plan</p>
-                                <p class="text-xs font-bold text-orange-300 capitalize leading-none">
+                                <p class="text-xs font-bold text-amber-300 capitalize leading-none">
                                     {{ plan }}
                                     <span class="text-gray-600 font-normal">
                                         {% if plan == 'trial' %}· 60 días gratis
@@ -132,7 +132,7 @@
                             <span class="text-xs text-gray-600">
                                 ¿Problemas?
                                 <a href="{{ url_for('auth.legal') }}#faq"
-                                    class="auth-link-soft font-bold ml-1" style="color: #f97316;">Contáctanos</a>
+                                    class="auth-link-soft font-bold ml-1" style="color: #eebf4e;">Contáctanos</a>
                             </span>
                         </div>
                     </div>

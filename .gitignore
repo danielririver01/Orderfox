@@ -69,6 +69,7 @@ astro/dist/
 /blob-report/
 /playwright/.cache/
 /playwright/.auth/
+.playwright-mcp/
 
 #ignorar archivos de imagenes
 static/uploads/

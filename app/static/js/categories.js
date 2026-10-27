@@ -1,26 +1,19 @@
 // UI Optimista para Toggle
 async function toggleCategory(id, newState, url = null) {
     const badge = document.getElementById(`status-badge-${id}`);
-    const dot = document.getElementById(`status-dot-${id}`);
     const text = document.getElementById(`status-text-${id}`);
     const toggles = document.querySelectorAll(`input[data-category-id="${id}"]`);
     const endpoint = url || `/categories/${id}/status`;
-    
-    let oldClasses, oldDotClasses, oldText;
+
+    let oldClasses, oldText;
     if (badge) {
         oldClasses = badge.className;
-        oldDotClasses = dot.className;
-        oldText = text.textContent;
+        oldText = text ? text.textContent : '';
 
-        if (newState) {
-            badge.className = "flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[9px] font-black uppercase tracking-widest border transition-all duration-300 bg-emerald-50 dark:bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-100 dark:border-emerald-500/20";
-            dot.className = "w-1.5 h-1.5 rounded-full bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.4)]";
-            text.textContent = 'Activa';
-        } else {
-            badge.className = "flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[9px] font-black uppercase tracking-widest border transition-all duration-300 bg-rose-50 dark:bg-rose-500/10 text-rose-600 dark:text-rose-400 border-rose-100 dark:border-rose-500/20";
-            dot.className = "w-1.5 h-1.5 rounded-full bg-rose-500 opacity-20";
-            text.textContent = 'Inactiva';
-        }
+        // Los colores del chip viven en CSS (.vz-chip--on / --off): aquí solo
+        // se intercambia la variante, no una lista de utilidades de Tailwind.
+        badge.className = newState ? 'vz-chip vz-chip--on' : 'vz-chip vz-chip--off';
+        if (text) text.textContent = newState ? 'Activa' : 'Inactiva';
     }
 
     toggles.forEach(t => t.checked = newState);
@@ -37,14 +30,16 @@ async function toggleCategory(id, newState, url = null) {
         
         const data = await response.json();
         if (!response.ok) throw new Error(data.error || 'Error al actualizar');
-        
+
+        // Mantiene los KPIs (Activas / Inactivas) sincronizados con la lista.
+        if (typeof updateCategoryCount === 'function') updateCategoryCount();
+
     } catch (error) {
         if (badge) {
             badge.className = oldClasses;
-            dot.className = oldDotClasses;
-            text.textContent = oldText;
+            if (text) text.textContent = oldText;
         }
-        
+
         toggles.forEach(t => t.checked = !newState);
         
         if (window.showToast) {
