@@ -64,6 +64,8 @@ const isTableOrder = tableId !== null && tableId !== undefined && tableId !== ''
 </div>
 
 <script>
+  import { loadCart } from '../../lib/cart';
+
   const checkoutModal = document.getElementById('checkout-modal');
   const slugs = checkoutModal?.getAttribute('data-restaurant-slug') || '';
   const rId = parseInt(checkoutModal?.getAttribute('data-restaurant-id') || '0', 10);
@@ -149,15 +151,15 @@ const isTableOrder = tableId !== null && tableId !== undefined && tableId !== ''
 
     const data = new FormData(form);
 
-    const cartRaw = localStorage.getItem(`velziaCart_${rId}`);
-    if (!cartRaw) {
+    // Con TTL de 24h (lib/cart): un carrito expirado no se puede enviar.
+    const storedItems = loadCart(rId);
+    if (storedItems.length === 0) {
       if (errorEl) { errorEl.textContent = 'El carrito está vacío'; errorEl.classList.remove('hidden'); }
       return;
     }
 
-    const parsed = JSON.parse(cartRaw);
     const cart: Record<number, { quantity: number; extras: { id: number }[] }> = {};
-    for (const item of parsed.items || []) {
+    for (const item of storedItems) {
       cart[item.product.id] = {
         quantity: item.quantity,
         extras: (item.selectedModifiers || []).map((m: any) => ({ id: m.id })),
@@ -168,10 +170,10 @@ const isTableOrder = tableId !== null && tableId !== undefined && tableId !== ''
     const isTableOrder = tableId !== null && tableId !== undefined && tableId !== '';
     const body = {
       cart,
-      total: parsed.items?.reduce((s: number, item: any) => {
+      total: storedItems.reduce((s: number, item: any) => {
         const extras = item.selectedModifiers?.reduce((m: number, mod: any) => m + mod.extra_price, 0) || 0;
         return s + (item.product.price + extras) * item.quantity;
-      }, 0) || 0,
+      }, 0),
       restaurant_id: rId,
       table_id: tableId,
       customer_name: isTableOrder

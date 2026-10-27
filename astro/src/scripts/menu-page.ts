@@ -3,6 +3,7 @@
  * Se invoca desde [slug]/index.astro con los datos incrustados en #page-data.
  */
 import type { Product } from '../lib/types';
+import { loadCart as loadStoredCart } from '../lib/cart';
 
 export interface PageData {
   productsMap: Record<string, Product>;
@@ -48,15 +49,9 @@ export function initMenuPage(data: PageData): void {
   let currentQty = 1;
 
   // ── Cart helpers ──
+  // Lee con TTL de 24h (lib/cart): un carrito abandonado no reaparece.
   function loadCart(): any[] {
-    try {
-      const raw = localStorage.getItem('velziaCart_' + RESTAURANT_ID);
-      if (!raw) return [];
-      const parsed = JSON.parse(raw);
-      return parsed.items || [];
-    } catch {
-      return [];
-    }
+    return loadStoredCart(RESTAURANT_ID);
   }
 
   function saveCart(items: any[]): void {

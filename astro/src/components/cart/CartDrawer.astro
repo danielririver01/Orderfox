@@ -47,19 +47,15 @@ const { restaurantId, whatsappPhone } = Astro.props;
 </div>
 
 <script>
+  import { loadCart } from '../../lib/cart';
+
   const sidebar = document.getElementById('cart-sidebar');
   const restaurantIdNum = parseInt(sidebar?.getAttribute('data-restaurant-id') || '0', 10);
   const whatsapp = sidebar?.getAttribute('data-whatsapp') || '';
 
+  // Lee con TTL de 24h (lib/cart): expira carritos abandonados.
   function loadCartItems(): any[] {
-    const raw = localStorage.getItem(`velziaCart_${restaurantIdNum}`);
-    if (!raw) return [];
-    try {
-      const parsed = JSON.parse(raw);
-      return parsed.items || [];
-    } catch {
-      return [];
-    }
+    return loadCart(restaurantIdNum);
   }
 
   function saveCartItems(items: any[]): void {
