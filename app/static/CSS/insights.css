@@ -1,23 +1,24 @@
 /* ═══════════════════════════════════════════════════
    Copilot VZ — Velzia Obsidian Design (v2 Stitch)
-    Tokens: --bg-deep, --bg-surface, --primary (#6366f1)
+    Tokens: --bg-deep, --bg-surface, --primary (#eebf4e)
    ═══════════════════════════════════════════════════ */
 
 /* ── Base ── */
 :root {
-    --primary: #6366f1;
-    --bg-deep: #050505;
-    --bg-surface: #0f0f10;
-    --bg-surface-hover: #161618;
-    --bg-card-alt: #141414;
-    --bg-input: #0a0a0a;
-    --border-subtle: #262626;
-    --text-main: #ffffff;
-    --text-muted: #a1a1aa;
-    --text-dim: #71717a;
-    --success: #10b981;
-    --error: #ef4444;
-    --warning: #f59e0b;
+    --primary: #eebf4e;
+    --primary-ink: #1f1809;
+    --bg-deep: #14110c;
+    --bg-surface: #1d1913;
+    --bg-surface-hover: #262019;
+    --bg-card-alt: #1d1913;
+    --bg-input: #14110c;
+    --border-subtle: #2b2517;
+    --text-main: #efe9dc;
+    --text-muted: #b3aa97;
+    --text-dim: #8a8272;
+    --success: #3ecf8e;
+    --error: #e8785a;
+    --warning: #eebf4e;
 }
 
 body {
@@ -183,7 +184,7 @@ body {
     color: var(--text-dim);
 }
 .vz-search-input:focus {
-    border-color: rgba(99, 102, 241, 0.5);
+    border-color: rgba(238, 191, 78, 0.5);
 }
 
 /* ── Conversation List ── */
@@ -295,7 +296,7 @@ body {
     background: rgba(255, 255, 255, 0.04);
 }
 .conv-item.active {
-    background: rgba(99, 102, 241, 0.08);
+    background: rgba(238, 191, 78, 0.08);
     color: var(--text-main);
 }
 .conv-item.removing {
@@ -369,9 +370,8 @@ body {
     display: flex;
     align-items: center;
     gap: 0.75rem;
-    padding: 1rem 1rem 1.25rem;
-    border-bottom: 1px solid var(--border-subtle);
-    margin-bottom: 0.75rem;
+    padding: 1rem;
+    border-top: 1px solid var(--border-subtle);
 }
 .vz-profile-avatar {
     width: 2.5rem;
@@ -499,19 +499,72 @@ body {
     letter-spacing: 0.1em;
 }
 
-#messages>div.justify-end>div.vz-bubble {
-    background-color: rgba(249, 115, 22, 0.15);
-    border: 1px solid rgba(249, 115, 22, 0.25);
-    border-radius: 16px;
-    padding: 0.75rem 1rem;
-    max-width: 85%;
+/* ── Mensajes: columna de lectura centrada (patrón LibreChat) ── */
+#messages>.vz-msg-row {
+    width: 100%;
+    max-width: 48rem;
+    margin-left: auto;
+    margin-right: auto;
 }
 
-#messages>div.justify-start>div.vz-bubble {
-    background-color: var(--bg-card-alt);
-    border-radius: 16px;
-    padding: 0.875rem 1rem;
+/* Usuario: burbuja cálida a la derecha */
+#messages .vz-msg-row[data-role="user"] .vz-bubble {
+    background: #262019;
+    border: 1px solid rgba(239, 233, 220, 0.07);
+    border-radius: 20px;
+    padding: 0.65rem 1rem;
+    color: var(--text-main);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+}
+
+/* Asistente: sin tarjeta, el texto respira a todo el ancho de la columna */
+#messages .vz-msg-row[data-role="assistant"] .vz-bubble {
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    padding-left: 0;
+    padding-right: 0;
     width: 100%;
+}
+
+/* Avatar del asistente (LibreChat usa avatar + nombre, sin burbuja) */
+.vz-avatar {
+    width: 26px;
+    height: 26px;
+    border-radius: 9999px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 0.02em;
+    color: var(--primary);
+    background: rgba(238, 191, 78, 0.12);
+    border: 1px solid rgba(238, 191, 78, 0.25);
+    flex-shrink: 0;
+}
+
+/* Badge junto al nombre del asistente (créditos / tipo de análisis) */
+.badge {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    border: 1px solid var(--border-subtle);
+    padding: 0.1rem 0.45rem;
+    border-radius: 9999px;
+    white-space: nowrap;
+}
+
+/* Encabezado de grupo en la lista de conversaciones (Hoy, Ayer…) */
+.vz-conv-group {
+    padding: 0.8rem 0.75rem 0.3rem;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-dim);
 }
 
 /* ── Message actions ── */
@@ -561,7 +614,7 @@ body {
     max-height: 160px;
     resize: vertical;
     background: rgba(0, 0, 0, 0.25);
-    border: 1px solid rgba(99, 102, 241, 0.35);
+    border: 1px solid rgba(238, 191, 78, 0.35);
     border-radius: 12px;
     padding: 0.5rem 0.65rem;
     color: var(--text-main);
@@ -584,16 +637,15 @@ body {
     display: flex;
     align-items: flex-end;
     gap: 0.5rem;
-    background: rgba(28, 28, 30, 0.6);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    border: 1px solid rgba(255, 255, 255, 0.05);
-    border-radius: 24px;
+    background: var(--bg-surface);
+    border: 1px solid rgba(239, 233, 220, 0.09);
+    border-radius: 26px;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
     transition: border-color 0.2s, box-shadow 0.2s;
 }
 .vz-glass-composer:focus-within {
-    border-color: rgba(99, 102, 241, 0.3);
-    box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.05);
+    border-color: rgba(238, 191, 78, 0.35);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35), 0 0 0 4px rgba(238, 191, 78, 0.07);
 }
 
 .vz-glass-attach:hover {
@@ -601,7 +653,7 @@ body {
 }
 
 .vz-send-glow {
-    box-shadow: 0 0 15px rgba(99, 102, 241, 0.3);
+    box-shadow: 0 4px 14px rgba(238, 191, 78, 0.25);
 }
 
 #chat-input {
@@ -645,7 +697,7 @@ body {
     text-transform: uppercase;
 }
 .vz-chip:hover {
-    background: rgba(99, 102, 241, 0.1);
+    background: rgba(238, 191, 78, 0.1);
 }
 
 /* ── Typing indicator ── */
@@ -656,20 +708,21 @@ body {
     padding: 1px 0;
 }
 .vz-dot {
-    width: 5px;
-    height: 5px;
+    width: 6px;
+    height: 6px;
     border-radius: 50%;
-    background: var(--primary);
-    opacity: 0.6;
-}
-.vz-dot:nth-child(1) {
-    opacity: 0.4;
+    background: var(--text-dim);
+    animation: vz-dot-pulse 1.2s infinite ease-in-out;
 }
 .vz-dot:nth-child(2) {
-    opacity: 0.6;
+    animation-delay: 0.15s;
 }
 .vz-dot:nth-child(3) {
-    opacity: 1;
+    animation-delay: 0.3s;
+}
+@keyframes vz-dot-pulse {
+    0%, 60%, 100% { opacity: 0.35; transform: translateY(0); }
+    30% { opacity: 1; transform: translateY(-2px); }
 }
 
 /* ── Disclaimer ── */
@@ -721,19 +774,19 @@ body {
     left: -10%;
     width: 45%;
     height: 45%;
-    background: radial-gradient(circle, rgba(249,115,22,0.08) 0%, transparent 70%);
+    background: radial-gradient(circle, rgba(238, 191, 78,0.08) 0%, transparent 70%);
 }
 .vz-ambient-circle--br {
     bottom: -10%;
     right: -10%;
     width: 35%;
     height: 35%;
-    background: radial-gradient(circle, rgba(249,115,22,0.06) 0%, transparent 70%);
+    background: radial-gradient(circle, rgba(238, 191, 78,0.06) 0%, transparent 70%);
 }
 
 /* ── Stitch Design: Hero Icon Glow ── */
 .vz-hero-icon {
-    box-shadow: 0 0 40px -10px rgba(249,115,22,0.3);
+    box-shadow: 0 0 40px -10px rgba(238, 191, 78,0.3);
 }
 
 @keyframes vz-pulse {
@@ -755,7 +808,7 @@ body {
     padding: 0.625rem 0.625rem 0.625rem 1.25rem;
 }
 .vz-composer-box:focus-within {
-    border-color: rgba(99, 102, 241, 0.5);
+    border-color: rgba(238, 191, 78, 0.5);
 }
 
 /* ── Modals ── */
@@ -796,7 +849,7 @@ body {
     color: var(--text-dim);
 }
 .vz-modal-input:focus {
-    border-color: rgba(99, 102, 241, 0.55);
+    border-color: rgba(238, 191, 78, 0.55);
 }
 
 .vz-modal-btn-ghost,
@@ -843,7 +896,7 @@ body {
     width: 100%;
     max-width: 22rem;
     background: var(--bg-surface);
-    border: 1px solid rgba(99, 102, 241, 0.15);
+    border: 1px solid rgba(238, 191, 78, 0.15);
     border-radius: 24px;
     padding: 1.5rem 1.5rem 1.25rem;
     text-align: center;
@@ -916,8 +969,8 @@ body {
     background: rgba(255, 255, 255, 0.02);
 }
 .vz-ctx-msg.user {
-    border-color: rgba(99, 102, 241, 0.18);
-    background: rgba(99, 102, 241, 0.045);
+    border-color: rgba(238, 191, 78, 0.18);
+    background: rgba(238, 191, 78, 0.045);
 }
 .vz-ctx-head {
     display: flex;
@@ -1078,7 +1131,7 @@ body {
     opacity: 0.75;
 }
 .vz-ctx-item:hover {
-    background: rgba(99, 102, 241, 0.08);
+    background: rgba(238, 191, 78, 0.08);
     color: var(--text-main);
 }
 .vz-ctx-item.danger {
@@ -1148,18 +1201,18 @@ body {
 }
 .vz-badge-orange {
     color: var(--primary);
-    background: rgba(99, 102, 241, 0.10);
+    background: rgba(238, 191, 78, 0.10);
 }
 .vz-link-orange {
     color: var(--primary);
 }
 .vz-link-orange:hover {
-    color: #818cf8;
+    color: #f2ca6b;
 }
 
 .vz-btn-primary {
     background: var(--primary);
-    color: #fff;
+    color: var(--primary-ink);
     font-weight: 800;
     border-radius: 12px;
 }
@@ -1168,8 +1221,8 @@ body {
 }
 
 .vz-card-orange {
-    background: rgba(99, 102, 241, 0.06);
-    border: 1px solid rgba(99, 102, 241, 0.20);
+    background: rgba(238, 191, 78, 0.06);
+    border: 1px solid rgba(238, 191, 78, 0.20);
 }
 
 /* ── Markdown rendering ── */
@@ -1198,6 +1251,103 @@ body {
 }
 .content .vz-md-ul li {
     margin: 0.15rem 0;
+}
+.content h1.vz-md-h {
+    font-size: 1.3rem;
+}
+.content h2.vz-md-h {
+    font-size: 1.15rem;
+}
+.content h3.vz-md-h {
+    font-size: 1rem;
+}
+.content .vz-md-ol {
+    margin: 0.4rem 0 0.2rem;
+    padding-left: 1.35rem;
+    list-style: decimal;
+}
+.content .vz-md-ol li {
+    margin: 0.15rem 0;
+}
+
+/* Bloques de código con encabezado y botón copiar (patrón LibreChat) */
+.content .vz-md-pre {
+    margin: 0.6rem 0;
+    border: 1px solid var(--border-subtle);
+    border-radius: 12px;
+    overflow: hidden;
+    background: #100d09;
+}
+.content .vz-md-pre-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.35rem 0.75rem;
+    background: rgba(239, 233, 220, 0.04);
+    border-bottom: 1px solid var(--border-subtle);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+}
+.content .vz-md-copy {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: var(--text-muted);
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0.15rem 0.4rem;
+    border-radius: 6px;
+    text-transform: none;
+}
+.content .vz-md-copy:hover {
+    color: var(--text-main);
+    background: rgba(239, 233, 220, 0.07);
+}
+.content .vz-md-pre pre {
+    margin: 0;
+    padding: 0.85rem 1rem;
+    overflow-x: auto;
+}
+.content .vz-md-pre code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.82rem;
+    line-height: 1.55;
+    color: var(--text-main);
+    white-space: pre;
+}
+
+/* Tablas markdown */
+.content .vz-md-table-wrap {
+    margin: 0.6rem 0;
+    overflow-x: auto;
+    border: 1px solid var(--border-subtle);
+    border-radius: 12px;
+}
+.content .vz-md-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+}
+.content .vz-md-table th {
+    text-align: left;
+    font-weight: 800;
+    color: var(--text-main);
+    background: rgba(239, 233, 220, 0.04);
+    padding: 0.5rem 0.75rem;
+    border-bottom: 1px solid var(--border-subtle);
+    white-space: nowrap;
+}
+.content .vz-md-table td {
+    padding: 0.45rem 0.75rem;
+    color: var(--text-muted);
+    border-bottom: 1px solid rgba(239, 233, 220, 0.04);
+}
+.content .vz-md-table tr:last-child td {
+    border-bottom: none;
 }
 
 .esg-chip {
@@ -1341,7 +1491,7 @@ body {
 /* ── Settings modal ── */
 .settings-depth-option.active {
     border-color: var(--primary);
-    background: rgba(249, 115, 22, 0.1);
+    background: rgba(238, 191, 78, 0.1);
 }
 
 /* ── Mobile keyboard ── */
@@ -1441,8 +1591,8 @@ html.kb-open #hero {
     display: inline-flex;
     align-items: center;
     gap: 2px;
-    background: rgba(99, 102, 241, 0.15);
-    border: 1px solid rgba(99, 102, 241, 0.3);
+    background: rgba(238, 191, 78, 0.15);
+    border: 1px solid rgba(238, 191, 78, 0.3);
     border-radius: 10px;
     padding: 1px 6px;
     margin: 0 2px;
@@ -1463,7 +1613,7 @@ html.kb-open #hero {
     z-index: 99;
 }
 .vz-inline-source:hover {
-    background: rgba(99, 102, 241, 0.25);
+    background: rgba(238, 191, 78, 0.25);
     border-color: var(--primary);
 }
 .vz-inline-source-icon {

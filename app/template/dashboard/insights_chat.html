@@ -12,7 +12,7 @@
                 <h1 class="text-sm font-black text-white leading-tight font-heading">
                     <span id="conv-title">Copilot VZ</span>
                 </h1>
-                <span class="text-[11px] text-[var(--success)] font-semibold tracking-wider flex items-center gap-1 md:hidden">
+                <span class="text-[11px] text-[var(--success)] font-semibold tracking-wider flex items-center gap-1">
                     <span class="w-1.5 h-1.5 rounded-full bg-[var(--success)]"></span> Listo para ayudarte
                 </span>
             </div>
@@ -63,7 +63,7 @@
                 <span class="w-1.5 h-1.5 rounded-full bg-white"></span>
             </div>
 
-            <div id="welcome-chips" class="grid grid-cols-2 gap-3 w-full max-w-xs mt-8"></div>
+            <div id="welcome-chips" class="grid grid-cols-2 gap-3 w-full max-w-md mt-8"></div>
 
             <p class="text-xs text-gray-500 mt-6">Analizo tus ventas, qué productos te dejan más plata y te digo por dónde crecer.</p>
 
@@ -82,18 +82,19 @@
         </div>
 
         <div id="composer-wrap" class="shrink-0 px-4 pb-5 pt-2 relative z-20">
-            <form id="chat-form" class="w-full max-w-xl mx-auto">
+            <form id="chat-form" class="w-full max-w-[48rem] mx-auto">
                 <div class="vz-glass-composer flex items-end gap-2 p-2 pl-5">
-                    <span class="material-symbols-outlined text-[var(--text-dim)]/60 shrink-0 mb-2" style="font-size:20px">auto_awesome</span>
-                    <textarea id="chat-input" rows="1" placeholder="Escribe tu pregunta..."
+                    <textarea id="chat-input" rows="1" placeholder="Pregúntale a Copilot VZ lo que sea..."
                         class="flex-1 bg-transparent resize-none outline-none text-[15px] text-white placeholder:text-[var(--text-dim)]/50 px-1 py-2 max-h-36 leading-relaxed"></textarea>
-                    <button type="submit" id="chat-send"
-                        class="w-11 h-11 shrink-0 rounded-2xl bg-[var(--primary)] hover:brightness-110 text-white flex items-center justify-center disabled:opacity-40 vz-send-glow">
-                        <span class="material-symbols-outlined text-[22px]" style="font-variation-settings:'FILL' 1;">arrow_upward</span>
+                    <button type="submit" id="chat-send" title="Enviar (Enter)"
+                        class="w-10 h-10 shrink-0 rounded-full bg-[var(--primary)] hover:brightness-110 text-[#1f1809] flex items-center justify-center disabled:opacity-40 vz-send-glow">
+                        <span class="material-symbols-outlined text-[20px]" style="font-variation-settings:'FILL' 1;">arrow_upward</span>
                     </button>
                 </div>
-
             </form>
+            <p class="text-center text-[11px] text-[var(--text-dim)] mt-3 px-2">
+                Enter para enviar · Shift + Enter para un renglón nuevo · Copilot VZ responde con los datos de tu restaurante y puede equivocarse: verifica lo importante.
+            </p>
         </div>
     </div>
 </main>

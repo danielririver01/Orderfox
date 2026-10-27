@@ -34,9 +34,19 @@
             .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     }
 
-    // Markdown mínimo y seguro: siempre escapa primero, luego aplica formato.
+    // Markdown seguro: escapa primero, luego aplica formato. Soporta
+    // encabezados, negrita/cursiva, código inline y en bloque (con botón
+    // copiar), enlaces, listas con viñeta y numeradas, y tablas.
     function renderMarkdown(src) {
-        let s = escapeHtml(src || '');
+        const codeBlocks = [];
+        let raw = String(src || '');
+        // Los bloques ``` se apartan antes de escapar para no romperlos.
+        raw = raw.replace(/```(\w*)\n?([\s\S]*?)(?:```|$)/g, (m, lang, code) => {
+            codeBlocks.push({ lang: lang || '', code: code });
+            return '\u0001' + (codeBlocks.length - 1) + '\u0001';
+        });
+        let s = escapeHtml(raw);
+        s = s.replace(/(?:^\s*\|.*\|[ \t]*$)+/gm, (block) => buildMdTable(block));
         s = s
             .replace(/^###\s+(.+)$/gm, '<h3 class="vz-md-h">$1</h3>')
             .replace(/^##\s+(.+)$/gm, '<h2 class="vz-md-h">$1</h2>')
@@ -48,11 +58,39 @@
             .replace(/`([^`]+)`/g, '<code class="vz-md-code">$1</code>')
             .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g,
                 '<a href="$2" target="_blank" rel="noopener noreferrer" class="vz-link-orange">$1</a>')
-            .replace(/^\s*[-*]\s+(.+)$/gm, '<li>$1</li>')
-            .replace(/(<li>[\s\S]*?<\/li>)(?:\s*<li>[\s\S]*?<\/li>)*/g,
+            .replace(/^\s*[-*]\s+(.+)$/gm, '<li class="u">$1</li>')
+            .replace(/^\s*\d+[.)]\s+(.+)$/gm, '<li class="o">$1</li>')
+            .replace(/(<li class="u">[\s\S]*?<\/li>)(?:\s*<li class="u">[\s\S]*?<\/li>)*/g,
                 (m) => '<ul class="vz-md-ul">' + m + '</ul>')
+            .replace(/(<li class="o">[\s\S]*?<\/li>)(?:\s*<li class="o">[\s\S]*?<\/li>)*/g,
+                (m) => '<ol class="vz-md-ol">' + m + '</ol>')
             .replace(/\n/g, '<br>');
+        s = s.replace(/\u0001(\d+)\u0001/g, (m, i) => renderCodeBlock(codeBlocks[Number(i)]));
         return s;
+    }
+
+    function buildMdTable(block) {
+        const rows = block.trim().split('\n')
+            .map((l) => l.trim().replace(/^\||\|$/g, '').split('|').map((c) => c.trim()));
+        if (rows.length < 2) return block;
+        const isSep = (r) => r.every((c) => /^:?-{2,}:?$/.test(c || '-'));
+        const head = rows[0];
+        const body = rows.slice(1).filter((r) => !isSep(r));
+        let html = '<div class="vz-md-table-wrap"><table class="vz-md-table"><thead><tr>' +
+            head.map((c) => '<th>' + c + '</th>').join('') + '</tr></thead><tbody>';
+        body.forEach((r) => {
+            html += '<tr>' + r.map((c) => '<td>' + c + '</td>').join('') + '</tr>';
+        });
+        return html + '</tbody></table></div>';
+    }
+
+    function renderCodeBlock(block) {
+        if (!block) return '';
+        const code = escapeHtml(block.code.replace(/\n+$/, ''));
+        const lang = escapeHtml(block.lang || 'código');
+        return '<div class="vz-md-pre"><div class="vz-md-pre-head"><span>' + lang + '</span>' +
+            '<button type="button" class="vz-md-copy" data-copy-code>Copiar</button></div>' +
+            '<pre><code>' + code + '</code></pre></div>';
     }
 
     // ── Reemplaza marcadores [Fuente: N] con pills inline ──
@@ -136,7 +174,7 @@
                 <div class="vz-bubble-text whitespace-pre-wrap">${escapeHtml(text)}</div>
             </div>
             <div class="vz-msg-actions">
-                <button type="button" class="vz-act" data-act="edit" title="Edit message"><span class="material-symbols-outlined">edit</span></button>
+                <button type="button" class="vz-act" data-act="edit" title="Editar mensaje"><span class="material-symbols-outlined">edit</span></button>
             </div>`;
         appendMsg(wrap);
         scrollToBottom();
@@ -150,17 +188,18 @@
         wrap.dataset.role = 'assistant';
         wrap.dataset.uid = uid || '';
         wrap.innerHTML =
-            `<div class="vz-bubble relative w-full text-white text-sm rounded-2xl px-4 py-3">
-                <div class="flex items-center gap-1.5 mb-2">
-                    <span class="material-symbols-outlined text-[16px] text-[var(--primary)]">bubble_chart</span>
-                    <span class="text-[11px] font-bold text-[var(--text-muted)] uppercase tracking-widest">Estratega</span>
-                    <span class="badge ml-1"></span>
+            `<div class="vz-bubble relative w-full text-white text-sm px-4 py-3">
+                <div class="flex items-center gap-2 mb-2">
+                    <span class="vz-avatar">VZ</span>
+                    <span class="text-xs font-bold text-[var(--text-main)]">Copilot VZ</span>
+                    <span class="badge"></span>
                 </div>
                 <div class="text-sm leading-relaxed content"></div>
                 <div class="extra mt-3"></div>
             </div>
             <div class="vz-msg-actions">
-                <button type="button" class="vz-act" data-act="regen" title="Regenerate"><span class="material-symbols-outlined">refresh</span></button>
+                <button type="button" class="vz-act" data-act="copy" title="Copiar respuesta"><span class="material-symbols-outlined">content_copy</span></button>
+                <button type="button" class="vz-act" data-act="regen" title="Regenerar respuesta"><span class="material-symbols-outlined">refresh</span></button>
             </div>`;
         appendMsg(wrap);
         return wrap;
@@ -173,14 +212,14 @@
         const badge = wrap.querySelector('.badge');
         if (meta && meta.type === 'quick') {
             badge.className = 'badge text-[10px] font-bold text-[var(--success)] bg-[var(--success)]/10 px-2 py-0.5 rounded-md';
-            badge.textContent = 'Quick query';
+            badge.textContent = 'Consulta rápida';
         } else if (meta && meta.type === 'analysis') {
             badge.className = 'badge vz-badge-orange text-[10px] font-bold px-2 py-0.5 rounded-md';
             const used = meta.credits_used || 0;
-            badge.textContent = used > 0 ? 'AI Analysis - 1 credit used' : 'AI Analysis';
+            badge.textContent = used > 0 ? 'Análisis IA · 1 crédito' : 'Análisis IA';
         } else if (meta && meta.type === 'scope_guard') {
             badge.className = 'badge text-[10px] font-bold text-sky-300 bg-sky-500/10 px-2 py-0.5 rounded-md';
-            badge.textContent = 'Your restaurant only';
+            badge.textContent = 'Solo tu restaurante';
         }
         const extra = wrap.querySelector('.extra');
 
@@ -477,7 +516,7 @@
 
     // ── Render de gráficas (estilo profesional) ─────────────
     const CHART_FONT = "Outfit, system-ui, -apple-system, 'Segoe UI', sans-serif";
-    const CHART_PALETTE = ['#6366f1', '#3B82F6', '#10B981', '#A855F7', '#F59E0B', '#EC4899', '#14B8A6'];
+    const CHART_PALETTE = ['#eebf4e', '#7cc0f0', '#3ecf8e', '#e8785a', '#b3aa97', '#f2ca6b', '#8a8272'];
 
     function hexToRgba(hex, a) {
         const h = (hex || '#FF7A1A').replace('#', '');
@@ -700,7 +739,7 @@
         item.dataset.cid = c.id;
         item.innerHTML =
             `<span class="material-symbols-outlined text-[16px]" style="color:${c.pinned ? 'var(--primary)' : 'var(--text-dim)'}">${c.pinned ? 'push_pin' : 'description'}</span>
-             <span class="flex-1 min-w-0 truncate text-xs font-medium" style="color:var(--text-muted)">${escapeHtml(c.title || 'Untitled analysis')}</span>
+             <span class="flex-1 min-w-0 truncate text-xs font-medium" style="color:var(--text-muted)">${escapeHtml(c.title || 'Análisis sin título')}</span>
              ${c.pinned ? '<span class="vz-pin-dot"></span>' : ''}
              <button class="vz-kebab" data-kebab title="More options" aria-label="More options"><span class="material-symbols-outlined">more_vert</span></button>`;
         item.onclick = () => selectConversation(c.id);
@@ -721,7 +760,7 @@
         hideConvSkeleton();
         const term = normalizeStr(convSearchTerm);
         const list = term
-            ? allConversations.filter((c) => normalizeStr(c.title || 'Untitled analysis').includes(term))
+            ? allConversations.filter((c) => normalizeStr(c.title || 'Análisis sin título').includes(term))
             : allConversations;
         convListEl.innerHTML = '';
         const emptyState = document.getElementById('conv-empty-state');
@@ -732,7 +771,7 @@
                 convListEl.style.display = '';
                 const empty = document.createElement('div');
                 empty.className = 'vz-conv-empty';
-                empty.textContent = 'No results';
+                empty.textContent = 'Sin resultados';
                 convListEl.appendChild(empty);
             } else {
                 // No conversations at all → show fancy empty state
@@ -744,7 +783,31 @@
         // We have items → show list, hide empty state
         convListEl.style.display = '';
         if (emptyState) emptyState.hidden = true;
-        list.forEach((c) => convListEl.appendChild(buildConvItem(c)));
+        // Agrupadas por fecha, como en LibreChat (la API ya viene ordenada)
+        let lastGroup = null;
+        list.forEach((c) => {
+            const group = convGroupLabel(c);
+            if (group !== lastGroup) {
+                const head = document.createElement('div');
+                head.className = 'vz-conv-group';
+                head.textContent = group;
+                convListEl.appendChild(head);
+                lastGroup = group;
+            }
+            convListEl.appendChild(buildConvItem(c));
+        });
+    }
+
+    function convGroupLabel(c) {
+        if (c.pinned) return 'Fijadas';
+        const d = new Date(c.updated_at || c.created_at || Date.now());
+        const startOfDay = (x) => new Date(x.getFullYear(), x.getMonth(), x.getDate());
+        const diff = Math.round((startOfDay(new Date()) - startOfDay(d)) / 86400000);
+        if (diff <= 0) return 'Hoy';
+        if (diff === 1) return 'Ayer';
+        if (diff <= 7) return 'Últimos 7 días';
+        if (diff <= 30) return 'Últimos 30 días';
+        return 'Anteriores';
     }
 
     function hideConvSkeleton() {
@@ -824,7 +887,7 @@
             destroyChatCharts();
             messagesEl.innerHTML = '';
             const conv = data.data;
-            titleEl.textContent = conv.title || 'New analysis';
+            titleEl.textContent = conv.title || 'Nuevo análisis';
             currentConvHasMessages = !!(conv.messages && conv.messages.length);
             updateHeaderButtons();
             updateContextRing(data.context_usage !== undefined ? data.context_usage : 0);
@@ -1024,7 +1087,7 @@
             saveConvToStorage(null);
             currentConvHasMessages = false;
             updateHeaderButtons();
-            titleEl.textContent = 'New analysis';
+            titleEl.textContent = 'Nuevo análisis';
             await loadConversations();
             closeConvDrawer();
         } catch (e) {
@@ -1053,7 +1116,7 @@
             }
             currentConvId = data.data.id;
             _disclaimerShown = false;
-            titleEl.textContent = 'New analysis';
+            titleEl.textContent = 'Nuevo análisis';
             await loadConversations();
             await proceedSend(text, currentConvId, null);
         } catch (e) {
@@ -1069,12 +1132,10 @@
         const wrap = document.createElement('div');
         wrap.className = 'flex flex-col items-start vz-msg-row';
         wrap.id = 'typing-indicator';
+        wrap.dataset.role = 'assistant';
         wrap.innerHTML =
-            `<div class="vz-bubble relative rounded-2xl px-3 py-2.5" style="background:var(--bg-card-alt);">
-                <div class="flex items-center gap-1.5 mb-0.5">
-                    <span class="material-symbols-outlined text-[13px] text-[var(--primary)]">bubble_chart</span>
-                    <span class="text-[10px] font-bold" style="color:var(--text-muted); text-transform:uppercase; letter-spacing:0.1em;">Estratega</span>
-                </div>
+            `<div class="flex items-center gap-2 py-1">
+                <span class="vz-avatar">VZ</span>
                 <div class="vz-typing-dots">
                     <span class="vz-dot"></span>
                     <span class="vz-dot"></span>
@@ -1116,7 +1177,7 @@
             handleResponse(data, text);
         } catch (e) {
             removeTypingIndicator();
-            appendError('Could not connect to Estratega. Please try again.');
+            appendError('No pude conectarme con Copilot VZ. Inténtalo de nuevo.');
         } finally {
             resetComposer();
         }
@@ -1248,14 +1309,14 @@
             });
             removeTypingIndicator();
             if (!data || !data.success) {
-                appendError((data && data.message) || 'Could not edit the message.');
+                appendError((data && data.message) || 'No se pudo editar el mensaje.');
                 await selectConversation(currentConvId);
                 return;
             }
             await selectConversation(currentConvId);
         } catch (e) {
             removeTypingIndicator();
-            appendError('Could not edit the message.');
+            appendError('No se pudo editar el mensaje.');
         } finally {
             isBusy = false;
             resetComposer();
@@ -1276,19 +1337,30 @@
             });
             removeTypingIndicator();
             if (!data || !data.success) {
-                appendError((data && data.message) || 'Could not regenerate the response.');
+                appendError((data && data.message) || 'No se pudo regenerar la respuesta.');
                 return;
             }
             await selectConversation(currentConvId);
         } catch (e) {
             removeTypingIndicator();
-            appendError('Could not regenerate the response.');
+            appendError('No se pudo regenerar la respuesta.');
         } finally {
             setBusyBtn(btn, false);
         }
     }
 
     messagesEl.addEventListener('click', (e) => {
+        const copyBtn = e.target.closest('[data-copy-code]');
+        if (copyBtn) {
+            const pre = copyBtn.closest('.vz-md-pre');
+            const code = pre ? pre.querySelector('code') : null;
+            if (code) {
+                copyText(code.innerText);
+                copyBtn.textContent = 'Copiado';
+                setTimeout(() => { copyBtn.textContent = 'Copiar'; }, 1200);
+            }
+            return;
+        }
         const actBtn = e.target.closest('.vz-act');
         if (!actBtn) return;
         const wrap = actBtn.closest('[data-role]');
@@ -1296,6 +1368,10 @@
         const act = actBtn.dataset.act;
         if (act === 'edit') startEdit(wrap, actBtn);
         else if (act === 'regen') regenerate(wrap, actBtn);
+        else if (act === 'copy') {
+            const content = wrap.querySelector('.content');
+            if (content) copyText(content.innerText);
+        }
     });
 
     // ── Input UX ───────────────────────────────────────────
@@ -1380,7 +1456,7 @@
     function openRenameModal(cid, currentTitle) {
         if (!cid) return;
         renameTargetId = cid;
-        renameInput.value = (currentTitle && currentTitle !== 'New analysis') ? currentTitle : '';
+        renameInput.value = (currentTitle && currentTitle !== 'Nuevo análisis') ? currentTitle : '';
         renameModal.hidden = false;
         setTimeout(() => { renameInput.focus(); renameInput.select(); }, 30);
     }
@@ -1470,7 +1546,7 @@
     function openDeleteModal(c) {
         if (!c) return;
         deleteTargetId = c.id;
-        deleteConv.textContent = `“${c.title || 'Untitled analysis'}”`;
+        deleteConv.textContent = `“${c.title || 'Análisis sin título'}”`;
         const n = c.message_count || 0;
         deleteMeta.textContent = `Created ${formatEsDate(c.created_at)} • ${n} ${n === 1 ? 'message' : 'messages'}`;
         deleteModal.hidden = false;
@@ -1484,7 +1560,7 @@
         const wasCurrent = cid === currentConvId;
         if (wasCurrent) {
             currentConvId = null;
-            titleEl.textContent = 'New analysis';
+            titleEl.textContent = 'Nuevo análisis';
             destroyChatCharts();
             messagesEl.innerHTML = '';
             showEmptyState();
@@ -1592,7 +1668,7 @@
                 showToast('No context yet in this conversation');
                 return;
             }
-            $('#context-sub').textContent = conv.title || 'Untitled analysis';
+            $('#context-sub').textContent = conv.title || 'Análisis sin título';
             renderContext(conv.messages || [], conv.title);
             // Reúne las gráficas de la conversación para el visor de exportación.
             contextCharts = (conv.messages || [])
@@ -2010,7 +2086,7 @@
         function setSwitch(btn, on) {
             if (!btn) return;
             btn.setAttribute('aria-checked', String(on));
-            btn.style.backgroundColor = on ? '#6366f1' : 'rgba(255,255,255,0.15)';
+            btn.style.backgroundColor = on ? '#eebf4e' : 'rgba(255,255,255,0.15)';
             var knob = btn.querySelector('span');
             if (knob) knob.style.transform = on ? 'translateX(18px)' : 'translateX(0)';
         }
