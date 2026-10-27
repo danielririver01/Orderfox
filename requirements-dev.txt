@@ -10,5 +10,6 @@ flake8==7.2.0
 
 # Security scanning
 bandit==1.8.3
+pip-audit==2.10.1
 filelock==3.20.3  # transitivo vulnerable (safety/virtualenv): fijado por la auditoría
 safety==3.6.2
