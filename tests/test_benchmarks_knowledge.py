@@ -196,10 +196,11 @@ class TestBenchmarkLookup:
         assert benchmarks_for_context(sample_restaurant) is None
 
     def test_context_includes_benchmarks(self, db, sample_restaurant, monkeypatch):
-        from app.services.insights import data_service
+        from app.services.insights import data_context, data_service
         # build_context usa dayofweek() (MySQL), que no existe en SQLite.
+        # Se parchea donde se USA (data_context), no en la fachada.
         monkeypatch.setattr(
-            data_service, '_weekday_sales',
+            data_context, '_weekday_sales',
             lambda rid, start: {i: 0 for i in range(7)},
         )
         self._seed_global_and_cuisine(db, 'general')
