@@ -15,6 +15,7 @@ from app.services.order_service import (
     serialize_event,
 )
 from app.services.notification_service import notify_new_order
+from app.services.order_properties import build_order_properties
 
 orders_bp = Blueprint('orders', __name__, url_prefix='/orders')
 
@@ -241,7 +242,8 @@ def detail(id):
     events = [serialize_event(e) for e in OrderEvent.query
               .filter_by(order_id=order.id)
               .order_by(OrderEvent.created_at.asc(), OrderEvent.id.asc()).all()]
-    return render_template('dashboard/order_detail.html', order=order, events=events)
+    props = build_order_properties(order, events)
+    return render_template('dashboard/order_detail.html', order=order, events=events, props=props)
 
 @orders_bp.route('/<int:id>/fragment')
 @require_auth
@@ -252,7 +254,11 @@ def detail_fragment(id):
     if not restaurant: abort(404)
     order = OrderService.get_order_for_restaurant(restaurant.id, id)
     if not order: abort(404)
-    return render_template('dashboard/_order_detail_fragment.html', order=order)
+    events = [serialize_event(e) for e in OrderEvent.query
+              .filter_by(order_id=order.id)
+              .order_by(OrderEvent.created_at.asc(), OrderEvent.id.asc()).all()]
+    props = build_order_properties(order, events)
+    return render_template('dashboard/_order_detail_fragment.html', order=order, events=events, props=props)
 
 @orders_bp.route('/<int:id>/status', methods=['PATCH'])
 @require_auth

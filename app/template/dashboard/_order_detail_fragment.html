@@ -1,38 +1,111 @@
 <!-- Order Detail Fragment for Side Panel -->
-<!-- Header Info -->
+<!-- Header Info: número como chip + acciones rápidas -->
 <div class="px-5 py-4 border-b border-white/[0.06]">
   <div class="flex items-center justify-between mb-2">
-    <h2 class="text-lg font-black text-[#efe9dc] tracking-tight">{{ order.order_number }}</h2>
-    <span class="px-3 py-1.5 rounded-xl text-[11px] font-black uppercase tracking-widest border
-      {% if order.status == 'pending' %}border-[#eebf4e]/20
-      {% elif order.status == 'confirmed' %}border-[#3ecf8e]/20
-      {% elif order.status == 'delivered' %}border-[#7cc0f0]/20
-      {% elif order.status == 'expired' %}border-white/10
-      {% else %}border-[#e8785a]/20{% endif %}"
-      style="{% if order.status == 'pending' %}background: rgba(238,191,78,0.12); color: #eebf4e;
-      {% elif order.status == 'confirmed' %}background: rgba(62,207,142,0.12); color: #3ecf8e;
-      {% elif order.status == 'delivered' %}background: rgba(124,192,240,0.12); color: #7cc0f0;
-      {% elif order.status == 'expired' %}background: rgba(139,130,114,0.12); color: #8a8272;
-      {% else %}background: rgba(232,120,90,0.12); color: #e8785a;{% endif %}">
-      {% if order.status == 'pending' %}Por confirmar
-      {% elif order.status == 'confirmed' %}Confirmado
-      {% elif order.status == 'delivered' %}Entregado
-      {% elif order.status == 'expired' %}Expirado
-      {% else %}Cancelado{% endif %}
-    </span>
+    <span class="px-2 py-1 rounded-md bg-white/[0.06] border border-white/[0.08] text-xs font-black text-[#efe9dc] tracking-wide">{{ order.order_number }}</span>
+    <div class="flex items-center gap-1">
+      <button type="button" title="Copiar número del pedido"
+        onclick="if(navigator.clipboard){navigator.clipboard.writeText('{{ order.order_number }}')}var ic=this.querySelector('.material-symbols-outlined');ic.textContent='check';setTimeout(function(){ic.textContent='content_copy'},1200)"
+        class="w-8 h-8 flex items-center justify-center text-[#8a8272] hover:text-[#efe9dc] hover:bg-white/5 rounded-lg transition-all active:scale-95">
+        <span class="material-symbols-outlined text-[18px]">content_copy</span>
+      </button>
+      <a href="{{ url_for('orders.detail', id=order.id) }}" title="Abrir página completa"
+        class="w-8 h-8 flex items-center justify-center text-[#8a8272] hover:text-[#efe9dc] hover:bg-white/5 rounded-lg transition-all active:scale-95">
+        <span class="material-symbols-outlined text-[18px]">open_in_new</span>
+      </a>
+    </div>
   </div>
   <div class="flex items-center gap-2 text-[11px] text-[#8a8272] font-bold uppercase tracking-widest">
     <span>{{ order.created_at | local_time('%d/%m/%y &#x2022; %I:%M %p') }}</span>
-    {% if order.table %}
-    <span style="background: rgba(124,192,240,0.12); color: #7cc0f0;" class="px-2 py-0.5 rounded-md text-[11px] font-black">
-      {{ order.table.name }}
-    </span>
-    {% endif %}
   </div>
 </div>
 
 <!-- Scrollable Content -->
 <div class="flex-1 overflow-y-auto px-5 py-4 space-y-4 overscroll-contain" style="overscroll-behavior: contain;">
+  <!-- Propiedades del pedido: todo sale de datos reales (ver order_properties.py) -->
+  <div class="divide-y divide-white/[0.06]">
+    <!-- Estado -->
+    <div class="flex items-center justify-between gap-3 py-2.5">
+      <span class="text-[13px] font-medium text-[#8a8272]">Estado</span>
+      <span class="flex items-center gap-2 min-w-0">
+        <span class="flex items-center gap-1.5 text-[13px] font-bold whitespace-nowrap"
+          style="color: {% if order.status == 'pending' %}#eebf4e{% elif order.status == 'confirmed' %}#3ecf8e{% elif order.status == 'delivered' %}#7cc0f0{% elif order.status == 'expired' %}#8a8272{% else %}#e8785a{% endif %};">
+          <span class="material-symbols-outlined text-[18px]">{% if order.status == 'pending' %}schedule{% elif order.status == 'confirmed' %}outdoor_grill{% elif order.status == 'delivered' %}check_circle{% elif order.status == 'expired' %}timer_off{% else %}cancel{% endif %}</span>
+          {% if order.status == 'pending' %}Por confirmar{% elif order.status == 'confirmed' %}Confirmado{% elif order.status == 'delivered' %}Entregado{% elif order.status == 'expired' %}Expirado{% else %}Cancelado{% endif %}
+        </span>
+        {% if order.status == 'pending' %}
+        <button onclick="changeStatus({{ order.id }}, 'confirmed')"
+          class="px-2 py-1 rounded-lg text-[10px] font-black uppercase tracking-wider border border-white/10 bg-white/[0.06] text-[#efe9dc] hover:bg-white/10 active:scale-95 transition-all whitespace-nowrap">Confirmar</button>
+        {% elif order.status == 'confirmed' %}
+        <button onclick="changeStatus({{ order.id }}, 'delivered')"
+          class="px-2 py-1 rounded-lg text-[10px] font-black uppercase tracking-wider border border-white/10 bg-white/[0.06] text-[#efe9dc] hover:bg-white/10 active:scale-95 transition-all whitespace-nowrap">Entregar</button>
+        {% endif %}
+      </span>
+    </div>
+
+    <!-- Prioridad: derivada del tiempo de espera real, no es un campo asignado -->
+    <div class="flex items-center justify-between gap-3 py-2.5">
+      <span class="text-[13px] font-medium text-[#8a8272]">Prioridad</span>
+      {% if props.priority %}
+      <span class="flex items-center gap-1.5 text-[13px] font-bold whitespace-nowrap"
+        style="color: {% if props.priority.level == 'urgente' %}#e8785a{% elif props.priority.level == 'alta' %}#eebf4e{% else %}#8a8272{% endif %};">
+        <span class="material-symbols-outlined text-[18px]">{% if props.priority.level == 'urgente' %}signal_cellular_alt{% elif props.priority.level == 'alta' %}signal_cellular_alt_2_bar{% else %}signal_cellular_alt_1_bar{% endif %}</span>
+        {{ props.priority.label }}<span class="text-[#8a8272] font-medium">· {{ props.priority.wait_label }}</span>
+      </span>
+      {% else %}
+      <span class="text-[13px] text-[#8a8272]">&#x2014;</span>
+      {% endif %}
+    </div>
+
+    <!-- Responsable: última persona del equipo que tocó el pedido (traza) -->
+    <div class="flex items-center justify-between gap-3 py-2.5">
+      <span class="text-[13px] font-medium text-[#8a8272]">Responsable</span>
+      {% if props.responsable %}
+      <span class="flex items-center gap-2 min-w-0">
+        <span class="w-[22px] h-[22px] rounded-full flex items-center justify-center text-[9px] font-black flex-shrink-0" style="background: rgba(124,192,240,0.15); color: #7cc0f0;">{{ props.responsable.initials }}</span>
+        <span class="text-[13px] font-bold text-[#efe9dc] truncate">{% if props.responsable.name %}{{ props.responsable.name }}{% else %}{{ props.responsable.role_label }}{% endif %}{% if props.responsable.name and props.responsable.role_label %}<span class="text-[#8a8272] font-medium"> · {{ props.responsable.role_label }}</span>{% endif %}</span>
+      </span>
+      {% else %}
+      <span class="text-[13px] text-[#8a8272]">Sin registro</span>
+      {% endif %}
+    </div>
+
+    <!-- Canal -->
+    <div class="flex items-center justify-between gap-3 py-2.5">
+      <span class="text-[13px] font-medium text-[#8a8272]">Canal</span>
+      <span class="text-[13px] font-bold text-[#efe9dc]">{{ props.channel }}</span>
+    </div>
+
+    <!-- Pago -->
+    <div class="flex items-center justify-between gap-3 py-2.5">
+      <span class="text-[13px] font-medium text-[#8a8272]">Pago</span>
+      {% if order.payment_method %}
+      <span class="flex items-center gap-1.5 text-[13px] font-bold whitespace-nowrap" style="color: #3ecf8e;">
+        <span class="material-symbols-outlined text-[18px]">check_circle</span>
+        Pagado · {% if order.payment_method == 'cash' %}Efectivo{% elif order.payment_method == 'nequi' %}Nequi{% elif order.payment_method == 'bancolombia' %}Bancolombia{% else %}Tarjeta{% endif %}
+      </span>
+      {% elif order.status != 'cancelled' %}
+      <button onclick="openPaymentModal({ total: {{ order.total }}, orderId: {{ order.id }}, mode: 'register', subtitle: '{{ order.order_number }}' })"
+        class="px-2.5 py-1 rounded-lg text-[11px] font-black uppercase tracking-widest border border-[#eebf4e]/20 hover:bg-[#eebf4e]/20 active:scale-95 transition-all"
+        style="background: rgba(238,191,78,0.12); color: #eebf4e;">Pendiente</button>
+      {% else %}
+      <span class="text-[13px] text-[#8a8272]">&#x2014;</span>
+      {% endif %}
+    </div>
+
+    <!-- Etiquetas: modificadores reales de los productos -->
+    {% if props.tags %}
+    <div class="py-2.5">
+      <span class="text-[13px] font-medium text-[#8a8272] block mb-2">Etiquetas</span>
+      <div class="flex flex-wrap gap-1.5">
+        {% for tag in props.tags %}
+        <span class="px-2 py-1 rounded-lg border border-white/[0.08] bg-white/[0.04] text-[11px] font-bold text-[#b3aa97]">{{ tag }}</span>
+        {% endfor %}
+      </div>
+    </div>
+    {% endif %}
+  </div>
+
   <!-- Cliente -->
   {% if order.customer_name or order.customer_phone %}
   <div>
@@ -144,6 +217,24 @@
       Notas
     </h3>
     <p class="text-xs font-medium text-[#b3aa97] leading-relaxed rounded-xl border border-white/[0.06] p-3" style="background: rgba(238,191,78,0.05);">{{ order.notes.split(' | IP:')[0].split('IP:')[0] }}</p>
+  </div>
+  {% endif %}
+
+  <!-- Actividad reciente: últimos movimientos de la traza -->
+  {% if events %}
+  <div>
+    <h3 class="text-[11px] font-black text-[#8a8272] uppercase tracking-[0.2em] mb-3">Actividad</h3>
+    <ol class="space-y-2.5">
+      {% for ev in events[-5:] | reverse %}
+      <li class="flex items-baseline gap-2">
+        <span class="text-[11px] font-black text-[#8a8272] tabular-nums flex-shrink-0">{{ ev.created_at | local_time('%I:%M %p') }}</span>
+        <span class="text-xs font-bold text-[#efe9dc]">{{ ev.label }}</span>
+        {% if ev.actor %}
+        <span class="text-[11px] font-medium text-[#8a8272] truncate">{% if ev.actor.name %}{{ ev.actor.name }} ({{ ev.actor.role_label }}){% else %}({{ ev.actor.role_label }}){% endif %}</span>
+        {% endif %}
+      </li>
+      {% endfor %}
+    </ol>
   </div>
   {% endif %}
 </div>
