@@ -132,6 +132,84 @@
     </button>
     {% endif %}
 
+    <!-- Propiedades del pedido: todo sale de datos reales (ver order_properties.py) -->
+    <div class="bg-[#1d1913] rounded-[18px] border border-white/[0.06] p-5 shadow-lg shadow-black/10">
+      <h2 class="text-[11px] font-black text-[#8a8272] uppercase tracking-[0.2em] mb-2">Propiedades</h2>
+      <div class="divide-y divide-white/[0.06]">
+        <!-- Estado -->
+        <div class="flex items-center justify-between gap-3 py-3">
+          <span class="text-[13px] font-medium text-[#8a8272]">Estado</span>
+          <span class="flex items-center gap-1.5 text-sm font-bold whitespace-nowrap"
+            style="color: {% if order.status == 'pending' %}#eebf4e{% elif order.status == 'confirmed' %}#3ecf8e{% elif order.status == 'delivered' %}#7cc0f0{% elif order.status == 'expired' %}#8a8272{% else %}#e8785a{% endif %};">
+            <span class="material-symbols-outlined text-[20px]">{% if order.status == 'pending' %}schedule{% elif order.status == 'confirmed' %}outdoor_grill{% elif order.status == 'delivered' %}check_circle{% elif order.status == 'expired' %}timer_off{% else %}cancel{% endif %}</span>
+            {% if order.status == 'pending' %}Por confirmar{% elif order.status == 'confirmed' %}Confirmado{% elif order.status == 'delivered' %}Entregado{% elif order.status == 'expired' %}Expir&#xF3; sin confirmar{% else %}Cancelado{% endif %}
+          </span>
+        </div>
+
+        <!-- Prioridad: derivada del tiempo de espera real, no es un campo asignado -->
+        <div class="flex items-center justify-between gap-3 py-3">
+          <span class="text-[13px] font-medium text-[#8a8272]">Prioridad</span>
+          {% if props.priority %}
+          <span class="flex items-center gap-1.5 text-sm font-bold whitespace-nowrap"
+            style="color: {% if props.priority.level == 'urgente' %}#e8785a{% elif props.priority.level == 'alta' %}#eebf4e{% else %}#8a8272{% endif %};">
+            <span class="material-symbols-outlined text-[20px]">{% if props.priority.level == 'urgente' %}signal_cellular_alt{% elif props.priority.level == 'alta' %}signal_cellular_alt_2_bar{% else %}signal_cellular_alt_1_bar{% endif %}</span>
+            {{ props.priority.label }}<span class="text-[#8a8272] font-medium">· {{ props.priority.wait_label }}</span>
+          </span>
+          {% else %}
+          <span class="text-sm text-[#8a8272]">&#x2014;</span>
+          {% endif %}
+        </div>
+
+        <!-- Responsable: última persona del equipo que tocó el pedido (traza) -->
+        <div class="flex items-center justify-between gap-3 py-3">
+          <span class="text-[13px] font-medium text-[#8a8272]">Responsable</span>
+          {% if props.responsable %}
+          <span class="flex items-center gap-2 min-w-0">
+            <span class="w-[22px] h-[22px] rounded-full flex items-center justify-center text-[9px] font-black flex-shrink-0" style="background: rgba(124,192,240,0.15); color: #7cc0f0;">{{ props.responsable.initials }}</span>
+            <span class="text-sm font-bold text-[#efe9dc] truncate">{% if props.responsable.name %}{{ props.responsable.name }}{% else %}{{ props.responsable.role_label }}{% endif %}{% if props.responsable.name and props.responsable.role_label %}<span class="text-[#8a8272] font-medium"> · {{ props.responsable.role_label }}</span>{% endif %}</span>
+          </span>
+          {% else %}
+          <span class="text-sm text-[#8a8272]">Sin registro</span>
+          {% endif %}
+        </div>
+
+        <!-- Canal -->
+        <div class="flex items-center justify-between gap-3 py-3">
+          <span class="text-[13px] font-medium text-[#8a8272]">Canal</span>
+          <span class="text-sm font-bold text-[#efe9dc]">{{ props.channel }}</span>
+        </div>
+
+        <!-- Pago -->
+        <div class="flex items-center justify-between gap-3 py-3">
+          <span class="text-[13px] font-medium text-[#8a8272]">Pago</span>
+          {% if order.payment_method %}
+          <span class="flex items-center gap-1.5 text-sm font-bold whitespace-nowrap" style="color: #3ecf8e;">
+            <span class="material-symbols-outlined text-[20px]">check_circle</span>
+            Pagado · {% if order.payment_method == 'cash' %}Efectivo{% elif order.payment_method == 'nequi' %}Nequi{% elif order.payment_method == 'bancolombia' %}Bancolombia{% else %}Tarjeta{% endif %}
+          </span>
+          {% elif order.status != 'cancelled' %}
+          <button onclick="openPaymentModal({ total: {{ order.total }}, orderId: {{ order.id }}, mode: 'register', subtitle: '{{ order.order_number }}' })"
+            class="px-2.5 py-1 rounded-lg text-[11px] font-black uppercase tracking-widest border border-[#eebf4e]/20 hover:bg-[#eebf4e]/20 active:scale-95 transition-all"
+            style="background: rgba(238,191,78,0.12); color: #eebf4e;">Pendiente</button>
+          {% else %}
+          <span class="text-sm text-[#8a8272]">&#x2014;</span>
+          {% endif %}
+        </div>
+
+        <!-- Etiquetas: modificadores reales de los productos -->
+        {% if props.tags %}
+        <div class="py-3">
+          <span class="text-[13px] font-medium text-[#8a8272] block mb-2">Etiquetas</span>
+          <div class="flex flex-wrap gap-1.5">
+            {% for tag in props.tags %}
+            <span class="px-2 py-1 rounded-lg border border-white/[0.08] bg-white/[0.04] text-[11px] font-bold text-[#b3aa97]">{{ tag }}</span>
+            {% endfor %}
+          </div>
+        </div>
+        {% endif %}
+      </div>
+    </div>
+
     <!-- Cliente -->
     {% if order.customer_name or order.customer_phone %}
     <div class="bg-[#1d1913] rounded-[18px] border border-white/[0.06] p-5 shadow-lg shadow-black/10">
