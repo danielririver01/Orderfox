@@ -28,7 +28,7 @@ from flask import (
 )
 
 from app.models import User
-from app.services.cash_register_copilot import handle_cash_message
+from app.services.cash_register_copilot import resolve_cash_period
 from app.services.cash_register_service import (
     RANGE_TYPES,
     CashRegisterService,
@@ -36,6 +36,7 @@ from app.services.cash_register_service import (
 )
 from app.services.insights import conversation_service as cs
 from app.services.insights import prompt_builder
+from app.services.insights.message_handler import handle_post_message
 from app.utils.auth import require_active, require_auth, require_role
 from app.utils.restaurant import get_current_restaurant
 
@@ -203,7 +204,10 @@ def print_close(close_id):
 
 
 # ── Copilot de Caja ────────────────────────────────────────────────────────
-# Flujo de chat separado de /insights: conversaciones con source='cash_register'.
+# Ventana del Copilot UNIFICADO dentro del Centro de Caja: las conversaciones
+# nacen con source='cash_register' (y se ven también en el historial de
+# /insights), pero los mensajes los procesa el motor único de Copilot VZ
+# (insights/message_handler.py) con el contexto del periodo en pantalla.
 # Requiere suscripción/plan activo para consumir tokens (TokenService).
 
 
@@ -331,5 +335,36 @@ def copilot_send_message(cid):
 
     data = request.get_json(silent=True) or {}
     period = data.get('period') or {}
-    content = data.get('content') or ''
-    return handle_cash_message(restaurant, user, conv, period, content)
+
+    # Fusión Copilot: el drawer conversa con el motor único de Copilot VZ
+    # (message_handler). El periodo activo de la pantalla viaja como
+    # cash_period y se valida ANTES de guardar mensajes o cobrar créditos:
+    # un rango inválido responde 400 sin dejar rastro, como hacía el
+    # flujo propio de caja.
+    try:
+        resolve_cash_period(period)
+    except ValueError as e:
+        return jsonify({'success': False, 'error': str(e)}), 400
+
+    result = handle_post_message(conv.id, user, conv, {
+        'content': data.get('content') or '',
+        'cash_period': period,
+    })
+
+    # El drawer no sabe reintentar mensajes (no maneja message_id): ante
+    # error del LLM o falta de créditos se retira el mensaje del usuario
+    # para no dejar preguntas huérfanas en el historial (paridad con el
+    # flujo anterior de caja). El motor devuelve Response o tupla
+    # (Response, status) según el camino: se normaliza para inspeccionar.
+    response = result[0] if isinstance(result, tuple) else result
+    status = result[1] if isinstance(result, tuple) else response.status_code
+    payload = response.get_json(silent=True) or {}
+    if status >= 500 or payload.get('type') in (
+            'no_credits', 'subscription_required'):
+        message_id = payload.get('message_id')
+        if message_id:
+            try:
+                cs.delete_message(message_id)
+            except Exception:
+                pass
+    return result

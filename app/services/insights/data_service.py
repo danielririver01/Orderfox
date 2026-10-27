@@ -40,19 +40,81 @@ def _range_summary(restaurant_id, start, end):
     return {'total': total, 'orders': orders, 'avg_ticket': avg}
 
 
-def sales_for_date(restaurant_id, days_ago=0):
-    base = _today_utc() - timedelta(days=days_ago)
-    s = _range_summary(restaurant_id, base, base)
-    label = 'hoy' if days_ago == 0 else ('ayer' if days_ago == 1 else f'hace {days_ago} días')
-    avg_txt = f". Ticket promedio: ${'{:,}'.format(s['avg_ticket']).replace(',', '.')}" if s['orders'] else ''
+# ── Verdad de caja (paid_at) para preguntas de dinero ──────────────────────
+# Desde la fusión Copilot, las preguntas de plata se responden con las
+# MISMAS cifras de la pantalla de Caja (CashRegisterService, base paid_at),
+# no con pedidos creados: lo creado pero no cobrado aún no es venta.
+
+def _cash_summary(restaurant_id, range_key, methods=None):
+    """Resumen cobrado {total, orders, avg_ticket} de un rango de Caja."""
+    from app.services.cash_register_service import CashRegisterService
+    start, end = CashRegisterService.resolve_range(range_key)
+    s = CashRegisterService.get_summary(
+        restaurant_id, start, end, method=methods)
     return {
+        'total': s['total_sales'],
+        'orders': s['total_orders'],
+        'avg_ticket': s['avg_ticket'],
+    }
+
+
+def _pending_snapshot(restaurant_id):
+    """(cantidad, total) de pedidos activos sin cobrar (radar de caja)."""
+    from app.services.cash_register_service import CashRegisterService
+    pending = CashRegisterService.get_pending(restaurant_id)
+    return len(pending), sum(int(p.get('total') or 0) for p in pending)
+
+
+def _methods_label(methods):
+    """'Nequi' · 'Nequi y Efectivo' · 'Nequi, Efectivo y Tarjeta'."""
+    from app.services.cash_register_service import METHOD_LABELS
+    labels = [METHOD_LABELS.get(m, m) for m in methods]
+    if len(labels) <= 1:
+        return labels[0] if labels else ''
+    if len(labels) == 2:
+        return f'{labels[0]} y {labels[1]}'
+    return f"{', '.join(labels[:-1])} y {labels[-1]}"
+
+
+def _fmt_cop(value):
+    return f"${'{:,}'.format(value).replace(',', '.')}"
+
+
+def sales_for_date(restaurant_id, days_ago=0, methods=None):
+    range_key = {0: 'today', 1: 'yesterday'}.get(days_ago)
+    if range_key is None:  # genérico: mismo día N días atrás (Bogotá)
+        from app.services.cash_register_service import CashRegisterService
+        day = (datetime.now(timezone(timedelta(hours=-5))).date()
+               - timedelta(days=days_ago)).isoformat()
+        c_start, c_end = CashRegisterService.resolve_range(
+            'custom', from_date=day, to_date=day)
+        raw = CashRegisterService.get_summary(
+            restaurant_id, c_start, c_end, method=methods)
+        s = {'total': raw['total_sales'], 'orders': raw['total_orders'],
+             'avg_ticket': raw['avg_ticket']}
+    else:
+        s = _cash_summary(restaurant_id, range_key, methods=methods)
+    label = 'hoy' if days_ago == 0 else ('ayer' if days_ago == 1 else f'hace {days_ago} días')
+    avg_txt = f". Ticket promedio: {_fmt_cop(s['avg_ticket'])}" if s['orders'] else ''
+    result = {
         'text': (
             f"{'Hoy' if days_ago == 0 else 'Ayer'} vendiste "
-            f"${'{:,}'.format(s['total']).replace(',', '.')} COP en {s['orders']} pedidos{avg_txt}."
+            f"{_fmt_cop(s['total'])} COP en {s['orders']} pedidos{avg_txt}."
         ),
         'summary': s,
         'label': label,
     }
+    if days_ago == 0:
+        # Lo creado pero no cobrado no suma como venta: se reporta aparte.
+        count, pending_total = _pending_snapshot(restaurant_id)
+        result['pending_count'] = count
+        result['pending_total'] = pending_total
+        if count:
+            result['text'] += (
+                f" Además tienes {count} pedido(s) por cobrar "
+                f"por {_fmt_cop(pending_total)}."
+            )
+    return result
 
 
 def top_products(restaurant_id, days=30, limit=5):
@@ -76,8 +138,8 @@ def top_products(restaurant_id, days=30, limit=5):
     return {'text': text, 'items': items}
 
 
-def avg_ticket(restaurant_id, days=30):
-    s = _range_summary(restaurant_id, _today_utc() - timedelta(days=days), _today_utc())
+def avg_ticket(restaurant_id, days=30, methods=None):
+    s = _cash_summary(restaurant_id, 'last_30', methods=methods)
     return {
         'text': (
             f"Tu ticket promedio es ${s['avg_ticket']:,} COP "
@@ -98,14 +160,24 @@ def new_customers(restaurant_id, days_ago=0):
     return {'text': f"Tuviste {count} cliente(s) nuevo(s) {label}.", 'count': count}
 
 
-def compare_months(restaurant_id):
-    today = _today_utc()
-    # Mes actual (desde el día 1) vs mes anterior completo.
-    first_this = today.replace(day=1)
-    last_prev = first_this - timedelta(days=1)
-    first_prev = last_prev.replace(day=1)
-    cur = _range_summary(restaurant_id, first_this, today)
-    prev = _range_summary(restaurant_id, first_prev, last_prev)
+def compare_months(restaurant_id, methods=None):
+    from app.services.cash_register_service import CashRegisterService
+    # Mes actual (desde el día 1, Bogotá) vs mes anterior completo.
+    today_bog = datetime.now(timezone(timedelta(hours=-5))).date()
+    first_this = today_bog.replace(day=1)
+    c_start, c_end = CashRegisterService.resolve_range(
+        'custom', from_date=first_this.isoformat(),
+        to_date=today_bog.isoformat())
+    p_start, p_end = CashRegisterService.resolve_range('last_month')
+    cur_raw = CashRegisterService.get_summary(
+        restaurant_id, c_start, c_end, method=methods)
+    prev_raw = CashRegisterService.get_summary(
+        restaurant_id, p_start, p_end, method=methods)
+    cur = {'total': cur_raw['total_sales'], 'orders': cur_raw['total_orders'],
+           'avg_ticket': cur_raw['avg_ticket']}
+    prev = {'total': prev_raw['total_sales'],
+            'orders': prev_raw['total_orders'],
+            'avg_ticket': prev_raw['avg_ticket']}
     if prev['total'] > 0:
         pct = round(((cur['total'] - prev['total']) / prev['total']) * 100, 1)
         trend = f"{pct:+}%" 
@@ -119,8 +191,9 @@ def compare_months(restaurant_id):
     return {'text': text, 'current': cur, 'previous': prev}
 
 
-def sales_window(restaurant_id, days=7):
-    s = _range_summary(restaurant_id, _today_utc() - timedelta(days=days), _today_utc())
+def sales_window(restaurant_id, days=7, methods=None):
+    s = _cash_summary(
+        restaurant_id, 'last_7' if days <= 7 else 'last_30', methods=methods)
     label = 'esta semana' if days <= 7 else f'los últimos {days} días'
     return {
         'text': f"Ventas de {label}: ${s['total']:,} COP en {s['orders']} pedidos.",
@@ -130,28 +203,49 @@ def sales_window(restaurant_id, days=7):
 
 # ── Despacho de consultas rápidas (Nivel 1) ──────────────────────────────────
 
-def handle_quick(restaurant_id, intent):
+# Intenciones rápidas de DINERO: se responden con la verdad de caja
+# (paid_at). El resto (productos, clientes) conserva su semántica.
+MONEY_QUICK_INTENTS = {
+    'sales_today', 'sales_yesterday', 'orders_today', 'avg_ticket',
+    'compare_months', 'week_sales', 'month_sales',
+}
+
+
+def handle_quick(restaurant_id, intent, methods=None):
+    # `methods`: filtro por método de pago detectado en el mensaje
+    # ("solo nequi") — segmenta también la respuesta rápida, sin costo.
     if intent == 'sales_today':
-        return sales_for_date(restaurant_id, 0)
-    if intent == 'sales_yesterday':
-        return sales_for_date(restaurant_id, 1)
-    if intent == 'orders_today':
-        s = _range_summary(restaurant_id, _today_utc(), _today_utc())
-        return {'text': f"Tuviste {s['orders']} pedidos hoy.", 'summary': s}
-    if intent == 'top_product':
-        return top_products(restaurant_id, 30, 5)
-    if intent == 'avg_ticket':
-        return avg_ticket(restaurant_id, 30)
-    if intent == 'new_customers':
-        return new_customers(restaurant_id, 0)
-    if intent == 'compare_months':
-        return compare_months(restaurant_id)
-    if intent == 'week_sales':
-        return sales_window(restaurant_id, 7)
-    if intent == 'month_sales':
-        return sales_window(restaurant_id, 30)
-    # Fallback: resumen de hoy.
-    return sales_for_date(restaurant_id, 0)
+        result = sales_for_date(restaurant_id, 0, methods=methods)
+    elif intent == 'sales_yesterday':
+        result = sales_for_date(restaurant_id, 1, methods=methods)
+    elif intent == 'orders_today':
+        s = _cash_summary(restaurant_id, 'today', methods=methods)
+        count, pending_total = _pending_snapshot(restaurant_id)
+        text = f"Tuviste {s['orders']} pedidos hoy."
+        if count:
+            text = (f"Hoy cobraste {s['orders']} pedidos y tienes "
+                    f"{count} por cobrar.")
+        result = {'text': text, 'summary': s,
+                  'pending_count': count, 'pending_total': pending_total}
+    elif intent == 'top_product':
+        result = top_products(restaurant_id, 30, 5)
+    elif intent == 'avg_ticket':
+        result = avg_ticket(restaurant_id, 30, methods=methods)
+    elif intent == 'new_customers':
+        result = new_customers(restaurant_id, 0)
+    elif intent == 'compare_months':
+        result = compare_months(restaurant_id, methods=methods)
+    elif intent == 'week_sales':
+        result = sales_window(restaurant_id, 7, methods=methods)
+    elif intent == 'month_sales':
+        result = sales_window(restaurant_id, 30, methods=methods)
+    else:
+        # Fallback: resumen de hoy.
+        result = sales_for_date(restaurant_id, 0, methods=methods)
+    if methods and intent in MONEY_QUICK_INTENTS:
+        result['filter'] = {
+            'methods': list(methods), 'label': _methods_label(methods)}
+    return result
 
 
 # ── Contexto enriquecido para el LLM (Nivel 2) ──────────────────────────────
@@ -322,6 +416,25 @@ def daily_series_since(restaurant_id, start):
         Order.status != 'cancelled',
         func.date(Order.created_at) >= start,
     ).group_by(func.date(Order.created_at)).order_by(func.date(Order.created_at)).all()
+    return [(r.d, int(r.total)) for r in rows]
+
+
+def daily_paid_series_since(restaurant_id, start):
+    """Retorna [(date, total cobrado), ...] por día desde start (paid_at).
+
+    Espejo de daily_series_since pero con la verdad de caja: las gráficas
+    que acompañan respuestas de dinero suman lo cobrado, no lo creado.
+    """
+    rows = db.session.query(
+        func.date(Order.paid_at).label('d'),
+        func.coalesce(func.sum(Order.total), 0).label('total'),
+    ).filter(
+        Order.restaurant_id == restaurant_id,
+        Order.status != 'cancelled',
+        Order.payment_method.isnot(None),
+        Order.paid_at.isnot(None),
+        func.date(Order.paid_at) >= start,
+    ).group_by(func.date(Order.paid_at)).order_by(func.date(Order.paid_at)).all()
     return [(r.d, int(r.total)) for r in rows]
 
 
@@ -504,6 +617,9 @@ def projection_uplift(restaurant_id, days=60, adoption=0.25):
 def is_empty_quick_result(res):
     """Detecta si el resultado de una consulta rápida no tiene datos reales."""
     if not res:
+        return False
+    if res.get('pending_count'):
+        # Hay pedidos por cobrar: no es un vacío, es plata en la puerta.
         return False
     if 'summary' in res:
         return res['summary'].get('orders', 0) == 0

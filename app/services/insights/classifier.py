@@ -194,6 +194,17 @@ _DATA_VERB_RE = re.compile(
 )
 
 
+# Métodos de pago del negocio: tras "ventas de ..." parecen un nombre
+# propio ("de nequi"), pero jamás son un restaurante ajeno. Sin esta
+# lista, el guard bloqueaba preguntas legítimas de caja en ambos chats.
+_PAYMENT_WORDS = {
+    'nequi', 'efectivo', 'efectiva', 'bancolombia', 'tarjeta', 'tarjetas',
+    'credito', 'crédito', 'debito', 'débito', 'cash', 'contado',
+    'transferencia', 'transferencias', 'pse', 'daviplata', 'movii',
+    'rappi', 'plin', 'yape',
+}
+
+
 def _is_common_noun(name):
     """True si el nombre capturado es un sustantivo común (no un restaurante).
 
@@ -265,7 +276,7 @@ def is_foreign_restaurant_query(text, restaurant_name=None, restaurant_slug=None
     # 2) Trigger fuerte (restaurante/local/negocio + <Nombre>).
     for m in _STRONG_TRIGGER_RE.finditer(text):
         name = m.group(1).lower()
-        if _is_common_noun(name) or len(name) <= 1:
+        if _is_common_noun(name) or name in _PAYMENT_WORDS or len(name) <= 1:
             continue
         if name in own_ids:  # Menciona su propio negocio → permitir
             continue
@@ -274,7 +285,7 @@ def is_foreign_restaurant_query(text, restaurant_name=None, restaurant_slug=None
     # 3) Trigger débil (de/del/de la + <Nombre>, min 4 caracteres).
     for m in _WEAK_TRIGGER_RE.finditer(text):
         name = m.group(1).lower()
-        if _is_common_noun(name) or len(name) <= 1:
+        if _is_common_noun(name) or name in _PAYMENT_WORDS or len(name) <= 1:
             continue
         if name in own_ids:
             continue
@@ -284,7 +295,7 @@ def is_foreign_restaurant_query(text, restaurant_name=None, restaurant_slug=None
     #    "Felicia vendió mucho", "El Corral facturó 500", etc.
     for m in _DATA_VERB_RE.finditer(text):
         name = m.group(1).lower()
-        if _is_common_noun(name) or len(name) <= 1:
+        if _is_common_noun(name) or name in _PAYMENT_WORDS or len(name) <= 1:
             continue
         if name in own_ids:
             continue

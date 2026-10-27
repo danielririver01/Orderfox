@@ -1,14 +1,21 @@
 """
-Tests del Copilot de Caja (Centro de Caja).
+Tests del Copilot de Caja (Centro de Caja) tras la FUSIÓN (fase 2).
 
-Cubre el flujo independiente de /insights:
-- Creación/listado de conversaciones con source='cash_register' (aislamiento
-  bidireccional con insights).
-- Orquestador: grounding de datos por paid_at (coincide con get_summary),
-  consumo de token SOLO en la primera consulta, follow-ups gratis.
-- Validación de rango custom (400 + rollback del mensaje).
-- Sin créditos → no_credits. IDOR → 404.
-- Prompt de sistema propio (CASH_SYSTEM_PROMPT).
+El drawer de Caja ya no tiene motor propio: conversa con el mismo cerebro
+de Copilot VZ (insights/message_handler.py). Las conversaciones nacen con
+source='cash_register' (el drawer ve solo las suyas; /insights las mezcla
+todas en un historial único).
+
+Cubre:
+- Creación/listado de conversaciones con source='cash_register'.
+- Preguntas simples de plata → vía rápida determinista GRATIS con la
+  verdad de caja (paid_at, coincide con get_summary), sin LLM.
+- Análisis → grounding paid_at (cash_today + cash_period), consumo de
+  token SOLO en la primera consulta, follow-ups gratis hasta el tope.
+- Filtro por método de pago ("solo nequi") en vía rápida y análisis.
+- Validación de rango custom (400 sin dejar mensaje ni cobrar).
+- Sin créditos → no_credits. IDOR → 404. Error LLM → 502 + rollback.
+- Prompt único: SYSTEM_PROMPT de Copilot VZ (ya no hay prompt de caja).
 """
 
 from datetime import datetime, timedelta, timezone
@@ -237,11 +244,17 @@ class TestCashCopilotMessage(_Auth):
         start, end = CashRegisterService.resolve_range('today')
         return CashRegisterService.get_summary(restaurant_id, start, end)
 
-    def test_grounding_matches_paid_at_summary(self, client, db, sample_user,
-                                               sample_restaurant,
-                                               cash_wallet, paid_order_factory,
-                                               llm_capture):
-        """El contexto enviado al LLM debe coincidir con get_summary (paid_at)."""
+    def test_quick_money_question_free_and_paid_at(self, client, db,
+                                                   sample_user,
+                                                   sample_restaurant,
+                                                   cash_wallet,
+                                                   paid_order_factory,
+                                                   llm_capture):
+        """Pregunta simple de plata: vía rápida GRATIS con verdad paid_at.
+
+        Fusión fase 2: '¿Cuánto vendí hoy?' ya no consume crédito ni llama
+        al LLM; responde el motor determinista con las cifras de Caja.
+        """
         now = datetime.now(timezone.utc)
         paid_order_factory(25000, 'cash', now, amount_received=30000)
         paid_order_factory(15000, 'nequi', now)
@@ -250,13 +263,39 @@ class TestCashCopilotMessage(_Auth):
         cid = self._conv_id(client)
         resp = self._post_message(
             client, cid,
-            {'content': '¿Cómo vendí hoy?', 'period': {'range': 'today'}})
+            {'content': '¿Cuánto vendí hoy?', 'period': {'range': 'today'}})
+        assert resp.status_code == 200
+        body = resp.get_json()
+        assert body['success'] is True
+        assert body['type'] == 'quick'
+        assert '$40.000' in body['content']
+        assert body['metadata']['credits_used'] == 0
+        assert not llm_capture.calls, 'la vía rápida no debe llamar al LLM'
+        wallet = AITokenWallet.query.filter_by(user_id=sample_user.id).first()
+        assert wallet.plan_tokens == 5
+
+    def test_analysis_grounding_matches_paid_at_summary(self, client, db,
+                                                        sample_user,
+                                                        sample_restaurant,
+                                                        cash_wallet,
+                                                        paid_order_factory,
+                                                        llm_capture):
+        """En análisis, el contexto del LLM coincide con get_summary (paid_at)."""
+        now = datetime.now(timezone.utc)
+        paid_order_factory(25000, 'cash', now, amount_received=30000)
+        paid_order_factory(15000, 'nequi', now)
+
+        self._login(client, sample_user)
+        cid = self._conv_id(client)
+        resp = self._post_message(
+            client, cid,
+            {'content': '¿Cómo puedo vender más esta semana?',
+             'period': {'range': 'today'}})
         assert resp.status_code == 200
         body = resp.get_json()
         assert body['success'] is True
         assert body['type'] == 'analysis'
         assert body['content'] == 'Respuesta de prueba'
-        assert body['metadata']['source'] == 'cash_register'
         assert body['metadata']['credits_used'] == 1
 
         # El LLM recibió contexto con los totales reales (paid_at).
@@ -392,6 +431,14 @@ class TestCashCopilotMessage(_Auth):
         assert free.status_code == 200
         assert free.get_json()['metadata']['credits_used'] == 0
 
+        # Fusión: el motor único evalúa logros tras cada análisis y un
+        # logro puede premiar tokens extra; se vacía la billetera a mano
+        # para probar el bloqueo por falta de saldo (no por el tope).
+        wallet = AITokenWallet.query.filter_by(user_id=sample_user.id).first()
+        wallet.plan_tokens = 0
+        wallet.extra_tokens = 0
+        db.session.commit()
+
         # Siguiente: tope alcanzado y sin tokens → no_credits, sin descuento.
         blocked = self._post_message(
             client, cid, {'content': '¿Nequi?', 'period': {'range': 'today'}})
@@ -474,20 +521,21 @@ class TestCashCopilotMessage(_Auth):
         assert resp.status_code == 400
 
 
-# ── Orquestador: prompt ────────────────────────────────────────────────────
+# ── Prompt: cerebro único ──────────────────────────────────────────────────
 
 class TestCashCopilotPrompt(_Auth):
-    """El orquestador de caja usa su propio system prompt."""
+    """El drawer usa el prompt único de Copilot VZ (fusión fase 2)."""
 
     def _conv_id(self, client):
         resp = client.post('/cash-register/copilot/conversations', json={},
                            headers=self._csrf_headers(client))
         return resp.get_json()['data']['id']
 
-    def test_cash_system_prompt_used(self, client, db, sample_user,
-                                     sample_restaurant, cash_wallet,
-                                     llm_capture):
-        """El system message usa CASH_SYSTEM_PROMPT, no el de Copilot VZ."""
+    def test_unified_system_prompt_used(self, client, db, sample_user,
+                                        sample_restaurant, cash_wallet,
+                                        llm_capture):
+        """El system message es el de Copilot VZ e incluye los bloques de
+        caja (cash_today + cash_period) dentro del contexto."""
         self._login(client, sample_user)
         cid = self._conv_id(client)
         client.post(
@@ -497,10 +545,12 @@ class TestCashCopilotPrompt(_Auth):
 
         assert llm_capture.calls
         system = llm_capture.calls[0][0]['content']
-        assert prompt_builder.CASH_SYSTEM_PROMPT.split('\n')[0] in system
-        assert 'Centro de Caja' in system
-        # No debe incluirse el prompt de insights (sistema de análisis).
-        assert 'Clasificador' not in system
+        assert prompt_builder.SYSTEM_PROMPT.split('\n')[0] in system
+        assert 'Copilot VZ' in system
+        assert '"cash_today"' in system
+        assert '"cash_period"' in system
+        # La identidad del flujo separado de caja desapareció.
+        assert 'asistente inteligente del Centro de Caja' not in system
 
     def test_build_analysis_messages_system_prompt_param(self):
         """Backward-compat: sin param usa SYSTEM_PROMPT; con param usa el custom."""
@@ -509,8 +559,8 @@ class TestCashCopilotPrompt(_Auth):
         assert prompt_builder.SYSTEM_PROMPT.split('\n')[0] in default[0]['content']
 
         custom = prompt_builder.build_analysis_messages(
-            'hola', ctx, system_prompt=prompt_builder.CASH_SYSTEM_PROMPT)
-        assert prompt_builder.CASH_SYSTEM_PROMPT.split('\n')[0] in custom[0]['content']
+            'hola', ctx, system_prompt='Prompt personalizado de prueba.')
+        assert 'Prompt personalizado de prueba.' in custom[0]['content']
         assert prompt_builder.SYSTEM_PROMPT.split('\n')[0] not in custom[0]['content']
 
 
@@ -650,7 +700,11 @@ class TestCashCopilotMethodFilter(_Auth):
                                                        cash_wallet,
                                                        paid_order_factory,
                                                        llm_capture):
-        """Sin mención de método: el contexto conserva todos los métodos."""
+        """Sin mención de método: la vía rápida suma TODOS los métodos.
+
+        Fusión fase 2: '¿cómo vendí hoy?' es pregunta simple de plata →
+        respuesta determinista gratis con el total completo (sin filtro).
+        """
         now = datetime.now(timezone.utc)
         paid_order_factory(25000, 'cash', now, amount_received=30000)
         paid_order_factory(15000, 'nequi', now)
@@ -661,9 +715,8 @@ class TestCashCopilotMethodFilter(_Auth):
             client, cid,
             {'content': '¿cómo vendí hoy?', 'period': {'range': 'today'}})
         assert resp.status_code == 200
-        assert 'filter' not in resp.get_json()['metadata']
-
-        assert llm_capture.calls
-        system = llm_capture.calls[0][0]['content']
-        assert '"total_sales": 40000' in system
-        assert '"filter": {' not in system
+        body = resp.get_json()
+        assert body['type'] == 'quick'
+        assert '$40.000' in body['content']
+        assert 'filter' not in body['metadata']
+        assert not llm_capture.calls
