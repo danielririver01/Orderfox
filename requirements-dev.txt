@@ -1,7 +1,7 @@
 -r requirements.txt
 
 # Testing
-pytest==8.3.4
+pytest==9.0.3
 pytest-flask==1.3.0
 pytest-cov==6.1.1
 
@@ -10,4 +10,5 @@ flake8==7.2.0
 
 # Security scanning
 bandit==1.8.3
-safety==3.3.1
+filelock==3.20.3  # transitivo vulnerable (safety/virtualenv): fijado por la auditoría
+safety==3.6.2
