@@ -191,7 +191,6 @@
             `<div class="vz-bubble relative w-full text-white text-sm px-4 py-3">
                 <div class="flex items-center gap-2 mb-2">
                     <span class="vz-avatar">VZ</span>
-                    <span class="text-xs font-bold text-[var(--text-main)]">Copilot VZ</span>
                     <span class="badge"></span>
                 </div>
                 <div class="text-sm leading-relaxed content"></div>
@@ -214,9 +213,12 @@
             badge.className = 'badge text-[10px] font-bold text-[var(--success)] bg-[var(--success)]/10 px-2 py-0.5 rounded-md';
             badge.textContent = 'Consulta rápida';
         } else if (meta && meta.type === 'analysis') {
-            badge.className = 'badge vz-badge-orange text-[10px] font-bold px-2 py-0.5 rounded-md';
+            // Sin sello genérico: solo se marca lo útil (el crédito usado).
             const used = meta.credits_used || 0;
-            badge.textContent = used > 0 ? 'Análisis IA · 1 crédito' : 'Análisis IA';
+            if (used > 0) {
+                badge.className = 'badge vz-badge-orange text-[10px] font-bold px-2 py-0.5 rounded-md';
+                badge.textContent = '1 crédito';
+            }
         } else if (meta && meta.type === 'scope_guard') {
             badge.className = 'badge text-[10px] font-bold text-sky-300 bg-sky-500/10 px-2 py-0.5 rounded-md';
             badge.textContent = 'Solo tu restaurante';
@@ -1178,7 +1180,7 @@
             handleResponse(data, text);
         } catch (e) {
             removeTypingIndicator();
-            appendError('No pude conectarme con Copilot VZ. Inténtalo de nuevo.');
+            appendError('No pude conectarme. Inténtalo de nuevo.');
         } finally {
             resetComposer();
         }

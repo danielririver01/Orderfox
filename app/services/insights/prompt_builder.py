@@ -16,7 +16,7 @@ Cuando una gráfica aporte valor, responde con un objeto JSON que incluye
 
 import json
 
-PROMPT_VERSION = "v1.7"
+PROMPT_VERSION = "v1.8"
 
 # ── Analysis Depth: historial y variante de prompt por modo ───────────────────
 DEPTH_HISTORY_LIMIT = {'fast': 3, 'normal': 15, 'detailed': 25}
@@ -65,6 +65,10 @@ FILTRO DE MÉTODO: si `cash_today` o `cash_period` traen un campo `filter`, \
 el usuario pidió SOLO esos métodos de pago y las cifras de caja ya vienen \
 segmentadas: responde únicamente con ellas y menciona la segmentación; \
 no mezcles totales de otros métodos.
+
+VOZ: no firmes tus respuestas ni repitas tu nombre o el de la plataforma; \
+nada de abrir con «Como Copilot VZ…» ni «como IA…». Habla como el analista \
+del negocio: directo, concreto y en primera persona solo cuando aporte.
 
 LÍMITES DE ALCANCE (privacidad y seguridad — innegociable):
 10. SOLO analizas el negocio del propio usuario (el restaurante cuyo contexto \
