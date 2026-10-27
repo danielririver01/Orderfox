@@ -28,7 +28,7 @@ FOREIGN_BRANDS = (
     "pizza huts", "subway", "taco bell", "wendy's", "wendys", "popeyes",
     "chipotle", "little caesars", "papa john's", "papa johns",
     "crepes & waffles", "crepes and waffles", "el corral", "juan valdez",
-    "coster", "kokoriko", "presto", "frisby", "mostaza", "tennin", "mcdia",
+    "coster", "kokoriko", "frisby", "tennin", "mcdia",
 )
 
 # Palabras que indican que el usuario quiere DATOS/análisis (no charla general).
@@ -98,199 +98,51 @@ def is_catalog_query(text):
         return False
     return bool(_CATALOG_QUERY_RE.search(text))
 
-# Sustantivos comunes que NO son nombre de restaurante (para el patrón "de <Nombre>").
-_COMMON_NOUNS = {
-    "ayer", "hoy", "mes", "semana", "dia", "día", "año", "ano", "enero",
-    "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto",
-    "septiembre", "octubre", "noviembre", "diciembre", "lunes", "martes",
-    "miercoles", "miércoles", "jueves", "viernes", "sabado", "sábado",
-    "domingo", "restaurante", "local", "negocio", "tienda", "empresa",
-    "menu", "menú", "producto", "cliente", "venta", "ventas", "pedido",
-    "proveedor", "caja", "barrio", "ciudad", "pais", "país", "zona",
-    "mi", "tu", "su", "mis", "tus", "sus", "el", "la", "los", "las",
-    "este", "esta", "estos", "estas", "ese", "esa", "esos", "esas",
-    "aquel", "aquella", "aquellos", "aquellas", "ello",
-    "informe", "reporte", "lista", "listado", "historial", "movimiento",
-    "total", "detalle", "resumen", "balance", "cuenta", "gasto", "gastos",
-    "inversion", "inversión", "inversiones",
-    # Palabras interrogativas que abren consultas
-    "qué", "que", "cuál", "cual", "cuáles", "cuales", "cómo", "como",
-    "cuándo", "cuando", "dónde", "donde", "quién", "quien", "quiénes",
-    "quienes", "cuánto", "cuanto", "cuánta", "cuanta", "cuántos",
-    "cuantos", "cuántas", "cuantas", "para", "por",
-    # Verbos de inicio de consulta
-    "quiero", "necesito", "dame", "muestra", "enséñame", "enseñame",
-    "dime", "explícame", "explicame", "muéstrame", "muestrame",
-    "ayúdame", "ayudame", "cuéntame", "cuentame", "háblame", "hablame",
-    "analiza", "compara", "recomiéndame", "recomiendame", "sugiére",
-    "sugiere", "calcúlame", "calculame", "mira", "revisa", "ver", "checa",
-    "busca", "muéstrame", "muestrame",
-    # Verbos modales/auxiliares comunes (falsos positivos con trigger débil)
-    "puedo", "puede", "pueden", "puedes", "podria", "podría", "podrian",
-    "podrían", "debo", "debe", "deben", "debes", "debemos",
-    "tengo", "tiene", "tienen", "tienes", "tenemos",
-    "quiero", "quiere", "quieren", "quieres",
-    "saber", "sabes", "sabe", "saben",
-    "hacer", "hago", "hace", "hacen", "haces",
-    "ser", "es", "son", "soy", "eres", "somos",
-    "estar", "estoy", "estas", "está", "estamos", "estan",
-    "haber", "he", "has", "ha", "han", "hemos",
-    "ir", "voy", "vas", "va", "van", "vamos",
-    "dar", "doy", "das", "da", "dan", "damos",
-    "poner", "pongo", "pones", "pone", "ponen",
-    "cosa", "cosas", "algo", "nada", "todo", "toda",
-    "cada", "varios", "varias", "mucho", "mucha",
-    "asi", "así", "bien", "mal", "mejor", "peor",
-    # Alimentos / commodities (evita falsos positivos con "de pollo", "de carne", etc.)
-    "pollo", "carne", "pescado", "cerdo", "res", "atún", "atun", "salmón", "salmon",
-    "arroz", "papa", "tomate", "cebolla", "aguacate", "plátano", "platano",
-    "leche", "huevo", "huevos", "queso", "mantequilla", "aceite", "sal",
-    "harina", "azúcar", "azucar", "café", "cafe", "té", "te", "cerveza",
-    "vino", "jugo", "gaseosa", "agua", "soda", "limón", "limon",
-    "chile", "ají", "aji", "ajo", "zanahoria", "brócoli", "brocoli",
-    "lechuga", "espinaca", "cebolla", "maíz", "maiz", "frijol", "lenteja",
-    "choclo", "yuca", "ñame", "name", "calabaza", "berenjena",
-    "langosta", "camarón", "camaron", "cangrejo", "mojarra", "trucha",
-    "título", "titulo", "kilo", "kilos", "libra", "libras", "gramos",
-    "kilogramo", "kilogramos", "onza", "onzas",
-    # Marketing / negocio general (falsos positivos comunes)
-    "marketing", "estrategia", "estrategias", "publicidad", "promocion",
-    "promoción", "promociones", "publico", "público", "mercado",
-    "competencia", "marca", "clientes", "descuento", "descuentos",
-    "oferta", "ofertas", "campana", "campaña", "campañas",
-    "redes", "digital", "online", "presencial", "fidelizacion",
-    "fidelización", "referido", "referidos", "口碑", "branding",
-    "posicionamiento", "segmentacion", "segmentación", "publico objetivo",
-    "target", "embudo", "conversión", "conver", "engagement",
-}
-
-# Patrón 1 (fuerte): marcadores explícitos de establecimiento + nombre.
-# Son inequívocos: si alguien dice "restaurante X", X es un restaurante.
-# NO incluir artículos solos (el, la, los, las, al) porque son greedy
-# y consumen la palabra siguiente como nombre capturado.
-_STRONG_TRIGGER_RE = re.compile(
-    r'(?:restaurante|negocio|local)\s+'
-    r'([A-ZÁÉÍÓÚÑa-záéíóúñ][\wáéíóúñ]{2,})',
+# ── Guard de alcance: SOLO marcas conocidas ──────────────────────────────────
+# Antes el guard adivinaba nombres de restaurantes con patrones genéricos
+# ("de <Palabra>", "restaurante <Palabra>", "<Nombre> vendió") y bloqueaba
+# preguntas legítimas en bucle: "analiza mis ventas del último mes" se
+# rechazaba porque "último" parecía un restaurante; antes pasó con "de
+# nequi" y con "de reportes". Esos patrones se eliminaron de raíz.
+#
+# La protección real nunca fue el regex: (1) el contexto que recibe el LLM
+# solo contiene datos del restaurante del usuario — es imposible filtrar
+# datos ajenos que nunca llegan al modelo — y (2) la regla de alcance del
+# SYSTEM_PROMPT ordena declinar análisis de otros negocios conversando.
+# Este guard es solo un atajo sin costo para el caso inequívoco: pedir
+# DATOS de una marca-restaurante conocida que no es la del usuario.
+_FOREIGN_BRAND_RE = re.compile(
+    r'\b(?:' + '|'.join(re.escape(b) for b in FOREIGN_BRANDS) + r')\b',
     re.IGNORECASE,
 )
-
-# Patrón 2 (débil): "de/del/de la X" — la preposición "de" es ubicua en
-# español, así que exigimos nombres capturados de ≥4 caracteres para
-# reducir falsos positivos (p.ej. "de mas", "de ese" se filtran por
-# longitud, no por lista de palabras).
-_WEAK_TRIGGER_RE = re.compile(
-    r'(?:de la|del|de)\s+'
-    r'([A-ZÁÉÍÓÚÑa-záéíóúñ][\wáéíóúñ]{3,})',
-    re.IGNORECASE,
-)
-
-# Patrón 3: nombre propio como sujeto + verbo de datos en pasado.
-# Captura casos como "Felicia vendió mucho" donde el nombre del
-# restaurante aparece SIN marcador explícito.
-_DATA_VERB_RE = re.compile(
-    r'\b([A-ZÁÉÍÓÚÑ][\wáéíóúñ]{2,})\s+'
-    r'(?:vend[iió]o?|factur[oó]|registr[oó]|present[oó]|'
-    r'alcanz[oó]|consigui[oó]|logr[oó]|gener[oó]|obtuv[oó])',
-)
-
-
-def _is_common_noun(name):
-    """True si el nombre capturado es un sustantivo común (no un restaurante).
-
-    Compara también contra el singular de plurales regulares: "reportes" →
-    "reporte", "ventas" → "venta", "pedidos" → "pedido", etc. Sin esto, frases
-    como "qué tipo de reportes" disparaban el guard de alcance porque "reportes"
-    (plural) no estaba en _COMMON_NOUNS.
-    """
-    lowered = name.lower()
-    if lowered in _COMMON_NOUNS:
-        return True
-    if lowered.endswith('es') and lowered[:-2] in _COMMON_NOUNS:
-        return True
-    if lowered.endswith('s') and lowered[:-1] in _COMMON_NOUNS:
-        return True
-    return False
 
 
 def is_foreign_restaurant_query(text, restaurant_name=None, restaurant_slug=None):
-    """True si el usuario pide DATOS/análisis de un restaurante AJENO.
+    """True SOLO si piden datos de una marca-restaurante ajena conocida.
 
-    Barato y determinista (sin IA). No se activa para conocimiento general
-    ("qué hace Starbucks"), solo cuando hay intención de obtener cifras de
-    un tercero. Si menciona el nombre o slug de su propio restaurante, se
-    permite; si menciona otro restaurante por nombre, se bloquea antes de
-    llamar al LLM.
+    Exige marca de la lista + intención de datos; si la marca es el propio
+    restaurante del usuario (p.ej. una franquicia "El Corral"), se permite.
+    Todo lo demás lo resuelve el LLM con la regla de alcance del prompt,
+    sin bloquear jamás una pregunta legítima por adivinar nombres.
     """
     if not text:
         return False
     lowered = text.lower()
-
-    # ── Identificadores del restaurante del usuario (no asumir que existen) ──
-    # Incluye nombre completo, slug, y palabras significativas del nombre
-    # para evitar falsos positivos con nombres multi-palabra
-    # (ej. "Ventas de la esquina gourmet" → trigger captura "esquina",
-    # pero si el restaurante del usuario es "La Esquina Gourmet",
-    # "esquina" está en own_ids y no se bloquea).
-    own_ids = set()
-    if restaurant_name and restaurant_name.strip():
-        name_lower = restaurant_name.strip().lower()
-        own_ids.add(name_lower)
-        for w in name_lower.split():
-            w = w.strip("'-")
-            if len(w) > 2 and w not in _COMMON_NOUNS:
-                own_ids.add(w)
-    if restaurant_slug and restaurant_slug.strip():
-        slug_lower = restaurant_slug.strip().lower()
-        own_ids.add(slug_lower)
-        for w in slug_lower.split('-'):
-            if len(w) > 2 and w not in _COMMON_NOUNS:
-                own_ids.add(w)
-
-    has_data = any(kw in lowered for kw in _DATA_KEYWORDS)
-    if not has_data:
+    if not any(kw in lowered for kw in _DATA_KEYWORDS):
         return False
-
-    # 1) Marcas conocidas + intención de datos → bloqueado SOLO si ninguna
-    #    coincide con el propio restaurante del usuario.
-    #    Ej: restaurante "El Corral" preguntando por "el corral" → permite;
-    #    restaurante "La Esquina" preguntando por "KFC" → bloquea.
-    matched_brands = [b for b in FOREIGN_BRANDS if b in lowered]
-    if matched_brands:
-        all_match_own = all(
-            any(b in ident for ident in own_ids) for b in matched_brands
-        )
-        if not all_match_own:
-            return True
-
-    # 2) Trigger fuerte (restaurante/local/negocio + <Nombre>).
-    for m in _STRONG_TRIGGER_RE.finditer(text):
-        name = m.group(1).lower()
-        if _is_common_noun(name) or len(name) <= 1:
-            continue
-        if name in own_ids:  # Menciona su propio negocio → permitir
-            continue
-        return True
-
-    # 3) Trigger débil (de/del/de la + <Nombre>, min 4 caracteres).
-    for m in _WEAK_TRIGGER_RE.finditer(text):
-        name = m.group(1).lower()
-        if _is_common_noun(name) or len(name) <= 1:
-            continue
-        if name in own_ids:
-            continue
-        return True
-
-    # 4) <NombrePropio> + verbo de datos en pasado (sin marcador).
-    #    "Felicia vendió mucho", "El Corral facturó 500", etc.
-    for m in _DATA_VERB_RE.finditer(text):
-        name = m.group(1).lower()
-        if _is_common_noun(name) or len(name) <= 1:
-            continue
-        if name in own_ids:
-            continue
-        return True
-
-    return False
+    m = _FOREIGN_BRAND_RE.search(lowered)
+    if not m:
+        return False
+    brand = m.group(0)
+    own_ids = set()
+    for ident in (restaurant_name, restaurant_slug):
+        if ident and ident.strip():
+            own = ident.strip().lower()
+            own_ids.add(own)
+            own_ids.update(
+                w.strip("'-") for w in own.replace('-', ' ').split())
+    return not any(
+        brand in ident or ident in brand for ident in own_ids if ident)
 
 
 # Cada entrada: (intent, regex sobre texto normalizado en minúsculas)

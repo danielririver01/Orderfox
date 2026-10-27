@@ -11,6 +11,13 @@
     let isBusy = false;
     const chatCharts = [];
 
+    // Módulos puros extraídos (Fase 3): se cargan antes que este archivo.
+    const { escapeHtml, renderMarkdown } = window.VzMarkdown;
+    const { createChart } = window.VzCharts;
+    const { apiGet, apiSend, apiPatch, apiDelete, apiForm } = window.VzApi;
+    const { copyText, buildTranscriptMd, downloadMd, downloadChartPng } = window.VzExport;
+    const { formatDateLabel, convGroupLabel, formatEsDate, normalizeStr, renderSourcePreview, renderThinkingSteps } = window.VzRender;
+
     const $ = (sel) => document.querySelector(sel);
     const messagesEl = $('#messages');
     const inputEl = $('#chat-input');
@@ -28,32 +35,7 @@
     }
 
     // ── Utils ───────────────────────────────────────────────
-    function escapeHtml(str) {
-        return String(str)
-            .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
-            .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
-    }
-
-    // Markdown mínimo y seguro: siempre escapa primero, luego aplica formato.
-    function renderMarkdown(src) {
-        let s = escapeHtml(src || '');
-        s = s
-            .replace(/^###\s+(.+)$/gm, '<h3 class="vz-md-h">$1</h3>')
-            .replace(/^##\s+(.+)$/gm, '<h2 class="vz-md-h">$1</h2>')
-            .replace(/^#\s+(.+)$/gm, '<h1 class="vz-md-h">$1</h1>')
-            .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
-            .replace(/__(.+?)__/g, '<strong>$1</strong>')
-            .replace(/\*(.+?)\*/g, '<em>$1</em>')
-            .replace(/_(.+?)_/g, '<em>$1</em>')
-            .replace(/`([^`]+)`/g, '<code class="vz-md-code">$1</code>')
-            .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g,
-                '<a href="$2" target="_blank" rel="noopener noreferrer" class="vz-link-orange">$1</a>')
-            .replace(/^\s*[-*]\s+(.+)$/gm, '<li>$1</li>')
-            .replace(/(<li>[\s\S]*?<\/li>)(?:\s*<li>[\s\S]*?<\/li>)*/g,
-                (m) => '<ul class="vz-md-ul">' + m + '</ul>')
-            .replace(/\n/g, '<br>');
-        return s;
-    }
+    // escapeHtml / renderMarkdown / tablas / código: insights_markdown.js (VzMarkdown).
 
     // ── Reemplaza marcadores [Fuente: N] con pills inline ──
     function replaceInlineSources(html, sources) {
@@ -105,18 +87,7 @@
     }
 
     // ── Date separators ─────────────────────────────────────
-    function formatDateLabel(dateStr) {
-        if (!dateStr) return '';
-        const now = new Date();
-        const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-        const date = new Date(dateStr);
-        if (isNaN(date.getTime())) return '';
-        const dateOnly = new Date(date.getFullYear(), date.getMonth(), date.getDate());
-        const diffDays = Math.round((today - dateOnly) / (1000 * 60 * 60 * 24));
-        if (diffDays === 0) return 'TODAY';
-        if (diffDays === 1) return 'YESTERDAY';
-        return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }).toUpperCase();
-    }
+    // formatDateLabel vive en insights_render.js (VzRender).
 
     function insertDateSeparator(dateStr) {
         const sep = document.createElement('div');
@@ -136,7 +107,7 @@
                 <div class="vz-bubble-text whitespace-pre-wrap">${escapeHtml(text)}</div>
             </div>
             <div class="vz-msg-actions">
-                <button type="button" class="vz-act" data-act="edit" title="Edit message"><span class="material-symbols-outlined">edit</span></button>
+                <button type="button" class="vz-act" data-act="edit" title="Editar mensaje"><span class="material-symbols-outlined">edit</span></button>
             </div>`;
         appendMsg(wrap);
         scrollToBottom();
@@ -150,17 +121,17 @@
         wrap.dataset.role = 'assistant';
         wrap.dataset.uid = uid || '';
         wrap.innerHTML =
-            `<div class="vz-bubble relative w-full text-white text-sm rounded-2xl px-4 py-3">
-                <div class="flex items-center gap-1.5 mb-2">
-                    <span class="material-symbols-outlined text-[16px] text-[var(--primary)]">bubble_chart</span>
-                    <span class="text-[11px] font-bold text-[var(--text-muted)] uppercase tracking-widest">Estratega</span>
-                    <span class="badge ml-1"></span>
+            `<div class="vz-bubble relative w-full text-white text-sm px-4 py-3">
+                <div class="flex items-center gap-2 mb-2">
+                    <span class="vz-avatar">VZ</span>
+                    <span class="badge"></span>
                 </div>
                 <div class="text-sm leading-relaxed content"></div>
                 <div class="extra mt-3"></div>
             </div>
             <div class="vz-msg-actions">
-                <button type="button" class="vz-act" data-act="regen" title="Regenerate"><span class="material-symbols-outlined">refresh</span></button>
+                <button type="button" class="vz-act" data-act="copy" title="Copiar respuesta"><span class="material-symbols-outlined">content_copy</span></button>
+                <button type="button" class="vz-act" data-act="regen" title="Regenerar respuesta"><span class="material-symbols-outlined">refresh</span></button>
             </div>`;
         appendMsg(wrap);
         return wrap;
@@ -173,14 +144,17 @@
         const badge = wrap.querySelector('.badge');
         if (meta && meta.type === 'quick') {
             badge.className = 'badge text-[10px] font-bold text-[var(--success)] bg-[var(--success)]/10 px-2 py-0.5 rounded-md';
-            badge.textContent = 'Quick query';
+            badge.textContent = 'Consulta rápida';
         } else if (meta && meta.type === 'analysis') {
-            badge.className = 'badge vz-badge-orange text-[10px] font-bold px-2 py-0.5 rounded-md';
+            // Sin sello genérico: solo se marca lo útil (el crédito usado).
             const used = meta.credits_used || 0;
-            badge.textContent = used > 0 ? 'AI Analysis - 1 credit used' : 'AI Analysis';
+            if (used > 0) {
+                badge.className = 'badge vz-badge-orange text-[10px] font-bold px-2 py-0.5 rounded-md';
+                badge.textContent = '1 crédito';
+            }
         } else if (meta && meta.type === 'scope_guard') {
             badge.className = 'badge text-[10px] font-bold text-sky-300 bg-sky-500/10 px-2 py-0.5 rounded-md';
-            badge.textContent = 'Your restaurant only';
+            badge.textContent = 'Solo tu restaurante';
         }
         const extra = wrap.querySelector('.extra');
 
@@ -366,89 +340,10 @@
     })();
 
     // ── Thinking Panel: pasos del sistema expandibles ─────────
-    function renderThinkingSteps(steps) {
-        if (!steps || !steps.length) return null;
-        var totalTime = steps.reduce(function (sum, s) { return sum + (s.duration_ms || 0); }, 0);
-        var wrap = document.createElement('div');
-        wrap.className = 'vz-thinking-wrap';
-        var saved = localStorage.getItem('copilot_thinking_collapsed');
-        wrap.dataset.collapsed = saved !== null ? saved : 'true';
-
-        // Header
-        var header = document.createElement('div');
-        header.className = 'vz-thinking-header';
-        header.innerHTML =
-            '<span class="material-symbols-outlined" style="font-size:14px;color:var(--primary);">psychology_alt</span>' +
-            '<span style="font-size:11px;font-weight:600;color:var(--text-muted);">Proceso del sistema</span>' +
-            '<span style="font-size:10px;color:var(--text-dim);margin-left:auto;">' + totalTime + 'ms</span>' +
-            '<span class="material-symbols-outlined vz-thinking-chevron" style="font-size:14px;margin-left:4px;transition:transform 0.2s;color:var(--text-dim);">expand_more</span>';
-        header.addEventListener('click', function () {
-            var collapsed = wrap.dataset.collapsed === 'true';
-            wrap.dataset.collapsed = collapsed ? 'false' : 'true';
-            localStorage.setItem('copilot_thinking_collapsed', wrap.dataset.collapsed);
-            var chevron = header.querySelector('.vz-thinking-chevron');
-            if (chevron) chevron.style.transform = collapsed ? 'rotate(180deg)' : '';
-        });
-
-        // Set initial chevron state
-        if (wrap.dataset.collapsed === 'false') {
-            var ch = header.querySelector('.vz-thinking-chevron');
-            if (ch) ch.style.transform = 'rotate(180deg)';
-        }
-
-        // Steps body
-        var body = document.createElement('div');
-        body.className = 'vz-thinking-body';
-        steps.forEach(function (step, i) {
-            var el = document.createElement('div');
-            el.className = 'vz-thinking-step';
-            el.innerHTML =
-                '<span class="material-symbols-outlined" style="font-size:13px;color:var(--primary);">' + (step.icon || 'check_circle') + '</span>' +
-                '<span style="font-size:11px;flex:1;color:var(--text-muted);">' + escapeHtml(step.label) + '</span>' +
-                '<span style="font-size:10px;color:var(--text-dim);">' + (step.duration_ms || 0) + 'ms</span>';
-            el.style.opacity = '0';
-            el.style.transform = 'translateY(4px)';
-            setTimeout(function () {
-                el.style.transition = 'opacity 0.2s, transform 0.2s';
-                el.style.opacity = '1';
-                el.style.transform = 'translateY(0)';
-            }, i * 80);
-            body.appendChild(el);
-        });
-
-        wrap.appendChild(header);
-        wrap.appendChild(body);
-        return wrap;
-    }
+    // renderThinkingSteps vive en insights_render.js (VzRender).
 
     // ── Preview card para fuentes web (hover tooltip) ─────────
-    function renderSourcePreview(sources, activeIdx) {
-        var src = sources[activeIdx];
-        var siteName = '';
-        try { siteName = new URL(src.url).hostname.replace('www.', ''); } catch (e) { siteName = src.title.split(' ')[0]; }
-        var faviconLetter = (siteName || src.title || '?')[0].toUpperCase();
-        var hasNav = sources.length > 1;
-
-        var navHtml = '';
-        if (hasNav) {
-            navHtml =
-                '<div class="vz-source-preview-nav">' +
-                    '<button class="vz-source-preview-nav-btn" data-dir="prev" ' + (activeIdx === 0 ? 'disabled' : '') + '>&larr;</button>' +
-                    '<span class="vz-source-preview-counter">' + (activeIdx + 1) + '/' + sources.length + '</span>' +
-                    '<button class="vz-source-preview-nav-btn" data-dir="next" ' + (activeIdx === sources.length - 1 ? 'disabled' : '') + '>&rarr;</button>' +
-                '</div>';
-        }
-
-        return navHtml +
-            '<div class="vz-source-preview-header">' +
-                '<span class="vz-source-preview-favicon">' + escapeHtml(faviconLetter) + '</span>' +
-                '<span class="vz-source-preview-site">' + escapeHtml(siteName) + '</span>' +
-            '</div>' +
-            '<div class="vz-source-preview-title">' + escapeHtml(src.title || 'Fuente') + '</div>' +
-            (src.snippet ? '<div class="vz-source-preview-date" style="margin-bottom:4px;color:var(--text-dim);line-height:1.4;">' + escapeHtml(src.snippet.substring(0, 120)) + '...</div>' : '') +
-            '<div class="vz-source-preview-date">' + escapeHtml(src.url) + '</div>' +
-            '<div class="vz-source-preview-arrow"></div>';
-    }
+    // renderSourcePreview vive en insights_render.js (VzRender).
 
     // ── Chips de acción que cierran cada respuesta (conversación guiada) ──
     function renderFollowup(wrap, suggestions) {
@@ -476,126 +371,8 @@
     }
 
     // ── Render de gráficas (estilo profesional) ─────────────
-    const CHART_FONT = "Outfit, system-ui, -apple-system, 'Segoe UI', sans-serif";
-    const CHART_PALETTE = ['#6366f1', '#3B82F6', '#10B981', '#A855F7', '#F59E0B', '#EC4899', '#14B8A6'];
-
-    function hexToRgba(hex, a) {
-        const h = (hex || '#FF7A1A').replace('#', '');
-        const r = parseInt(h.substring(0, 2), 16) || 0;
-        const g = parseInt(h.substring(2, 4), 16) || 0;
-        const b = parseInt(h.substring(4, 6), 16) || 0;
-        return `rgba(${r},${g},${b},${a})`;
-    }
-    function makeGradient(ctx, color, h) {
-        const g = ctx.createLinearGradient(0, 0, 0, h || 300);
-        g.addColorStop(0, hexToRgba(color, 0.38));
-        g.addColorStop(1, hexToRgba(color, 0.0));
-        return g;
-    }
-    function buildDatasets(chartData, ctx) {
-        const ctype = chartData.type || 'line';
-        const raw = chartData.datasets || [];
-        const datasets = raw.map((d, i) => {
-            const color = CHART_PALETTE[i % CHART_PALETTE.length];
-            const data = Array.isArray(d.data)
-                ? d.data.filter((v) => typeof v === 'number' && !isNaN(v))
-                : [];
-            const base = {
-                label: d.label || `Serie ${i + 1}`,
-                data,
-                borderColor: color,
-                backgroundColor: color,
-                tension: 0.35,
-                pointRadius: 3,
-                pointHoverRadius: 5,
-                borderWidth: 2,
-            };
-            if (ctype === 'line') {
-                base.fill = true;
-                base.backgroundColor = makeGradient(ctx, color, 300);
-            } else if (ctype === 'bar') {
-                base.fill = false;
-                base.backgroundColor = hexToRgba(color, 0.85);
-                base.borderWidth = 0;
-                base.borderRadius = 6;
-            }
-            return base;
-        });
-        if ((ctype === 'doughnut' || ctype === 'pie') && datasets[0]) {
-            const sliceColors = (raw[0].data || []).map((_, i) => CHART_PALETTE[i % CHART_PALETTE.length]);
-            datasets[0] = Object.assign(datasets[0], {
-                backgroundColor: sliceColors,
-                borderColor: '#0c0c0f',
-                borderWidth: 2,
-                hoverOffset: 8,
-            });
-        }
-        return datasets;
-    }
-    function createChart(canvas, chartData, responsive, showTitle) {
-        const ctx = canvas.getContext('2d');
-        const ctype = chartData.type || 'line';
-        const labels = (chartData.labels || [])
-            .filter((l) => l !== null && l !== undefined)
-            .map(String);
-        const datasets = buildDatasets(chartData, ctx);
-        const isPie = ctype === 'doughnut' || ctype === 'pie';
-        return new Chart(ctx, {
-            type: ctype,
-            data: { labels, datasets },
-            options: {
-                responsive: responsive !== false,
-                maintainAspectRatio: false,
-                interaction: { mode: 'index', intersect: false },
-                plugins: {
-                    title: {
-                        display: showTitle !== false && !!chartData.title,
-                        text: chartData.title,
-                        color: '#e5e5e5',
-                        font: { family: CHART_FONT, size: 14, weight: '700' },
-                        padding: { bottom: 12 },
-                    },
-                    legend: {
-                        position: isPie ? 'bottom' : 'top',
-                        labels: {
-                            color: '#c9c9c9',
-                            font: { family: CHART_FONT, size: 12 },
-                            usePointStyle: true,
-                            pointStyle: 'circle',
-                            boxWidth: 8,
-                            padding: 16,
-                        },
-                    },
-                    tooltip: {
-                        backgroundColor: 'rgba(18,18,22,0.96)',
-                        titleColor: '#ffffff',
-                        bodyColor: '#e5e5e5',
-                        borderColor: 'rgba(255,255,255,0.1)',
-                        borderWidth: 1,
-                        padding: 10,
-                        cornerRadius: 8,
-                        displayColors: true,
-                        usePointStyle: true,
-                        titleFont: { family: CHART_FONT },
-                        bodyFont: { family: CHART_FONT },
-                    },
-                },
-                scales: isPie ? {} : {
-                    x: {
-                        ticks: { color: '#8a8a8a', font: { family: CHART_FONT, size: 11 } },
-                        grid: { color: 'rgba(255,255,255,0.04)', drawBorder: false },
-                        border: { display: false },
-                    },
-                    y: {
-                        ticks: { color: '#8a8a8a', font: { family: CHART_FONT, size: 11 } },
-                        grid: { color: 'rgba(255,255,255,0.04)' },
-                        border: { display: false },
-                        beginAtZero: true,
-                    },
-                },
-            },
-        });
-    }
+    // createChart + paleta: insights_charts.js (VzCharts). El registro
+    // chatCharts y destroyChatCharts se quedan aquí (estado del chat).
     function destroyChatCharts() {
         chatCharts.forEach((c) => { try { c.destroy(); } catch (e) { /* noop */ } });
         chatCharts.length = 0;
@@ -658,49 +435,22 @@
     }
 
     // ── Llamadas API ───────────────────────────────────────
-    async function apiGet(url) {
-        const r = await fetch(url, { headers: { 'Accept': 'application/json' } });
-        return r.json();
-    }
-    async function apiSend(url, body) {
-        const r = await fetch(url, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-            body: JSON.stringify(body),
-        });
-        return r.json();
-    }
-    async function apiPatch(url, body) {
-        const r = await fetch(url, {
-            method: 'PATCH',
-            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-            body: JSON.stringify(body),
-        });
-        return r.json();
-    }
-    async function apiDelete(url) {
-        const r = await fetch(url, {
-            method: 'DELETE',
-            headers: { 'Accept': 'application/json' },
-        });
-        return r.json();
-    }
+    // Las llamadas HTTP viven en insights_api.js (VzApi).
 
     let allConversations = [];
     let convSearchTerm = '';
 
-    function normalizeStr(s) {
-        return (s || '').toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu, '');
-    }
+    // normalizeStr vive en insights_render.js (VzRender).
 
     function buildConvItem(c) {
         const item = document.createElement('div');
         item.className = 'conv-item w-full text-left px-3 py-2.5 rounded-xl' +
             (c.id === currentConvId ? ' active' : '');
         item.dataset.cid = c.id;
+        item.title = c.title || 'Análisis sin título';
         item.innerHTML =
             `<span class="material-symbols-outlined text-[16px]" style="color:${c.pinned ? 'var(--primary)' : 'var(--text-dim)'}">${c.pinned ? 'push_pin' : 'description'}</span>
-             <span class="flex-1 min-w-0 truncate text-xs font-medium" style="color:var(--text-muted)">${escapeHtml(c.title || 'Untitled analysis')}</span>
+             <span class="flex-1 min-w-0 truncate text-xs font-medium" style="color:var(--text-muted)">${escapeHtml(c.title || 'Análisis sin título')}</span>
              ${c.pinned ? '<span class="vz-pin-dot"></span>' : ''}
              <button class="vz-kebab" data-kebab title="More options" aria-label="More options"><span class="material-symbols-outlined">more_vert</span></button>`;
         item.onclick = () => selectConversation(c.id);
@@ -721,7 +471,7 @@
         hideConvSkeleton();
         const term = normalizeStr(convSearchTerm);
         const list = term
-            ? allConversations.filter((c) => normalizeStr(c.title || 'Untitled analysis').includes(term))
+            ? allConversations.filter((c) => normalizeStr(c.title || 'Análisis sin título').includes(term))
             : allConversations;
         convListEl.innerHTML = '';
         const emptyState = document.getElementById('conv-empty-state');
@@ -732,7 +482,7 @@
                 convListEl.style.display = '';
                 const empty = document.createElement('div');
                 empty.className = 'vz-conv-empty';
-                empty.textContent = 'No results';
+                empty.textContent = 'Sin resultados';
                 convListEl.appendChild(empty);
             } else {
                 // No conversations at all → show fancy empty state
@@ -744,8 +494,22 @@
         // We have items → show list, hide empty state
         convListEl.style.display = '';
         if (emptyState) emptyState.hidden = true;
-        list.forEach((c) => convListEl.appendChild(buildConvItem(c)));
+        // Agrupadas por fecha, como en LibreChat (la API ya viene ordenada)
+        let lastGroup = null;
+        list.forEach((c) => {
+            const group = convGroupLabel(c);
+            if (group !== lastGroup) {
+                const head = document.createElement('div');
+                head.className = 'vz-conv-group';
+                head.textContent = group;
+                convListEl.appendChild(head);
+                lastGroup = group;
+            }
+            convListEl.appendChild(buildConvItem(c));
+        });
     }
+
+    // convGroupLabel vive en insights_render.js (VzRender).
 
     function hideConvSkeleton() {
         const skel = document.getElementById('conv-list-skeleton');
@@ -817,6 +581,12 @@
             hideLoadingMessages();
             if (!data.success) {
                 console.warn('[Copilot VZ] selectConversation: API returned success=false', data);
+                // La conversación guardada ya no existe (borrada, otra
+                // cuenta, BD recreada): soltar TAMBIÉN el id en memoria.
+                // Si no, sendMessage cree que hay conversación activa y
+                // el próximo envío cae al vacío (POST .../23/messages 404).
+                currentConvId = null;
+                currentConvHasMessages = false;
                 saveConvToStorage(null);
                 showEmptyState();
                 return;
@@ -824,7 +594,7 @@
             destroyChatCharts();
             messagesEl.innerHTML = '';
             const conv = data.data;
-            titleEl.textContent = conv.title || 'New analysis';
+            titleEl.textContent = conv.title || 'Nuevo análisis';
             currentConvHasMessages = !!(conv.messages && conv.messages.length);
             updateHeaderButtons();
             updateContextRing(data.context_usage !== undefined ? data.context_usage : 0);
@@ -867,6 +637,9 @@
         } catch (e) {
             hideLoadingMessages();
             console.warn('[Copilot VZ] selectConversation: fetch failed', e);
+            // Mismo hueco que arriba: no dejar un id fantasma en memoria.
+            currentConvId = null;
+            currentConvHasMessages = false;
             saveConvToStorage(null);
             showEmptyState();
         }
@@ -1024,7 +797,7 @@
             saveConvToStorage(null);
             currentConvHasMessages = false;
             updateHeaderButtons();
-            titleEl.textContent = 'New analysis';
+            titleEl.textContent = 'Nuevo análisis';
             await loadConversations();
             closeConvDrawer();
         } catch (e) {
@@ -1053,7 +826,7 @@
             }
             currentConvId = data.data.id;
             _disclaimerShown = false;
-            titleEl.textContent = 'New analysis';
+            titleEl.textContent = 'Nuevo análisis';
             await loadConversations();
             await proceedSend(text, currentConvId, null);
         } catch (e) {
@@ -1069,12 +842,10 @@
         const wrap = document.createElement('div');
         wrap.className = 'flex flex-col items-start vz-msg-row';
         wrap.id = 'typing-indicator';
+        wrap.dataset.role = 'assistant';
         wrap.innerHTML =
-            `<div class="vz-bubble relative rounded-2xl px-3 py-2.5" style="background:var(--bg-card-alt);">
-                <div class="flex items-center gap-1.5 mb-0.5">
-                    <span class="material-symbols-outlined text-[13px] text-[var(--primary)]">bubble_chart</span>
-                    <span class="text-[10px] font-bold" style="color:var(--text-muted); text-transform:uppercase; letter-spacing:0.1em;">Estratega</span>
-                </div>
+            `<div class="flex items-center gap-2 py-1">
+                <span class="vz-avatar">VZ</span>
                 <div class="vz-typing-dots">
                     <span class="vz-dot"></span>
                     <span class="vz-dot"></span>
@@ -1116,7 +887,7 @@
             handleResponse(data, text);
         } catch (e) {
             removeTypingIndicator();
-            appendError('Could not connect to Estratega. Please try again.');
+            appendError('No pude conectarme. Inténtalo de nuevo.');
         } finally {
             resetComposer();
         }
@@ -1248,14 +1019,14 @@
             });
             removeTypingIndicator();
             if (!data || !data.success) {
-                appendError((data && data.message) || 'Could not edit the message.');
+                appendError((data && data.message) || 'No se pudo editar el mensaje.');
                 await selectConversation(currentConvId);
                 return;
             }
             await selectConversation(currentConvId);
         } catch (e) {
             removeTypingIndicator();
-            appendError('Could not edit the message.');
+            appendError('No se pudo editar el mensaje.');
         } finally {
             isBusy = false;
             resetComposer();
@@ -1276,19 +1047,30 @@
             });
             removeTypingIndicator();
             if (!data || !data.success) {
-                appendError((data && data.message) || 'Could not regenerate the response.');
+                appendError((data && data.message) || 'No se pudo regenerar la respuesta.');
                 return;
             }
             await selectConversation(currentConvId);
         } catch (e) {
             removeTypingIndicator();
-            appendError('Could not regenerate the response.');
+            appendError('No se pudo regenerar la respuesta.');
         } finally {
             setBusyBtn(btn, false);
         }
     }
 
     messagesEl.addEventListener('click', (e) => {
+        const copyBtn = e.target.closest('[data-copy-code]');
+        if (copyBtn) {
+            const pre = copyBtn.closest('.vz-md-pre');
+            const code = pre ? pre.querySelector('code') : null;
+            if (code) {
+                copyText(code.innerText);
+                copyBtn.textContent = 'Copiado';
+                setTimeout(() => { copyBtn.textContent = 'Copiar'; }, 1200);
+            }
+            return;
+        }
         const actBtn = e.target.closest('.vz-act');
         if (!actBtn) return;
         const wrap = actBtn.closest('[data-role]');
@@ -1296,6 +1078,10 @@
         const act = actBtn.dataset.act;
         if (act === 'edit') startEdit(wrap, actBtn);
         else if (act === 'regen') regenerate(wrap, actBtn);
+        else if (act === 'copy') {
+            const content = wrap.querySelector('.content');
+            if (content) copyText(content.innerText);
+        }
     });
 
     // ── Input UX ───────────────────────────────────────────
@@ -1358,9 +1144,11 @@
             if (getState() === 'expanded') {
                 panel.classList.add('vz-drawer--expanded');
                 if (icon) icon.textContent = 'dock_to_left';
+                toggleBtn.title = 'Contraer panel';
             } else {
                 panel.classList.remove('vz-drawer--expanded');
                 if (icon) icon.textContent = 'dock_to_right';
+                toggleBtn.title = 'Expandir panel';
             }
         }
 
@@ -1380,7 +1168,7 @@
     function openRenameModal(cid, currentTitle) {
         if (!cid) return;
         renameTargetId = cid;
-        renameInput.value = (currentTitle && currentTitle !== 'New analysis') ? currentTitle : '';
+        renameInput.value = (currentTitle && currentTitle !== 'Nuevo análisis') ? currentTitle : '';
         renameModal.hidden = false;
         setTimeout(() => { renameInput.focus(); renameInput.select(); }, 30);
     }
@@ -1458,19 +1246,12 @@
     const deleteModal = $('#delete-modal');
     const deleteConv = $('#delete-conv');
     const deleteMeta = $('#delete-meta');
-    const ES_MONTHS = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio',
-        'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
-    function formatEsDate(iso) {
-        if (!iso) return '';
-        const d = new Date(iso);
-        if (isNaN(d.getTime())) return '';
-        return `${d.getDate()} de ${ES_MONTHS[d.getMonth()]}`;
-    }
+    // ES_MONTHS/formatEsDate viven en insights_render.js (VzRender).
     let deleteTargetId = null;
     function openDeleteModal(c) {
         if (!c) return;
         deleteTargetId = c.id;
-        deleteConv.textContent = `“${c.title || 'Untitled analysis'}”`;
+        deleteConv.textContent = `“${c.title || 'Análisis sin título'}”`;
         const n = c.message_count || 0;
         deleteMeta.textContent = `Created ${formatEsDate(c.created_at)} • ${n} ${n === 1 ? 'message' : 'messages'}`;
         deleteModal.hidden = false;
@@ -1484,7 +1265,7 @@
         const wasCurrent = cid === currentConvId;
         if (wasCurrent) {
             currentConvId = null;
-            titleEl.textContent = 'New analysis';
+            titleEl.textContent = 'Nuevo análisis';
             destroyChatCharts();
             messagesEl.innerHTML = '';
             showEmptyState();
@@ -1520,46 +1301,7 @@
         if (edit) edit.style.display = show ? '' : 'none';
     }
 
-    function copyText(text) {
-        const done = () => showToast('Copiado al portapapeles');
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text));
-        } else {
-            fallbackCopy(text);
-        }
-    }
-    function fallbackCopy(text) {
-        const ta = document.createElement('textarea');
-        ta.value = text;
-        ta.style.position = 'fixed';
-        ta.style.opacity = '0';
-        document.body.appendChild(ta);
-        ta.select();
-        try { document.execCommand('copy'); showToast('Copiado al portapapeles'); } catch (e) { /* noop */ }
-        document.body.removeChild(ta);
-    }
-    function buildTranscriptMd(messages, title) {
-        let md = `# ${title || 'Estratega Analysis'}\n\n`;
-        (messages || []).forEach((m) => {
-            const who = m.role === 'user' ? 'Tú' : 'Estratega';
-            md += `**${who}:**\n${m.content}\n\n`;
-        });
-        return md;
-    }
-    function downloadMd(title, text) {
-        const safe = (title || 'analisis-copilot-vz')
-            .replace(/[^\w\s-]/g, '').trim().replace(/\s+/g, '-').slice(0, 60)
-            || 'analisis-copilot-vz';
-        const blob = new Blob([text], { type: 'text/markdown;charset=utf-8' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = safe + '.md';
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        URL.revokeObjectURL(url);
-    }
+    // Portapapeles, transcripción y descargas: insights_export.js (VzExport).
     function renderContext(messages, title) {
         const body = $('#context-body');
         body.innerHTML = '';
@@ -1592,7 +1334,7 @@
                 showToast('No context yet in this conversation');
                 return;
             }
-            $('#context-sub').textContent = conv.title || 'Untitled analysis';
+            $('#context-sub').textContent = conv.title || 'Análisis sin título';
             renderContext(conv.messages || [], conv.title);
             // Reúne las gráficas de la conversación para el visor de exportación.
             contextCharts = (conv.messages || [])
@@ -1631,18 +1373,7 @@
         // duplicado: la tarjeta del visor ya muestra el título).
         return createChart(canvas, chartData, false, false);
     }
-    function downloadChartPng(chart, title) {
-        const url = chart.toBase64Image('image/png', 1);
-        const safe = (title || 'grafica-copilot-vz')
-            .replace(/[^\w\s-]/g, '').trim().replace(/\s+/g, '-').slice(0, 60)
-            || 'grafica-copilot-vz';
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = safe + '.png';
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-    }
+    // downloadChartPng vive en insights_export.js (VzExport).
     function openChartModal() {
         const body = $('#chart-body');
         chartExportInstances.forEach((c) => { try { c.destroy(); } catch (e) { /* noop */ } });
@@ -1745,10 +1476,7 @@
     const OB_BASE = '/insights/api/onboarding';
     let _onboardingCache = null;
 
-    async function apiForm(url, form) {
-        const r = await fetch(url, { method: 'POST', credentials: 'same-origin', body: form });
-        return r.json();
-    }
+    // apiForm también vive en insights_api.js (VzApi).
 
     async function fetchOnboarding(force) {
         if (!force && _onboardingCache) return _onboardingCache;
@@ -2010,7 +1738,7 @@
         function setSwitch(btn, on) {
             if (!btn) return;
             btn.setAttribute('aria-checked', String(on));
-            btn.style.backgroundColor = on ? '#6366f1' : 'rgba(255,255,255,0.15)';
+            btn.style.backgroundColor = on ? '#eebf4e' : 'rgba(255,255,255,0.15)';
             var knob = btn.querySelector('span');
             if (knob) knob.style.transform = on ? 'translateX(18px)' : 'translateX(0)';
         }

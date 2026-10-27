@@ -25,7 +25,7 @@ def chart_for_intent(restaurant_id, intent, result):
 
     if intent in ('sales_today', 'sales_yesterday'):
         start = today - timedelta(days=6)
-        series = dict(data_service.daily_series_since(restaurant_id, start))
+        series = dict(data_service.daily_paid_series_since(restaurant_id, start))
         labels, data = [], []
         for i in range(6, -1, -1):
             d = today - timedelta(days=i)
@@ -52,7 +52,7 @@ def chart_for_intent(restaurant_id, intent, result):
 
     if intent == 'week_sales':
         start = today - timedelta(days=6)
-        series = dict(data_service.daily_series_since(restaurant_id, start))
+        series = dict(data_service.daily_paid_series_since(restaurant_id, start))
         labels, data = [], []
         for i in range(6, -1, -1):
             d = today - timedelta(days=i)
@@ -64,7 +64,7 @@ def chart_for_intent(restaurant_id, intent, result):
     if intent == 'month_sales':
         start = today - timedelta(days=29)
         # Agrupar por semana para no saturar
-        series = dict(data_service.daily_series_since(restaurant_id, start))
+        series = dict(data_service.daily_paid_series_since(restaurant_id, start))
         weeks = []
         week_start = start
         while week_start <= today:

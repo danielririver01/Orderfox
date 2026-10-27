@@ -16,9 +16,16 @@ from app.models import CopilotConversation, CopilotMessage
 
 
 def list_conversations(user_id, source='insights', limit=200):
+    # `source` puede ser una fuente ('insights') o varias (('insights',
+    # 'cash_register')): desde la fusión, Copilot VZ muestra en un solo
+    # historial las conversaciones de ambos orígenes.
+    sources = (source,) if isinstance(source, str) else tuple(source)
     return (
         CopilotConversation.query
-        .filter_by(user_id=user_id, source=source)
+        .filter(
+            CopilotConversation.user_id == user_id,
+            CopilotConversation.source.in_(sources),
+        )
         .order_by(
             CopilotConversation.pinned.desc(),
             CopilotConversation.updated_at.desc(),

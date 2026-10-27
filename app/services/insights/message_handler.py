@@ -25,6 +25,12 @@ from app.services.insights import (
 from app.services.insights import (
     conversation_service as cs,
 )
+from app.services.cash_register_copilot import (
+    _methods_filter,
+    build_cash_context,
+    extract_payment_methods,
+    resolve_cash_period,
+)
 from app.services.insights.helpers import (
     CALC_IMPACT_RE as _CALC_IMPACT_RE,
 )
@@ -146,6 +152,15 @@ def handle_post_message(cid, user, conv, data):
         'detail': f"Nivel: {cls['level']}, intención: {cls.get('intent', '—')}",
     })
 
+    # ── Fusión Copilot: origen y segmentación del turno ──────────────────
+    # cash_period llega SOLO desde el drawer de Caja: es el periodo que el
+    # usuario está mirando en su pantalla. pay_methods es el filtro por
+    # método de pago detectado en el mensaje ("solo nequi"): segmenta
+    # TODO el contexto de caja del turno (vía rápida y análisis).
+    cash_period = data.get('cash_period') or None
+    drawer_mode = bool(cash_period)
+    pay_methods = extract_payment_methods(content)
+
     # ── Gestión de contexto: estimar uso y comprimir si es necesario ──
     g.context_usage = 0
     g.context_optimized = False
@@ -224,7 +239,7 @@ def handle_post_message(cid, user, conv, data):
     general_assist = classifier.is_general_assistance(content)
     catalog_query = classifier.is_catalog_query(content)
     stage = data_service.get_data_stage(conv.restaurant_id)
-    if not general_assist and not catalog_query:
+    if not drawer_mode and not general_assist and not catalog_query:
         if stage['level'] == 0:
             return _empty_state_response(conv, 'no_catalog')
         if stage['level'] == 1:
@@ -233,17 +248,19 @@ def handle_post_message(cid, user, conv, data):
     # ── Nivel 1: consulta rápida ──
     if cls['level'] == 'quick':
         t_step = time.time()
-        result = data_service.handle_quick(conv.restaurant_id, cls['intent'])
+        result = data_service.handle_quick(
+            conv.restaurant_id, cls['intent'], methods=pay_methods or None)
         thinking_steps.append({
             'label': 'Ejecutando consulta SQL',
             'icon': 'data_object',
             'duration_ms': int((time.time() - t_step) * 1000),
             'detail': f"Intención: {cls['intent']}",
         })
-        if data_service.is_empty_quick_result(result):
+        if not drawer_mode and data_service.is_empty_quick_result(result):
             label = data_service.window_label_from_days(cls['window'])
             return _empty_state_response(conv, 'no_data_window', window_label=label)
-        chart = chart_service.chart_for_intent(conv.restaurant_id, cls['intent'], result)
+        chart = None if pay_methods else chart_service.chart_for_intent(
+            conv.restaurant_id, cls['intent'], result)
         execution_ms = int((time.time() - t0) * 1000)
         meta = {
             'type': 'quick',
@@ -260,6 +277,8 @@ def handle_post_message(cid, user, conv, data):
             meta['chart'] = chart
         if stage['level'] == 2:
             meta['note'] = _LEARNING_NOTE
+        if pay_methods:
+            meta['filter'] = _methods_filter(pay_methods)
         assistant_msg = cs.add_message(cid, 'assistant', result['text'], meta)
         return jsonify({
             'success': True,
@@ -276,7 +295,7 @@ def handle_post_message(cid, user, conv, data):
         })
 
     # ── Nivel 2: análisis IA ──
-    if not general_assist and not catalog_query and not data_service.has_sales(conv.restaurant_id, cls['window']):
+    if not drawer_mode and not general_assist and not catalog_query and not data_service.has_sales(conv.restaurant_id, cls['window']):
         label = data_service.window_label_from_days(cls['window'])
         kind = 'chart_empty' if re.search(
             r'gr.ffic|chart|visualiz', content.lower(),
@@ -386,6 +405,35 @@ def handle_post_message(cid, user, conv, data):
             conv.restaurant_id, days=cls['window'],
             include_catalog=catalog_query, depth=analysis_depth,
         )
+        # Fusión Copilot: contexto de caja del turno. cash_period trae las
+        # cifras del periodo que el usuario mira en su pantalla de Caja
+        # (misma fuente, base paid_at); con filtro por método, cash_today
+        # también se entrega segmentado para que ninguna cifra del turno
+        # mezcle métodos. Un fallo de caja nunca rompe el análisis.
+        try:
+            if drawer_mode:
+                c_start, c_end, c_label = resolve_cash_period(cash_period)
+                context['cash_period'] = build_cash_context(
+                    conv.restaurant_id, c_start, c_end, c_label,
+                    methods=pay_methods or None,
+                )
+            if pay_methods:
+                from app.services.cash_register_service import (
+                    CashRegisterService,
+                )
+                t_start, t_end = CashRegisterService.resolve_range('today')
+                f_summary = CashRegisterService.get_summary(
+                    conv.restaurant_id, t_start, t_end, method=pay_methods)
+                f_pending = CashRegisterService.get_pending(conv.restaurant_id)
+                context['cash_today'] = {
+                    'period': 'Hoy',
+                    'summary': f_summary,
+                    'pending_unpaid': f_pending[:10],
+                    'pending_unpaid_count': len(f_pending),
+                    'filter': _methods_filter(pay_methods),
+                }
+        except Exception:  # pragma: no cover - el análisis sigue sin caja
+            pass
         history = cs.get_messages(cid)
         history_for_llm = [m for m in history if m.id != user_msg.id]
         # Fase 2: best practices de industria (máx 1 documento, ~800 tokens).
@@ -399,11 +447,19 @@ def handle_post_message(cid, user, conv, data):
             'detail': f"Historial: {len(history_for_llm)} mensajes, modo: {analysis_depth}",
         })
 
-        # ── Web Search (siempre activo, el LLM decide si usarlo) ──
+        # ── Web Search (solo si la pregunta necesita contexto externo) ──
+        # La compuerta is_web_search_query decide: precios de mercado,
+        # tendencias o economía → buscar; datos del propio negocio → NUNCA
+        # (el contexto interno basta, y buscar la pregunta literal en
+        # internet devolvía basura —un post de Instagram— que el modelo
+        # terminaba citando como fuente de un análisis de ventas).
         web_results = None
         web_search_used = False
         from app.services.insights import web_search
-        can_search = web_search.check_and_reset_monthly_counter(_restaurant)
+        can_search = (
+            web_search.check_and_reset_monthly_counter(_restaurant)
+            and web_search.is_web_search_query(content)
+        )
         if can_search:
             t_step = time.time()
             try:
@@ -513,6 +569,8 @@ def handle_post_message(cid, user, conv, data):
     if parsed.get('title') and not conv.title:
         cs.set_title(cid, parsed['title'][:200])
 
+    if pay_methods:
+        meta['filter'] = _methods_filter(pay_methods)
     assistant_msg = cs.add_message(cid, 'assistant', parsed['text'], meta)
 
     try:

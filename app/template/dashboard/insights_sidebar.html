@@ -18,19 +18,9 @@
         </div>
     </div>
 
-    <div class="vz-profile-section">
-        <div class="vz-profile-avatar">
-            <span class="material-symbols-outlined text-[18px] text-[var(--primary)]">account_circle</span>
-        </div>
-        <div class="vz-profile-info">
-            <p class="vz-profile-name">{{ user.username or restaurant.name or 'Admin' }}</p>
-            <p class="vz-profile-plan">{{ plan_name or restaurant.plan_type }}</p>
-        </div>
-    </div>
-
     <nav class="px-3 space-y-0.5">
         <button type="button" class="vz-nav-btn" id="btn-new-conv">
-            <span class="material-symbols-outlined text-[18px]">chat_bubble</span>
+            <span class="material-symbols-outlined text-[18px]">edit_square</span>
             <span class="vz-sidebar-label">Nueva conversación</span>
         </button>
     </nav>
@@ -66,5 +56,15 @@
         </div>
     </div>
 
+    <!-- Perfil abajo, como en LibreChat -->
+    <div class="vz-profile-section">
+        <div class="vz-profile-avatar">
+            <span class="material-symbols-outlined text-[18px] text-[var(--primary)]">account_circle</span>
+        </div>
+        <div class="vz-profile-info">
+            <p class="vz-profile-name">{{ user.username or restaurant.name or 'Admin' }}</p>
+            <p class="vz-profile-plan">{{ plan_name or restaurant.plan_type }}</p>
+        </div>
+    </div>
 
 </aside>

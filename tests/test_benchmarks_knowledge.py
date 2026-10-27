@@ -196,10 +196,11 @@ class TestBenchmarkLookup:
         assert benchmarks_for_context(sample_restaurant) is None
 
     def test_context_includes_benchmarks(self, db, sample_restaurant, monkeypatch):
-        from app.services.insights import data_service
+        from app.services.insights import data_context, data_service
         # build_context usa dayofweek() (MySQL), que no existe en SQLite.
+        # Se parchea donde se USA (data_context), no en la fachada.
         monkeypatch.setattr(
-            data_service, '_weekday_sales',
+            data_context, '_weekday_sales',
             lambda rid, start: {i: 0 for i in range(7)},
         )
         self._seed_global_and_cuisine(db, 'general')
@@ -353,7 +354,7 @@ class TestPromptBuilderKnowledge:
         assert 'period_start' in prompt_builder.SYSTEM_PROMPT
 
     def test_prompt_version_bumped(self):
-        assert prompt_builder.PROMPT_VERSION == 'v1.6'
+        assert prompt_builder.PROMPT_VERSION == 'v1.8'
 
     def test_knowledge_injected_as_system_message(self):
         msgs = prompt_builder.build_analysis_messages(
@@ -362,10 +363,13 @@ class TestPromptBuilderKnowledge:
         kinds = [m['content'] for m in msgs if m['role'] == 'system']
         assert any('CONOCIMIENTO DE INDUSTRIA' in c for c in kinds)
 
-    def test_cash_prompt_ignores_knowledge(self):
+    def test_custom_prompt_ignores_knowledge(self):
+        # Con un system_prompt custom (extensión genérica), el bloque de
+        # conocimiento de industria NO se inyecta: es guía del cerebro
+        # único (SYSTEM_PROMPT), no de prompts alternos.
         msgs = prompt_builder.build_analysis_messages(
             user_message='hola', context={'a': 1},
-            system_prompt=prompt_builder.CASH_SYSTEM_PROMPT,
+            system_prompt='Prompt alterno de prueba.',
             knowledge='# Guía\nContenido',
         )
         assert all('CONOCIMIENTO DE INDUSTRIA' not in m['content']

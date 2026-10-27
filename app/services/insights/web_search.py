@@ -27,6 +27,7 @@ _WEB_SEARCH_PATTERNS = [
     # Precios de mercado
     re.compile(r'precio.*(hoy|actual|mercado|colombia|mayorista|plaza|proveedor)', re.IGNORECASE),
     re.compile(r'cu[aá]nto cuesta', re.IGNORECASE),
+    re.compile(r'a c[oó]mo est[aá]', re.IGNORECASE),
     re.compile(r'cu[aá]nto est[aá]', re.IGNORECASE),
     re.compile(r'cu[aá]nto vale', re.IGNORECASE),
     re.compile(r'cu[aá]nto cobr', re.IGNORECASE),
@@ -124,6 +125,12 @@ def search(query: str, max_results: int = 3) -> list[dict]:
             search_depth='basic',
             max_results=max_results,
             include_answer=False,
+            # Fuentes citables para un negocio: fuera redes sociales
+            # (un post de Instagram no es referencia de precios).
+            exclude_domains=[
+                'instagram.com', 'facebook.com', 'tiktok.com',
+                'x.com', 'twitter.com',
+            ],
         )
         results = []
         for r in response.get('results', []):
