@@ -43,12 +43,12 @@ html, body {
     }
     
     /* Adjust QR card padding */
-    .bg-white.dark\:bg-\[\#141414\] {
+    .bg-\[\#1d1913\] {
         padding: 1.5rem !important;
     }
     
     /* Make QR image container fluid */
-    .bg-gray-50.dark\:bg-\[\#0a0a0a\] {
+    .bg-\[\#14110c\] {
         padding: 1rem !important;
     }
     
@@ -83,11 +83,11 @@ html, body {
         padding: 0.75rem;
     }
     
-    .bg-white.dark\:bg-\[\#141414\] {
+    .bg-\[\#1d1913\] {
         padding: 1rem !important;
     }
     
-    .bg-gray-50.dark\:bg-\[\#0a0a0a\] {
+    .bg-\[\#14110c\] {
         padding: 0.75rem !important;
     }
     
@@ -104,7 +104,7 @@ html, body {
         padding: 0.5rem;
     }
     
-    .bg-white.dark\:bg-\[\#141414\]\[p-6\] {
+    .bg-\[\#1d1913\]\[p-6\] {
         padding: 1rem !important;
     }
     
@@ -125,11 +125,11 @@ html, body {
         padding: 1.5rem;
     }
     
-    .bg-white.dark\:bg-\[\#141414\] {
+    .bg-\[\#1d1913\] {
         padding: 2rem !important;
     }
     
-    .bg-gray-50.dark\:bg-\[\#0a0a0a\] {
+    .bg-\[\#14110c\] {
         padding: 1.5rem !important;
     }
 }
@@ -154,7 +154,7 @@ html, body {
     padding-right: 1rem !important;
 }
 
-.bg-white.dark\:bg-\[\#141414\]\[p-6\] {
+.bg-\[\#1d1913\]\[p-6\] {
     max-width: 100% !important;
     width: auto !important;
 }
