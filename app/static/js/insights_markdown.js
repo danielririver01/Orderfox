@@ -25,7 +25,11 @@ function renderMarkdown(src) {
         return '\u0001' + (codeBlocks.length - 1) + '\u0001';
     });
     let s = escapeHtml(raw);
-    s = s.replace(/(?:^\s*\|.*\|[ \t]*$)+/gm, (block) => buildMdTable(block));
+    // El \n? final es CLAVE: sin consumir el salto, el ^ de la siguiente
+    // iteración no calza y el + casa línea por línea (buildMdTable
+    // recibía una sola fila y devolvía el texto crudo: las tablas no
+    // se renderizaban). Con \n? el bloque completo llega a buildMdTable.
+    s = s.replace(/(?:^\s*\|.*\|[ \t]*\n?)+/gm, (block) => buildMdTable(block));
     s = s
         .replace(/^###\s+(.+)$/gm, '<h3 class="vz-md-h">$1</h3>')
         .replace(/^##\s+(.+)$/gm, '<h2 class="vz-md-h">$1</h2>')

@@ -165,7 +165,10 @@
     function renderMarkdown(src) {
         let s = escapeHtml(src || '');
         s = s
-            .replace(/(?:^\s*\|.*\|[ \t]*$)+/gm, (block) => buildCrcTable(block))
+            // El \n? final permite que el + abarque el bloque completo;
+            // sin él, la regex casaba línea por línea y las tablas
+            // nunca llegaban enteras a buildCrcTable (bug histórico).
+            .replace(/(?:^\s*\|.*\|[ \t]*\n?)+/gm, (block) => buildCrcTable(block))
             .replace(/^###\s+(.+)$/gm, '<h3 class="crc-md-h">$1</h3>')
             .replace(/^##\s+(.+)$/gm, '<h2 class="crc-md-h">$1</h2>')
             .replace(/^#\s+(.+)$/gm, '<h1 class="crc-md-h">$1</h1>')
