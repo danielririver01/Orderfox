@@ -57,9 +57,9 @@
 
       <!-- ================= Columna izquierda: foto ================= -->
       <section class="bg-[#1d1913] border border-white/[0.06] rounded-[18px] p-5 md:self-start">
-        <div class="flex items-center gap-2 mb-3">
-          <span class="text-[11px] font-black text-gray-400 uppercase tracking-widest">Foto del producto</span>
-          {{ help('Una foto ayuda a vender más, pero puedes agregarla después. Se recomienda cuadrada (800x800) y máximo 5 MB.') }}
+        <div class="mb-4">
+          <h2 class="text-base font-black text-white tracking-tight">Foto del producto</h2>
+          <p class="text-xs text-[#8a8272] font-medium mt-1">Opcional, pero una buena foto vende hasta 3x más.</p>
         </div>
 
         <div class="relative group">
@@ -114,7 +114,10 @@
       <div class="space-y-5 min-w-0">
 
         <section class="bg-[#1d1913] border border-white/[0.06] rounded-[18px] p-5 md:p-6 space-y-5">
-          <h2 class="text-[11px] font-black text-gray-400 uppercase tracking-[0.2em]">Datos del producto</h2>
+          <div>
+            <h2 class="text-base font-black text-white tracking-tight">Datos del producto</h2>
+            <p class="text-xs text-[#8a8272] font-medium mt-1">Lo esencial: c&#xF3;mo se llama, d&#xF3;nde vive en tu men&#xFA; y cu&#xE1;nto cuesta.</p>
+          </div>
 
           <!-- Nombre -->
           <div>
@@ -171,7 +174,10 @@
 
         <!-- Estado y etiquetas -->
         <section class="bg-[#1d1913] border border-white/[0.06] rounded-[18px] p-5 md:p-6">
-          <h2 class="text-[11px] font-black text-gray-400 uppercase tracking-[0.2em] mb-4">Estado y etiquetas</h2>
+          <div class="mb-5">
+            <h2 class="text-base font-black text-white tracking-tight">Visibilidad y etiquetas</h2>
+            <p class="text-xs text-[#8a8272] font-medium mt-1">Controla c&#xF3;mo aparece este producto en el men&#xFA; de tus clientes.</p>
+          </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {{ field_toggle(form.is_active, 'Mostrar en el menú',

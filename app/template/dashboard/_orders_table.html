@@ -91,6 +91,23 @@
       {% endfor %}
     </tbody>
   </table>
+  <!-- Paginación client-side (orders-page.js la llena; estilo Veylix: "1-15 de 42") -->
+  <div id="orders-pagination" class="hidden flex items-center justify-between px-6 py-3 border-t border-white/[0.06]">
+    <span id="orders-pagination-info" class="text-[11px] font-bold text-gray-500"></span>
+    <div class="flex items-center gap-1.5">
+      <button type="button" id="orders-pagination-prev" onclick="ordersGotoPage(ordersPage - 1)"
+        class="w-8 h-8 flex items-center justify-center rounded-lg bg-white/[0.03] border border-white/[0.06] text-gray-400 hover:text-white hover:bg-white/[0.06] transition-all disabled:opacity-30 disabled:cursor-not-allowed"
+        aria-label="Página anterior">
+        <span class="material-symbols-outlined text-[16px]">chevron_left</span>
+      </button>
+      <span id="orders-pagination-page" class="text-[11px] font-black text-gray-400 px-2"></span>
+      <button type="button" id="orders-pagination-next" onclick="ordersGotoPage(ordersPage + 1)"
+        class="w-8 h-8 flex items-center justify-center rounded-lg bg-white/[0.03] border border-white/[0.06] text-gray-400 hover:text-white hover:bg-white/[0.06] transition-all disabled:opacity-30 disabled:cursor-not-allowed"
+        aria-label="Página siguiente">
+        <span class="material-symbols-outlined text-[16px]">chevron_right</span>
+      </button>
+    </div>
+  </div>
   {% else %}
   <div class="text-center py-12">
     <span class="material-symbols-outlined text-4xl text-gray-600 block mb-2">receipt_long</span>

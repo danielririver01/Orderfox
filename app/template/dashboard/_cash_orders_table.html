@@ -26,4 +26,12 @@
       <tr><td colspan="5" class="text-center py-8 text-gray-600 text-sm">Cargando pedidos…</td></tr>
     </tbody>
   </table>
+  <div id="cash-pagination" class="hidden flex items-center justify-between px-6 py-3 border-t border-white/[0.06]">
+    <span id="cash-pagination-info" class="text-[11px] font-bold text-gray-500"></span>
+    <div class="flex items-center gap-1.5">
+      <button onclick="crState.page=Math.max(1,crState.page-1);loadOrders();" class="w-8 h-8 rounded-lg bg-white/[0.03] border border-white/[0.06] text-gray-400 hover:text-white text-[14px] leading-none" aria-label="Anterior">‹</button>
+      <span id="cash-pagination-page" class="text-[11px] font-black text-gray-400 px-1"></span>
+      <button onclick="crState.page++;loadOrders();" class="w-8 h-8 rounded-lg bg-white/[0.03] border border-white/[0.06] text-gray-400 hover:text-white text-[14px] leading-none" aria-label="Siguiente">›</button>
+    </div>
+  </div>
 </div>

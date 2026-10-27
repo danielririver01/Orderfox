@@ -175,10 +175,13 @@ async function refreshOrderList() {
             countEl.textContent = `${cards.length} pedidos`;
         }
 
-        // Reaplicar el filtro del buscador si quedaba texto
+        // Reaplicar el filtro del buscador si quedaba texto (esto también
+        // reaplica la paginación sobre las filas nuevas del fragmento)
         const searchEl = document.getElementById('orders-search');
         if (searchEl && searchEl.value && typeof window.filterOrdersTable === 'function') {
             window.filterOrdersTable(searchEl.value);
+        } else if (typeof window.applyOrdersView === 'function') {
+            window.applyOrdersView();
         }
 
         if (typeof showToast === 'function') {

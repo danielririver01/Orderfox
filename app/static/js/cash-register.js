@@ -8,6 +8,8 @@
  */
 
 let crState = {
+    page: 1,
+    pageSize: 15,
     range: 'today',
     customFrom: '',
     customTo: '',
@@ -133,7 +135,9 @@ async function loadOrders() {
         const body = await res.json();
         if (!res.ok || !body.success) throw new Error(body.error || 'Error al cargar pedidos');
 
-        renderOrders(wrapper, body.data);
+    // Reset paginación cuando cambia filtro (buscador o método)
+    crState.page = 1;
+    renderOrders(wrapper, body.data);
     } catch (err) {
         console.error('[Caja] loadOrders error:', err);
         const tbody2 = wrapper.querySelector('#cash-orders-book tbody');
@@ -169,7 +173,10 @@ function renderOrders(wrapper, orders) {
     }
 
     if (tbody) {
-        tbody.innerHTML = orders.map((o) => `
+        // Paginación client-side: muestra 15 por página
+        var perPage = crState.pageSize || 15;
+        var paginated = orders.slice((crState.page - 1) * perPage, crState.page * perPage);
+        tbody.innerHTML = paginated.map((o) => `
             <tr data-order-id="${o.id}"
               data-search="${o.order_number.toLowerCase()} ${(o.customer_name || '').toLowerCase()} ${methodLabel(o.payment_method).toLowerCase()}"
               onclick="window.location.href='/orders/${o.id}'"
@@ -210,6 +217,24 @@ function renderOrders(wrapper, orders) {
     }
 
     if (countEl) countEl.textContent = `${orders.length} pedido${orders.length !== 1 ? 's' : ''}`;
+
+    // Actualiza controles de paginación (footer de la tabla)
+    const pagInfo = document.getElementById('cash-pagination-info');
+    const pagPrev = document.getElementById('cash-pagination-prev');
+    const pagNext = document.getElementById('cash-pagination-next');
+    const pagPage = document.getElementById('cash-pagination-page');
+    if (pagInfo) {
+        var perPage = crState.pageSize || 15;
+        var totalPages = Math.max(1, Math.ceil(orders.length / perPage));
+        if (crState.page > totalPages) crState.page = totalPages;
+        var s = (crState.page - 1) * perPage + 1;
+        var e = Math.min(crState.page * perPage, orders.length);
+        pagInfo.textContent = orders.length > 0 ? (s + '\u2013' + e + ' de ' + orders.length) : '0 pedidos';
+        if (pagPage) pagPage.textContent = crState.page + ' / ' + totalPages;
+        if (pagPrev) pagPrev.disabled = crState.page <= 1;
+        if (pagNext) pagNext.disabled = crState.page >= totalPages || orders.length === 0;
+        document.getElementById('cash-pagination').classList.toggle('hidden', orders.length <= perPage);
+    }
 }
 
 async function loadPending() {
