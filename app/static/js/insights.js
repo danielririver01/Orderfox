@@ -14,6 +14,7 @@
     // Módulos puros extraídos (Fase 3): se cargan antes que este archivo.
     const { escapeHtml, renderMarkdown } = window.VzMarkdown;
     const { createChart } = window.VzCharts;
+    const { apiGet, apiSend, apiPatch, apiDelete, apiForm } = window.VzApi;
 
     const $ = (sel) => document.querySelector(sel);
     const messagesEl = $('#messages');
@@ -522,33 +523,7 @@
     }
 
     // ── Llamadas API ───────────────────────────────────────
-    async function apiGet(url) {
-        const r = await fetch(url, { headers: { 'Accept': 'application/json' } });
-        return r.json();
-    }
-    async function apiSend(url, body) {
-        const r = await fetch(url, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-            body: JSON.stringify(body),
-        });
-        return r.json();
-    }
-    async function apiPatch(url, body) {
-        const r = await fetch(url, {
-            method: 'PATCH',
-            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-            body: JSON.stringify(body),
-        });
-        return r.json();
-    }
-    async function apiDelete(url) {
-        const r = await fetch(url, {
-            method: 'DELETE',
-            headers: { 'Accept': 'application/json' },
-        });
-        return r.json();
-    }
+    // Las llamadas HTTP viven en insights_api.js (VzApi).
 
     let allConversations = [];
     let convSearchTerm = '';
@@ -1649,10 +1624,7 @@
     const OB_BASE = '/insights/api/onboarding';
     let _onboardingCache = null;
 
-    async function apiForm(url, form) {
-        const r = await fetch(url, { method: 'POST', credentials: 'same-origin', body: form });
-        return r.json();
-    }
+    // apiForm también vive en insights_api.js (VzApi).
 
     async function fetchOnboarding(force) {
         if (!force && _onboardingCache) return _onboardingCache;
