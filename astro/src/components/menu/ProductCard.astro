@@ -10,61 +10,40 @@ export interface Props {
 
 const { product, ordering, categoryName } = Astro.props;
 const hasModifiers = product.modifiers && product.modifiers.length > 0;
-const hasBadges = product.is_vegetarian || product.is_spicy || product.is_featured;
 const imageSrc = productImage(product.image_url, categoryName);
 ---
 
-<div
-  class="group flex h-full cursor-pointer overflow-hidden rounded-2xl border border-border-subtle bg-card transition hover:border-accent/40 hover:bg-card-hover lg:flex-col"
+{/* Tarjeta horizontal (foto izquierda) en todos los tamaños, como el
+    prototipo aprobado. Sin corazón: no hay favoritos en el producto. */}
+<article
+  class="group flex h-full cursor-pointer overflow-hidden rounded-[18px] border border-white/[0.06] bg-card shadow-lg shadow-black/10 transition hover:border-white/[0.14] hover:bg-card-hover"
   data-product-id={product.id}
 >
-  <!-- Imagen (móvil: 104px a la izquierda; desktop: arriba) -->
-  <div class="relative h-24 w-24 shrink-0 overflow-hidden lg:h-40 lg:w-full">
+  <div class="relative w-[104px] shrink-0 self-stretch overflow-hidden sm:w-[118px]">
     <img
-        src={imageSrc}
-        alt={product.name}
-        class="h-full w-full object-cover transition duration-300 group-hover:scale-105"
-        loading="lazy"
-      />
-
-    {hasBadges && (
-      <div class="absolute left-2 top-2 flex flex-wrap gap-1">
-        {product.is_vegetarian && (
-          <span class="flex items-center gap-1 rounded-full bg-veg/90 px-2 py-0.5 text-[10px] font-semibold text-cta-ink backdrop-blur">
-            <svg class="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
-            </svg>
-            Veg
-          </span>
-        )}
-        {product.is_spicy && (
-          <span class="rounded-full bg-accent-strong/90 px-2 py-0.5 text-[10px] font-semibold text-white backdrop-blur">
-            Picante
-          </span>
-        )}
-        {product.is_featured && (
-          <span class="rounded-full bg-accent/90 px-2 py-0.5 text-[10px] font-semibold text-cta-ink backdrop-blur">
-            Más pedido
-          </span>
-        )}
-      </div>
-    )}
+      src={imageSrc}
+      alt={product.name}
+      class="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-105"
+      loading="lazy"
+    />
   </div>
 
-  <!-- Contenido -->
-  <div class="flex min-w-0 flex-1 flex-col p-3 lg:flex-1 lg:flex-none">
-    <div class="flex items-start justify-between gap-2">
-      <h3 class="text-sm font-semibold text-ink">{product.name}</h3>
-      <span class="shrink-0 text-sm font-bold text-price">${product.price.toLocaleString('es-CO')}</span>
+  <div class="flex min-w-0 flex-1 flex-col p-3.5">
+    <div class="flex items-start gap-2">
+      <h3 class="text-sm font-semibold leading-snug text-ink">{product.name}</h3>
+      {product.is_featured && (
+        <span class="ml-auto shrink-0 rounded-full bg-[var(--brand)] px-2 py-0.5 text-[10px] font-bold text-[var(--brand-ink)]">Más pedido</span>
+      )}
     </div>
     {product.description && (
-      <p class="mt-0.5 line-clamp-2 text-xs text-ink-muted">{product.description}</p>
+      <p class="mt-1 line-clamp-2 text-xs leading-relaxed text-ink-muted">{product.description}</p>
     )}
 
-    <div class="mt-auto flex items-center gap-2 pt-2">
-      {hasModifiers && (
-        <span class="rounded-full border border-border-subtle bg-accent-bg px-2 py-0.5 text-[11px] font-medium text-accent">
-          Variantes
+    <div class="mt-auto flex items-center gap-1.5 pt-3">
+      <span class="text-[15px] font-bold text-price">${product.price.toLocaleString('es-CO')}</span>
+      {(product.is_vegetarian || product.is_spicy || hasModifiers) && (
+        <span class="truncate text-[10px] font-medium text-ink-faint">
+          {product.is_vegetarian ? '· Veg' : ''}{product.is_spicy ? '· Picante' : ''}{hasModifiers ? '· Variantes' : ''}
         </span>
       )}
       <button
@@ -79,4 +58,4 @@ const imageSrc = productImage(product.image_url, categoryName);
       </button>
     </div>
   </div>
-</div>
+</article>

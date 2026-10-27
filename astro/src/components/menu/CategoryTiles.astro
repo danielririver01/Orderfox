@@ -1,0 +1,35 @@
+---
+import type { Category } from '../../lib/types';
+import { productImage } from '../../lib/brand';
+
+export interface Props {
+  categories: Category[];
+}
+
+const { categories } = Astro.props;
+
+function tileImage(cat: Category): string {
+  if (cat.image_url && cat.image_url.trim()) return cat.image_url.trim();
+  const first = cat.products && cat.products.length > 0 ? cat.products[0] : null;
+  return productImage(first ? first.image_url : null, cat.name);
+}
+---
+
+{/* Explorar por categoría: fila deslizable de tarjetas con foto.
+    Al tocar una se activa el mismo filtro que las píldoras. */}
+<section aria-label="Explorar por categoría" class="mt-8">
+  <div class="sidebar-scroll -mx-4 flex gap-3 overflow-x-auto px-4 pb-1 sm:mx-0 sm:px-0">
+    {categories.map((cat) => (
+      <button
+        type="button"
+        data-cat-tile={cat.id}
+        class="group relative h-28 w-[158px] shrink-0 overflow-hidden rounded-[18px] text-left ring-1 ring-white/[0.06] transition hover:ring-2 hover:ring-[var(--brand)] sm:h-32 sm:w-[176px]"
+      >
+        <img src={tileImage(cat)} alt={cat.name} class="h-full w-full object-cover transition duration-500 group-hover:scale-105" loading="lazy" />
+        <span class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent"></span>
+        <span class="absolute bottom-3 left-3 right-3 text-sm font-semibold leading-tight text-white [text-shadow:0_1px_10px_rgba(0,0,0,0.95)]">{cat.name}</span>
+        <span class="absolute right-3 top-3 rounded-full bg-black/55 px-2 py-0.5 text-[11px] font-medium text-white backdrop-blur">{cat.product_count} platos</span>
+      </button>
+    ))}
+  </div>
+</section>

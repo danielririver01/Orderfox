@@ -9,7 +9,8 @@
  * Contraste (WCAG):
  *  - Si el color + texto oscuro (#1A120A) cumple 4.5:1 → texto oscuro.
  *  - Si no, y el color + crema (#F5EFE7) cumple 4.5:1 → texto crema.
- *  - Si ninguno cumple, o el hex es inválido/nulo → fallback #FF7A29.
+ *  - Si ninguno cumple, o el hex es inválido/nulo → fallback ámbar del
+ *    sistema Warm-Dark (#EEBF4E, el acento del dashboard).
  */
 
 export interface BrandColors {
@@ -17,9 +18,9 @@ export interface BrandColors {
   ink: string;
 }
 
-export const BRAND_FALLBACK = '#FF7A29';
-export const BRAND_INK_DARK = '#1A120A';
-export const BRAND_INK_CREAM = '#F5EFE7';
+export const BRAND_FALLBACK = '#EEBF4E';
+export const BRAND_INK_DARK = '#1F1809';
+export const BRAND_INK_CREAM = '#EFE9DC';
 export const DEFAULT_COVER =
   'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=1600&auto=format&fit=crop';
 

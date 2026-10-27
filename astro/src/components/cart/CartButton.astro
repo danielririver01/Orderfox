@@ -10,7 +10,7 @@ const { restaurantId, variant = 'fab' } = Astro.props;
 {variant === 'fab' ? (
   <button
     id="cart-toggle-btn"
-    class="fixed bottom-6 left-6 z-30 hidden items-center gap-2 rounded-full bg-accent px-5 py-3 text-sm font-semibold text-cta-ink shadow-xl transition hover:brightness-90 lg:hidden"
+    class="btn-primary fixed bottom-6 left-6 z-30 hidden items-center gap-2 rounded-full px-5 py-3 text-sm font-semibold shadow-xl transition"
     data-restaurant-id={restaurantId}
     data-cart-ctrl
   >

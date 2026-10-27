@@ -1,5 +1,5 @@
 ---
-import type { Category } from '../lib/types';
+import type { Category } from '../../lib/types';
 
 export interface Props {
   categories: Category[];
@@ -8,17 +8,13 @@ export interface Props {
 const { categories } = Astro.props;
 ---
 
-<nav data-nav-mode="side" aria-label="Categorías" class="flex flex-col gap-0.5">
+{/* Filtro por categorías (no scroll): "Todas" + una píldora por categoría.
+    La lógica vive en menu-page.ts (data-filter / applyMenuFilter). */}
+<nav id="pills-nav" aria-label="Categorías" class="sidebar-scroll flex gap-2 overflow-x-auto">
+  <button type="button" data-filter="all" class="nav-pill nav-pill-active shrink-0">Todas</button>
   {categories.map((cat) => (
-    <a
-      key={cat.id}
-      href={`#cat-${cat.id}`}
-      data-nav-item
-      data-nav-id={cat.id}
-      class="nav-side-item"
-    >
-      <span class="truncate">{cat.name}</span>
-      <span class="shrink-0 text-xs text-ink-faint">{cat.product_count}</span>
-    </a>
+    <button key={cat.id} type="button" data-filter={cat.id} class="nav-pill shrink-0">
+      {cat.name}
+    </button>
   ))}
 </nav>
