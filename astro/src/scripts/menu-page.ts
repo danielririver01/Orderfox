@@ -2,7 +2,6 @@
  * menu-page.ts — Lógica del menú público (Astro).
  * Se invoca desde [slug]/index.astro con los datos incrustados en #page-data.
  */
-import { applyBrand } from '../lib/brand';
 import type { Product } from '../lib/types';
 
 export interface PageData {
@@ -11,12 +10,12 @@ export interface PageData {
   restaurantId: number;
   whatsappPhone: string;
   tableId: string | number | null;
-  brandColor?: string | null;
   ordering: boolean;
 }
 
 export function initMenuPage(data: PageData): void {
-  applyBrand(data.brandColor);
+  // Acento fijo Warm-Dark (#eebf4e en :root): el menú ya no aplica el
+  // brand_color del restaurante, igual que el dashboard y la demo aprobada.
 
   // Altura del header flotante (referencia para barras sticky)
   const header = document.getElementById('menu-header');

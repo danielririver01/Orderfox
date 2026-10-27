@@ -15,7 +15,7 @@ import SuccessModal from '../../components/checkout/SuccessModal.astro';
 import Toast from '../../components/ui/Toast.astro';
 import Footer from '../../components/ui/Footer.astro';
 import { fetchMenu } from '../../lib/api';
-import { menuCover, productImage } from '../../lib/brand';
+import { productImage } from '../../lib/brand';
 import type { Restaurant, Category, Product } from '../../lib/types';
 
 export async function getStaticPaths() {
@@ -54,10 +54,12 @@ const restaurantId = restaurant?.id ?? 0;
 const isOpen = restaurant?.is_open ?? false;
 const orderingDisabled = restaurant?.ordering_disabled ?? false;
 const ordering = isOpen && !orderingDisabled;
-const cover = restaurant ? menuCover(restaurant.cover_image) : null;
 const estimatedTime = restaurant?.estimated_time ?? null;
-const brandColor = restaurant?.brand_color ?? null;
 const cuisineType = restaurant?.cuisine_type ?? null;
+// 'general' es el catch-all del backend: no es un tipo de cocina presentable.
+const cuisineLabel = cuisineType && cuisineType.toLowerCase() !== 'general'
+  ? cuisineType.charAt(0).toUpperCase() + cuisineType.slice(1)
+  : null;
 
 let productsJson = '{}';
 if (!isNotFound && restaurant) {
@@ -73,7 +75,7 @@ if (!isNotFound && restaurant) {
       }
     }
   }
-  productsJson = JSON.stringify({ productsMap, fallbackImages, restaurantId, whatsappPhone, tableId, brandColor, ordering });
+  productsJson = JSON.stringify({ productsMap, fallbackImages, restaurantId, whatsappPhone, tableId, ordering });
 }
 ---
 
@@ -98,7 +100,7 @@ if (!isNotFound && restaurant) {
 
       <MenuHeader
         restaurantName={restaurantName}
-        cuisineType={cuisineType}
+        cuisineType={cuisineLabel}
         isOpen={isOpen}
         estimatedTime={estimatedTime}
       />
@@ -106,16 +108,10 @@ if (!isNotFound && restaurant) {
       <main class="mx-auto w-full max-w-6xl flex-1 px-4 pb-4 sm:px-6">
         {/* Hero (inspiración Aldren): pregunta + buscador, portada de fondo */}
         <section class="relative overflow-hidden pb-2 pt-10 text-center sm:pt-14">
-          {cover && (
-            <>
-              <img src={cover} alt="" class="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-25" />
-              <div class="pointer-events-none absolute inset-0 bg-gradient-to-b from-base/70 via-base/40 to-base"></div>
-            </>
-          )}
           <div class="relative">
             <h1 class="font-display text-4xl font-extrabold tracking-[-0.03em] text-white sm:text-5xl">¿Qué se te antoja hoy?</h1>
             <p class="mx-auto mt-3 max-w-md text-sm text-ink-muted">
-              {cuisineType ? `${cuisineType} · ` : ''}Pide desde tu mesa. Sin descargar apps, sin registro.
+              {cuisineLabel ? `${cuisineLabel} · ` : ''}Pide desde tu mesa. Sin descargar apps, sin registro.
             </p>
             <div class="mx-auto mt-6 max-w-xl text-left">
               <SearchBar placeholder="Buscar un plato…" />
@@ -139,7 +135,7 @@ if (!isNotFound && restaurant) {
         {/* Saludo de llegada por QR (solo con ?table=N y reserva confirmada hoy) */}
         <ReservationGreeting restaurantId={restaurantId} tableId={tableId} />
 
-        <CategoryTiles categories={categories} />
+        {categories.length >= 3 && <CategoryTiles categories={categories} />}
 
         {/* Píldoras de filtro, fijas bajo el header flotante */}
         <div class="sticky top-[84px] z-30 -mx-4 mt-8 bg-base/85 px-4 py-3 backdrop-blur-xl sm:-mx-6 sm:px-6">
