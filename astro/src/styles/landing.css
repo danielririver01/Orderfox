@@ -246,6 +246,38 @@ body {
 .typing-dot:nth-child(2) { animation-delay: 120ms; }
 .typing-dot:nth-child(3) { animation-delay: 240ms; }
 
+/* Chat de Copilot: composer con mensaje listo + respuestas del agente */
+.chat-thread { scrollbar-width: thin; scrollbar-color: rgba(238, 191, 78, 0.35) transparent; }
+.chat-thread::-webkit-scrollbar { width: 5px; }
+.chat-thread::-webkit-scrollbar-thumb { background: rgba(238, 191, 78, 0.3); border-radius: 99px; }
+
+.chat-chip {
+  border: 1px solid var(--color-line-strong);
+  border-radius: 999px;
+  padding: 0.42rem 0.8rem;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-muted);
+  background: rgba(255, 255, 255, 0.03);
+  transition: color 150ms ease, border-color 150ms ease, background 150ms ease;
+}
+.chat-chip:hover {
+  color: var(--color-brand);
+  border-color: rgba(238, 191, 78, 0.45);
+  background: rgba(238, 191, 78, 0.07);
+}
+
+.composer:focus-within {
+  border-color: rgba(238, 191, 78, 0.5);
+  box-shadow: 0 0 0 3px rgba(238, 191, 78, 0.08);
+}
+
+@keyframes msg-in {
+  from { opacity: 0; transform: translateY(8px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.msg-in { animation: msg-in 340ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+
 details.faq summary::-webkit-details-marker { display: none; }
 details.faq .faq-chevron { transition: transform 180ms ease, color 180ms ease; }
 details.faq[open ] .faq-chevron { transform: rotate(45deg); color: var(--color-brand); }

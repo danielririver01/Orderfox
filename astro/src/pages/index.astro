@@ -562,19 +562,38 @@ const days = ['L', 'M', 'X', 'J', 'V', 'S', 'D'];
 
           <div data-reveal class="panel mt-12 grid lg:grid-cols-[0.92fr_1.08fr]">
             <div class="flex flex-col p-5 sm:p-6">
-              <p class="flex items-center gap-2 text-sm font-bold text-white"><span class="flex h-7 w-7 items-center justify-center rounded-lg bg-[var(--color-brand)] text-[11px] font-extrabold text-[var(--color-brand-ink)]">V</span> Copilot VZ <span class="tag">VZ-1</span></p>
-              <div class="mt-6 space-y-3">
-                <p class="seq ml-auto w-fit max-w-[88%] rounded-xl rounded-tr-sm bg-[rgba(238,191,78,0.12)] px-3.5 py-3 text-sm leading-relaxed text-[var(--color-ink)]" style="--seq-delay:120ms">¿Qué debería promocionar este viernes?</p>
-                <div class="seq w-fit max-w-[94%] rounded-xl rounded-tl-sm bg-black/25 px-3.5 py-3 text-sm leading-relaxed text-[var(--color-muted)]" style="--seq-delay:340ms">
+              <p class="flex items-center gap-2 text-sm font-bold text-white">
+                <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-[var(--color-brand)] text-[11px] font-extrabold text-[var(--color-brand-ink)]">V</span>
+                Copilot VZ <span class="tag">VZ-1</span>
+                <span class="chip chip-green ml-auto"><span class="live-dot h-1.5 w-1.5 rounded-full bg-[var(--color-ok)]"></span> En línea</span>
+              </p>
+
+              <!-- Hilo del chat -->
+              <div id="copilot-thread" class="chat-thread mt-6 h-[292px] space-y-3 overflow-y-auto pr-1.5" aria-live="polite">
+                <p class="ml-auto w-fit max-w-[88%] rounded-xl rounded-tr-sm bg-[rgba(238,191,78,0.12)] px-3.5 py-3 text-sm leading-relaxed text-[var(--color-ink)]">¿Qué debería promocionar este viernes?</p>
+                <div class="w-fit max-w-[94%] rounded-xl rounded-tl-sm bg-black/25 px-3.5 py-3 text-sm leading-relaxed text-[var(--color-muted)]">
                   <p class="font-semibold text-[var(--color-ink)]">El combo Hamburguesa + Limonada.</p>
                   <p class="mt-1.5">Convierte 22% más los viernes y deja $9.400 más por pedido que tu plato más vendido. Te preparé el destacado en el menú.</p>
                   <p class="mini mt-3 flex items-center gap-1.5 font-semibold text-[var(--color-faint)]"><span class="material-symbols-outlined text-sm text-[var(--color-ok)]" aria-hidden="true">check_circle</span> Trabajó 8 s · 37 pedidos analizados</p>
                 </div>
               </div>
-              <div class="mt-auto flex items-center gap-2 rounded-lg border hairline bg-black/20 px-3.5 py-3 text-sm text-[var(--color-faint)]">
-                Pregunta por tus ventas…
-                <span class="material-symbols-outlined ml-auto text-lg text-[var(--color-brand)]" aria-hidden="true">arrow_upward</span>
+
+              <!-- Preguntas listas: nadie parte de una caja vacía -->
+              <div class="mt-4 flex flex-wrap gap-2">
+                <button type="button" class="chat-chip" data-q="¿Cuánto vendí hoy?">¿Cuánto vendí hoy?</button>
+                <button type="button" class="chat-chip" data-q="¿Qué se está agotando?">¿Qué se está agotando?</button>
+                <button type="button" class="chat-chip" data-q="Arma el combo del viernes">Arma el combo del viernes</button>
               </div>
+
+              <!-- Composer con el mensaje ya listo, como el @Linear de Linear -->
+              <form id="copilot-form" class="composer mt-3 flex items-center gap-2 rounded-xl border border-[rgba(239,233,220,0.14)] bg-black/25 p-2 pl-2.5 transition">
+                <span class="shrink-0 rounded-md bg-[rgba(238,191,78,0.14)] px-1.5 py-1 text-xs font-bold text-[var(--color-brand)]">@Velzia</span>
+                <input id="copilot-input" type="text" autocomplete="off" maxlength="140" placeholder="Pregunta por tus ventas…" class="min-w-0 flex-1 bg-transparent text-sm text-[var(--color-ink)] outline-none placeholder:text-[var(--color-faint)]" aria-label="Escribe tu pregunta para Copilot" />
+                <button type="submit" class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[var(--color-brand)] text-[var(--color-brand-ink)] transition hover:bg-[#f4cd68]" aria-label="Enviar pregunta">
+                  <span class="material-symbols-outlined text-[19px]" aria-hidden="true">send</span>
+                </button>
+              </form>
+              <p class="mini mt-2.5 font-medium text-[var(--color-faint)]">Demo interactiva: pregúntale algo. En tu restaurante, Copilot responde con tus datos reales.</p>
             </div>
             <aside class="border-t hairline bg-black/[0.18] p-5 sm:p-6 lg:border-l lg:border-t-0">
               <div class="flex items-center justify-between gap-3">
@@ -825,6 +844,106 @@ const days = ['L', 'M', 'X', 'J', 'V', 'S', 'D'];
             }
           });
         });
+
+        // Chat de Copilot: mensaje ya listo que se escribe solo + respuestas guionadas.
+        const chatThread = document.getElementById('copilot-thread');
+        const chatForm = document.getElementById('copilot-form');
+        const chatInput = document.getElementById('copilot-input');
+        if (chatThread && chatForm && chatInput) {
+          const PREFILL = 'revisa el turno y dime qué promociono el viernes';
+          const scrollChat = () => chatThread.scrollTo({ top: chatThread.scrollHeight, behavior: reduceMotion ? 'auto' : 'smooth' });
+
+          const bubble = (html, classes) => {
+            const el = document.createElement('div');
+            el.className = classes + ' msg-in';
+            el.innerHTML = html;
+            chatThread.appendChild(el);
+            scrollChat();
+            return el;
+          };
+
+          const answerFor = (raw) => {
+            const text = raw.toLowerCase();
+            if (text.includes('agot') || text.includes('inventario') || text.includes('queda')) {
+              return { title: 'Ojo: la limonada de coco se acaba hoy.', body: 'Quedan 4 porciones al ritmo actual de venta. Si quieres, marco el plato como “últimas unidades” en el menú y te armo la lista de compra del coco para mañana.' };
+            }
+            if (text.includes('vend') || text.includes('venta') || text.includes('plata') || text.includes('hoy')) {
+              return { title: 'Hoy llevas $486.000 en 37 pedidos.', body: 'Vas 18% arriba frente al mismo día de la semana pasada. Cobrado: $402.000 · Por cobrar: $84.000 · Ticket promedio: $32.400.' };
+            }
+            if (text.includes('reserv')) {
+              return { title: 'Tienes 2 reservas por confirmar.', body: 'Viernes 7:30 p. m. · 4 personas y sábado 1:00 p. m. · 6 personas. Te dejé el mensaje de confirmación listo para enviar por WhatsApp.' };
+            }
+            if (text.includes('combo') || text.includes('viernes') || text.includes('promocion') || text.includes('promo')) {
+              return { title: 'El combo Hamburguesa + Limonada, sin dudarlo.', body: 'Convierte 22% más los viernes y deja $9.400 más por pedido que tu plato más vendido. Ya te preparé el destacado en el menú: solo falta que lo actives.' };
+            }
+            return { title: 'Resumen del turno, al grano:', body: '$486.000 vendidos en 37 pedidos · $402.000 cobrados · 4 pedidos por confirmar · La limonada de coco se acaba hoy. ¿Quieres que te arme el combo del viernes?' };
+          };
+
+          const sendChat = (rawText) => {
+            const text = (rawText || '').trim();
+            if (!text) return;
+            const userEl = document.createElement('p');
+            userEl.className = 'ml-auto w-fit max-w-[88%] rounded-xl rounded-tr-sm bg-[rgba(238,191,78,0.12)] px-3.5 py-3 text-sm leading-relaxed text-[var(--color-ink)] msg-in';
+            userEl.textContent = text.startsWith('@') ? text : '@Velzia ' + text;
+            chatThread.appendChild(userEl);
+            scrollChat();
+
+            const typing = bubble(
+              '<span class="flex items-center gap-1 py-1"><span class="typing-dot h-1.5 w-1.5 rounded-full bg-[var(--color-muted)]"></span><span class="typing-dot h-1.5 w-1.5 rounded-full bg-[var(--color-muted)]"></span><span class="typing-dot h-1.5 w-1.5 rounded-full bg-[var(--color-muted)]"></span></span>',
+              'w-fit max-w-[94%] rounded-xl rounded-tl-sm bg-black/25 px-3.5 py-3'
+            );
+
+            const answer = answerFor(text);
+            window.setTimeout(() => {
+              typing.remove();
+              bubble(
+                '<p class="font-semibold text-[var(--color-ink)]"></p><p class="mt-1.5"></p>' +
+                '<p class="mini mt-3 flex items-center gap-1.5 font-semibold text-[var(--color-faint)]"><span class="material-symbols-outlined text-sm text-[var(--color-ok)]" aria-hidden="true">check_circle</span> Copilot VZ · con los datos de Casa Brasa (demo)</p>',
+                'w-fit max-w-[94%] rounded-xl rounded-tl-sm bg-black/25 px-3.5 py-3 text-sm leading-relaxed text-[var(--color-muted)]'
+              );
+              const last = chatThread.lastElementChild;
+              if (last) {
+                last.children[0].textContent = answer.title;
+                last.children[1].textContent = answer.body;
+              }
+              scrollChat();
+            }, reduceMotion ? 60 : 950);
+          };
+
+          chatForm.addEventListener('submit', (event) => {
+            event.preventDefault();
+            const value = chatInput.value;
+            chatInput.value = '';
+            sendChat(value || PREFILL);
+          });
+          document.querySelectorAll('.chat-chip').forEach((chip) => {
+            chip.addEventListener('click', () => sendChat(chip.dataset.q || ''));
+          });
+
+          // El mensaje “ya listo” se escribe solo cuando el chat entra en pantalla.
+          const typePrefill = () => {
+            if (reduceMotion) { chatInput.value = PREFILL; return; }
+            let i = 0;
+            const timer = window.setInterval(() => {
+              i += 1;
+              chatInput.value = PREFILL.slice(0, i);
+              if (i >= PREFILL.length) window.clearInterval(timer);
+            }, 26);
+          };
+          if ('IntersectionObserver' in window && !reduceMotion) {
+            const chatObserver = new IntersectionObserver((entries) => {
+              entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                  typePrefill();
+                  chatObserver.disconnect();
+                }
+              });
+            }, { threshold: 0.35 });
+            chatObserver.observe(chatForm);
+          } else {
+            chatInput.value = PREFILL;
+          }
+        }
 
         // La nav se “asienta” cuando empieza el scroll.
         const nav = document.getElementById('site-nav');
