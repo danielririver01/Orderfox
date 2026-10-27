@@ -681,6 +681,12 @@
             hideLoadingMessages();
             if (!data.success) {
                 console.warn('[Copilot VZ] selectConversation: API returned success=false', data);
+                // La conversación guardada ya no existe (borrada, otra
+                // cuenta, BD recreada): soltar TAMBIÉN el id en memoria.
+                // Si no, sendMessage cree que hay conversación activa y
+                // el próximo envío cae al vacío (POST .../23/messages 404).
+                currentConvId = null;
+                currentConvHasMessages = false;
                 saveConvToStorage(null);
                 showEmptyState();
                 return;
@@ -731,6 +737,9 @@
         } catch (e) {
             hideLoadingMessages();
             console.warn('[Copilot VZ] selectConversation: fetch failed', e);
+            // Mismo hueco que arriba: no dejar un id fantasma en memoria.
+            currentConvId = null;
+            currentConvHasMessages = false;
             saveConvToStorage(null);
             showEmptyState();
         }
