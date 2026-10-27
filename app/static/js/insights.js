@@ -737,6 +737,7 @@
         item.className = 'conv-item w-full text-left px-3 py-2.5 rounded-xl' +
             (c.id === currentConvId ? ' active' : '');
         item.dataset.cid = c.id;
+        item.title = c.title || 'Análisis sin título';
         item.innerHTML =
             `<span class="material-symbols-outlined text-[16px]" style="color:${c.pinned ? 'var(--primary)' : 'var(--text-dim)'}">${c.pinned ? 'push_pin' : 'description'}</span>
              <span class="flex-1 min-w-0 truncate text-xs font-medium" style="color:var(--text-muted)">${escapeHtml(c.title || 'Análisis sin título')}</span>
@@ -1434,9 +1435,11 @@
             if (getState() === 'expanded') {
                 panel.classList.add('vz-drawer--expanded');
                 if (icon) icon.textContent = 'dock_to_left';
+                toggleBtn.title = 'Contraer panel';
             } else {
                 panel.classList.remove('vz-drawer--expanded');
                 if (icon) icon.textContent = 'dock_to_right';
+                toggleBtn.title = 'Expandir panel';
             }
         }
 

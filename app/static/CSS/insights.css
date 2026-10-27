@@ -91,6 +91,7 @@ body {
     flex: 1 1 0%;
     min-height: 0;
     overflow-y: auto;
+    overflow-x: hidden;
     padding-left: 0.625rem;
     padding-right: 0.625rem;
     scrollbar-width: thin;
@@ -559,6 +560,9 @@ body {
 
 /* Encabezado de grupo en la lista de conversaciones (Hoy, Ayer…) */
 .vz-conv-group {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
     padding: 0.8rem 0.75rem 0.3rem;
     font-size: 10px;
     font-weight: 800;
@@ -1395,8 +1399,11 @@ body {
     .vz-drawer .vz-pin-dot {
         display: none;
     }
+    .vz-drawer .vz-conv-group {
+        display: none;
+    }
     .vz-drawer .vz-drawer-header {
-        justify-content: center;
+        justify-content: flex-end;
         padding: 0.75rem;
         gap: 0;
     }
@@ -1405,7 +1412,7 @@ body {
     }
     .vz-drawer .vz-drawer-header > div:last-child {
         display: flex;
-        justify-content: center;
+        justify-content: flex-end;
         width: 100%;
     }
     .vz-drawer .vz-drawer-header > div:last-child > a {
@@ -1416,7 +1423,7 @@ body {
         padding-left: 0.5rem;
         padding-right: 0.5rem;
     }
-    .vz-drawer .conv-item > span:last-of-type:not(.vz-pin-dot) {
+    .vz-drawer .conv-item > span.flex-1 {
         display: none;
     }
 
@@ -1443,7 +1450,10 @@ body {
         padding-left: 0.75rem;
         padding-right: 0.75rem;
     }
-    .vz-drawer.vz-drawer--expanded .conv-item > span:last-of-type:not(.vz-pin-dot) {
+    .vz-drawer.vz-drawer--expanded .vz-conv-group {
+        display: block;
+    }
+    .vz-drawer.vz-drawer--expanded .conv-item > span.flex-1 {
         display: block;
     }
     .vz-drawer.vz-drawer--expanded .vz-nav-btn {
@@ -1464,11 +1474,12 @@ body {
         display: none;
     }
 
-    /* Header: center icon when collapsed */
+    /* Header: toggle anclado a la derecha cuando está contraído
+       (misma esquina que ocupa al expandir: el botón no salta). */
     .vz-drawer .vz-drawer-header {
-        justify-content: center;
+        justify-content: flex-end;
         padding-left: 0;
-        padding-right: 0;
+        padding-right: 0.75rem;
     }
     .vz-drawer.vz-drawer--expanded .vz-drawer-header {
         justify-content: space-between;
