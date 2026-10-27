@@ -18,7 +18,9 @@
   <div class="min-w-0 flex-1">
     <div class="flex items-center gap-2 flex-wrap">
       <span class="text-[11px] font-black text-gray-400 uppercase tracking-widest">{{ label }}</span>
-      {% if help_text %}{{ help(help_text) }}{% endif %}
+      {% if help_text %}
+        <span class="text-[11px] font-medium text-[#8a8272] peer-checked:hidden" data-toggle-help>{{ help(help_text) }}</span>
+      {% endif %}
     </div>
   </div>
 </div>
