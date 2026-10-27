@@ -1,73 +1,837 @@
 ---
-import LandingLayout from '../layouts/LandingLayout.astro';
-import LandingHeader from '../components/landing/LandingHeader.astro';
-import LandingFooter from '../components/landing/LandingFooter.astro';
-import HeroSection from '../components/landing/HeroSection.astro';
-import ProblemSection from '../components/landing/ProblemSection.astro';
-import FeaturesGrid from '../components/landing/FeaturesGrid.astro';
-import HowItWorks from '../components/landing/HowItWorks.astro';
-import DashboardPreview from '../components/landing/DashboardPreview.astro';
-import PricingSection from '../components/landing/PricingSection.astro';
-import FAQSection from '../components/landing/FAQSection.astro';
+/**
+ * Landing pública de Velzia (ruta `/`) — patrón compositivo Linear:
+ * lienzo casi negro, titular editorial alineado a la izquierda, UNA ventana
+ * de producto enorme que entra cortada por el pliegue, capas de UI encima
+ * (celular + agente) y capítulos con panel de producto a todo ancho.
+ * Piel Warm-Dark Veylix. Página autocontenida: no usa LandingLayout ni los
+ * componentes viejos de components/landing (quedan huérfanos hasta el merge).
+ */
+export const prerender = true;
+
+import '../styles/landing.css';
 import FloatingWhatsApp from '../components/landing/FloatingWhatsApp.astro';
+import { LEGAL_URL, LOGIN_URL, PLANS_URL, registerUrl } from '../lib/urls';
 
-const TITLE = 'Velzia Colombia — Menú digital e inteligencia para restaurantes';
-const DESCRIPTION =
-  'Velzia es el software gastronómico colombiano para restaurantes. Menú digital QR, pedidos por WhatsApp, analytics e IA. Prueba gratis 60 días, sin tarjeta de crédito.';
-const SITE_URL = 'https://velzia.shop';
+const IMG = {
+  burger: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?q=80&w=400&auto=format&fit=crop',
+  pizza: 'https://images.unsplash.com/photo-1513104890138-7c749659a591?q=80&w=400&auto=format&fit=crop',
+  drink: 'https://images.unsplash.com/photo-1523677011781-c91d1bbe2f9e?q=80&w=400&auto=format&fit=crop',
+};
 
-const jsonLd = JSON.stringify({
-  '@context': 'https://schema.org',
-  '@type': 'SoftwareApplication',
-  name: 'Velzia',
-  applicationCategory: 'BusinessApplication',
-  operatingSystem: 'Web',
-  description: DESCRIPTION,
-  url: SITE_URL,
-  areaServed: 'Colombia',
-  brand: 'Velzia Colombia',
-  offers: [
-    { '@type': 'Offer', name: 'Emprendedor', price: '30000', priceCurrency: 'COP' },
-    { '@type': 'Offer', name: 'Crecimiento', price: '40000', priceCurrency: 'COP' },
-    { '@type': 'Offer', name: 'Élite', price: '50000', priceCurrency: 'COP' },
-  ],
-});
+const sideMain = [
+  { icon: 'inbox', label: 'Bandeja', badge: '4' },
+  { icon: 'receipt_long', label: 'Pedidos', badge: '37' },
+  { icon: 'restaurant_menu', label: 'Menú', badge: '' },
+  { icon: 'payments', label: 'Caja', badge: '' },
+  { icon: 'event', label: 'Reservas', badge: '2' },
+  { icon: 'auto_awesome', label: 'Copilot', badge: '' },
+];
+
+const activity = [
+  { icon: 'qr_code_2', text: 'El cliente confirmó el pedido desde el QR de la Mesa 4', meta: 'hace 2 min' },
+  { icon: 'outdoor_grill', text: 'Cocina aceptó y marcó la parrilla como prioridad', meta: 'hace 1 min' },
+  { icon: 'auto_awesome', text: 'Copilot detectó que la limonada de coco está por agotarse', meta: 'ahora' },
+];
+
+const orderItems = [
+  { name: 'Hamburguesa artesanal', qty: '2', note: 'Sin cebolla · término medio', price: '$57.800' },
+  { name: 'Limonada de coco', qty: '1', note: 'Frappé · 500 ml', price: '$12.000' },
+  { name: 'Papas rústicas', qty: '1', note: 'Extra queso', price: '$14.500' },
+];
+
+const phoneProducts = [
+  { name: 'Hamburguesa artesanal', desc: 'Queso cheddar, tocineta y pan brioche', price: '$28.900', priceNum: 28900, img: IMG.burger },
+  { name: 'Pizza familiar', desc: 'Masa artesanal, mozzarella y albahaca', price: '$54.000', priceNum: 54000, img: IMG.pizza },
+  { name: 'Limonada de coco', desc: 'Frappé · 500 ml bien fría', price: '$12.000', priceNum: 12000, img: IMG.drink },
+];
+
+const board = [
+  {
+    title: 'Nuevos', count: 4, dot: 'bg-[var(--color-brand)]',
+    orders: [
+      { id: 'PED-128', who: 'Mesa 4', items: '2× Hamburguesa · 1× Limonada', total: '$84.300', tag: 'QR mesa' },
+      { id: 'PED-129', who: 'Laura G.', items: '1× Pizza familiar · 2× Gaseosa', total: '$72.000', tag: 'Delivery' },
+    ],
+  },
+  {
+    title: 'En cocina', count: 6, dot: 'bg-[var(--color-info)]',
+    orders: [
+      { id: 'PED-126', who: 'Mesa 1', items: '1× Churrasco · 1× Limonada de coco', total: '$51.900', tag: 'Sin cebolla' },
+      { id: 'PED-127', who: 'Carlos M.', items: '3× Empanadas · 1× Jugo natural', total: '$34.500', tag: 'Para llevar' },
+    ],
+  },
+  {
+    title: 'Listos', count: 3, dot: 'bg-[var(--color-ok)]',
+    orders: [
+      { id: 'PED-124', who: 'Mesa 7', items: '2× Bowl parrillero', total: '$61.000', tag: 'Servir ya' },
+      { id: 'PED-125', who: 'Domicilio', items: '1× Combo dúo', total: '$49.900', tag: 'Mensajero' },
+    ],
+  },
+  {
+    title: 'Entregados', count: 28, dot: 'bg-[var(--color-faint)]',
+    orders: [
+      { id: 'PED-121', who: 'Mesa 2', items: '1× Pasta al pesto', total: '$38.000', tag: 'Cobrado' },
+      { id: 'PED-122', who: 'Ana P.', items: '2× Limonada · 1× Brownie', total: '$31.000', tag: 'Cobrado' },
+    ],
+  },
+];
+
+const principles = [
+  { fig: 'Fig 0.1', title: 'Pensado para el servicio', body: 'Estados, prioridades y responsables visibles. En Velzia un pedido nunca es un mensaje suelto: es una unidad de trabajo con dueño y siguiente paso.' },
+  { fig: 'Fig 0.2', title: 'Humanos y agente, juntos', body: 'Tu equipo opera; Copilot observa los números, detecta fugas y propone la siguiente jugada con tus propios datos, en español.' },
+  { fig: 'Fig 0.3', title: 'Diseñado para la hora pico', body: 'Superficies densas, pocos clics y cero ruido decorativo. Cuando el local está lleno, la interfaz desaparece y queda la operación.' },
+];
+
+const modules = [
+  { icon: 'qr_code_2', name: 'Menú digital QR', desc: 'El menú que tus clientes abren sin descargar nada.', meta: 'Cliente' },
+  { icon: 'receipt_long', name: 'Order Book', desc: 'Pedidos de mesa, delivery y WhatsApp en un solo tablero.', meta: 'Operación' },
+  { icon: 'payments', name: 'Caja y cierre', desc: 'Cobrado, pendiente y descuadre en cero al cerrar el turno.', meta: 'Dinero' },
+  { icon: 'auto_awesome', name: 'Copilot VZ', desc: 'Preguntas sobre tus ventas con respuestas accionables.', meta: 'IA' },
+  { icon: 'event', name: 'Reservas', desc: 'Solicitudes desde el menú, confirmadas por WhatsApp.', meta: 'Cliente' },
+  { icon: 'document_scanner', name: 'Scanner de facturas', desc: 'Una foto y el gasto queda registrado por la IA.', meta: 'IA' },
+  { icon: 'inventory_2', name: 'Inventario', desc: 'Existencias que se mueven con lo que vendes.', meta: 'Operación' },
+  { icon: 'group', name: 'Equipo con roles', desc: 'Cajeros y meseros con PIN y permisos por función.', meta: 'Equipo' },
+];
+
+const plans = [
+  {
+    name: 'Emprendedor', price: '$30.000', desc: 'Para empezar a vender por delivery hoy mismo.', featured: false, cta: 'Iniciar hoy', key: 'emprendedor',
+    features: ['Menú digital con link compartible', 'Pedidos ilimitados a WhatsApp', '1 empleado (cajero o mesero)', '250 créditos IA incluidos'],
+  },
+  {
+    name: 'Crecimiento', price: '$40.000', desc: 'Para locales con mesas que piden por QR.', featured: true, cta: 'Elegir Crecimiento', key: 'crecimiento',
+    features: ['Mesas digitales con QR inteligente', 'Catálogo: 100 productos activos', 'Hasta 5 empleados', '800 créditos IA incluidos'],
+  },
+  {
+    name: 'Élite', price: '$50.000', desc: 'Menús complejos y operación sin límites.', featured: false, cta: 'Obtener Élite', key: 'elite',
+    features: ['Personalización avanzada de menú', 'Catálogo e inventario ilimitado', 'Equipo ilimitado', '3.000 créditos IA incluidos'],
+  },
+];
+
+const faqs = [
+  { q: '¿Necesito tarjeta de crédito para empezar?', a: 'No. La prueba dura 60 días con acceso completo y sin pedir tarjeta. Al finalizar, eliges el plan que mejor se ajuste a tu negocio.' },
+  { q: '¿Cómo recibo los pedidos de mis clientes?', a: 'En tu Order Book y por WhatsApp: Velzia arma el pedido completo (productos, cantidades, notas y datos del cliente) para que solo confirmes y despaches.' },
+  { q: '¿Me sirve si mi restaurante es solo delivery?', a: 'Sí. Emprendedor está pensado para eso: menú digital con link compartible por QR, WhatsApp y redes, con pedidos organizados desde el primer día.' },
+  { q: '¿Qué son los créditos IA?', a: 'Son la bolsa que alimenta las funciones de inteligencia artificial, como Copilot y el scanner de facturas. Cada plan incluye una cantidad mensual, visible siempre en tu panel.' },
+  { q: '¿Puedo cancelar cuando quiera?', a: 'Sí, desde Suscripción en tu panel. La cancelación aplica al final del período actual y tus datos se conservan 60 días por si reactivas.' },
+];
+
+const bars = [34, 52, 44, 68, 88, 96, 72];
+const days = ['L', 'M', 'X', 'J', 'V', 'S', 'D'];
 ---
 
-<LandingLayout title={TITLE} description={DESCRIPTION}>
-  <slot name="head">
-    <!-- Open Graph -->
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Velzia Colombia — Menú digital e inteligencia para restaurantes</title>
+    <meta name="description" content="Velzia es el software gastronómico colombiano para restaurantes. Menú digital QR, pedidos por WhatsApp, analytics e IA. Prueba gratis 60 días, sin tarjeta de crédito." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,0" rel="stylesheet" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Velzia" />
-    <meta property="og:title" content={TITLE} />
-    <meta property="og:description" content={DESCRIPTION} />
-    <meta property="og:url" content={SITE_URL} />
+    <meta property="og:title" content="Velzia Colombia — Menú digital e inteligencia para restaurantes" />
+    <meta property="og:description" content="Velzia es el software gastronómico colombiano para restaurantes. Menú digital QR, pedidos por WhatsApp, analytics e IA. Prueba gratis 60 días, sin tarjeta de crédito." />
+    <meta property="og:url" content="https://velzia.shop" />
     <meta property="og:locale" content="es_CO" />
-
-    <!-- Twitter -->
     <meta name="twitter:card" content="summary" />
-    <meta name="twitter:title" content={TITLE} />
-    <meta name="twitter:description" content={DESCRIPTION} />
+    <meta name="twitter:title" content="Velzia Colombia — Menú digital e inteligencia para restaurantes" />
+    <meta name="twitter:description" content="Velzia es el software gastronómico colombiano para restaurantes. Menú digital QR, pedidos por WhatsApp, analytics e IA. Prueba gratis 60 días, sin tarjeta de crédito." />
+    <link rel="canonical" href="https://velzia.shop" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <script is:inline type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Velzia","applicationCategory":"BusinessApplication","operatingSystem":"Web","url":"https://velzia.shop","areaServed":"Colombia","brand":"Velzia Colombia","offers":[{"@type":"Offer","name":"Emprendedor","price":"30000","priceCurrency":"COP"},{"@type":"Offer","name":"Crecimiento","price":"40000","priceCurrency":"COP"},{"@type":"Offer","name":"Élite","price":"50000","priceCurrency":"COP"}]}</script>
+  </head>
+  <body>
+    <!-- Nav plana con hairline: la marca a la izquierda, el producto al centro -->
+    <header id="site-nav" class="site-nav sticky top-0 z-50 border-b hairline bg-[#0b0907]/85 backdrop-blur-xl">
+      <div class="wrap flex h-[60px] items-center gap-4">
+        <a href="/" class="flex items-center gap-2.5" aria-label="Velzia">
+          <span class="flex h-7 w-7 items-center justify-center rounded-[7px] bg-[var(--color-brand)] text-[13px] font-extrabold text-[var(--color-brand-ink)]">V</span>
+          <span class="text-[17px] font-bold tracking-[-0.02em]">Velzia</span>
+        </a>
+        <nav class="ml-10 hidden items-center gap-1 text-sm font-medium text-[var(--color-muted)] lg:flex" aria-label="Principal">
+          <a href="#sistema" class="rounded-md px-3 py-2 transition hover:bg-white/[0.05] hover:text-white">Producto</a>
+          <a href="#capitulos" class="rounded-md px-3 py-2 transition hover:bg-white/[0.05] hover:text-white">Sistema</a>
+          <a href="#copilot" class="rounded-md px-3 py-2 transition hover:bg-white/[0.05] hover:text-white">Copilot</a>
+          <a href="#precios" class="rounded-md px-3 py-2 transition hover:bg-white/[0.05] hover:text-white">Precios</a>
+          <a href="#faq" class="rounded-md px-3 py-2 transition hover:bg-white/[0.05] hover:text-white">FAQ</a>
+        </nav>
+        <div class="ml-auto flex items-center gap-2">
+          <a href={LOGIN_URL} class="hidden px-3 py-2 text-sm font-semibold text-[var(--color-muted)] transition hover:text-white sm:block">Iniciar sesión</a>
+          <a href={registerUrl('trial')} class="btn-primary !min-h-[34px] !px-3.5 !text-[13px]">Empezar gratis</a>
+        </div>
+      </div>
+    </header>
 
-    <link rel="canonical" href={SITE_URL} />
+    <main>
+      <!-- ─── HERO: negro vacío, titular editorial, producto cortado ─── -->
+      <section class="hero-void relative overflow-hidden">
+        <div class="wrap relative pt-20 sm:pt-28 lg:pt-[136px]">
+          <div data-reveal class="flex items-center justify-between gap-6">
+            <p class="eyebrow">Velzia · Sistema operativo para restaurantes</p>
+            <a href="#copilot" class="text-link hidden md:inline-flex">
+              <span class="font-bold text-white">Nuevo</span> Copilot VZ
+              <span class="material-symbols-outlined text-base" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
 
-    <!-- Datos estructurados -->
-    <script is:inline type="application/ld+json" set:html={jsonLd} />
-  </slot>
+          <h1 data-reveal style="--reveal-delay:80ms" class="display mt-7 max-w-[920px] text-[44px] text-white sm:text-6xl lg:text-[76px]">
+            El sistema de pedidos para restaurantes y equipos
+          </h1>
 
-  <LandingHeader />
+          <div data-reveal style="--reveal-delay:160ms" class="mt-7 flex flex-wrap items-end justify-between gap-x-10 gap-y-6">
+            <p class="max-w-[620px] text-base leading-relaxed text-[var(--color-muted)] sm:text-lg">
+              Deja de perder pedidos por WhatsApp. Menú QR, Order Book, caja, reservas y un Copilot que trabaja con tus números, en una sola superficie pensada para la hora pico.
+            </p>
+            <p class="mini hidden pb-1 font-semibold text-[var(--color-faint)] lg:block">60 días gratis · Sin tarjeta · En español</p>
+          </div>
 
-  <main>
-    <HeroSection />
-    <ProblemSection />
-    <FeaturesGrid />
-    <HowItWorks />
-    <DashboardPreview />
-    <PricingSection />
-    <FAQSection />
-  </main>
+          <div data-reveal style="--reveal-delay:240ms" class="mt-9 flex flex-wrap items-center gap-3">
+            <a href={registerUrl('trial')} class="btn-primary">
+              Empezar gratis — 60 días
+              <span class="material-symbols-outlined text-base" aria-hidden="true">arrow_forward</span>
+            </a>
+            <a href="#capitulos" class="btn-secondary">Ver el sistema</a>
+            <span class="mini ml-1 hidden font-medium text-[var(--color-faint)] sm:block">Sin descargar apps para tus clientes</span>
+          </div>
 
-  <LandingFooter />
+          <!-- Una sola ventana enorme; el celular y el agente montan encima -->
+          <div id="sistema" class="relative mt-16 scroll-mt-28 pb-28 sm:pb-32 lg:mt-[76px] lg:pb-36">
+            <div data-reveal style="--reveal-delay:200ms" class="app-window relative z-0 lg:h-[668px]">
+              <div class="flex">
+                <!-- Sidebar del producto -->
+                <aside class="hidden w-[224px] shrink-0 flex-col border-r hairline bg-black/25 lg:flex">
+                  <div class="flex h-12 items-center gap-2 border-b hairline px-4">
+                    <span class="flex h-6 w-6 items-center justify-center rounded-md bg-[var(--color-brand)] text-[11px] font-extrabold text-[var(--color-brand-ink)]">C</span>
+                    <span class="text-[13px] font-bold">Casa Brasa</span>
+                    <span class="material-symbols-outlined ml-auto text-base text-[var(--color-faint)]" aria-hidden="true">unfold_more</span>
+                  </div>
+                  <div class="space-y-0.5 p-3">
+                    {sideMain.map((item) => (
+                      <span class:list={['flex items-center gap-2.5 rounded-md px-2.5 py-[7px] text-[13px] font-medium', item.label === 'Pedidos' ? 'bg-[rgba(238,191,78,0.12)] text-[var(--color-brand)]' : 'text-[var(--color-muted)]']}>
+                        <span class="material-symbols-outlined text-[17px]" aria-hidden="true">{item.icon}</span>
+                        {item.label}
+                        {item.badge && <span class="ml-auto rounded-full bg-white/[0.07] px-1.5 py-0.5 text-[10px] font-bold text-[var(--color-muted)]">{item.badge}</span>}
+                      </span>
+                    ))}
+                  </div>
+                  <p class="fig px-5 pb-2 pt-4">Operación</p>
+                  <div class="space-y-0.5 px-3 text-[13px] font-medium text-[var(--color-muted)]">
+                    <span class="flex items-center gap-2.5 rounded-md px-2.5 py-[7px]"><span class="h-1.5 w-1.5 rounded-full bg-[var(--color-ok)]"></span> Cocina</span>
+                    <span class="flex items-center gap-2.5 rounded-md px-2.5 py-[7px]"><span class="h-1.5 w-1.5 rounded-full bg-[var(--color-info)]"></span> Mesas</span>
+                    <span class="flex items-center gap-2.5 rounded-md px-2.5 py-[7px]"><span class="h-1.5 w-1.5 rounded-full bg-[var(--color-danger)]"></span> Delivery</span>
+                  </div>
+                  <p class="fig px-5 pb-2 pt-5">Favoritos</p>
+                  <div class="px-3">
+                    <span class="flex items-center gap-2.5 rounded-md bg-white/[0.045] px-2.5 py-[7px] text-[13px] font-medium text-[var(--color-ink)]">
+                      <span class="material-symbols-outlined text-[16px] text-[var(--color-brand)]" aria-hidden="true">star</span> Hora pico · Viernes
+                    </span>
+                  </div>
+                  <div class="mt-auto p-3">
+                    <div class="inset p-3">
+                      <p class="flex items-center gap-1.5 text-[11px] font-bold text-[var(--color-brand)]"><span class="material-symbols-outlined text-sm" aria-hidden="true">auto_awesome</span> Copilot VZ</p>
+                      <p class="mini mt-1.5 text-[var(--color-muted)]">“Tus viernes venden 22% más que el resto de la semana.”</p>
+                    </div>
+                  </div>
+                </aside>
 
-  <FloatingWhatsApp />
-</LandingLayout>
+                <!-- Detalle del pedido: el “issue” de un restaurante -->
+                <div class="min-w-0 flex-1">
+                  <div class="flex h-12 items-center gap-3 border-b hairline px-4 sm:px-5">
+                    <span class="tag">PED-128</span>
+                    <span class="truncate text-[13px] font-semibold">Pedido · Mesa 4</span>
+                    <span class="material-symbols-outlined text-[16px] text-[var(--color-brand)]" aria-hidden="true">star</span>
+                    <span class="ml-auto hidden items-center gap-3 text-[11px] font-medium text-[var(--color-faint)] sm:flex">
+                      <span>128 / 145</span>
+                      <span class="material-symbols-outlined text-base" aria-hidden="true">expand_less</span>
+                      <span class="material-symbols-outlined text-base" aria-hidden="true">expand_more</span>
+                    </span>
+                  </div>
+
+                  <div class="p-4 sm:p-6 lg:p-7">
+                    <div class="grid grid-cols-3 overflow-hidden rounded-lg border hairline">
+                      <div class="p-3 sm:p-3.5">
+                        <p class="fig">Vendido hoy</p>
+                        <p class="mt-1 text-base font-bold tracking-tight text-white sm:text-xl"><span data-count="486000" data-format="cop">$486.000</span></p>
+                      </div>
+                      <div class="border-l hairline p-3 sm:p-3.5">
+                        <p class="fig">Pedidos</p>
+                        <p class="mt-1 text-base font-bold tracking-tight text-white sm:text-xl"><span data-count="37">37</span> <span class="text-[11px] font-semibold text-[var(--color-ok)]">+18%</span></p>
+                      </div>
+                      <div class="border-l hairline p-3 sm:p-3.5">
+                        <p class="fig">Por confirmar</p>
+                        <p class="mt-1 text-base font-bold tracking-tight text-[var(--color-brand)] sm:text-xl"><span data-count="4">4</span></p>
+                      </div>
+                    </div>
+
+                    <h2 class="mt-7 text-[22px] font-semibold tracking-[-0.02em] text-white sm:text-[26px]">Pedido grande · Mesa 4</h2>
+                    <p class="mt-2 max-w-[560px] text-sm leading-relaxed text-[var(--color-muted)]">
+                      Confirmado desde el <span class="tag mx-0.5">QR · Mesa 4</span> sin pasar por WhatsApp. Cocina ya lo aceptó y el cobro quedó vinculado a la misma orden.
+                    </p>
+
+                    <div class="mt-6 overflow-hidden rounded-lg border hairline">
+                      {orderItems.map((item) => (
+                        <div class="grid grid-cols-[26px_1fr_auto] items-center gap-3 border-b hairline px-3.5 py-3 text-[13px] last:border-0 sm:grid-cols-[30px_1fr_auto_auto]">
+                          <span class="flex h-6 w-6 items-center justify-center rounded-md bg-white/[0.06] text-[11px] font-bold">{item.qty}×</span>
+                          <span class="min-w-0">
+                            <span class="block truncate font-semibold text-[var(--color-ink)]">{item.name}</span>
+                            <span class="block truncate text-[11px] text-[var(--color-faint)]">{item.note}</span>
+                          </span>
+                          <span class="hidden font-semibold text-[var(--color-muted)] sm:block">{item.price}</span>
+                          <span class="chip chip-green">En cocina</span>
+                        </div>
+                      ))}
+                    </div>
+
+                    <h3 class="mt-7 text-sm font-bold text-white">Actividad</h3>
+                    <div class="mt-3 space-y-3.5">
+                      {activity.map((row, i) => (
+                        <p class="seq flex items-start gap-3 text-[13px] leading-relaxed text-[var(--color-muted)]" style={`--seq-delay:${450 + i * 160}ms`}>
+                          <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-white/[0.055]"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">{row.icon}</span></span>
+                          <span><span class="text-[var(--color-ink)]">{row.text}</span> <span class="text-[var(--color-faint)]">· {row.meta}</span></span>
+                        </p>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Propiedades del pedido -->
+                <aside class="hidden w-[252px] shrink-0 border-l hairline bg-black/[0.16] xl:block">
+                  <div class="flex h-12 items-center justify-between border-b hairline px-4">
+                    <span class="tag">PED-128</span>
+                    <span class="flex gap-3 text-[var(--color-faint)]">
+                      <span class="material-symbols-outlined text-[17px]" aria-hidden="true">link</span>
+                      <span class="material-symbols-outlined text-[17px]" aria-hidden="true">content_copy</span>
+                      <span class="material-symbols-outlined text-[17px]" aria-hidden="true">ios_share</span>
+                    </span>
+                  </div>
+                  <dl class="space-y-4 p-4 text-[12px]">
+                    <div class="flex items-center justify-between"><dt class="text-[var(--color-faint)]">Estado</dt><dd class="flex items-center gap-1.5 font-semibold text-[var(--color-brand)]"><span class="material-symbols-outlined text-[15px]" aria-hidden="true">progress_activity</span> En cocina</dd></div>
+                    <div class="flex items-center justify-between"><dt class="text-[var(--color-faint)]">Prioridad</dt><dd class="flex items-center gap-1.5 font-semibold"><span class="material-symbols-outlined text-[15px] text-[var(--color-danger)]" aria-hidden="true">signal_cellular_alt</span> Hora pico</dd></div>
+                    <div class="flex items-center justify-between"><dt class="text-[var(--color-faint)]">Responsable</dt><dd class="flex items-center gap-1.5 font-semibold"><span class="flex h-5 w-5 items-center justify-center rounded-full bg-[rgba(124,192,240,0.16)] text-[9px] font-extrabold text-[var(--color-info)]">CO</span> Cocina</dd></div>
+                    <div class="flex items-center justify-between"><dt class="text-[var(--color-faint)]">Canal</dt><dd class="font-semibold">QR · Mesa 4</dd></div>
+                    <div class="flex items-center justify-between"><dt class="text-[var(--color-faint)]">Pago</dt><dd class="chip chip-amber">Pendiente</dd></div>
+                    <div class="border-t hairline pt-4">
+                      <dt class="text-[var(--color-faint)]">Etiquetas</dt>
+                      <dd class="mt-2 flex flex-wrap gap-1.5"><span class="tag">Sin cebolla</span><span class="tag">Servir ya</span></dd>
+                    </div>
+                    <div class="border-t hairline pt-4">
+                      <dt class="text-[var(--color-faint)]">Total</dt>
+                      <dd class="mt-1 text-lg font-bold tracking-tight text-white">$84.300</dd>
+                    </div>
+                  </dl>
+                </aside>
+              </div>
+
+              <!-- Agente montado sobre la ventana, esquina inferior derecha -->
+              <div class="relative z-30 mx-3 mb-3 mt-1 md:absolute md:bottom-5 md:right-5 md:mx-0 md:mb-0 md:mt-0 md:w-[372px]">
+                <div class="rounded-xl border border-[rgba(239,233,220,0.16)] bg-[#1d1913]/95 shadow-[0_28px_70px_rgba(0,0,0,0.55)] backdrop-blur-xl">
+                  <div class="flex items-center gap-2 border-b hairline px-4 py-3">
+                    <span class="flex h-6 w-6 items-center justify-center rounded-md bg-[var(--color-brand)] text-[10px] font-extrabold text-[var(--color-brand-ink)]">V</span>
+                    <span class="text-[13px] font-bold">Velzia Copilot</span>
+                    <span class="tag">VZ-1</span>
+                    <span class="ml-auto flex items-center gap-1 text-[var(--color-faint)]">
+                      <span class="typing-dot h-1 w-1 rounded-full bg-[var(--color-muted)]"></span>
+                      <span class="typing-dot h-1 w-1 rounded-full bg-[var(--color-muted)]"></span>
+                      <span class="typing-dot h-1 w-1 rounded-full bg-[var(--color-muted)]"></span>
+                    </span>
+                  </div>
+                  <div class="p-4">
+                    <p class="seq rounded-lg rounded-tl-sm bg-black/30 p-3 text-[13px] leading-relaxed text-[var(--color-ink)]" style="--seq-delay:650ms">Prepara el resumen del turno y dime qué plato debería promocionar el viernes.</p>
+                    <p class="seq mini mt-3 flex items-center gap-1.5 font-semibold text-[var(--color-faint)]" style="--seq-delay:900ms"><span class="material-symbols-outlined text-sm" aria-hidden="true">check_circle</span> Trabajó 8 s · Revisó 37 pedidos</p>
+                    <div class="mt-3 space-y-2 text-[12px]">
+                      <p class="seq flex items-center gap-2 rounded-md bg-white/[0.045] px-3 py-2" style="--seq-delay:1050ms"><span class="tag">PED-128</span><span class="truncate">Combo Hamburguesa + Limonada: +22% los viernes</span></p>
+                      <p class="seq flex items-center gap-2 rounded-md bg-white/[0.045] px-3 py-2" style="--seq-delay:1200ms"><span class="material-symbols-outlined text-sm text-[var(--color-brand)]" aria-hidden="true">warning</span><span class="truncate">Limonada de coco: quedan 4 porciones</span></p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div aria-hidden="true" class="hero-fade pointer-events-none absolute inset-x-0 top-0 z-10 hidden h-[668px] lg:block"></div>
+
+            <!-- Celular: la otra mitad del sistema, montado sobre la ventana -->
+            <div data-reveal style="--reveal-delay:320ms" class="relative z-20 mx-auto -mt-5 md:absolute md:bottom-0 md:left-5 md:mt-0 xl:left-12">
+              <div class="phone">
+                <div class="phone-screen px-3 pb-4 pt-3">
+                  <div aria-hidden="true" class="mx-auto mb-3 h-5 w-24 rounded-full bg-black"></div>
+                  <div class="flex items-center gap-2 rounded-full border hairline bg-[#1d1913] py-2 pl-2.5 pr-3">
+                    <span class="flex h-7 w-7 items-center justify-center rounded-full bg-[var(--color-brand)] text-[11px] font-extrabold text-[var(--color-brand-ink)]">C</span>
+                    <span class="min-w-0 leading-tight">
+                      <span class="block truncate text-[11px] font-extrabold">Casa Brasa</span>
+                      <span class="block text-[9px] text-[var(--color-muted)]">Abierto · ≈ 30 min</span>
+                    </span>
+                    <span class="material-symbols-outlined ml-auto text-base text-[var(--color-muted)]" aria-hidden="true">search</span>
+                  </div>
+                  <h3 class="mt-5 text-center text-[21px] font-extrabold tracking-[-0.03em] text-white">¿Qué se te antoja hoy?</h3>
+                  <div class="mt-3 flex items-center gap-2 rounded-full border hairline bg-[#1d1913] px-3 py-2 text-[10px] text-[var(--color-faint)]">
+                    <span class="material-symbols-outlined text-sm" aria-hidden="true">search</span> Buscar un plato…
+                  </div>
+                  <div class="no-scrollbar mt-3 flex gap-1.5 overflow-hidden">
+                    <span class="shrink-0 rounded-full bg-[var(--color-brand)] px-3 py-1.5 text-[10px] font-extrabold text-[var(--color-brand-ink)]">Todas</span>
+                    <span class="shrink-0 rounded-full border hairline bg-[#1d1913] px-3 py-1.5 text-[10px] font-bold text-[var(--color-muted)]">Entradas</span>
+                    <span class="shrink-0 rounded-full border hairline bg-[#1d1913] px-3 py-1.5 text-[10px] font-bold text-[var(--color-muted)]">Fuertes</span>
+                  </div>
+                  <div class="mt-3 space-y-2.5">
+                    {phoneProducts.map((p) => (
+                      <article class="flex overflow-hidden rounded-[16px] border hairline bg-[#1d1913]">
+                        <img src={p.img} alt={p.name} class="h-[82px] w-[72px] shrink-0 object-cover" loading="lazy" />
+                        <div class="min-w-0 flex-1 p-2.5">
+                          <h4 class="truncate text-[11px] font-extrabold text-white">{p.name}</h4>
+                          <p class="mt-0.5 line-clamp-2 text-[9px] leading-snug text-[var(--color-muted)]">{p.desc}</p>
+                          <div class="mt-1.5 flex items-center">
+                            <span class="text-[11px] font-extrabold text-[var(--color-brand)]">{p.price}</span>
+                            <button type="button" class="add-btn ml-auto flex h-6 w-6 items-center justify-center rounded-full bg-[var(--color-brand)] text-sm font-extrabold text-[var(--color-brand-ink)]" data-price={p.priceNum} aria-label={`Agregar ${p.name} al pedido`}>+</button>
+                          </div>
+                        </div>
+                      </article>
+                    ))}
+                  </div>
+                  <div id="phone-cart" class="mt-3 flex items-center justify-between rounded-full bg-[var(--color-brand)] px-4 py-2.5 text-[11px] font-extrabold text-[var(--color-brand-ink)]">
+                    <span>Ver pedido · <span id="phone-cart-count">2</span></span><span id="phone-cart-total">$83.900</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Prueba honesta: categorías reales, no logos inventados -->
+      <section class="border-y hairline bg-black/20">
+        <div class="wrap flex flex-col gap-4 py-7 lg:flex-row lg:items-center lg:justify-between">
+          <p class="eyebrow shrink-0">Diseñado para la operación real</p>
+          <ul class="flex flex-wrap gap-x-6 gap-y-2 text-sm font-semibold text-[var(--color-muted)]">
+            <li>Pizzerías</li><li>Hamburgueserías</li><li>Cafés</li><li>Cocinas fantasma</li><li>Restaurantes con mesas</li><li class="text-[var(--color-brand)]">Delivery por WhatsApp</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ─── Manifiesto Fig 0.x ─── -->
+      <section class="wrap py-24 lg:py-32">
+        <div class="grid gap-10 lg:grid-cols-[1.25fr_0.75fr] lg:items-end">
+          <div data-reveal>
+            <p class="eyebrow">El sistema</p>
+            <h2 class="section-title mt-5 text-4xl text-white sm:text-5xl">Una nueva especie de herramienta para restaurantes.</h2>
+          </div>
+          <p data-reveal style="--reveal-delay:100ms" class="max-w-[480px] text-base leading-relaxed text-[var(--color-muted)] lg:justify-self-end">
+            No es un PDF con QR ni otro chat que vigilar. Velzia trata cada pedido como trabajo organizado: entra, se cocina, se cobra y deja datos para vender mejor mañana.
+          </p>
+        </div>
+        <div class="mt-16 grid gap-10 border-t hairline pt-10 md:grid-cols-3 md:gap-8">
+          {principles.map((item, i) => (
+            <article data-reveal style={`--reveal-delay:${i * 90}ms`}>
+              <p class="fig">{item.fig}</p>
+              <h3 class="mt-4 text-lg font-semibold tracking-[-0.015em] text-white">{item.title}</h3>
+              <p class="mt-2.5 text-sm leading-relaxed text-[var(--color-muted)]">{item.body}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <div id="capitulos" class="scroll-mt-20"></div>
+
+      <!-- ─── Capítulo 01 · Entrada ─── -->
+      <section class="border-t hairline">
+        <div class="wrap py-24 lg:py-28">
+          <div class="grid gap-8 lg:grid-cols-[minmax(0,680px)_1fr] lg:items-end">
+            <div data-reveal>
+              <p class="eyebrow">01 · Entrada y pedidos</p>
+              <h2 class="section-title mt-5 text-4xl text-white sm:text-[44px]">Todo entra.<br />Nada se pierde en un chat.</h2>
+              <p class="mt-5 max-w-[560px] text-base leading-relaxed text-[var(--color-muted)]">El QR de la mesa, el link de delivery y WhatsApp desembocan en el mismo Order Book. Cada pedido nace con estado, responsable y total.</p>
+            </div>
+            <a data-reveal href="#precios" class="text-link lg:justify-self-end">Ver planes <span class="material-symbols-outlined text-base" aria-hidden="true">arrow_forward</span></a>
+          </div>
+
+          <div data-reveal class="panel mt-12">
+            <div class="flex h-12 items-center gap-2 border-b hairline px-4">
+              <span class="rounded-md bg-[rgba(238,191,78,0.12)] px-2.5 py-1.5 text-xs font-bold text-[var(--color-brand)]">Order Book</span>
+              <span class="hidden rounded-md px-2.5 py-1.5 text-xs font-semibold text-[var(--color-muted)] sm:block">Cocina</span>
+              <span class="hidden rounded-md px-2.5 py-1.5 text-xs font-semibold text-[var(--color-muted)] sm:block">Mesas</span>
+              <span class="hidden rounded-md px-2.5 py-1.5 text-xs font-semibold text-[var(--color-muted)] sm:block">Delivery</span>
+              <span class="ml-auto flex items-center gap-2">
+                <span class="hidden items-center gap-2 rounded-md border hairline px-2.5 py-1.5 text-xs text-[var(--color-faint)] md:flex"><span class="material-symbols-outlined text-sm" aria-hidden="true">search</span> Buscar pedido…</span>
+                <span class="rounded-md bg-[var(--color-brand)] px-2.5 py-1.5 text-xs font-extrabold text-[var(--color-brand-ink)]">Nuevo pedido</span>
+              </span>
+            </div>
+            <div class="no-scrollbar flex gap-3 overflow-x-auto p-3 sm:p-4 lg:grid lg:grid-cols-4 lg:overflow-visible">
+              {board.map((col, ci) => (
+                <div class="w-[248px] shrink-0 rounded-lg bg-black/[0.18] p-2.5 lg:w-auto">
+                  <p class="flex items-center gap-2 px-1 pb-2.5 text-xs font-bold text-[var(--color-muted)]">
+                    <span class={`h-1.5 w-1.5 rounded-full ${col.dot}`}></span>{col.title}
+                    <span class="ml-auto rounded-full bg-white/[0.06] px-1.5 py-0.5 text-[10px]">{col.count}</span>
+                  </p>
+                  <div class="space-y-2.5">
+                    {col.orders.map((order, oi) => (
+                      <article class:list={['inset p-3', ci === 0 && oi === 0 && 'order-live']}>
+                        <p class="flex items-center justify-between gap-2"><span class="tag">{order.id}</span><span class="text-xs font-bold text-white">{order.total}</span></p>
+                        <h3 class="mt-2.5 text-[13px] font-bold text-[var(--color-ink)]">{order.who}</h3>
+                        <p class="mini mt-1 text-[var(--color-muted)]">{order.items}</p>
+                        <p class="mt-3 flex items-center justify-between"><span class="chip chip-neutral">{order.tag}</span><span class="material-symbols-outlined text-base text-[var(--color-faint)]" aria-hidden="true">more_horiz</span></p>
+                      </article>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div class="mt-10 grid gap-8 border-t hairline pt-8 sm:grid-cols-3">
+            <div><h3 class="text-sm font-bold text-white">Menú QR <span class="text-[var(--color-brand)]">+</span></h3><p class="mt-1.5 text-sm leading-relaxed text-[var(--color-muted)]">Un QR por mesa o un link para compartir donde vendes.</p></div>
+            <div><h3 class="text-sm font-bold text-white">Pedidos a WhatsApp <span class="text-[var(--color-brand)]">+</span></h3><p class="mt-1.5 text-sm leading-relaxed text-[var(--color-muted)]">El mensaje llega armado; tu equipo solo confirma.</p></div>
+            <div><h3 class="text-sm font-bold text-white">Reservas <span class="text-[var(--color-brand)]">+</span></h3><p class="mt-1.5 text-sm leading-relaxed text-[var(--color-muted)]">Solicitudes desde el menú, sin llamadas perdidas.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ─── Capítulo 02 · Control ─── -->
+      <section class="border-t hairline bg-black/[0.14]">
+        <div class="wrap py-24 lg:py-28">
+          <div class="grid gap-8 lg:grid-cols-[minmax(0,680px)_1fr] lg:items-end">
+            <div data-reveal>
+              <p class="eyebrow">02 · Planificación y control</p>
+              <h2 class="section-title mt-5 text-4xl text-white sm:text-[44px]">El turno completo,<br />visible de un vistazo.</h2>
+              <p class="mt-5 max-w-[560px] text-base leading-relaxed text-[var(--color-muted)]">Ventas, caja y ritmo del servicio en la misma línea de tiempo. Sin hojas sueltas ni cierres a ciegas.</p>
+            </div>
+            <a data-reveal href="#precios" class="text-link lg:justify-self-end">Empezar gratis <span class="material-symbols-outlined text-base" aria-hidden="true">arrow_forward</span></a>
+          </div>
+
+          <div data-reveal class="panel mt-12 grid lg:grid-cols-[1.25fr_0.75fr]">
+            <div class="p-5 sm:p-6">
+              <div class="flex items-center justify-between gap-3">
+                <h3 class="text-sm font-bold text-white">Ruta del turno · Viernes</h3>
+                <span class="chip chip-green"><span class="live-dot h-1.5 w-1.5 rounded-full bg-[var(--color-ok)]"></span> En curso</span>
+              </div>
+              <div class="mt-6 space-y-5 text-[13px]">
+                <div><p class="flex justify-between gap-3"><span class="font-semibold">11:00 · Apertura y mise en place</span><span class="text-[var(--color-ok)]">Listo</span></p><div class="mt-2 h-1.5 overflow-hidden rounded-full bg-white/[0.07]"><div class="progress-fill h-full w-full rounded-full bg-[var(--color-ok)]"></div></div></div>
+                <div><p class="flex justify-between gap-3"><span class="font-semibold">12:30 · Pico de almuerzo</span><span class="text-[var(--color-brand)]">En curso</span></p><div class="mt-2 h-1.5 overflow-hidden rounded-full bg-white/[0.07]"><div class="progress-fill h-full w-[68%] rounded-full bg-[var(--color-brand)]" style="--seq-delay:180ms"></div></div></div>
+                <div><p class="flex justify-between gap-3"><span class="font-semibold text-[var(--color-muted)]">19:00 · Pico de cena</span><span class="text-[var(--color-faint)]">Programado</span></p><div class="mt-2 h-1.5 overflow-hidden rounded-full bg-white/[0.07]"><div class="progress-fill h-full w-[18%] rounded-full bg-white/[0.22]" style="--seq-delay:360ms"></div></div></div>
+                <div><p class="flex justify-between gap-3"><span class="font-semibold text-[var(--color-muted)]">22:30 · Cierre de caja</span><span class="text-[var(--color-faint)]">Pendiente</span></p><div class="mt-2 h-1.5 rounded-full bg-white/[0.07]"></div></div>
+              </div>
+              <div class="mt-8 border-t hairline pt-5">
+                <div class="flex items-center justify-between"><p class="fig">Ventas por día</p><span class="chip chip-green">+18% esta semana</span></div>
+                <div class="mt-4 flex h-28 items-end gap-2">
+                  {bars.map((h, i) => (
+                    <div class="flex flex-1 flex-col items-center gap-1.5">
+                      <div class:list={['chart-bar w-full rounded-t-[3px]', i >= 4 ? 'bg-[var(--color-brand)]' : 'bg-white/[0.14]']} style={`height:${h}px; animation-delay:${i * 70}ms`}></div>
+                      <span class="text-[9px] font-bold text-[var(--color-faint)]">{days[i]}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+            <aside class="border-t hairline bg-black/[0.18] p-5 sm:p-6 lg:border-l lg:border-t-0">
+              <p class="fig">Caja del turno</p>
+              <dl class="mt-5 space-y-4 text-sm">
+                <div class="flex justify-between gap-4"><dt class="text-[var(--color-muted)]">Vendido</dt><dd class="font-bold text-white"><span data-count="486000" data-format="cop">$486.000</span></dd></div>
+                <div class="flex justify-between gap-4"><dt class="text-[var(--color-muted)]">Cobrado</dt><dd class="font-bold text-[var(--color-ok)]"><span data-count="402000" data-format="cop">$402.000</span></dd></div>
+                <div class="flex justify-between gap-4"><dt class="text-[var(--color-muted)]">Por cobrar</dt><dd class="font-bold text-[var(--color-brand)]"><span data-count="84000" data-format="cop">$84.000</span></dd></div>
+                <div class="flex justify-between gap-4 border-t hairline pt-4"><dt class="text-[var(--color-muted)]">Descuadre</dt><dd class="font-bold text-white">$0</dd></div>
+              </dl>
+              <div class="inset mt-6 p-3.5">
+                <p class="text-xs font-bold text-white">Promedio por pedido</p>
+                <p class="mt-1 text-2xl font-bold tracking-tight text-white"><span data-count="32400" data-format="cop">$32.400</span></p>
+                <p class="mini mt-1 text-[var(--color-faint)]">37 pedidos · actualizado ahora</p>
+              </div>
+            </aside>
+          </div>
+
+          <div class="mt-10 grid gap-8 border-t hairline pt-8 sm:grid-cols-3">
+            <div><h3 class="text-sm font-bold text-white">Caja <span class="text-[var(--color-brand)]">+</span></h3><p class="mt-1.5 text-sm leading-relaxed text-[var(--color-muted)]">Cada cobro nace pegado a su pedido. Nada que conciliar a mano.</p></div>
+            <div><h3 class="text-sm font-bold text-white">Inventario <span class="text-[var(--color-brand)]">+</span></h3><p class="mt-1.5 text-sm leading-relaxed text-[var(--color-muted)]">Las existencias se mueven con la venta, no con la memoria.</p></div>
+            <div><h3 class="text-sm font-bold text-white">Equipo y roles <span class="text-[var(--color-brand)]">+</span></h3><p class="mt-1.5 text-sm leading-relaxed text-[var(--color-muted)]">PIN y permisos por función para cajeros y meseros.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ─── Capítulo 03 · Copilot ─── -->
+      <section id="copilot" class="scroll-mt-20 border-t hairline">
+        <div class="wrap py-24 lg:py-28">
+          <div class="grid gap-8 lg:grid-cols-[minmax(0,680px)_1fr] lg:items-end">
+            <div data-reveal>
+              <p class="eyebrow">03 · IA y automatizaciones</p>
+              <h2 class="section-title mt-5 text-4xl text-white sm:text-[44px]">Un agente que trabaja<br />con tus números.</h2>
+              <p class="mt-5 max-w-[560px] text-base leading-relaxed text-[var(--color-muted)]">Copilot no adivina: lee tus pedidos, tu caja y tu inventario, y devuelve la siguiente acción en español claro.</p>
+            </div>
+            <a data-reveal href={registerUrl('trial')} class="text-link lg:justify-self-end">Probar Copilot <span class="material-symbols-outlined text-base" aria-hidden="true">arrow_forward</span></a>
+          </div>
+
+          <div data-reveal class="panel mt-12 grid lg:grid-cols-[0.92fr_1.08fr]">
+            <div class="flex flex-col p-5 sm:p-6">
+              <p class="flex items-center gap-2 text-sm font-bold text-white"><span class="flex h-7 w-7 items-center justify-center rounded-lg bg-[var(--color-brand)] text-[11px] font-extrabold text-[var(--color-brand-ink)]">V</span> Copilot VZ <span class="tag">VZ-1</span></p>
+              <div class="mt-6 space-y-3">
+                <p class="seq ml-auto w-fit max-w-[88%] rounded-xl rounded-tr-sm bg-[rgba(238,191,78,0.12)] px-3.5 py-3 text-sm leading-relaxed text-[var(--color-ink)]" style="--seq-delay:120ms">¿Qué debería promocionar este viernes?</p>
+                <div class="seq w-fit max-w-[94%] rounded-xl rounded-tl-sm bg-black/25 px-3.5 py-3 text-sm leading-relaxed text-[var(--color-muted)]" style="--seq-delay:340ms">
+                  <p class="font-semibold text-[var(--color-ink)]">El combo Hamburguesa + Limonada.</p>
+                  <p class="mt-1.5">Convierte 22% más los viernes y deja $9.400 más por pedido que tu plato más vendido. Te preparé el destacado en el menú.</p>
+                  <p class="mini mt-3 flex items-center gap-1.5 font-semibold text-[var(--color-faint)]"><span class="material-symbols-outlined text-sm text-[var(--color-ok)]" aria-hidden="true">check_circle</span> Trabajó 8 s · 37 pedidos analizados</p>
+                </div>
+              </div>
+              <div class="mt-auto flex items-center gap-2 rounded-lg border hairline bg-black/20 px-3.5 py-3 text-sm text-[var(--color-faint)]">
+                Pregunta por tus ventas…
+                <span class="material-symbols-outlined ml-auto text-lg text-[var(--color-brand)]" aria-hidden="true">arrow_upward</span>
+              </div>
+            </div>
+            <aside class="border-t hairline bg-black/[0.18] p-5 sm:p-6 lg:border-l lg:border-t-0">
+              <div class="flex items-center justify-between gap-3">
+                <p class="fig">Brief del turno</p>
+                <span class="chip chip-amber">3 acciones</span>
+              </div>
+              <div class="mt-5 space-y-3">
+                <article class="seq inset p-4" style="--seq-delay:180ms">
+                  <p class="flex items-center justify-between gap-3 text-sm font-bold text-white">Promocionar el viernes <span class="tag">Prioridad alta</span></p>
+                  <p class="mt-1.5 text-sm leading-relaxed text-[var(--color-muted)]">Destaca el combo en el menú y súbelo a historias con el link de delivery.</p>
+                </article>
+                <article class="seq inset p-4" style="--seq-delay:320ms">
+                  <p class="flex items-center gap-2 text-sm font-bold text-white"><span class="material-symbols-outlined text-base text-[var(--color-danger)]" aria-hidden="true">warning</span> Limonada de coco por agotarse</p>
+                  <p class="mt-1.5 text-sm leading-relaxed text-[var(--color-muted)]">Quedan 4 porciones al ritmo actual. Compra coco antes del pico de la noche.</p>
+                </article>
+                <article class="seq inset p-4" style="--seq-delay:460ms">
+                  <p class="flex items-center justify-between gap-3 text-sm font-bold text-white">Ranking de platos <span class="text-[var(--color-brand)]">Esta semana</span></p>
+                  <ol class="mt-3 space-y-2 text-sm text-[var(--color-muted)]">
+                    <li class="flex justify-between gap-3"><span>1 · Hamburguesa artesanal</span><strong class="text-white">84 uds.</strong></li>
+                    <li class="flex justify-between gap-3"><span>2 · Pizza familiar</span><strong class="text-white">61 uds.</strong></li>
+                    <li class="flex justify-between gap-3"><span>3 · Churrasco</span><strong class="text-white">47 uds.</strong></li>
+                  </ol>
+                </article>
+              </div>
+            </aside>
+          </div>
+
+          <div class="mt-10 grid gap-8 border-t hairline pt-8 sm:grid-cols-3">
+            <div><h3 class="text-sm font-bold text-white">Preguntas en español <span class="text-[var(--color-brand)]">+</span></h3><p class="mt-1.5 text-sm leading-relaxed text-[var(--color-muted)]">“¿Cuánto vendí el viernes?” y la respuesta llega con el dato.</p></div>
+            <div><h3 class="text-sm font-bold text-white">Alertas de agotados <span class="text-[var(--color-brand)]">+</span></h3><p class="mt-1.5 text-sm leading-relaxed text-[var(--color-muted)]">Antes de que el cliente pida lo que ya no tienes.</p></div>
+            <div><h3 class="text-sm font-bold text-white">Scanner de facturas <span class="text-[var(--color-brand)]">+</span></h3><p class="mt-1.5 text-sm leading-relaxed text-[var(--color-muted)]">Una foto y el gasto queda registrado y clasificado.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ─── Índice del sistema (la “tabla” en vez del bento genérico) ─── -->
+      <section class="border-t hairline bg-black/[0.14]">
+        <div class="wrap py-24 lg:py-28">
+          <div class="grid gap-8 lg:grid-cols-[minmax(0,620px)_1fr] lg:items-end">
+            <div data-reveal>
+              <p class="eyebrow">Índice del sistema</p>
+              <h2 class="section-title mt-5 text-4xl text-white sm:text-[44px]">Todo el restaurante,<br />en una sola superficie.</h2>
+            </div>
+            <p data-reveal class="max-w-[420px] text-base leading-relaxed text-[var(--color-muted)] lg:justify-self-end">Ocho módulos que comparten la misma verdad: lo que se vende, lo que se cobra y lo que queda.</p>
+          </div>
+
+          <div data-reveal class="mt-12 overflow-hidden rounded-xl border hairline">
+            {modules.map((mod) => (
+              <div class="grid grid-cols-[auto_1fr_auto] items-center gap-4 border-b hairline bg-[var(--color-panel)] px-4 py-4 transition last:border-0 hover:bg-[var(--color-panel-2)] sm:grid-cols-[auto_1fr_auto_auto] sm:px-5">
+                <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-white/[0.05] text-[var(--color-muted)]"><span class="material-symbols-outlined text-[19px]" aria-hidden="true">{mod.icon}</span></span>
+                <span class="min-w-0">
+                  <span class="block truncate text-sm font-bold text-white">{mod.name}</span>
+                  <span class="block truncate text-[13px] text-[var(--color-muted)]">{mod.desc}</span>
+                </span>
+                <span class="tag hidden sm:inline-flex">{mod.meta}</span>
+                <span class="material-symbols-outlined text-lg text-[var(--color-faint)]" aria-hidden="true">arrow_forward</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <!-- ─── Precios editoriales ─── -->
+      <section id="precios" class="scroll-mt-20 border-t hairline">
+        <div class="wrap py-24 lg:py-28">
+          <div class="grid gap-8 lg:grid-cols-[minmax(0,680px)_1fr] lg:items-end">
+            <div data-reveal>
+              <p class="eyebrow">Precios · COP / mes</p>
+              <h2 class="section-title mt-5 text-4xl text-white sm:text-[44px]">Precios claros,<br />sin letra pequeña.</h2>
+              <p class="mt-5 max-w-[540px] text-base leading-relaxed text-[var(--color-muted)]">Empieza con 60 días gratis y acceso completo. Sin tarjeta, sin permanencia y sin sorpresas al cerrar el mes.</p>
+            </div>
+            <a data-reveal href={PLANS_URL} class="text-link lg:justify-self-end">Comparar en planes <span class="material-symbols-outlined text-base" aria-hidden="true">arrow_forward</span></a>
+          </div>
+
+          <div data-reveal class="mt-14 grid overflow-hidden rounded-xl border hairline lg:grid-cols-3 lg:divide-x lg:divide-[rgba(239,233,220,0.08)]">
+            {plans.map((plan) => (
+              <article class:list={['relative flex flex-col p-7 sm:p-8', plan.featured ? 'bg-[rgba(238,191,78,0.045)]' : 'bg-[var(--color-panel)]']}>
+                {plan.featured && <span class="absolute inset-x-0 top-0 h-px bg-[var(--color-brand)]"></span>}
+                <div class="flex items-center justify-between gap-3">
+                  <h3 class="text-base font-bold text-white">{plan.name}</h3>
+                  {plan.featured && <span class="chip chip-amber">Más elegido</span>}
+                </div>
+                <p class="mt-2 min-h-[42px] text-sm leading-relaxed text-[var(--color-faint)]">{plan.desc}</p>
+                <p class="mt-7 flex items-baseline gap-1.5">
+                  <span class:list={['text-[40px] font-semibold leading-none tracking-[-0.04em]', plan.featured ? 'text-[var(--color-brand)]' : 'text-white']}>{plan.price}</span>
+                  <span class="text-sm font-semibold text-[var(--color-faint)]">/mes</span>
+                </p>
+                <ul class="mt-8 flex flex-1 flex-col gap-3 border-t hairline pt-6 text-sm">
+                  {plan.features.map((feature) => (
+                    <li class="flex gap-2.5 leading-relaxed"><span class="material-symbols-outlined mt-0.5 text-[16px] text-[var(--color-ok)]" aria-hidden="true">check</span><span class="text-[var(--color-muted)]">{feature}</span></li>
+                  ))}
+                </ul>
+                <a href={registerUrl(plan.key)} class:list={['mt-9', plan.featured ? 'btn-primary' : 'btn-secondary']}>{plan.cta}</a>
+              </article>
+            ))}
+          </div>
+
+          <p data-reveal class="mt-7 text-center text-[13px] font-medium text-[var(--color-faint)]">Todos incluyen menú digital, pedidos organizados y soporte en español.</p>
+        </div>
+      </section>
+
+      <!-- ─── FAQ editorial ─── -->
+      <section id="faq" class="scroll-mt-20 border-t hairline bg-black/[0.14]">
+        <div class="wrap grid gap-12 py-24 lg:grid-cols-[0.75fr_1.25fr] lg:py-28">
+          <div data-reveal>
+            <p class="eyebrow">FAQ</p>
+            <h2 class="section-title mt-5 text-4xl text-white">Preguntas frecuentes</h2>
+            <p class="mt-4 max-w-[360px] text-base leading-relaxed text-[var(--color-muted)]">Lo que todo dueño pregunta antes de cambiar su operación.</p>
+            <a href={registerUrl('trial')} class="btn-secondary mt-8">Empezar la prueba <span class="material-symbols-outlined text-base" aria-hidden="true">arrow_forward</span></a>
+          </div>
+          <div data-reveal style="--reveal-delay:100ms" class="border-t hairline">
+            {faqs.map((faq, i) => (
+              <details class="faq group border-b hairline" open={i === 0}>
+                <summary class="flex cursor-pointer list-none items-center justify-between gap-5 py-5 text-left text-[15px] font-semibold text-white">
+                  {faq.q}
+                  <span class="faq-chevron material-symbols-outlined shrink-0 text-[var(--color-faint)]" aria-hidden="true">add</span>
+                </summary>
+                <p class="max-w-[640px] pb-6 text-sm leading-relaxed text-[var(--color-muted)]">{faq.a}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <!-- ─── Cierre ─── -->
+      <section class="border-t hairline">
+        <div class="wrap py-24 lg:py-32">
+          <p data-reveal class="eyebrow">Velzia · Disponible hoy</p>
+          <h2 data-reveal style="--reveal-delay:80ms" class="display mt-6 max-w-[900px] text-[40px] text-white sm:text-6xl">Construido para la hora pico. Listo para tu próximo pedido.</h2>
+          <p data-reveal style="--reveal-delay:160ms" class="mt-6 max-w-[560px] text-base leading-relaxed text-[var(--color-muted)] sm:text-lg">Crea tu menú hoy y pruébalo 60 días con todo incluido. Si no ordena tu operación, no pagas nada.</p>
+          <div data-reveal style="--reveal-delay:240ms" class="mt-9 flex flex-wrap gap-3">
+            <a href={registerUrl('trial')} class="btn-primary">Crear mi menú gratis <span class="material-symbols-outlined text-base" aria-hidden="true">arrow_forward</span></a>
+            <a href="#precios" class="btn-secondary">Ver precios</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="border-t hairline bg-black/25">
+      <div class="wrap grid gap-10 py-14 md:grid-cols-[1.2fr_repeat(3,0.6fr)]">
+        <div>
+          <p class="flex items-center gap-2.5">
+            <span class="flex h-7 w-7 items-center justify-center rounded-[7px] bg-[var(--color-brand)] text-[13px] font-extrabold text-[var(--color-brand-ink)]">V</span>
+            <span class="text-[17px] font-bold tracking-[-0.02em]">Velzia</span>
+          </p>
+          <p class="mt-4 max-w-[280px] text-sm leading-relaxed text-[var(--color-faint)]">El sistema operativo para restaurantes en Colombia: menú QR, pedidos, caja y Copilot IA.</p>
+        </div>
+        <nav aria-label="Producto">
+          <p class="fig">Producto</p>
+          <ul class="mt-4 space-y-2.5 text-sm font-medium text-[var(--color-muted)]">
+            <li><a class="transition hover:text-white" href="#sistema">Menú QR</a></li>
+            <li><a class="transition hover:text-white" href="#capitulos">Order Book</a></li>
+            <li><a class="transition hover:text-white" href="#copilot">Copilot</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="Compañía">
+          <p class="fig">Compañía</p>
+          <ul class="mt-4 space-y-2.5 text-sm font-medium text-[var(--color-muted)]">
+            <li><a class="transition hover:text-white" href="#precios">Precios</a></li>
+            <li><a class="transition hover:text-white" href={PLANS_URL}>Planes</a></li>
+            <li><a class="transition hover:text-white" href={LOGIN_URL}>Iniciar sesión</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="Legal">
+          <p class="fig">Legal</p>
+          <ul class="mt-4 space-y-2.5 text-sm font-medium text-[var(--color-muted)]">
+            <li><a class="transition hover:text-white" href={LEGAL_URL}>Términos y privacidad</a></li>
+            <li><a class="transition hover:text-white" href="#faq">Preguntas frecuentes</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="border-t hairline">
+        <div class="wrap flex flex-col gap-2 py-5 text-xs text-[var(--color-faint)] sm:flex-row sm:items-center sm:justify-between">
+          <p>© Velzia · Hecho para restaurantes en Colombia</p>
+          <p>Hecho en Colombia · Soporte en español</p>
+        </div>
+      </div>
+    </footer>
+
+    <FloatingWhatsApp />
+
+    <script is:inline>
+      (() => {
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const formatCop = (value) => '$' + Math.round(value).toLocaleString('es-CO');
+
+        // Revelado por capas: cada sección “despierta” cuando el ojo llega a ella.
+        const revealItems = document.querySelectorAll('[data-reveal]');
+        if (!('IntersectionObserver' in window) || reduceMotion) {
+          revealItems.forEach((el) => el.classList.add('inview'));
+        } else {
+          const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('inview');
+                revealObserver.unobserve(entry.target);
+              }
+            });
+          }, { threshold: 0.12 });
+          revealItems.forEach((el) => revealObserver.observe(el));
+        }
+
+        // Contadores: los números llegan como llega la plata, contando.
+        const counters = document.querySelectorAll('[data-count]');
+        const runCounter = (el) => {
+          const target = Number(el.dataset.count || 0);
+          const isCop = el.dataset.format === 'cop';
+          if (reduceMotion || !target) return;
+          const started = performance.now();
+          const duration = 950;
+          const tick = (now) => {
+            const progress = Math.min((now - started) / duration, 1);
+            const eased = 1 - Math.pow(1 - progress, 3);
+            const value = target * eased;
+            el.textContent = isCop ? formatCop(value) : String(Math.round(value));
+            if (progress < 1) requestAnimationFrame(tick);
+          };
+          requestAnimationFrame(tick);
+        };
+        if ('IntersectionObserver' in window && !reduceMotion) {
+          const counterObserver = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                runCounter(entry.target);
+                counterObserver.unobserve(entry.target);
+              }
+            });
+          }, { threshold: 0.55 });
+          counters.forEach((el) => counterObserver.observe(el));
+        }
+
+        // Celular táctil: el “+” suma de verdad al carrito del menú.
+        const cart = document.getElementById('phone-cart');
+        const cartCount = document.getElementById('phone-cart-count');
+        const cartTotal = document.getElementById('phone-cart-total');
+        let count = 2;
+        let total = 83900;
+        document.querySelectorAll('.add-btn').forEach((button) => {
+          button.addEventListener('click', () => {
+            count += 1;
+            total += Number(button.dataset.price || 0);
+            if (cartCount) cartCount.textContent = String(count);
+            if (cartTotal) cartTotal.textContent = formatCop(total);
+            if (cart && !reduceMotion) {
+              cart.classList.remove('cart-bump');
+              void cart.offsetWidth;
+              cart.classList.add('cart-bump');
+            }
+          });
+        });
+
+        // La nav se “asienta” cuando empieza el scroll.
+        const nav = document.getElementById('site-nav');
+        const onScroll = () => nav && nav.classList.toggle('is-scrolled', window.scrollY > 8);
+        window.addEventListener('scroll', onScroll, { passive: true });
+        onScroll();
+      })();
+    </script>
+  </body>
+</html>
