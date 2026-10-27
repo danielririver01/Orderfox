@@ -73,6 +73,8 @@
         {{ comparative.delta_pct|abs }}% vs ayer
       </span>
       {% endif %}
+      <!-- Sparkline últimos 7 días (el JS la dibuja desde /dashboard/api/revenue-trend) -->
+      <svg id="hero-sparkline" class="w-full h-8 mt-3" viewBox="0 0 140 32" preserveAspectRatio="none" aria-hidden="true"></svg>
     </div>
 
     <div class="bg-[#1d1913] rounded-[18px] border border-white/[0.06] p-4 md:p-5 shadow-lg shadow-black/10">
@@ -297,7 +299,63 @@
     </div>
   </section>
 
-  <!-- PRODUCTOS + PLACEHOLDER (2 columnas desktop) -->
+  <!-- FULFILLMENT (embudo) + METODOS DE PAGO (dona) — fila estilo Veylix -->
+  <section class="lg:col-span-12" aria-label="Embudo de pedidos y métodos de pago">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-2 md:gap-4 overflow-hidden">
+
+      <!-- Embudo: cómo avanza tu pedido del día -->
+      <div class="bg-[#1d1913] p-4 md:p-5 rounded-[18px] border border-white/[0.06] shadow-lg shadow-black/10 lg:col-span-7">
+        <div class="flex items-center justify-between mb-4">
+          <span class="text-[11px] md:text-xs font-black uppercase tracking-[0.2em] text-gray-400">Cómo avanza tu pedido del día</span>
+          <a href="{{ url_for('orders.index') }}" class="text-[11px] font-bold uppercase tracking-wider text-gray-500 hover:text-[#eebf4e] transition-colors">Ver todos</a>
+        </div>
+        {% set recibidos = pending_count + confirmed_count + delivered_count %}
+        {% set avanzados = confirmed_count + delivered_count %}
+        <div class="space-y-3">
+          {% for etapa in [
+            (recibidos, 'Recibidos', '#eebf4e'),
+            (avanzados, 'Confirmados', '#7cc0f0'),
+            (delivered_count, 'Entregados', '#3ecf8e'),
+          ] %}
+          <div>
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="text-xs font-bold text-gray-300">{{ etapa[1] }}</span>
+              <span class="text-xs font-black text-white">{{ etapa[0] }} <span class="text-gray-500 font-bold">· {{ ((etapa[0] * 100 / recibidos) | round | int) if recibidos else 0 }}%</span></span>
+            </div>
+            <div class="h-2.5 rounded-full bg-white/[0.04] overflow-hidden">
+              <div class="h-full rounded-full transition-all duration-500" style="width: {{ ((etapa[0] * 100 / recibidos) | round | int) if recibidos else 0 }}%; background: {{ etapa[2] }};"></div>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+        {% if expired_count > 0 %}
+        <p class="text-[11px] font-bold text-[#e8785a] mt-4 flex items-center gap-1.5">
+          <span class="material-symbols-outlined text-[14px]">warning</span>
+          {{ expired_count }} pedido{{ 's' if expired_count != 1 }} expirado{{ 's' if expired_count != 1 }} sin confirmar
+        </p>
+        {% endif %}
+      </div>
+
+      <!-- Dona: métodos de pago de lo cobrado hoy -->
+      <div class="bg-[#1d1913] p-4 md:p-5 rounded-[18px] border border-white/[0.06] shadow-lg shadow-black/10 flex flex-col lg:col-span-5">
+        <span class="text-[11px] md:text-xs font-black uppercase tracking-[0.2em] text-gray-400 mb-2">Con qué te pagan hoy</span>
+        {% set pay_total = (pay_breakdown or {}).values() | sum(attribute='orders') if pay_breakdown else 0 %}
+        {% if pay_total == 0 %}
+        <div class="flex-1 flex flex-col items-center justify-center text-center py-6">
+          <span class="material-symbols-outlined text-4xl text-gray-600 mb-2" aria-hidden="true">credit_card_off</span>
+          <p class="text-sm font-bold text-gray-400">Nada cobrado todavía</p>
+          <p class="text-[11px] text-gray-500 mt-1">Cuando cobres en Caja, verás aquí cómo te pagan.</p>
+        </div>
+        {% else %}
+        <div class="flex-1 w-full min-h-[160px] md:min-h-[180px] flex items-center justify-center">
+          <canvas id="pay-methods-chart"></canvas>
+        </div>
+        <script type="application/json" id="pay-methods-data">{{ pay_breakdown | tojson }}</script>
+        {% endif %}
+      </div>
+
+    </div>
+  </section>
   <section class="lg:col-span-12" aria-label="Productos y más">
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-2 md:gap-4 overflow-hidden">
       <!-- Productos más vendidos -->

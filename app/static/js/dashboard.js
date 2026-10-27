@@ -15,6 +15,8 @@ document.addEventListener('DOMContentLoaded', () => {
     initStoreToggle();
     initWeeklyChart();
     initRevenueChart();
+    initHeroSparkline();
+    initPayMethodsChart();
     fetchTopProducts('30d');
     setInterval(fetchCollectedToday, 30000);
     setInterval(() => {
@@ -209,6 +211,116 @@ async function fetchHeroData(range) {
 }
 
 /* ── Gráfica barras: ventas semana ──────────────────────────────────── */
+
+/* ── Sparkline en la KPI principal (últimos 7 días) ─────────────────── */
+
+function initHeroSparkline() {
+    const svg = document.getElementById('hero-sparkline');
+    if (!svg) return;
+
+    fetch('/dashboard/api/revenue-trend')
+        .then(function(r) { return r.json(); })
+        .then(function(data) {
+            if (!data.success || !data.data || !Array.isArray(data.data.values)) return;
+            var values = data.data.values.slice(-7);
+            if (values.length < 2) return;
+
+            var max = Math.max.apply(null, values);
+            var min = Math.min.apply(null, values);
+            var span = (max - min) || 1;
+            var w = 140, h = 32, pad = 2;
+
+            // Puntos de la polilínea (x distribuido, y invertido: más venta = más alto)
+            var pts = values.map(function(v, i) {
+                var x = pad + (i * (w - pad * 2)) / (values.length - 1);
+                var y = h - pad - ((v - min) / span) * (h - pad * 2);
+                return [Math.round(x * 10) / 10, Math.round(y * 10) / 10];
+            });
+            var line = pts.map(function(p) { return p[0] + ',' + p[1]; }).join(' ');
+
+            var allZero = max === 0;
+            var stroke = allZero ? '#4b4b4b' : '#eebf4e';
+
+            var inner = '<polyline points="' + line + '" fill="none" stroke="' + stroke +
+                '" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>';
+
+            // Relleno suave bajo la línea (solo si hay ventas)
+            if (!allZero) {
+                var area = pad + ',' + (h - pad) + ' ' + line + ' ' + pts[pts.length - 1][0] + ',' + (h - pad);
+                inner += '<polygon points="' + area + '" fill="url(#spark-fill)"/>' +
+                    '<defs><linearGradient id="spark-fill" x1="0" y1="0" x2="0" y2="1">' +
+                    '<stop offset="0%" stop-color="#eebf4e" stop-opacity="0.25"/>' +
+                    '<stop offset="100%" stop-color="#eebf4e" stop-opacity="0"/></linearGradient></defs>';
+            }
+
+            svg.innerHTML = inner;
+            svg.setAttribute('role', 'img');
+            svg.setAttribute('aria-label', 'Tendencia de ventas de los últimos 7 días');
+        })
+        .catch(function() {});
+}
+
+/* ── Dona: métodos de pago de lo cobrado hoy ────────────────────────── */
+
+var payMethodsChart = null;
+
+function initPayMethodsChart() {
+    var canvas = document.getElementById('pay-methods-chart');
+    var dataEl = document.getElementById('pay-methods-data');
+    if (!canvas || !dataEl) return;
+
+    var breakdown;
+    try { breakdown = JSON.parse(dataEl.textContent); } catch (e) { return; }
+    if (!breakdown || typeof breakdown !== 'object') return;
+
+    var LABELS = { cash: 'Efectivo', nequi: 'Nequi', bancolombia: 'Bancolombia', card: 'Tarjeta' };
+    var COLORS = { cash: '#eebf4e', nequi: '#7cc0f0', bancolombia: '#3ecf8e', card: '#e8785a' };
+
+    var entries = Object.keys(breakdown)
+        .filter(function(m) { return breakdown[m] && breakdown[m].orders > 0; })
+        .map(function(m) { return { key: m, label: LABELS[m] || m, orders: breakdown[m].orders, total: breakdown[m].total }; });
+
+    if (!entries.length) return;
+    if (payMethodsChart) { payMethodsChart.destroy(); payMethodsChart = null; }
+
+    payMethodsChart = new Chart(canvas.getContext('2d'), {
+        type: 'doughnut',
+        data: {
+            labels: entries.map(function(e) { return e.label; }),
+            datasets: [{
+                data: entries.map(function(e) { return e.total; }),
+                backgroundColor: entries.map(function(e) { return COLORS[e.key] || '#8a8272'; }),
+                borderWidth: 0,
+                hoverOffset: 6
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            cutout: '68%',
+            plugins: {
+                legend: {
+                    position: 'right',
+                    labels: { color: '#b3aa97', font: { size: 11, weight: 'bold' }, boxWidth: 10, boxHeight: 10, borderRadius: 4, useBorderRadius: true }
+                },
+                tooltip: {
+                    backgroundColor: 'rgba(15,15,16,0.9)',
+                    titleFont: { weight: 'bold', size: 11 },
+                    bodyFont: { size: 11 },
+                    padding: 8,
+                    cornerRadius: 8,
+                    callbacks: {
+                        label: function(ctx) {
+                            var e = entries[ctx.dataIndex];
+                            return ' ' + e.orders + ' pedido' + (e.orders !== 1 ? 's' : '') + ' · ' + formatCurrency(e.total);
+                        }
+                    }
+                }
+            }
+        }
+    });
+}
+
 
 function initWeeklyChart() {
     const canvas = document.getElementById('weekly-bar-chart');

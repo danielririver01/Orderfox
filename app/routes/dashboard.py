@@ -127,7 +127,8 @@ def index():
                          pending_total_count=pending_total_count,
                          comparative=comparative,
                          top_product=top_product,
-                         first_steps=first_steps)
+                         first_steps=first_steps,
+                         pay_breakdown=summary.get('breakdown') or {})
 
 @dashboard_bp.route('/toggle-status', methods=['POST'])
 @require_auth
