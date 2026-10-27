@@ -827,32 +827,52 @@ class TestClassifier:
             assert cls['level'] == 'quick', f'{q} -> {cls}'
             assert cls['window'] == expected_window, f'{q} -> {cls}'
 
-    def test_scope_guard_no_false_positive_on_reportes_plural(self):
-        """'tipo de reportes' no debe disparar el guard de alcance (falso
-        positivo por el plural no incluido en _COMMON_NOUNS)."""
+    def test_scope_guard_no_false_positive_on_legit_questions(self):
+        """Ninguna pregunta legítima debe disparar el guard de alcance.
+
+        Regresión raíz: las heurísticas viejas adivinaban restaurantes
+        tras "de/del" o al inicio de la frase y bloquearon en producción
+        "Analiza mis ventas del último mes" ("último" parecía un local),
+        antes "ventas de nequi" y "qué tipo de reportes". Esos patrones
+        se eliminaron: solo las marcas conocidas disparan el guard.
+        """
         from app.services.insights import classifier
         for q in [
+            'Analiza mis ventas del último mes',
+            '¿cómo van las ventas de la última semana?',
             'qué tipo de reportes vas a poder ver una vez tengas datos?',
             'qué reportes puedo ver de mis ventas?',
             'dame un informe de mis pedidos de la semana',
+            'analiza mis ventas de nequi',
+            '¿cuánto vendí en efectivo hoy?',
+            'compara mis ventas con el mes pasado',
         ]:
             assert not classifier.is_foreign_restaurant_query(
                 q, 'Felicia', 'felicia'
             ), f'no debería ser ajeno: {q}'
 
-    def test_scope_guard_still_detects_foreign_restaurants(self):
+    def test_scope_guard_detects_only_foreign_brands(self):
         from app.services.insights import classifier
+        # Marcas conocidas + intención de datos → bloqueo inmediato.
         assert classifier.is_foreign_restaurant_query(
             'cómo le fue a Mcdonalds en ventas?', 'Felicia', 'felicia'
         )
         assert classifier.is_foreign_restaurant_query(
-            'analiza las ventas del restaurante Brasa', 'Felicia', 'felicia'
+            '¿cuánto vendió KFC ayer?', 'Felicia', 'felicia'
         )
-        assert classifier.is_foreign_restaurant_query(
-            'Felicia vendió mucho', 'Otro Rest', 'otro-rest'
-        )
+        # Sin intención de datos (conocimiento general) no se bloquea.
         assert not classifier.is_foreign_restaurant_query(
-            'analiza las ventas del restaurante Felicia', 'Felicia', 'felicia'
+            '¿qué estrategias de marketing usa Starbucks?', 'Felicia', 'felicia'
+        )
+        # Si la marca ES el restaurante del usuario, se permite.
+        assert not classifier.is_foreign_restaurant_query(
+            '¿cómo van las ventas de El Corral hoy?', 'El Corral', 'el-corral'
+        )
+        # Un restaurante nombrado que no es marca de la lista ya NO se
+        # bloquea por regex: lo declina el LLM con la regla de alcance
+        # del prompt, sin arriesgar preguntas legítimas.
+        assert not classifier.is_foreign_restaurant_query(
+            'analiza las ventas del restaurante La Brasa', 'Felicia', 'felicia'
         )
 
 
