@@ -7,9 +7,9 @@
 {% from 'components/field_help.html' import help %}
 
 {% macro field_toggle(field, label, help_text=None, variant='ok') %}
-<div class="flex items-start gap-3">
-  <label class="relative inline-flex items-center cursor-pointer flex-shrink-0 mt-0.5">
-    {{ field(class="sr-only peer") }}
+<div class="flex items-start gap-3 peer" id="toggle-row-{{ field.id }}">
+  <label class="relative inline-flex items-center cursor-pointer flex-shrink-0 mt-0.5" id="toggle-label-{{ field.id }}">
+    {{ field(class="sr-only") }}
     <div class="relative w-12 h-6 rounded-full bg-[#14110c] border border-white/[0.08] transition-colors
       {{ 'peer-checked:bg-[#eebf4e] peer-checked:border-[#eebf4e]' if variant == 'warn' else 'peer-checked:bg-[#3ecf8e] peer-checked:border-[#3ecf8e]' }}
       after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:h-[18px] after:w-[18px]
