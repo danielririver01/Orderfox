@@ -97,7 +97,9 @@ def api_list_conversations():
     user = _current_user()
     if not user:
         return jsonify({'success': False, 'error': 'unauthorized'}), 401
-    convs = cs.list_conversations(user.id)
+    # Copilot unificado: el historial mezcla las conversaciones de
+    # /insights y las del asistente de Caja (mismo cerebro, una historia).
+    convs = cs.list_conversations(user.id, source=('insights', 'cash_register'))
     return jsonify({
         'success': True,
         'data': [

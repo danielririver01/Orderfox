@@ -129,9 +129,10 @@ class TestCashCopilotConversations(_Auth):
         assert ids == {cash.id}
         assert data[0]['title'] == 'Caja de hoy'
 
-    def test_cash_conversation_not_visible_in_insights(self, client, db,
-                                                       sample_user,
-                                                       sample_restaurant):
+    def test_cash_conversation_visible_in_insights_after_fusion(
+            self, client, db, sample_user, sample_restaurant):
+        # Fusión Copilot: el historial de /insights es único y mezcla
+        # las conversaciones del asistente de Caja (mismo Copilot).
         from app.services.insights import conversation_service as cs
         cash = cs.create_conversation(sample_user.id, sample_restaurant.id,
                                       title='Caja', source='cash_register')
@@ -140,7 +141,7 @@ class TestCashCopilotConversations(_Auth):
         resp = client.get('/insights/api/conversations')
         assert resp.status_code == 200
         ids = {c['id'] for c in resp.get_json()['data']}
-        assert cash.id not in ids
+        assert cash.id in ids
 
     def test_search_conversations_source_scoped(self, client, db, sample_user,
                                                 sample_restaurant):

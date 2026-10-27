@@ -287,6 +287,26 @@ def build_context(restaurant_id, days=60, include_catalog=False, depth='normal')
     except Exception:  # pragma: no cover - el análisis nunca falla por benchmarks
         pass
 
+    # Caja de hoy: misma fuente que la pantalla del Centro de Caja
+    # (CashRegisterService, base paid_at). Copilot VZ responde las
+    # preguntas de plata de hoy con la cifra cobrada real — no con la
+    # serie de pedidos creados, que incluye lo aún no cobrado. Si la
+    # caja falla, el análisis sigue sin este bloque (nunca rompe).
+    try:
+        from app.services.cash_register_service import CashRegisterService
+        c_start, c_end = CashRegisterService.resolve_range('today')
+        cash_summary = CashRegisterService.get_summary(
+            restaurant_id, c_start, c_end)
+        cash_pending = CashRegisterService.get_pending(restaurant_id)
+        context['cash_today'] = {
+            'period': 'Hoy',
+            'summary': cash_summary,
+            'pending_unpaid': cash_pending[:10],
+            'pending_unpaid_count': len(cash_pending),
+        }
+    except Exception:  # pragma: no cover - el análisis nunca falla por caja
+        pass
+
     return context
 
 
