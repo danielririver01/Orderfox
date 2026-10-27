@@ -27,6 +27,7 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: clip;
 }
 
 body {
@@ -139,6 +140,7 @@ body {
 }
 
 .panel {
+  max-width: 100%;
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.018), rgba(255, 255, 255, 0)), var(--color-panel);
   border: 1px solid var(--color-line);
   border-radius: 12px;

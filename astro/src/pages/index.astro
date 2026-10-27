@@ -466,19 +466,19 @@ const days = ['L', 'M', 'X', 'J', 'V', 'S', 'D'];
                 <span class="rounded-md bg-[var(--color-brand)] px-2.5 py-1.5 text-xs font-extrabold text-[var(--color-brand-ink)]">Nuevo pedido</span>
               </span>
             </div>
-            <div class="no-scrollbar flex gap-3 overflow-x-auto p-3 sm:p-4 lg:grid lg:grid-cols-4 lg:overflow-visible">
+            <div class="grid grid-cols-1 gap-3 p-3 min-[620px]:grid-cols-2 sm:p-4 lg:grid-cols-4">
               {board.map((col, ci) => (
-                <div class="w-[248px] shrink-0 rounded-lg bg-black/[0.18] p-2.5 lg:w-auto">
+                <div class="w-full min-w-0 rounded-lg bg-black/[0.18] p-2.5">
                   <p class="flex items-center gap-2 px-1 pb-2.5 text-xs font-bold text-[var(--color-muted)]">
                     <span class={`h-1.5 w-1.5 rounded-full ${col.dot}`}></span>{col.title}
                     <span class="ml-auto rounded-full bg-white/[0.06] px-1.5 py-0.5 text-[10px]">{col.count}</span>
                   </p>
                   <div class="space-y-2.5">
                     {col.orders.map((order, oi) => (
-                      <article class:list={['inset p-3', ci === 0 && oi === 0 && 'order-live']}>
+                      <article class:list={['inset min-w-0 p-3', ci === 0 && oi === 0 && 'order-live']}>
                         <p class="flex items-center justify-between gap-2"><span class="tag">{order.id}</span><span class="text-xs font-bold text-white">{order.total}</span></p>
-                        <h3 class="mt-2.5 text-[13px] font-bold text-[var(--color-ink)]">{order.who}</h3>
-                        <p class="mini mt-1 text-[var(--color-muted)]">{order.items}</p>
+                        <h3 class="mt-2.5 break-words text-[13px] font-bold text-[var(--color-ink)]">{order.who}</h3>
+                        <p class="mini mt-1 break-words text-[var(--color-muted)]">{order.items}</p>
                         <p class="mt-3 flex items-center justify-between"><span class="chip chip-neutral">{order.tag}</span><span class="material-symbols-outlined text-base text-[var(--color-faint)]" aria-hidden="true">more_horiz</span></p>
                       </article>
                     ))}
