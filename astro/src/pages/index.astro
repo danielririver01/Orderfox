@@ -7,10 +7,18 @@
  * Piel Warm-Dark Veylix. Página autocontenida: no usa LandingLayout ni los
  * componentes viejos de components/landing (quedan huérfanos hasta el merge).
  */
-export const prerender = true;
-
 import '../styles/landing.css';
 import FloatingWhatsApp from '../components/landing/FloatingWhatsApp.astro';
+
+// Solo en el entorno de prueba: si se define PUBLIC_DEMO_SLUG, la raíz abre
+// ese menú en lugar de la landing, para poder verlo sin saber la ruta.
+// En producción la variable no existe, así que la landing se ve igual.
+const DEMO_SLUG = import.meta.env.PUBLIC_DEMO_SLUG;
+if (DEMO_SLUG) {
+  // Ruta relativa a propósito: Astro.redirect() arma una URL absoluta con la
+  // dirección interna (127.0.0.1), que el navegador de afuera no alcanza.
+  return new Response(null, { status: 302, headers: { Location: `/${DEMO_SLUG}` } });
+}
 import { LEGAL_URL, LOGIN_URL, PLANS_URL, registerUrl } from '../lib/urls';
 
 const IMG = {
