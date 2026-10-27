@@ -349,23 +349,6 @@ body {
 
 
 
-/* ── Stitch Design: Header Nav Links ── */
-.vz-header-nav-link {
-    font-size: 10px;
-    font-weight: 900;
-    color: var(--text-dim);
-    text-transform: uppercase;
-    letter-spacing: 0.2em;
-    text-decoration: none;
-    transition: color 0.15s;
-}
-.vz-header-nav-link:hover {
-    color: var(--text-muted);
-}
-.vz-header-nav-link--active {
-    color: var(--primary);
-}
-
 /* ── Stitch Design: Sidebar Profile ── */
 .vz-profile-section {
     display: flex;
@@ -768,25 +751,6 @@ body {
 }
 
 /* ── Stitch Design: Ambient Background ── */
-.vz-ambient-circle {
-    position: absolute;
-    border-radius: 50%;
-    pointer-events: none;
-}
-.vz-ambient-circle--tl {
-    top: -20%;
-    left: -10%;
-    width: 45%;
-    height: 45%;
-    background: radial-gradient(circle, rgba(238, 191, 78,0.08) 0%, transparent 70%);
-}
-.vz-ambient-circle--br {
-    bottom: -10%;
-    right: -10%;
-    width: 35%;
-    height: 35%;
-    background: radial-gradient(circle, rgba(238, 191, 78,0.06) 0%, transparent 70%);
-}
 
 /* ── Stitch Design: Hero Icon Glow ── */
 .vz-hero-icon {
