@@ -12,13 +12,14 @@ Cubre exactamente los 7 casos aprobados:
 
 v2.1.3: Tests de seguridad — fuerza bruta, PINs débiles, insights role check.
 """
+import json
 import re
 from datetime import datetime, timezone, timedelta
 
 import pytest
 from werkzeug.security import generate_password_hash
 
-from app.models import AITokenWallet, Order, OrderItem, Restaurant, User
+from app.models import AITokenWallet, Category, Order, OrderItem, Product, Restaurant, User
 from app.services.employee_service import (
     EmployeeService,
     EmployeeValidationError,
@@ -500,6 +501,80 @@ class TestWaiterOrderDetail:
 
         resp = client.get(f'/empleado/team-restaurant/pedidos/{order.id}')
         assert resp.status_code == 200
+
+
+class TestPosPagesRender:
+    """El POS de crear y editar comparte parcial (`_pos_form.html`) y recibe sus
+    datos por el JSON de #pos-config.
+
+    Si el parcial pierde una variable o el JSON se rompe, el empleado no puede
+    tomar pedidos: el carrito arranca vacío y el submit se bloquea. Estas
+    pruebas recorren las dos pantallas completas.
+    """
+
+    @staticmethod
+    def _login(client, user):
+        with client.session_transaction() as sess:
+            sess['employee_id'] = user.id
+            sess['employee_login'] = True
+
+    @staticmethod
+    def _pos_config(html):
+        return json.loads(
+            re.search(r'id="pos-config">(.*?)</script>', html, re.S).group(1)
+        )
+
+    def test_create_page_renders_config_json(self, client, db, team_restaurant, waiter_user):
+        self._login(client, waiter_user)
+        html = client.get('/empleado/team-restaurant/pedidos/nuevo').get_data(as_text=True)
+
+        assert 'id="pos-form"' in html
+        assert 'Confirmar pedido' in html
+        # Un pedido nuevo arranca vacío, con lock anti doble toque e idempotencia.
+        cfg = self._pos_config(html)
+        assert cfg['initialItems'] == []
+        assert cfg['lockSeconds'] == 3
+        assert 'id="idempotency-key"' in html
+
+    def test_edit_page_preloads_existing_items(self, client, db, team_restaurant, waiter_user):
+        category = Category(restaurant_id=team_restaurant.id, name='Platos')
+        db.session.add(category)
+        db.session.flush()
+        db.session.add(Product(restaurant_id=team_restaurant.id, category_id=category.id,
+                               name='Hamburguesa Clásica', price=15000))
+        db.session.add(Product(restaurant_id=team_restaurant.id, category_id=category.id,
+                               name='Limonada de Coco', price=9000))
+        db.session.commit()
+
+        order = _make_order(db, team_restaurant, status='pending')
+        self._login(client, waiter_user)
+        resp = client.get(f'/empleado/team-restaurant/pedidos/{order.id}/editar')
+        html = resp.get_data(as_text=True)
+
+        assert resp.status_code == 200
+        assert 'Guardar cambios' in html
+        # Los items actuales llegan precargados y sin idempotencia (es un update).
+        cfg = self._pos_config(html)
+        assert len(cfg['initialItems']) == 2
+        assert cfg['lockSeconds'] == 0
+        assert 'id="idempotency-key"' not in html
+
+    def test_menu_cards_carry_data_attributes(self, client, db, team_restaurant, waiter_user):
+        """El carrito resuelve nombre y precio por data-*, no parseando onclick."""
+        category = Category(restaurant_id=team_restaurant.id, name='Bebidas')
+        db.session.add(category)
+        db.session.flush()
+        db.session.add(Product(restaurant_id=team_restaurant.id, category_id=category.id,
+                               name='Café "Especial"', price=8000))
+        db.session.commit()
+
+        self._login(client, waiter_user)
+        html = client.get('/empleado/team-restaurant/pedidos/nuevo').get_data(as_text=True)
+
+        assert 'onclick=' not in html, 'el menú no debe volver a onclick inline'
+        assert 'data-price="8000"' in html
+        # Comillas del nombre escapadas dentro del atributo (se leen con dataset).
+        assert 'data-name="Café &#34;Especial&#34;"' in html
 
 
 # ── v2.1.4: Bloqueo individual — fixes de regresión ──────────────────────────

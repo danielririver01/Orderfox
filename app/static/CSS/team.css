@@ -1,0 +1,10 @@
+/* ==========================================================================
+   Equipo — reglas de la pantalla.
+   El CSS dejó de vivir inline en team.html (AGENTS.md: CSS/JS separados).
+   ========================================================================== */
+
+/* Esta pantalla trae su propia navegación: botón de volver en el header y
+   barra inferior, así que el hamburguesa del shell sobra. */
+#mobile-nav-toggle {
+    display: none !important;
+}

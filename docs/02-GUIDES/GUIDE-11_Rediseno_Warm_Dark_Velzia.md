@@ -1,9 +1,9 @@
 # Rediseño Warm-Dark Veylix — Handoff de estado
 
-**Rama:** `main` · **Estado:** rediseño en curso (Mesas terminada, ver §5)
+**Rama:** `main` · **Estado:** rediseño en curso (dashboard + auth público; ver §4 y §5)
 **Último commit incluido:** tooltips del sidebar a `fixed` (misma causa que el menú de perfil, §6.9)
 **Trampa nueva:** §6.7 — si el JS reinyecta markup, el rediseño no está hecho (Categorías lo pagó)
-**Fecha:** 2026-10-26
+**Fecha:** 2026-10-27
 
 > Este documento es el punto de entrada para cualquier agente o persona que retome
 > el rediseño. Describe **qué está hecho, con qué reglas, qué falta y qué trampas
@@ -154,11 +154,45 @@ Iconografía: **Material Symbols Outlined** (`<span class="material-symbols-outl
 - **Elegir plan**: las 3 tarjetas salen de `plans` que arma el route desde `PLAN_LIMITS` / `AI_TOKEN_LIMITS` (`dashboard.py`). Antes precio y créditos estaban duplicados en el HTML. El acento de cada plan es una custom property en `.vz-plan-card--<key>` (tampoco se construyen clases Tailwind desde Jinja).
 - `CSS/subscription.css` (badges naranja legacy) ya no se enlazaba desde el template y se **borró** en `(E5b)`, junto con `CSS/dashboard/products.css`. Sus clases (`plan-badge`, `lock-card-animation`) no las usaba ningún template; `.premium-blur`, que sí usa `qr_page.html`, vive también en `dashboard.css`.
 
-### 4.8 Shell global
+### 4.8 Equipo — `team.html` + `CSS/team.css` + `js/team.js`
+
+- **KPI row de 4**: Empleados (ámbar, `current_count`) · Meseros (azul, cuenta por `emp.role`) · Cajeros (verde, idem) · Cupo del plan (`actual/máximo`, en rojo cuando `limit_reached`, "Sin límite" si el plan no limita). El recuento se calcula en el template con un `namespace`, sin tocar el route.
+- **Bento 8/4**: izquierda = formulario de alta (oculto, lo abre `toggleAddForm`) + lista de empleados en una card con `divide-white/[0.06]`; derecha = enlace de acceso del equipo (`login_url`) con botón Copiar, y card de upsell **solo** cuando el plan está lleno.
+- **Chips**: rol con `rgba(...)` inline (mesero azul `#7cc0f0`, cajero verde `#3ecf8e`), estado con `.vz-chip--on/--off`, bloqueado con rojo `#e8785a`. Todos con texto, nunca solo color.
+- **Se eliminó el doble tema**: fuera `bg-white dark:bg-[#141414]`, `dark:border-[#262626]` y el botón con `style="background: {{ brand }}"` (ahora el acento ámbar es el único).
+- **CSS/JS inline fuera**: el `<style>` de `#mobile-nav-toggle` vive en `CSS/team.css` y las funciones (`copyLoginUrl`, `togglePinForm`, `toggleAddForm`, `openConfirmModal`, `closeConfirmModal`) en `js/team.js`, expuestas en `window` para los `onclick`. Mismos IDs de formularios (`pin-form-*`, `deactivate-form-*`…) y del modal (`#confirm-modal`): cero cambios de contrato.
+
+### 4.9 Shell global
 
 - `base.html` reducido de 569 → 380 líneas (`3e8254e`): CSS movido a `app/static/CSS/base.css`, viewport fix a `viewport-fix.js`. Hoy son 380 líneas.
 - Sidebar flotante `rounded-2xl` con margen interno estilo Veylix; activo por `.nav-active` (desacoplado de clases Tailwind) en `sidebar.js`.
 - Navegación móvil warm-dark; grupos del menú con **Material Symbols** en vez de emojis (`cdcee5d`).
+
+---
+
+### 4.10 Login y `/planes` (auth público) — `auth/index.html`, `auth/plans.html`
+
+- **Login** (`index.html` + `auth.css` + `auth_index.css` + `js/auth_index.js`): conserva el split-screen (robot + light trails a la izquierda, card a la derecha), ahora en warm-dark: fondo `#14110c`, card `#1d1913` sólida (sin glassmorphism) con radio 18px, orbes y trails ámbar, texto crema `#efe9dc` / `#b3aa97` / `#8a8272` y **Manrope** (antes Plus Jakarta Sans).
+- **El tema de Clerk vive en `js/auth_index.js`**: `colorText #efe9dc`, `colorInputBackground #14110c`, botón primario ámbar, inputs `#14110c` con borde crema al 8 % y `min-h-[44px]`. Las pantallas que el SDK inyecta (spinner de sync, "no tienes cuenta", error de red) se migraron en el mismo archivo — si no, quedan grises sobre el fondo nuevo (trampa §6.7).
+- El título de la card se ve también en móvil: estaba `hidden md:block` y el header de Clerk va oculto, así que en el teléfono la pantalla no tenía H1 visible.
+- **`/planes`** (`plans.html` + `plans.css`): header centrado con H1 `font-black tracking-[-0.04em]` y segunda línea en ámbar **sólido** (se eliminó el `linear-gradient`), grid `1 / 2 / 4` columnas (`3` cuando el trial vencido oculta la card gratuita) y `.plan-card` con radio 18px, borde crema al 6 % y hover `#262019`.
+- **Un solo acento**: Crecimiento es la única CTA ámbar (`btn-primary`); trial, Emprendedor y Élite usan `btn-secondary`. Antes trial y Crecimiento competían con dos botones naranjas rellenos.
+- Semántica de color: check verde `#3ecf8e` = incluido, ámbar = créditos IA. Fuera el morado de Élite y el precio con gradiente: el énfasis es `<strong>` en crema (`#efe9dc`).
+- El badge deja de ser `⭐ Más Popular` (emoji + gradiente) → chip ámbar sólido con `star` de Material Symbols. `plan-tag` desapareció (lo reemplaza la línea "Luego $50.000/mes") y el trial usa la misma anatomía que las otras cards para que los divisores alineen entre columnas.
+- Avisos flash: `.plan-flash--warn/--error/--info` en `plans.css` y `components/flash_messages.html` (solo lo usan pantallas de auth) dejaron las clases claras `bg-green-50`/`text-green-600` por chips translúcidos al 12 % con el color como refuerzo, siempre con texto.
+- **Contratos intactos**: mismas rutas (`auth.login`, `auth.plans`, `auth.register`, `auth.renew`, `auth.logout`), mismos `{% if %}` de sesión y los textos que buscan las pruebas ("Comenzar prueba gratis", "Ya usaste tu prueba", "Salir").
+
+> ⚠️ `auth.css` es compartido con `register_setup.html` y `register_verify.html`. Al migrar sus tokens (naranja → ámbar, Manrope) esas dos pantallas heredan el tema, pero **no** se rediseñaron: siguen siendo formularios de un paso, sin KPI row ni bento.
+
+### 4.11 Portal de empleado (login + POS) — `employees/*`
+
+- **Cuatro pantallas**: login por PIN, POS de crear pedido, POS de editar y detalle. Caja y mesero **siguen pendientes** (ver §5).
+- **Piezas compartidas** (antes cada template repetía `<head>`, barra superior y el POS entero): `employees/_portal_head.html`, `employees/_portal_header.html` y `employees/_pos_form.html`. Tailwind va por CDN (estas pantallas no cargan `output.css`) y los tokens + componentes `ep-*` viven en `CSS/employee-portal.css`, que es lo que consumen también las filas que pinta el JS.
+- **Una sola copia del POS**: `order_create_pos.html` y `order_edit_pos.html` quedaron como cáscaras que declaran `pos_action`, `pos_submit_label`, `pos_submit_icon`, `pos_show_customer`, `pos_idempotency` y `pos_initial_items`. El menú expone `data-pid` / `data-name` / `data-price`; antes el de editar deducía nombre y precio **parseando el `onclick` con una regex**.
+- **`js/pos-cart.js`** compartido: carrito, total, buscador, bloqueo anti doble toque (3 s) e idempotencia (solo al crear). Las filas se arman con `createElement` + `textContent` en vez de `innerHTML` con el nombre del producto sin escapar (era un XSS del dueño contra su empleado).
+- **`js/pos-order-detail.js`**: confirmar/entregar y la cancelación de dos toques. Antes `changeStatus` vivía inline y dependía del global `event`, que solo existe en Chrome al usar `onclick`.
+- **Ámbar siempre**: estas cuatro pantallas ya no pintan `restaurant.brand_color` (decisión de producto). Caja y mesero lo conservan hasta su pase, así que hoy el portal mezcla acento ámbar (login/POS/detalle) con el color de marca (caja/mesero).
+- **Contratos que no se tocaron**: `meta[name=csrf-token]`, `#pos-form`, `#items-json`, `#idempotency-key` (solo crear), el formato `{{ item.quantity }}x` y `{{ order.total | currency }}` del detalle, y la ausencia de datos de pago en el detalle. Cubierto por `TestPosPagesRender` en `tests/test_employees.py` (config JSON del carrito, precarga al editar y `data-*` del menú).
 
 ---
 
@@ -167,8 +201,9 @@ Iconografía: **Material Symbols Outlined** (`<span class="material-symbols-outl
 | Pantalla | Archivo | Por qué cuesta |
 |----------|---------|----------------|
 | **Formularios de pedido** | `order_create.html` (222), `order_edit.html` (151), `order_detail.html` (271), `_order_detail_fragment.html` (189) | Siguen con `#0f0f10`/`#262626`. El fragmento alimenta el panel AJAX de Pedidos: si lo cambias, revisa `order-detail-panel.js`. |
-| **Ajustes / equipo / perfil** | `settings.html`, `settings_layout.html`, `team.html`, `profile_form.html`, `change_email.html`, `notifications.html`, `logros.html`, `qr_page.html` | Doble tema, inputs claros. |
-| **Público / auth / emails** | `app/template/auth/*`, `email/*`, `rewards/*`, `app/static/CSS/auth.css`, `plans.css`, `legal.css` | **Fuera del alcance del rediseño del dashboard.** Siguen con `#f97316` (naranja original). Tocarlos es un ticket aparte. |
+| **Ajustes / perfil** | `settings.html`, `settings_layout.html`, `profile_form.html`, `change_email.html`, `notifications.html`, `logros.html`, `qr_page.html` | Doble tema, inputs claros. |
+| **Portal de empleado (resto)** | `employees/cashier.html`, `employees/waiter.html` | Siguen con `#0a0a0a`/`#141414` y pintan `brand_color`. Pasan al esquema de `CSS/employee-portal.css` + parciales cuando se retomen. |
+| **Legal / emails** | `auth/privacy.html`, `auth/terms.html` (cargan `CSS/login.css`), `email/*`, `rewards/*`, `CSS/legal.css` | Siguen con `#f97316`. El login y `/planes` **ya** están hechos (§4.10); esto es lo que queda del bloque público. |
 
 **Detalle residual dentro de pantallas ya hechas** (polish, no urgente): `index.html` conserva `#0f0f10` en el selector Hoy/Este mes y en el toggle de tienda; `cash_register.html` conserva `#0a0a0a`/`#262626` en inputs de fecha y buscador. Son neutros del tema viejo, se ven "más fríos" que `#14110c`/`#1d1913`.
 
@@ -344,6 +379,9 @@ clases nuevas en el navegador.
 | (E4) | Fase 6d — `product_form.html` y `products_category.html` en warm-dark, `js/product-form.js` |
 | (E5) | Fase 7 — Suscripción warm-dark + shell de Ajustes (`settings.css`, chips y cards de plan) |
 | (E5b) | Fix — `PUT /products/<id>/status` devolvía 500 al cambiar el estado (return muerto); se borran `CSS/dashboard/products.css` y `CSS/subscription.css` |
+| (E6) | Fase 8 — Equipo warm-dark (KPI row, bento 8/4, chips de rol/estado, `team.css` + `team.js`); `.vz-chip.hidden` para que el chip Agotado sí se oculte |
+| (E7) | Fase 9 — Login y `/planes` warm-dark: tokens de `auth.css` a ámbar, tema de Clerk en `auth_index.js`, `/planes` con un único CTA ámbar, flash de auth a chips translúcidos |
+| (E8) | Fase 10 — Portal de empleado: login + 3 formularios de pedido en warm-dark; parciales `_portal_head` / `_portal_header` / `_pos_form`, `employee-portal.css`, `pos-cart.js` y `pos-order-detail.js` |
 
 ---
 

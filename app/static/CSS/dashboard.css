@@ -271,6 +271,14 @@ input[type="date"]::-webkit-calendar-picker-indicator:hover {
     transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
 
+/* El `.hidden` de Tailwind (en @layer utilities) NO puede ganarle al
+   `display: inline-flex` de arriba, porque este archivo es CSS sin capa.
+   Sin esto, el chip "Agotado" se quedaba visible aunque el JS le pusiera
+   `hidden` al volver a marcar "Ya hay". */
+.vz-chip.hidden {
+    display: none;
+}
+
 .vz-chip__dot {
     width: 6px;
     height: 6px;

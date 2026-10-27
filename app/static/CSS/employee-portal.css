@@ -1,0 +1,374 @@
+/* ==========================================================================
+   Portal de empleado — warm-dark
+   Lo usan: login.html, order_create_pos.html, order_edit_pos.html y
+   order_detail_pos.html. Estas pantallas NO cargan output.css ni
+   design_tokens.css (Tailwind va por CDN), así que aquí viven los tokens
+   otra vez, con los mismos valores que app/static/CSS/design_tokens.css.
+
+   Las clases `ep-*` existen para que el markup que genera js/pos-cart.js
+   (filas del carrito) sea idéntico al de Jinja sin repetir cadenas de
+   utilidades: si cambia el tema, cambia aquí y en un solo sitio.
+   ========================================================================== */
+
+:root {
+    --ep-bg: #14110c;
+    --ep-surface: #1d1913;
+    --ep-surface-hover: #262019;
+    --ep-border: rgba(239, 233, 220, 0.06);
+    --ep-border-input: rgba(239, 233, 220, 0.08);
+    --ep-primary: #eebf4e;
+    --ep-primary-hover: #f2ca6b;
+    --ep-on-primary: #1f1809;
+    --ep-text: #efe9dc;
+    --ep-muted: #b3aa97;
+    --ep-dim: #8a8272;
+    --ep-success: #3ecf8e;
+    --ep-danger: #e8785a;
+    --ep-info: #7cc0f0;
+    --ep-radius: 18px;
+}
+
+html,
+body {
+    background-color: var(--ep-bg);
+    color: var(--ep-text);
+    font-family: 'Manrope', 'Inter', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+body {
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* ---------- Login: halo ámbar detrás de la card ---------- */
+.ep-auth {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 1.25rem;
+    background-image: radial-gradient(circle at 50% 0%, rgba(238, 191, 78, 0.1), transparent 55%);
+    background-repeat: no-repeat;
+}
+
+.ep-card {
+    background: var(--ep-surface);
+    border: 1px solid var(--ep-border);
+    border-radius: var(--ep-radius);
+}
+
+.ep-label {
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: var(--ep-dim);
+}
+
+/* ---------- Inputs ---------- */
+.ep-input {
+    width: 100%;
+    background-color: var(--ep-bg) !important;
+    border: 1px solid var(--ep-border-input) !important;
+    border-radius: 12px !important;
+    padding: 0.7rem 0.9rem;
+    color: var(--ep-text) !important;
+    font-size: 0.875rem;
+    font-weight: 600;
+    outline: none;
+    transition: border-color 0.18s ease, background-color 0.18s ease;
+}
+
+.ep-input::placeholder {
+    color: var(--ep-dim) !important;
+    font-weight: 500;
+}
+
+.ep-input:focus {
+    border-color: var(--ep-primary) !important;
+    box-shadow: 0 0 0 2px rgba(238, 191, 78, 0.2) !important;
+}
+
+/* PIN: dígitos separados y centrados. Se combina con .ep-input. */
+.ep-pin {
+    padding: 1rem 0.5rem;
+    font-size: 1.6rem;
+    font-weight: 800;
+    text-align: center;
+    letter-spacing: 0.6em;
+    text-indent: 0.6em;
+    color: #ffffff !important;
+    background-color: var(--ep-bg) !important;
+}
+
+/* ---------- Botones ---------- */
+.ep-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    width: 100%;
+    min-height: 48px;
+    padding: 0.85rem 1rem;
+    border: 1px solid transparent;
+    border-radius: 14px;
+    font-size: 0.75rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.12s ease;
+}
+
+.ep-btn:active { transform: scale(0.985); }
+.ep-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+.ep-btn:focus-visible { outline: 2px solid var(--ep-primary); outline-offset: 2px; }
+
+.ep-btn--primary {
+    background: var(--ep-primary);
+    color: var(--ep-on-primary);
+}
+
+.ep-btn--primary:hover { background: var(--ep-primary-hover); }
+
+.ep-btn--passive {
+    background: rgba(255, 255, 255, 0.03);
+    border-color: var(--ep-border-input);
+    color: var(--ep-text);
+}
+
+.ep-btn--passive:hover {
+    background: rgba(255, 255, 255, 0.06);
+    border-color: rgba(238, 191, 78, 0.35);
+}
+
+.ep-btn--success {
+    background: rgba(62, 207, 142, 0.12);
+    border-color: rgba(62, 207, 142, 0.24);
+    color: var(--ep-success);
+}
+
+.ep-btn--success:hover { background: rgba(62, 207, 142, 0.2); }
+
+.ep-btn--danger {
+    background: rgba(232, 120, 90, 0.12);
+    border-color: rgba(232, 120, 90, 0.24);
+    color: var(--ep-danger);
+}
+
+.ep-btn--danger:hover { background: rgba(232, 120, 90, 0.2); }
+
+/* Confirmación armada del botón de cancelar (dos toques). */
+.ep-btn--danger[data-armed="1"] {
+    background: var(--ep-danger);
+    border-color: var(--ep-danger);
+    color: #1a0f0b;
+}
+
+/* ---------- Chips: color + texto, nunca solo color ---------- */
+.ep-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.3rem 0.6rem;
+    border: 1px solid transparent;
+    border-radius: 9999px;
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    white-space: nowrap;
+}
+
+.ep-chip--on {
+    background: rgba(62, 207, 142, 0.12);
+    border-color: rgba(62, 207, 142, 0.24);
+    color: var(--ep-success);
+}
+
+.ep-chip--warn {
+    background: rgba(238, 191, 78, 0.12);
+    border-color: rgba(238, 191, 78, 0.24);
+    color: var(--ep-primary);
+}
+
+.ep-chip--info {
+    background: rgba(124, 192, 240, 0.12);
+    border-color: rgba(124, 192, 240, 0.24);
+    color: var(--ep-info);
+}
+
+.ep-chip--bad {
+    background: rgba(232, 120, 90, 0.12);
+    border-color: rgba(232, 120, 90, 0.24);
+    color: var(--ep-danger);
+}
+
+/* ---------- Tarjeta de producto (menú del POS) ---------- */
+.ep-product {
+    display: block;
+    width: 100%;
+    text-align: left;
+    background: var(--ep-surface);
+    border: 1px solid var(--ep-border);
+    border-radius: var(--ep-radius);
+    padding: 1rem;
+    cursor: pointer;
+    transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.12s ease;
+}
+
+.ep-product:hover {
+    background: var(--ep-surface-hover);
+    border-color: rgba(238, 191, 78, 0.4);
+}
+
+.ep-product:active { transform: scale(0.97); }
+.ep-product:focus-visible { outline: 2px solid var(--ep-primary); outline-offset: 2px; }
+
+/* ---------- Filas del carrito (las genera js/pos-cart.js) ---------- */
+.ep-cart-row {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    background: var(--ep-bg);
+    border: 1px solid var(--ep-border);
+    border-radius: 12px;
+    padding: 0.5rem 0.6rem;
+}
+
+.ep-cart-row__info {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.ep-cart-row__controls {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex: 0 0 auto;
+}
+
+.ep-cart-empty {
+    padding: 1.5rem 0;
+    text-align: center;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--ep-dim);
+}
+
+.ep-cart-row__name {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--ep-text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.ep-cart-row__unit {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--ep-dim);
+}
+
+.ep-cart-row__qty {
+    min-width: 1.25rem;
+    text-align: center;
+    font-size: 0.85rem;
+    font-weight: 800;
+    color: var(--ep-text);
+}
+
+.ep-cart-row__amount {
+    flex: 0 0 auto;
+    width: 4.5rem;
+    text-align: right;
+    font-size: 0.8rem;
+    font-weight: 800;
+    color: var(--ep-text);
+}
+
+.ep-qty-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    flex: 0 0 auto;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--ep-border-input);
+    border-radius: 10px;
+    color: var(--ep-muted);
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.ep-qty-btn:hover {
+    background: rgba(238, 191, 78, 0.12);
+    color: var(--ep-primary);
+}
+
+/* Tamaño de los iconos dentro de botones (también los que pinta el JS). */
+.ep-qty-btn .material-symbols-outlined { font-size: 14px; }
+.ep-btn .material-symbols-outlined { font-size: 18px; }
+
+.ep-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(239, 233, 220, 0.16) transparent;
+}
+
+.ep-scroll::-webkit-scrollbar { width: 6px; }
+
+.ep-scroll::-webkit-scrollbar-thumb {
+    background: rgba(239, 233, 220, 0.16);
+    border-radius: 9999px;
+}
+
+/* ---------- Avisos ---------- */
+.ep-flash {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    padding: 0.7rem 0.9rem;
+    border: 1px solid transparent;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    line-height: 1.45;
+}
+
+.ep-flash--error {
+    background: rgba(232, 120, 90, 0.12);
+    border-color: rgba(232, 120, 90, 0.24);
+    color: var(--ep-danger);
+}
+
+.ep-flash--success {
+    background: rgba(62, 207, 142, 0.12);
+    border-color: rgba(62, 207, 142, 0.24);
+    color: var(--ep-success);
+}
+
+.ep-flash--info {
+    background: rgba(124, 192, 240, 0.12);
+    border-color: rgba(124, 192, 240, 0.24);
+    color: var(--ep-info);
+}
+
+.ep-flash--warn {
+    background: rgba(238, 191, 78, 0.1);
+    border-color: rgba(238, 191, 78, 0.24);
+    color: var(--ep-primary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ep-btn,
+    .ep-product,
+    .ep-qty-btn {
+        transition: none;
+    }
+}

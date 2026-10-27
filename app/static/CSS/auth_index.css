@@ -1,17 +1,19 @@
-/* ——— Clerk dark theme overrides ——— */
+/* ——— Clerk: overrides de inputs (warm-dark) ———
+   Los colores del tema de Clerk se definen en js/auth_index.js; aquí solo
+   quedan los estados que Clerk no expone por variables (OTP, autofill). */
 
 /* OTP inputs */
 .cl-otpCodeFieldInput {
-    color: #f5f0eb !important;
-    background-color: rgba(40, 34, 28, 0.9) !important;
-    border-color: rgba(249, 115, 22, 0.25) !important;
-    caret-color: #f97316 !important;
+    color: #efe9dc !important;
+    background-color: #14110c !important;
+    border-color: rgba(239, 233, 220, 0.1) !important;
+    caret-color: #eebf4e !important;
 }
 
-/* Autocomplete */
+/* Autocomplete (mismo valor que base.css: #14110c) */
 :root {
-    --autofill-bg: #1c1814;
-    --autofill-text: #f5f0eb;
+    --autofill-bg: #14110c;
+    --autofill-text: #efe9dc;
 }
 
 input:-webkit-autofill,
