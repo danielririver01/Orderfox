@@ -2,62 +2,85 @@
 
 {% block settings_title %}Ajustes{% endblock %}
 
+{% block settings_intro %}
+<p class="text-sm text-[#8a8272] font-bold mt-2 max-w-xl">Tu identidad, tus datos de contacto y tu cuenta de acceso, en un solo lugar.</p>
+{% endblock %}
+
 {% block settings_content %}
 <!-- En Desktop, mostramos el formulario de perfil por defecto -->
 <div class="hidden md:block">
-  <form action="{{ url_for('dashboard.profile') }}" method="POST" class="bg-[#1d1913] rounded-[18px] border border-white/[0.06] p-6 md:p-8 shadow-lg shadow-black/10 space-y-8">
+  <form action="{{ url_for('dashboard.profile') }}" method="POST" class="space-y-5">
     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
 
-    <div class="flex flex-col items-center">
-      <div class="w-24 h-24 bg-[#eebf4e] text-[#1f1809] rounded-[2rem] flex items-center justify-center text-4xl font-black shadow-2xl mb-6 transition-transform hover:scale-105 active:scale-95 cursor-default">
-        {{ restaurant.name[:1] | upper }}
-      </div>
-      <div class="px-4 py-1.5 rounded-full border" style="background: rgba(238,191,78,0.12); border-color: rgba(238,191,78,0.2);">
-        <span class="text-[11px] font-black text-[#eebf4e] uppercase tracking-[0.25em]">N&#xBA; de cliente: #{{ restaurant.id + 1000 }}</span>
-      </div>
-    </div>
-
-    <div class="space-y-6">
-      <!-- Nombre del Negocio -->
-      <div>
-        <label class="block text-[11px] font-black text-[#8a8272] uppercase tracking-widest mb-2.5 ml-1">NOMBRE DEL ESTABLECIMIENTO</label>
-        <input type="text" name="restaurant_name" value="{{ restaurant.name }}" class="w-full px-5 py-4 bg-[#14110c] rounded-2xl border border-white/[0.06] focus:ring-2 focus:ring-[#eebf4e]/20 focus:border-[#eebf4e] outline-none transition-all font-bold text-[#efe9dc]" required>
-        <p class="text-[11px] text-[#8a8272] mt-2 ml-1 leading-relaxed">Cambiar el nombre <strong class="font-bold text-[#b3aa97]">no afecta tu enlace ni tus c&#xF3;digos QR</strong>: la URL de tu men&#xFA; se cre&#xF3; al registrarte y se mantiene igual para que los QR impresos sigan funcionando.</p>
+    <!-- Sección: Identidad del negocio (estilo Veylix: título + descripción + campos) -->
+    <div class="bg-[#1d1913] rounded-[18px] border border-white/[0.06] p-6 md:p-8 shadow-lg shadow-black/10">
+      <div class="mb-6">
+        <h2 class="text-base font-black text-white tracking-tight">Identidad de tu negocio</h2>
+        <p class="text-xs text-[#8a8272] font-medium mt-1">Lo que tus clientes ven cuando te encuentran en el menú.</p>
       </div>
 
-      <!-- WhatsApp -->
-      <div>
-        <label class="block text-[11px] font-black text-[#8a8272] uppercase tracking-widest mb-2.5 ml-1">WHATSAPP DE PEDIDOS</label>
-        <input type="text" name="whatsapp_phone" value="{{ restaurant.whatsapp_phone }}" class="w-full px-5 py-4 bg-[#14110c] rounded-2xl border border-white/[0.06] focus:ring-2 focus:ring-[#eebf4e]/20 focus:border-[#eebf4e] outline-none transition-all font-bold text-[#efe9dc]" required>
-      </div>
-
-      <div class="h-px bg-white/[0.06]"></div>
-
-      <!-- Usuario -->
-      <div>
-        <label class="block text-[11px] font-black text-[#8a8272] uppercase tracking-widest mb-2.5 ml-1">NOMBRE DE USUARIO</label>
-        <input type="text" name="username" value="{{ user.username }}" class="w-full px-5 py-4 bg-[#14110c] rounded-2xl border border-white/[0.06] focus:ring-2 focus:ring-[#eebf4e]/20 focus:border-[#eebf4e] outline-none transition-all font-bold text-[#efe9dc]" required>
-      </div>
-
-      <!-- Email -->
-      <div>
-        <label class="block text-[11px] font-black text-[#8a8272] uppercase tracking-widest mb-2.5 ml-1">CORREO DE ACCESO</label>
-        <div class="relative group">
-          <input type="email" value="{{ user.email }}" class="w-full px-5 py-4 bg-[#14110c]/50 text-[#8a8272] rounded-2xl border border-white/[0.04] cursor-not-allowed font-medium outline-none" readonly>
-          <div class="absolute right-5 top-4 text-[#8a8272]">
-            <span class="material-symbols-outlined text-[20px]">lock_person</span>
+      <div class="flex items-center gap-5 mb-6">
+        <div class="w-20 h-20 bg-[#eebf4e] text-[#1f1809] rounded-[1.5rem] flex items-center justify-center text-3xl font-black shadow-2xl flex-shrink-0">
+          {{ restaurant.name[:1] | upper }}
+        </div>
+        <div class="min-w-0">
+          <p class="text-sm font-black text-[#efe9dc] truncate">{{ restaurant.name }}</p>
+          <div class="inline-block px-3 py-1 rounded-full border mt-1.5" style="background: rgba(238,191,78,0.12); border-color: rgba(238,191,78,0.2);">
+            <span class="text-[10px] font-black text-[#eebf4e] uppercase tracking-[0.2em]">Nº de cliente: #{{ restaurant.id + 1000 }}</span>
           </div>
         </div>
-        <p class="text-[11px] text-[#8a8272] mt-2 ml-1 leading-relaxed">
-          Es el correo con el que entras. Para cambiarlo,
-          <a href="{{ url_for('dashboard.change_email') }}" class="font-bold text-[#eebf4e] hover:underline">pide el cambio aqu&#xED;</a>.
-        </p>
+      </div>
+
+      <div class="space-y-6">
+        <!-- Nombre del Negocio -->
+        <div>
+          <label class="block text-[11px] font-black text-[#8a8272] uppercase tracking-widest mb-2.5 ml-1">NOMBRE DEL ESTABLECIMIENTO</label>
+          <input type="text" name="restaurant_name" value="{{ restaurant.name }}" class="w-full px-5 py-4 bg-[#14110c] rounded-2xl border border-white/[0.06] focus:ring-2 focus:ring-[#eebf4e]/20 focus:border-[#eebf4e] outline-none transition-all font-bold text-[#efe9dc]" required>
+          <p class="text-[11px] text-[#8a8272] mt-2 ml-1 leading-relaxed">Cambiar el nombre <strong class="font-bold text-[#b3aa97]">no afecta tu enlace ni tus códigos QR</strong>: la URL de tu menú se creó al registrarte y se mantiene igual para que los QR impresos sigan funcionando.</p>
+        </div>
+
+        <!-- WhatsApp -->
+        <div>
+          <label class="block text-[11px] font-black text-[#8a8272] uppercase tracking-widest mb-2.5 ml-1">WHATSAPP DE PEDIDOS</label>
+          <input type="text" name="whatsapp_phone" value="{{ restaurant.whatsapp_phone }}" class="w-full px-5 py-4 bg-[#14110c] rounded-2xl border border-white/[0.06] focus:ring-2 focus:ring-[#eebf4e]/20 focus:border-[#eebf4e] outline-none transition-all font-bold text-[#efe9dc]" required>
+        </div>
       </div>
     </div>
 
-    <div class="pt-2">
-      <button type="submit" class="w-full bg-[#eebf4e] hover:bg-[#f2ca6b] text-[#1f1809] font-black py-4 rounded-2xl shadow-xl active:scale-95 transition-all uppercase tracking-widest text-xs">
-        Actualizar Perfil
+    <!-- Sección: Tu cuenta -->
+    <div class="bg-[#1d1913] rounded-[18px] border border-white/[0.06] p-6 md:p-8 shadow-lg shadow-black/10">
+      <div class="mb-6">
+        <h2 class="text-base font-black text-white tracking-tight">Tu cuenta</h2>
+        <p class="text-xs text-[#8a8272] font-medium mt-1">Cómo entras a Velzia y con qué correo te reconocemos.</p>
+      </div>
+
+      <div class="space-y-6">
+        <!-- Usuario -->
+        <div>
+          <label class="block text-[11px] font-black text-[#8a8272] uppercase tracking-widest mb-2.5 ml-1">NOMBRE DE USUARIO</label>
+          <input type="text" name="username" value="{{ user.username }}" class="w-full px-5 py-4 bg-[#14110c] rounded-2xl border border-white/[0.06] focus:ring-2 focus:ring-[#eebf4e]/20 focus:border-[#eebf4e] outline-none transition-all font-bold text-[#efe9dc]" required>
+        </div>
+
+        <!-- Email -->
+        <div>
+          <label class="block text-[11px] font-black text-[#8a8272] uppercase tracking-widest mb-2.5 ml-1">CORREO DE ACCESO</label>
+          <div class="relative group">
+            <input type="email" value="{{ user.email }}" class="w-full px-5 py-4 bg-[#14110c]/50 text-[#8a8272] rounded-2xl border border-white/[0.04] cursor-not-allowed font-medium outline-none" readonly>
+            <div class="absolute right-5 top-4 text-[#8a8272]">
+              <span class="material-symbols-outlined text-[20px]">lock_person</span>
+            </div>
+          </div>
+          <p class="text-[11px] text-[#8a8272] mt-2 ml-1 leading-relaxed">
+            Es el correo con el que entras. Para cambiarlo,
+            <a href="{{ url_for('dashboard.change_email') }}" class="font-bold text-[#eebf4e] hover:underline">pide el cambio aquí</a>.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="pt-2 flex justify-end">
+      <button type="submit" class="bg-[#eebf4e] hover:bg-[#f2ca6b] text-[#1f1809] font-black min-h-[48px] px-8 rounded-xl shadow-lg shadow-amber-400/20 active:scale-95 transition-all uppercase tracking-widest text-[11px]">
+        Guardar cambios
       </button>
     </div>
   </form>

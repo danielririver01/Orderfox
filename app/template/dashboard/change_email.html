@@ -2,23 +2,19 @@
 
 {% block settings_title %}Cambiar Correo{% endblock %}
 
-{% block settings_content %}
+{% block settings_intro %}
+<p class="text-sm text-[#8a8272] font-bold mt-2 max-w-xl">El correo con el que entras a Velzia. El cambio se confirma con un enlace.</p>
+{% endblock %}
 
-<div class="mb-6 p-6 bg-[#1d1913] rounded-[18px] border border-white/[0.06] shadow-lg shadow-black/10 overflow-hidden relative">
-  <div class="absolute -right-4 -top-4 w-24 h-24 rounded-full blur-2xl" style="background: rgba(238,191,78,0.08);"></div>
-  <div class="relative z-10 flex items-center gap-4">
-    <div class="w-12 h-12 rounded-2xl flex items-center justify-center" style="background: rgba(238,191,78,0.12); color: #eebf4e;">
-      <span class="material-symbols-outlined text-[28px]">mail</span>
-    </div>
-    <div>
-      <h2 class="text-[#efe9dc] font-black tracking-tight">Cambiar tu correo</h2>
-      <p class="text-[11px] text-[#8a8272] font-bold uppercase tracking-widest mt-1">El correo con el que entras a Velzia</p>
-    </div>
-  </div>
-</div>
+{% block settings_content %}
 
 <form id="changeEmailForm" class="bg-[#1d1913] rounded-[18px] border border-white/[0.06] p-6 md:p-8 shadow-lg shadow-black/10 space-y-8">
   <input type="hidden" name="csrf_token" id="csrf_token" value="{{ csrf_token() }}">
+
+  <div class="mb-2">
+    <h2 class="text-base font-black text-white tracking-tight">Cambiar tu correo</h2>
+    <p class="text-xs text-[#8a8272] font-medium mt-1">Escribe el correo nuevo dos veces y confirma con tu contrase&#xF1;a.</p>
+  </div>
 
   <div class="space-y-6">
     <div>
@@ -72,8 +68,8 @@
     {% endif %}
   </div>
 
-  <div class="pt-2">
-    <button type="submit" id="submitBtn" class="w-full bg-[#eebf4e] hover:bg-[#f2ca6b] text-[#1f1809] font-black py-4 rounded-2xl shadow-xl active:scale-95 transition-all uppercase tracking-widest text-xs flex items-center justify-center gap-3">
+  <div class="pt-2 flex justify-end">
+    <button type="submit" id="submitBtn" class="bg-[#eebf4e] hover:bg-[#f2ca6b] text-[#1f1809] font-black min-h-[48px] px-8 rounded-xl shadow-lg shadow-amber-400/20 active:scale-95 transition-all uppercase tracking-widest text-[11px] flex items-center justify-center gap-3">
       <span id="btnText">Enviar Enlace de Confirmaci&#xF3;n</span>
       <span id="btnSpinner" class="hidden animate-spin material-symbols-outlined text-[20px]">progress_activity</span>
     </button>
