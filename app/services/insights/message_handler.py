@@ -447,11 +447,19 @@ def handle_post_message(cid, user, conv, data):
             'detail': f"Historial: {len(history_for_llm)} mensajes, modo: {analysis_depth}",
         })
 
-        # ── Web Search (siempre activo, el LLM decide si usarlo) ──
+        # ── Web Search (solo si la pregunta necesita contexto externo) ──
+        # La compuerta is_web_search_query decide: precios de mercado,
+        # tendencias o economía → buscar; datos del propio negocio → NUNCA
+        # (el contexto interno basta, y buscar la pregunta literal en
+        # internet devolvía basura —un post de Instagram— que el modelo
+        # terminaba citando como fuente de un análisis de ventas).
         web_results = None
         web_search_used = False
         from app.services.insights import web_search
-        can_search = web_search.check_and_reset_monthly_counter(_restaurant)
+        can_search = (
+            web_search.check_and_reset_monthly_counter(_restaurant)
+            and web_search.is_web_search_query(content)
+        )
         if can_search:
             t_step = time.time()
             try:

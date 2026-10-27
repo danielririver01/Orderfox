@@ -299,3 +299,84 @@ class TestQuickMoneyTruthUnit:
         from app.services import cash_register_copilot
         assert not hasattr(cash_register_copilot, 'handle_cash_message')
         assert hasattr(cash_register_copilot, 'build_cash_context')
+
+
+# ── Búsqueda web: solo contexto externo, jamás datos del negocio ──────────
+# Regresión raíz: el handler buscaba en internet TODA pregunta de análisis
+# (la compuerta is_web_search_query existía pero nadie la llamaba) y el
+# modelo citaba la basura resultante —un post de Instagram— como fuente
+# de "Analiza mis ventas del último mes", teniendo los datos del negocio.
+
+class TestWebSearchGate:
+    def test_own_business_questions_never_search(self):
+        from app.services.insights.web_search import is_web_search_query
+        for q in [
+            'Analiza mis ventas del último mes',
+            '¿cuánto vendí hoy?',
+            '¿cuáles son mis pedidos de ayer?',
+            '¿qué productos tengo en mi menú?',
+            'dame consejos para vender más',
+            '¿cómo va mi caja esta semana?',
+        ]:
+            assert is_web_search_query(q) is False, q
+
+    def test_external_questions_do_search(self):
+        from app.services.insights.web_search import is_web_search_query
+        for q in [
+            '¿a cómo está el kilo de pollo?',
+            '¿cuánto cuesta el kilo de queso en Colombia?',
+            '¿qué tendencias gastronómicas hay en 2026?',
+            '¿cómo está la inflación en Colombia?',
+        ]:
+            assert is_web_search_query(q) is True, q
+
+
+class TestWebSearchWiring(_DrawerAuth):
+    def _mock_search(self, monkeypatch, results):
+        calls = []
+        monkeypatch.setattr(
+            'app.services.insights.web_search.check_and_reset_monthly_counter',
+            lambda restaurant: True)
+        monkeypatch.setattr(
+            'app.services.insights.web_search.search',
+            lambda query, max_results=3: calls.append(query) or results)
+        return calls
+
+    def test_own_sales_analysis_does_not_call_web_search(
+            self, client, db, sample_user, sample_restaurant,
+            fusion_wallet, llm_capture, monkeypatch):
+        """La frase reportada: análisis propio sin buscar en internet."""
+        calls = self._mock_search(monkeypatch, [
+            {'title': 'Post de Instagram', 'url': 'https://instagram.com/p/x',
+             'content': 'basura'}])
+        self._login(client, sample_user)
+        cid = self._conv_id(client)
+        resp = self._post_message(
+            client, cid,
+            {'content': 'Analiza mis ventas del último mes',
+             'period': {'range': 'last_30'}})
+        assert resp.status_code == 200
+        body = resp.get_json()
+        assert body['type'] == 'analysis'
+        assert calls == [], 'no debió buscar en internet'
+        assert not body.get('sources')
+
+    def test_market_price_question_does_search(
+            self, client, db, sample_user, sample_restaurant,
+            fusion_wallet, llm_capture, monkeypatch):
+        """Precio de mercado: la búsqueda sí se enciende y cita fuentes."""
+        calls = self._mock_search(monkeypatch, [
+            {'title': 'DANE-SIPSA', 'url': 'https://www.dane.gov.co/sipsa',
+             'content': 'Boletín de precios mayoristas'}])
+        self._login(client, sample_user)
+        cid = self._conv_id(client)
+        resp = self._post_message(
+            client, cid,
+            {'content': '¿a cómo está el kilo de pollo en la plaza mayorista?',
+             'period': {'range': 'today'}})
+        assert resp.status_code == 200
+        body = resp.get_json()
+        assert body['type'] == 'analysis'
+        assert len(calls) == 1
+        urls = [src['url'] for src in body.get('sources') or []]
+        assert any('dane.gov.co' in u for u in urls)
