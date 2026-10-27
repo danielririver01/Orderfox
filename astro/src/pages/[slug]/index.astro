@@ -94,6 +94,15 @@ if (!isNotFound && restaurant) {
         <meta property="og:title" content={`Menú - ${restaurantName}`} />
         <meta property="og:description" content="Descubre nuestro menú digital" />
         <meta property="og:type" content="website" />
+        {/* La foto de portada ya no es banner del menú (diseño nuevo): ahora
+            es la imagen de vista previa al compartir el enlace (WhatsApp). */}
+        {restaurant?.cover_image && (
+          <>
+            <meta property="og:image" content={restaurant.cover_image} />
+            <meta name="twitter:card" content="summary_large_image" />
+            <meta name="twitter:image" content={restaurant.cover_image} />
+          </>
+        )}
       </slot>
 
       <Toast />
