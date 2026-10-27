@@ -192,7 +192,9 @@ archivo más grande del proyecto) · `llm_service.py` (DeepSeek) · `prompt_buil
 | Observabilidad | `sentry-sdk==2.28.0` |
 | Documentación API | `apispec[marshmallow]==6.10.0`, `marshmallow==4.3.0` |
 
-`[CÓDIGO]` `requirements-dev.txt` añade `pytest 8.3.4`, `pytest-flask`, `pytest-cov 6.1.1`, `flake8 7.2.0`, `bandit 1.8.3`, `safety 3.3.1`.
+`[CÓDIGO]` `requirements-dev.txt` añade `pytest 9.0.3`, `pytest-flask`,
+`pytest-cov 6.1.1`, `flake8 7.2.0`, `bandit 1.9.4` y
+`pip-audit 2.10.1`.
 
 `[CONTRADICCIÓN]` Se instalan los dos drivers de base de datos a la vez
 (`PyMySQL` y `psycopg2-binary`) porque el repositorio no tiene un único motor
@@ -368,7 +370,9 @@ que **la suite nunca se ejecuta contra el motor de producción**.
 ## 10. CI/CD y despliegue
 
 `[CÓDIGO]` Un solo workflow: `.github/workflows/ci.yml`, disparado en `push` y
-`pull_request` contra `main`.
+`pull_request` contra `main`. La descripción de los pasos 1–7 conserva el
+snapshot del commit de referencia; el workflow vigente ya no excluye
+`TestLLMCallTelemetry`.
 
 **Job `test`:**
 1. `postgres:14` como servicio — `DATABASE_URL: postgresql://...`
@@ -377,7 +381,8 @@ que **la suite nunca se ejecuta contra el motor de producción**.
 4. `npm ci` → `npm run build:css`
 5. `flask db upgrade`
 6. `flake8 app/ --max-line-length=120 **--exit-zero**`
-7. `pytest --tb=short -q --no-header **-k "not TestLLMCallTelemetry"**`
+7. En el commit de referencia: `pytest --tb=short -q --no-header **-k "not TestLLMCallTelemetry"**`
+   **Estado vigente:** `pytest --tb=short -q --no-header` (sin exclusión).
 
 **Job `deploy`:** solo en `push` a `main`; SSH a Oracle Cloud y ejecuta
 `deploy/update_server.sh`.
@@ -387,11 +392,13 @@ que **la suite nunca se ejecuta contra el motor de producción**.
   errores `F821` (nombre indefinido) documentados en
   [06-riesgos-y-deuda-tecnica.md](06-riesgos-y-deuda-tecnica.md) pasan
   desapercibidos.
-- **`-k "not TestLLMCallTelemetry"`**: dos pruebas están excluidas de forma
-  permanente en lugar de marcarse con `@pytest.mark.skip` y una razón.
+- **`-k "not TestLLMCallTelemetry"`**: fue una exclusión del commit de
+  referencia. El workflow vigente no usa ese filtro; los tests se mantienen en
+  la suite mediante mocks deterministas.
 
-`[CÓDIGO]` El CI **no ejecuta** bandit ni safety, aunque están en
-`requirements-dev.txt`.
+`[CÓDIGO]` El CI vigente ejecuta `pip-audit --strict` como puerta bloqueante y
+Bandit como chequeo informativo. La suite de seguridad externa no forma parte
+de este workflow.
 
 **Artefactos de despliegue:** `deploy/nginx/orderfox.conf` y `orderfox_ssl.conf`,
 `deploy/systemd/orderfox.service`, `deploy/setup_server.sh`,

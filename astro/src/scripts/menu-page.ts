@@ -2,8 +2,8 @@
  * menu-page.ts — Lógica del menú público (Astro).
  * Se invoca desde [slug]/index.astro con los datos incrustados en #page-data.
  */
-import { applyBrand } from '../lib/brand';
 import type { Product } from '../lib/types';
+import { loadCart as loadStoredCart } from '../lib/cart';
 
 export interface PageData {
   productsMap: Record<string, Product>;
@@ -11,14 +11,14 @@ export interface PageData {
   restaurantId: number;
   whatsappPhone: string;
   tableId: string | number | null;
-  brandColor?: string | null;
   ordering: boolean;
 }
 
 export function initMenuPage(data: PageData): void {
-  applyBrand(data.brandColor);
+  // Acento fijo Warm-Dark (#eebf4e en :root): el menú ya no aplica el
+  // brand_color del restaurante, igual que el dashboard y la demo aprobada.
 
-  // Altura del header sticky (compensa pills/sidebar y scroll-margin)
+  // Altura del header flotante (referencia para barras sticky)
   const header = document.getElementById('menu-header');
   if (header) {
     const setHeaderH = (): void => {
@@ -51,15 +51,9 @@ export function initMenuPage(data: PageData): void {
   let currentQty = 1;
 
   // ── Cart helpers ──
+  // Lee con TTL de 24h (lib/cart): un carrito abandonado no reaparece.
   function loadCart(): any[] {
-    try {
-      const raw = localStorage.getItem('velziaCart_' + RESTAURANT_ID);
-      if (!raw) return [];
-      const parsed = JSON.parse(raw);
-      return parsed.items || [];
-    } catch {
-      return [];
-    }
+    return loadStoredCart(RESTAURANT_ID);
   }
 
   function saveCart(items: any[]): void {
@@ -259,7 +253,7 @@ export function initMenuPage(data: PageData): void {
       const originalText = addBtn.textContent;
       addBtn.classList.remove('btn-primary');
       addBtn.classList.add('bg-veg');
-      addBtn.style.color = '#1A120A';
+      addBtn.style.color = '#1F1809';
       addBtn.textContent = '✓ Agregado';
       window.setTimeout(() => {
         addBtn.classList.add('btn-primary');
@@ -270,82 +264,66 @@ export function initMenuPage(data: PageData): void {
     }
   });
 
-  // ── Búsqueda ──
+  // ── Filtro por categorías + búsqueda (sin scroll-spy) ──
+  // Estado único: categoría activa ('all' = todas) + texto de búsqueda.
+  // Las píldoras y los tiles comparten el mismo filtro, como el prototipo.
   const noResults = document.getElementById('no-results');
-  const searchInputs = Array.from(document.querySelectorAll<HTMLInputElement>('.search-input'));
-  searchInputs.forEach((input) => {
-    input.addEventListener('input', (e) => {
-      const q = (e.target as HTMLInputElement).value.toLowerCase().trim();
-      const sections = Array.from(document.querySelectorAll<HTMLElement>('section[id^="cat-"]'));
-      let totalVisible = 0;
-      sections.forEach((section) => {
-        const cards = Array.from(section.querySelectorAll<HTMLElement>('[data-product-id]'));
-        let visibleCount = 0;
-        cards.forEach((card) => {
-          const name = (card.querySelector('h3') as HTMLElement)?.textContent?.toLowerCase() || '';
-          const desc = (card.querySelector('p') as HTMLElement)?.textContent?.toLowerCase() || '';
-          const match = !q || name.includes(q) || desc.includes(q);
-          card.style.display = match ? '' : 'none';
-          if (match) visibleCount++;
-        });
-        section.style.display = visibleCount === 0 ? 'none' : '';
-        totalVisible += visibleCount;
+  const menuSections = Array.from(document.querySelectorAll<HTMLElement>('section[data-category-id]'));
+  let activeFilter = 'all';
+  let searchQuery = '';
+
+  function applyMenuFilter(): void {
+    let totalVisible = 0;
+    menuSections.forEach((section) => {
+      const matchSection = activeFilter === 'all' || section.getAttribute('data-category-id') === activeFilter;
+      let visibleCount = 0;
+      section.querySelectorAll<HTMLElement>('[data-product-id]').forEach((card) => {
+        const name = (card.querySelector('h3') as HTMLElement)?.textContent?.toLowerCase() || '';
+        const desc = (card.querySelector('p') as HTMLElement)?.textContent?.toLowerCase() || '';
+        const matchSearch = !searchQuery || name.includes(searchQuery) || desc.includes(searchQuery);
+        const show = matchSection && matchSearch;
+        card.style.display = show ? '' : 'none';
+        if (show) visibleCount++;
       });
-      if (noResults) noResults.classList.toggle('hidden', totalVisible > 0);
+      section.style.display = visibleCount === 0 ? 'none' : '';
+      totalVisible += visibleCount;
+    });
+    if (noResults) noResults.classList.toggle('hidden', totalVisible > 0);
+  }
+
+  function setFilter(filter: string): void {
+    activeFilter = filter;
+    document.querySelectorAll<HTMLElement>('[data-filter]').forEach((btn) => {
+      btn.classList.toggle('nav-pill-active', btn.getAttribute('data-filter') === filter);
+    });
+    applyMenuFilter();
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-filter]').forEach((btn) => {
+    btn.addEventListener('click', () => setFilter(btn.getAttribute('data-filter') || 'all'));
+  });
+  document.querySelectorAll<HTMLElement>('[data-cat-tile]').forEach((tile) => {
+    tile.addEventListener('click', () => {
+      setFilter(tile.getAttribute('data-cat-tile') || 'all');
+      document.getElementById('menu-list')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
   });
 
-  // ── Scroll-spy + navegación por categorías ──
-  const navItems = Array.from(document.querySelectorAll<HTMLElement>('[data-nav-item]'));
-  const sections = Array.from(document.querySelectorAll<HTMLElement>('section[id^="cat-"]'));
-  let suppressSpy = false;
-  let suppressTimer: number | undefined;
-
-  function setActive(id: number | null): void {
-    navItems.forEach((item) => {
-      const isActive = item.getAttribute('data-nav-id') === String(id);
-      if (item.closest('[data-nav-mode="pills"]')) {
-        item.classList.toggle('nav-pill-active', isActive);
-        if (isActive) {
-          item.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
-        }
-      } else {
-        item.classList.toggle('nav-side-active', isActive);
-      }
+  const searchInputs = Array.from(document.querySelectorAll<HTMLInputElement>('.search-input'));
+  searchInputs.forEach((input) => {
+    input.addEventListener('input', (e) => {
+      searchQuery = (e.target as HTMLInputElement).value.toLowerCase().trim();
+      applyMenuFilter();
     });
-  }
+  });
 
-  if ('IntersectionObserver' in window && sections.length > 0) {
-    const observer = new IntersectionObserver((entries) => {
-      if (suppressSpy) return;
-      const visible = entries
-        .filter((e) => e.isIntersecting)
-        .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-      if (visible.length === 0) return;
-      const sec = visible[0].target as HTMLElement;
-      setActive(parseInt(sec.id.replace('cat-', ''), 10));
-    }, {
-      threshold: 0.3,
-      rootMargin: '-15% 0px -35% 0px',
-    });
-    sections.forEach((s) => observer.observe(s));
-  }
-
-  navItems.forEach((link) => {
-    link.addEventListener('click', (e) => {
-      e.preventDefault();
-      const id = link.getAttribute('href')?.slice(1);
-      if (!id) return;
-      const target = document.getElementById(id);
-      if (!target) return;
-      suppressSpy = true;
-      if (suppressTimer) window.clearTimeout(suppressTimer);
-      suppressTimer = window.setTimeout(() => {
-        suppressSpy = false;
-      }, 800);
-      setActive(parseInt(id.replace('cat-', ''), 10));
-      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    });
+  // Icono de búsqueda del header flotante: lleva al buscador del hero.
+  document.getElementById('btn-search-focus')?.addEventListener('click', () => {
+    const input = document.getElementById('menu-search') as HTMLInputElement | null;
+    if (input) {
+      input.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      window.setTimeout(() => input.focus({ preventScroll: true }), 350);
+    }
   });
 
   // ── Deep link: #product-XXX ──

@@ -2,6 +2,8 @@
 import PublicLayout from '../../layouts/PublicLayout.astro';
 import MenuHeader from '../../components/menu/MenuHeader.astro';
 import CategoryNav from '../../components/menu/CategoryNav.astro';
+import CategoryTiles from '../../components/menu/CategoryTiles.astro';
+import SearchBar from '../../components/menu/SearchBar.astro';
 import ProductGrid from '../../components/menu/ProductGrid.astro';
 import ProductDetail from '../../components/menu/ProductDetail.astro';
 import ReservationForm from '../../components/menu/ReservationForm.astro';
@@ -13,7 +15,7 @@ import SuccessModal from '../../components/checkout/SuccessModal.astro';
 import Toast from '../../components/ui/Toast.astro';
 import Footer from '../../components/ui/Footer.astro';
 import { fetchMenu, MenuApiError } from '../../lib/api';
-import { menuCover, productImage } from '../../lib/brand';
+import { productImage } from '../../lib/brand';
 import type { Restaurant, Category, Product } from '../../lib/types';
 
 export async function getStaticPaths() {
@@ -75,10 +77,12 @@ const restaurantId = restaurant?.id ?? 0;
 const isOpen = restaurant?.is_open ?? false;
 const orderingDisabled = restaurant?.ordering_disabled ?? false;
 const ordering = isOpen && !orderingDisabled;
-const showSearch = categories.length > 6;
-const cover = restaurant ? menuCover(restaurant.cover_image) : null;
 const estimatedTime = restaurant?.estimated_time ?? null;
-const brandColor = restaurant?.brand_color ?? null;
+const cuisineType = restaurant?.cuisine_type ?? null;
+// 'general' es el catch-all del backend: no es un tipo de cocina presentable.
+const cuisineLabel = cuisineType && cuisineType.toLowerCase() !== 'general'
+  ? cuisineType.charAt(0).toUpperCase() + cuisineType.slice(1)
+  : null;
 
 let productsJson = '{}';
 if (!isNotFound && restaurant) {
@@ -94,7 +98,7 @@ if (!isNotFound && restaurant) {
       }
     }
   }
-  productsJson = JSON.stringify({ productsMap, fallbackImages, restaurantId, whatsappPhone, tableId, brandColor, ordering });
+  productsJson = JSON.stringify({ productsMap, fallbackImages, restaurantId, whatsappPhone, tableId, ordering });
 }
 ---
 
@@ -128,40 +132,43 @@ if (!isNotFound && restaurant) {
         <meta property="og:title" content={`Menú - ${restaurantName}`} />
         <meta property="og:description" content="Descubre nuestro menú digital" />
         <meta property="og:type" content="website" />
+        {/* La foto de portada ya no es banner del menú (diseño nuevo): ahora
+            es la imagen de vista previa al compartir el enlace (WhatsApp). */}
+        {restaurant?.cover_image && (
+          <>
+            <meta property="og:image" content={restaurant.cover_image} />
+            <meta name="twitter:card" content="summary_large_image" />
+            <meta name="twitter:image" content={restaurant.cover_image} />
+          </>
+        )}
       </slot>
 
       <Toast />
 
       <MenuHeader
         restaurantName={restaurantName}
+        cuisineType={cuisineLabel}
         isOpen={isOpen}
         estimatedTime={estimatedTime}
-        showSearch={showSearch}
-        categories={categories}
       />
 
-      {cover && (
-        <div class="relative h-40 overflow-hidden md:h-52 lg:h-60">
-          <img src={cover} alt="" class="h-full w-full object-cover" />
-          <div class="absolute inset-0 bg-gradient-to-t from-base via-base/25 to-transparent"></div>
-        </div>
-      )}
-
-      {/* Saludo de llegada por QR (solo con ?table=N y reserva confirmada hoy) */}
-      <ReservationGreeting restaurantId={restaurantId} tableId={tableId} />
-
-      <div class="mx-auto w-full max-w-6xl flex-1 lg:flex lg:gap-8 lg:px-6 lg:py-6">
-        {/* Sidebar de categorías (desktop ≥900px) */}
-        <aside class="hidden w-[220px] shrink-0 lg:block">
-          <div class="sidebar-sticky sidebar-scroll overflow-y-auto pb-4">
-            <CategoryNav categories={categories} />
-            {ordering && <CartButton restaurantId={restaurantId} variant="sidebar" />}
+      <main class="mx-auto w-full max-w-6xl flex-1 px-4 pb-4 sm:px-6">
+        {/* Hero (inspiración Aldren): pregunta + buscador, portada de fondo */}
+        <section class="relative overflow-hidden pb-2 pt-10 text-center sm:pt-14">
+          <div class="relative">
+            <h1 class="font-display text-4xl font-extrabold tracking-[-0.03em] text-white sm:text-5xl">¿Qué se te antoja hoy?</h1>
+            <p class="mx-auto mt-3 max-w-md text-sm text-ink-muted">
+              {cuisineLabel ? `${cuisineLabel} · ` : ''}Pide desde tu mesa. Sin descargar apps, sin registro.
+            </p>
+            <div class="mx-auto mt-6 max-w-xl text-left">
+              <SearchBar placeholder="Buscar un plato…" />
+            </div>
             {!isNotFound && (
               <button
                 data-reservation-trigger
                 hidden
                 type="button"
-                class="mt-3 flex w-full items-center justify-center gap-2 rounded-xl border border-accent/30 bg-accent/10 px-4 py-2.5 text-sm font-semibold text-accent transition hover:bg-accent/20"
+                class="mt-5 inline-flex items-center justify-center gap-2 rounded-full border border-[var(--brand)]/40 bg-[var(--brand)]/10 px-5 py-2.5 text-sm font-semibold text-[var(--brand)] transition hover:bg-[var(--brand)]/20"
               >
                 <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
@@ -170,13 +177,26 @@ if (!isNotFound && restaurant) {
               </button>
             )}
           </div>
-        </aside>
+        </section>
 
-        {/* Contenido */}
-        <main class="min-w-0 flex-1 px-4 py-4 lg:px-0 lg:py-0">
+        {/* Saludo de llegada por QR (solo con ?table=N y reserva confirmada hoy) */}
+        <ReservationGreeting restaurantId={restaurantId} tableId={tableId} />
+
+        {categories.length >= 3 && <CategoryTiles categories={categories} />}
+
+        {/* Píldoras de filtro, fijas bajo el header flotante */}
+        <div class="sticky top-[84px] z-30 -mx-4 mt-8 bg-base/85 px-4 py-3 backdrop-blur-xl sm:-mx-6 sm:px-6">
+          <CategoryNav categories={categories} />
+        </div>
+
+        {/* Productos */}
+        <div id="menu-list">
           {categories.map((cat) => (
-            <section key={cat.id} id={`cat-${cat.id}`} class="mb-10">
-              <h2 class="mb-4 font-display text-xl font-semibold text-ink">{cat.name}</h2>
+            <section key={cat.id} id={`cat-${cat.id}`} data-category-id={cat.id} class="mt-8">
+              <div class="mb-4 flex items-baseline gap-3">
+                <h2 class="font-display text-2xl font-extrabold tracking-[-0.02em] text-ink">{cat.name}</h2>
+                <span class="text-xs text-ink-faint">{cat.product_count} platos</span>
+              </div>
               <ProductGrid products={cat.products} ordering={ordering} categoryName={cat.name} />
             </section>
           ))}
@@ -186,10 +206,10 @@ if (!isNotFound && restaurant) {
               <svg class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" /></svg>
             </div>
             <p class="text-sm font-medium text-ink">No encontramos productos</p>
-            <p class="mt-1 text-xs text-ink-faint">Prueba con otro término de búsqueda</p>
+            <p class="mt-1 text-xs text-ink-faint">Prueba con otro término de búsqueda o explora las demás categorías</p>
           </div>
-        </main>
-      </div>
+        </div>
+      </main>
 
       <Footer restaurantName={restaurantName} whatsappPhone={whatsappPhone} />
 
@@ -203,22 +223,7 @@ if (!isNotFound && restaurant) {
         </>
       )}
 
-      {/* Flotante reserva — móvil (encima del carrito, misma alineación left-6) */}
-      {!isNotFound && (
-        <button
-          data-reservation-trigger
-          hidden
-          type="button"
-          aria-label="Reservar mesa"
-          class="fixed bottom-32 left-6 z-40 flex h-12 w-12 items-center justify-center rounded-full border border-accent/30 bg-accent/15 text-accent shadow-lg backdrop-blur-sm transition hover:bg-accent/25 lg:hidden"
-        >
-          <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-          </svg>
-        </button>
-      )}
-
-      {/* Modal de reserva (se abre desde los botones trigger) */}
+      {/* Modal de reserva (se abre desde el botón del hero) */}
       {!isNotFound && <ReservationForm restaurantSlug={slug} restaurantId={restaurantId} />}
 
       <script id="page-data" type="application/json" set:html={productsJson}></script>

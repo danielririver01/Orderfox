@@ -1,74 +1,14 @@
 /**
- * brand.ts — Resolución del brand_color del restaurante en el frontend.
+ * brand.ts — Banco de imágenes del menú público.
  *
- * El color de marca del restaurante solo se aplica a:
- *  - botones primarios (agregar al pedido, ver pedido)
- *  - el precio del producto
- *  - la categoría activa (pill / sidebar)
+ * El acento visual del menú es FIJO: ámbar Warm-Dark #EEBF4E (tokens de
+ * global.css, --brand), igual que el dashboard. El brand_color del
+ * restaurante ya NO se aplica al menú (decisión de diseño para no chocar
+ * con el sistema Warm-Dark Veylix; el backend lo sigue exponiendo).
  *
- * Contraste (WCAG):
- *  - Si el color + texto oscuro (#1A120A) cumple 4.5:1 → texto oscuro.
- *  - Si no, y el color + crema (#F5EFE7) cumple 4.5:1 → texto crema.
- *  - Si ninguno cumple, o el hex es inválido/nulo → fallback #FF7A29.
+ * Este módulo solo resuelve imágenes: foto propia del producto →
+ * banco por categoría → imagen general. Nunca devuelve vacío.
  */
-
-export interface BrandColors {
-  color: string;
-  ink: string;
-}
-
-export const BRAND_FALLBACK = '#FF7A29';
-export const BRAND_INK_DARK = '#1A120A';
-export const BRAND_INK_CREAM = '#F5EFE7';
-export const DEFAULT_COVER =
-  'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=1600&auto=format&fit=crop';
-
-function hexToRgb(hex: string): [number, number, number] | null {
-  const m = /^#([0-9a-fA-F]{6})$/.exec(hex.trim());
-  if (!m) return null;
-  const n = parseInt(m[1], 16);
-  return [(n >> 16) & 0xff, (n >> 8) & 0xff, n & 0xff];
-}
-
-function luminance(rgb: [number, number, number]): number {
-  const [r, g, b] = rgb.map((c) => {
-    const s = c / 255;
-    return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
-  });
-  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
-}
-
-export function contrastRatio(a: string, b: string): number {
-  const ra = hexToRgb(a);
-  const rb = hexToRgb(b);
-  if (!ra || !rb) return 0;
-  const la = luminance(ra);
-  const lb = luminance(rb);
-  const [hi, lo] = la >= lb ? [la, lb] : [lb, la];
-  return (hi + 0.05) / (lo + 0.05);
-}
-
-export function resolveBrandColor(hex: string | null | undefined): BrandColors {
-  if (!hex) return { color: BRAND_FALLBACK, ink: BRAND_INK_DARK };
-  const c = hex.trim();
-  if (!/^#[0-9A-Fa-f]{6}$/.test(c)) return { color: BRAND_FALLBACK, ink: BRAND_INK_DARK };
-
-  if (contrastRatio(c, BRAND_INK_DARK) >= 4.5) return { color: c, ink: BRAND_INK_DARK };
-  if (contrastRatio(c, BRAND_INK_CREAM) >= 4.5) return { color: c, ink: BRAND_INK_CREAM };
-  return { color: BRAND_FALLBACK, ink: BRAND_INK_DARK };
-}
-
-export function applyBrand(hex: string | null | undefined): void {
-  const { color, ink } = resolveBrandColor(hex);
-  const root = document.documentElement;
-  root.style.setProperty('--brand', color);
-  root.style.setProperty('--brand-ink', ink);
-}
-
-/** Portada del menú: backend ya la resuelve; fallback para backend viejo. */
-export function menuCover(cover: string | null | undefined): string {
-  return cover && cover.trim() ? cover.trim() : DEFAULT_COVER;
-}
 
 /**
  * Banco de imágenes por categoría (Unsplash, libres, images.unsplash.com).
