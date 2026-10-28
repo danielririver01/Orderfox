@@ -75,7 +75,13 @@ Hoy el pedido termina en el comercio.
 (oferta con `expires_at`; lo efímero vive en Redis, la asignación ganadora se persiste). Aceptación
 **atómica**: un solo ganador vía actualización condicional — dos repartidores aceptando a la vez no pueden
 ganar los dos. GPS: última posición + historial mínimo solo durante la entrega, con retención corta
-(el detalle legal es de VLZ-38). · *Diseño VLZ-43 · build Fase 3 (VLZ-34)*
+(el detalle legal es de VLZ-38).
+**Incentivos (idea del fundador, 2026-10-28):** dopamina sí, castigo disfrazado no. Los repartidores
+confiables reciben **prioridad** (ven primero, y por unos segundos solo ellos, las mejores ofertas) más
+misiones, rachas y niveles con bonos pagados desde el fee (bolsa presupuestada en VLZ-37); rechazar nunca
+baja de un piso base de acceso — rechazar es un derecho del modelo — y la confiabilidad solo se mide
+sobre ofertas bien ofrecidas (zona, distancia y pago razonables) premiando **completar**, no solo aceptar.
+· *Diseño VLZ-43 · build Fase 3 (VLZ-34)*
 
 ### B9 · Identidad y marca — convivencia de los dos productos
 Hoy Velzia = SaaS para restaurantes.
