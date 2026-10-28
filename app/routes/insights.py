@@ -37,6 +37,7 @@ from app.services.insights import (
     data_service,
     event_engine,
     event_templates,
+    memory_service,
     prompt_builder,
 )
 from app.services.insights import (
@@ -536,3 +537,108 @@ def api_toggle_benchmark():
 
 
 
+
+
+# ── API: memoria del usuario (hechos/preferencias entre conversaciones) ──
+
+@insights_bp.route('/api/memory', methods=['GET'])
+@require_auth
+def api_list_memory():
+    user = _current_user()
+    if not user:
+        return jsonify({'success': False, 'error': 'unauthorized'}), 401
+    limits = memory_service.limits_for(user)
+    return jsonify({
+        'success': True,
+        'data': {
+            'enabled': memory_service.memory_enabled(user),
+            'active': [memory_service.serialize(m)
+                       for m in memory_service.list_memories(user.id)],
+            'pending': [memory_service.serialize(m)
+                        for m in memory_service.list_memories(
+                            user.id, status='pending')],
+        },
+        'limits': {
+            'tier': limits['tier'],
+            'plan_name': limits['plan_name'],
+            'max_memories': limits['max_memories'],
+            'used': memory_service.count_active(user.id),
+            'auto_suggest': limits['auto_suggest'],
+        },
+    })
+
+
+@csrf.exempt
+@insights_bp.route('/api/memory', methods=['POST'])
+@require_auth
+def api_create_memory():
+    user = _current_user()
+    if not user:
+        return jsonify({'success': False, 'error': 'unauthorized'}), 401
+    data = request.get_json(silent=True) or {}
+    try:
+        memory, created = memory_service.create_memory(
+            user.id, user.restaurant_id, data.get('content') or '',
+            kind=data.get('kind') or memory_service.detect_kind(
+                data.get('content') or ''),
+            source='explicit',
+            limits=memory_service.limits_for(user),
+            enabled=memory_service.memory_enabled(user))
+    except ValueError as e:
+        return jsonify({
+            'success': False, 'error': 'invalid_memory',
+            'message': str(e)}), 400
+    return jsonify({
+        'success': True, 'created': created,
+        'data': memory_service.serialize(memory)}), 201
+
+
+@csrf.exempt
+@insights_bp.route('/api/memory/<int:mid>', methods=['PATCH'])
+@require_auth
+def api_update_memory(mid):
+    user = _current_user()
+    if not user:
+        return jsonify({'success': False, 'error': 'unauthorized'}), 401
+    data = request.get_json(silent=True) or {}
+    try:
+        memory = memory_service.update_memory(
+            mid, user.id,
+            content=data.get('content'), kind=data.get('kind'))
+    except ValueError as e:
+        return jsonify({
+            'success': False, 'error': 'invalid_memory',
+            'message': str(e)}), 400
+    if memory is None:
+        return jsonify({'success': False, 'error': 'not_found'}), 404
+    return jsonify({
+        'success': True, 'data': memory_service.serialize(memory)})
+
+
+@csrf.exempt
+@insights_bp.route('/api/memory/<int:mid>', methods=['DELETE'])
+@require_auth
+def api_delete_memory(mid):
+    user = _current_user()
+    if not user:
+        return jsonify({'success': False, 'error': 'unauthorized'}), 401
+    if not memory_service.delete_memory(mid, user.id):
+        return jsonify({'success': False, 'error': 'not_found'}), 404
+    return jsonify({'success': True})
+
+
+@csrf.exempt
+@insights_bp.route('/api/memory/settings', methods=['PUT'])
+@require_auth
+def api_update_memory_settings():
+    """Interruptor general de la memoria (por usuario, no por restaurante)."""
+    user = _current_user()
+    if not user:
+        return jsonify({'success': False, 'error': 'unauthorized'}), 401
+    data = request.get_json(silent=True) or {}
+    enabled = data.get('enabled')
+    if not isinstance(enabled, bool):
+        return jsonify({'success': False, 'error': 'enabled_required'}), 400
+    user.copilot_memory_enabled = enabled
+    db.session.commit()
+    return jsonify({'success': True, 'data': {'enabled': enabled}})

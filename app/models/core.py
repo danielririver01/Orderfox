@@ -127,6 +127,10 @@ class User(db.Model):
     locked_until = db.Column(AwareDateTime, nullable=True)
     # Permite desactivar empleados sin borrarlos. El dueño siempre queda activo.
     is_active = db.Column(db.Boolean, default=True, server_default='1', nullable=False)
+    # Memoria del Copilot: interruptor general del usuario (Ajustes).
+    # En off, sus recuerdos no se inyectan en los análisis ni se
+    # guardan nuevos; la lista se conserva intacta.
+    copilot_memory_enabled = db.Column(db.Boolean, default=True, server_default='1', nullable=False)
 
     # Relación con Restaurant
     restaurant = db.relationship('Restaurant', backref=db.backref('users', lazy=True, cascade='all, delete-orphan'))

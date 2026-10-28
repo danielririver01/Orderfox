@@ -82,6 +82,9 @@ class TestUnifiedConversationHistory:
         cash = cs.create_conversation(sample_user.id, sample_restaurant.id,
                                       title='Caja de hoy',
                                       source='cash_register')
+        # El historial solo muestra conversaciones que ya empezaron.
+        cs.add_message(vz.id, 'user', 'Primer mensaje')
+        cs.add_message(cash.id, 'user', 'Primer mensaje')
 
         _login(client, sample_user)
         resp = client.get('/insights/api/conversations')
@@ -89,6 +92,31 @@ class TestUnifiedConversationHistory:
         ids = {c['id'] for c in resp.get_json()['data']}
         assert vz.id in ids
         assert cash.id in ids
+
+    def test_empty_conversation_hidden_until_first_message(
+            self, db, sample_user, sample_restaurant):
+        # «Nueva conversación» crea un borrador vacío: no debe aparecer
+        # como «Análisis sin título» en el historial hasta que el
+        # usuario escriba su primer mensaje.
+        from app.services.insights import conversation_service as cs
+        draft = cs.create_conversation(sample_user.id, sample_restaurant.id)
+        cs.create_conversation(sample_user.id, sample_restaurant.id,
+                               source='cash_register')
+        assert cs.list_conversations(sample_user.id) == []
+        assert cs.list_conversations(
+            sample_user.id, source=('insights', 'cash_register')) == []
+        # El drawer de Caja sí retoma su borrador vacío al abrir.
+        assert len(cs.list_conversations(
+            sample_user.id, include_empty=True)) == 1
+        assert len(cs.list_conversations(
+            sample_user.id, source='cash_register',
+            include_empty=True)) == 1
+        # Y el borrador se sigue reutilizando (no se acumulan).
+        assert cs.find_draft(sample_user.id).id == draft.id
+
+        cs.add_message(draft.id, 'user', '¿Cómo van las ventas?')
+        listed = cs.list_conversations(sample_user.id)
+        assert [c.id for c in listed] == [draft.id]
 
     def test_cash_drawer_list_stays_scoped(self, client, db, sample_user,
                                            sample_restaurant):
@@ -109,10 +137,13 @@ class TestUnifiedConversationHistory:
     def test_list_conversations_accepts_source_tuple(self, db, sample_user,
                                                      sample_restaurant):
         from app.services.insights import conversation_service as cs
-        cs.create_conversation(sample_user.id, sample_restaurant.id,
-                               title='Análisis VZ')
-        cs.create_conversation(sample_user.id, sample_restaurant.id,
-                               title='Caja de hoy', source='cash_register')
+        vz = cs.create_conversation(sample_user.id, sample_restaurant.id,
+                                    title='Análisis VZ')
+        cash = cs.create_conversation(sample_user.id, sample_restaurant.id,
+                                      title='Caja de hoy',
+                                      source='cash_register')
+        cs.add_message(vz.id, 'user', 'Primer mensaje')
+        cs.add_message(cash.id, 'user', 'Primer mensaje')
 
         both = cs.list_conversations(
             sample_user.id, source=('insights', 'cash_register'))

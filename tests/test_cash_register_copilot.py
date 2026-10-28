@@ -143,6 +143,9 @@ class TestCashCopilotConversations(_Auth):
         from app.services.insights import conversation_service as cs
         cash = cs.create_conversation(sample_user.id, sample_restaurant.id,
                                       title='Caja', source='cash_register')
+        # El historial de /insights solo muestra conversaciones que
+        # ya empezaron (>= 1 mensaje).
+        cs.add_message(cash.id, 'user', 'Primer mensaje')
 
         self._login(client, sample_user)
         resp = client.get('/insights/api/conversations')

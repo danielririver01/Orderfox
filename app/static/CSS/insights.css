@@ -99,10 +99,13 @@ body {
     padding-left: 0.625rem;
     padding-right: 0.625rem;
     scrollbar-width: thin;
-    scrollbar-color: transparent transparent;
+    scrollbar-color: rgba(255, 255, 255, 0.16) transparent;
+    /* La rueda se queda en la lista: al llegar al final no arrastra
+       ni el chat ni la página (como en LibreChat). */
+    overscroll-behavior: contain;
 }
 #conv-list-area:hover {
-    scrollbar-color: rgba(255, 255, 255, 0.12) transparent;
+    scrollbar-color: rgba(255, 255, 255, 0.3) transparent;
 }
 #conv-list-area::-webkit-scrollbar {
     width: 5px;
@@ -111,11 +114,11 @@ body {
     background: transparent;
 }
 #conv-list-area::-webkit-scrollbar-thumb {
-    background: transparent;
+    background: rgba(255, 255, 255, 0.16);
     border-radius: 99px;
 }
 #conv-list-area:hover::-webkit-scrollbar-thumb {
-    background: rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.3);
 }
 
 .vz-drawer-header {

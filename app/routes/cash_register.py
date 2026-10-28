@@ -260,7 +260,10 @@ def copilot_list_conversations():
     if query and query.strip():
         convs = cs.search_conversations(user.id, query, source='cash_register')
     else:
-        convs = cs.list_conversations(user.id, source='cash_register')
+        # include_empty=True: al abrir, el drawer retoma su última
+        # conversación aunque siga vacía (ver list_conversations).
+        convs = cs.list_conversations(user.id, source='cash_register',
+                                      include_empty=True)
     return jsonify({
         'success': True,
         'data': [

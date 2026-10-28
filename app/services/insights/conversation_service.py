@@ -15,17 +15,28 @@ from app import db
 from app.models import CopilotConversation, CopilotMessage
 
 
-def list_conversations(user_id, source='insights', limit=200):
+def list_conversations(user_id, source='insights', limit=200,
+                       include_empty=False):
     # `source` puede ser una fuente ('insights') o varias (('insights',
     # 'cash_register')): desde la fusión, Copilot VZ muestra en un solo
     # historial las conversaciones de ambos orígenes.
+    # Por defecto solo aparecen conversaciones que ya empezaron
+    # (>= 1 mensaje): el borrador vacío que nace al abrir un chat
+    # nuevo no ensucia el historial con «Análisis sin título»; surge
+    # recién al primer mensaje, ya con título. `include_empty=True`
+    # es para el drawer de Caja: al abrir retoma su última
+    # conversación aunque siga vacía (y no acumula borradores).
     sources = (source,) if isinstance(source, str) else tuple(source)
+    filters = [
+        CopilotConversation.user_id == user_id,
+        CopilotConversation.source.in_(sources),
+    ]
+    if not include_empty:
+        filters.append(exists().where(
+            CopilotMessage.conversation_id == CopilotConversation.id))
     return (
         CopilotConversation.query
-        .filter(
-            CopilotConversation.user_id == user_id,
-            CopilotConversation.source.in_(sources),
-        )
+        .filter(*filters)
         .order_by(
             CopilotConversation.pinned.desc(),
             CopilotConversation.updated_at.desc(),
