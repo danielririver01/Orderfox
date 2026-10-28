@@ -57,13 +57,16 @@ Hoy `Order` es de un restaurante, con pago registrado en caja.
 audita cada salto. `restaurant_id NOT NULL` se mantiene: **1 pedido = 1 tienda** (regla del dossier).
 · *Diseño VLZ-43 · build Fases 1–3*
 
-### B7 · Dinero multiactor — comisiones y liquidaciones
+### B7 · Dinero multiactor — sin custodia: Mercado Pago Connect (VLZ-41 ✅)
 Hoy el dinero es 100% del restaurante; VELZIA cobra la suscripción por otro carril.
-**Decisión: satélites inmutables nuevos** — `commission_rules` (versionadas por categoría/comercio),
-`ledger_entries` (libro mayor por pedido, no se edita: se contra-asienta) y `settlements` (liquidaciones
-por periodo a comercio y repartidor). El modelo **no asume custodia**: si la pasarela reparte directo
-(decisión VLZ-41), el libro registra el movimiento; si no, registra la obligación. `Order` solo guarda
-los valores congelados. · *Flujo VLZ-41 · datos VLZ-43 · build Fase 2 (VLZ-31)*
+**Decisión del fundador (2026-10-28): VELZIA nunca toca la plata del pedido.** Cada comercio conecta
+**su propia cuenta de Mercado Pago** (OAuth); el cliente paga en esa cuenta y el dinero le llega directo
+al comercio. La comisión de VELZIA se cobra como `marketplace_fee` de MP, congelada al confirmar la
+compra. Con esto **desaparecen la custodia de fondos y las liquidaciones a comercios**: quedan los
+satélites de registro — `commission_rules` (versionadas), `ledger_entries` (inmutable: lo que MP reporta
+por webhook) y reportes de conciliación. `Order` guarda los valores congelados. Al repartidor
+**le paga VELZIA desde su comisión** (plata propia de VELZIA; el circuito se cuadra con las tarifas
+de VLZ-37). · *Datos VLZ-43 · build Fase 2 (VLZ-31)*
 
 ### B8 · Repartidores y despacho
 Hoy el pedido termina en el comercio.
