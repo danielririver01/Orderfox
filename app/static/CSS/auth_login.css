@@ -677,10 +677,62 @@ body.login-page {
     }
 }
 
+/* ============================================================
+   Páginas de estado (sincronización / cierre de sesión)
+   Intersticiales del flujo Clerk: viven en el sistema del login,
+   NUNCA dentro del layout del dashboard.
+   ============================================================ */
+.login-status {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 1.1rem;
+    animation: loginRise 0.5s cubic-bezier(0.22, 0.61, 0.21, 1) both;
+}
+
+.login-status .auth-spinner {
+    margin: 0 auto;
+}
+
+.login-status-msg {
+    margin: 0;
+    max-width: 21rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    line-height: 1.55;
+    color: var(--muted);
+}
+
+.login-status .login-plans-btn {
+    width: auto;
+    margin-top: 0.25rem;
+    padding: 0 1.6rem;
+}
+
+/* Utilidades que sync_clerk.js prende y apaga (hidden / colores de
+   estado); antes las proveía el Tailwind del layout del dashboard. */
+.hidden {
+    display: none !important;
+}
+
+.text-amber-500 {
+    color: #f0b429;
+}
+
+.text-green-500 {
+    color: #3ecf8e;
+}
+
+.text-red-500 {
+    color: #e8785a;
+}
+
 /* ---------- Movimiento reducido ---------- */
 @media (prefers-reduced-motion: reduce) {
     .login-wrap>*,
-    .login-showcase>* {
+    .login-showcase>*,
+    .login-status {
         animation: none;
     }
 
