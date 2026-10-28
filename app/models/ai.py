@@ -148,3 +148,39 @@ class PlatformBenchmark(db.Model):
             return json.loads(self.metrics_json)
         except (ValueError, TypeError):
             return {}
+
+
+class CopilotMemory(db.Model):
+    """
+    Memoria persistente del Copilot por usuario.
+
+    Hechos del negocio y preferencias que el usuario le enseña al Copilot
+    («Recuerda que cerramos los lunes») o que el Copilot propone y el
+    usuario confirma (source='auto', nace en status='pending'). Se inyecta
+    como bloque `user_memory` en el contexto del análisis para que el
+    Copilot recuerde entre conversaciones. Es POR USUARIO a propósito
+    (decisión de producto): cada quien cura su propia memoria.
+    """
+
+    __tablename__ = 'copilot_memories'
+
+    id = db.Column(db.Integer, primary_key=True)
+    user_id = db.Column(db.Integer, db.ForeignKey('users.id', ondelete='CASCADE'), nullable=False, index=True)
+    restaurant_id = db.Column(db.Integer, db.ForeignKey('restaurants.id', ondelete='CASCADE'), nullable=False, index=True)
+    content = db.Column(db.String(300), nullable=False)
+    # 'fact' = hecho del negocio | 'preference' = cómo le gusta que le respondan
+    kind = db.Column(db.String(20), default='fact', nullable=False)
+    # 'explicit' = lo enseñó el usuario | 'auto' = lo propuso el Copilot
+    source = db.Column(db.String(20), default='explicit', nullable=False)
+    # 'active' | 'pending' (propuesta sin confirmar) | 'dismissed'
+    status = db.Column(db.String(20), default='active', nullable=False, index=True)
+    created_at = db.Column(AwareDateTime, default=lambda: datetime.now(timezone.utc))
+    updated_at = db.Column(AwareDateTime, default=lambda: datetime.now(timezone.utc),
+                           onupdate=lambda: datetime.now(timezone.utc))
+
+    user = db.relationship('User', backref=db.backref('copilot_memories', lazy=True, cascade='all, delete-orphan'))
+    restaurant = db.relationship('Restaurant', backref=db.backref('copilot_memories', lazy=True, cascade='all, delete-orphan'))
+
+    def __repr__(self):
+        return f'<CopilotMemory {self.id} user={self.user_id} [{self.kind}/{self.status}]>'
+

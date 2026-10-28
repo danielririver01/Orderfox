@@ -20,6 +20,7 @@ from app.services.insights import (
     context_manager,
     data_service,
     llm_service,
+    memory_service,
     prompt_builder,
 )
 from app.services.insights import (
@@ -91,6 +92,56 @@ def sanitize_user_message(text: str) -> str:
     return sanitized[:MAX_MESSAGE_LENGTH]
 
 
+def _memory_command_response(cid, conv, user, user_msg, memory_text,
+                             thinking_steps, t0):
+    """Guarda un hecho en la memoria del usuario y lo confirma en el chat.
+
+    Respuesta tipo 'quick' (gratis, sin LLM) con metadata.type 'memory'
+    (sin sello en la burbuja). La memoria es por usuario: lo aprendido
+    aquí se inyecta como `user_memory` en todos sus análisis futuros,
+    en cualquier conversación.
+    """
+    t_step = time.time()
+    try:
+        memory, created = memory_service.create_memory(
+            user.id, conv.restaurant_id, memory_text,
+            kind=memory_service.detect_kind(memory_text), source='explicit')
+        if created:
+            text = (
+                f'\U0001f9e0 Listo, lo recordaré: «{memory.content}».\n\n'
+                'Lo tendré en cuenta en tus próximos análisis, '
+                'en cualquier conversación.')
+        else:
+            text = f'\U0001f9e0 Ya lo tenía en tu memoria: «{memory.content}».'
+    except ValueError as e:
+        text = f'\U0001f9e0 {e}'
+    thinking_steps.append({
+        'label': 'Guardando en tu memoria',
+        'icon': 'psychology',
+        'duration_ms': int((time.time() - t_step) * 1000),
+        'detail': 'Memoria del usuario actualizada',
+    })
+    meta = {
+        'type': 'memory',
+        'intent': 'memory_save',
+        'credits_used': 0,
+        'model': 'memory',
+        'execution_ms': int((time.time() - t0) * 1000),
+    }
+    assistant_msg = cs.add_message(cid, 'assistant', text, meta)
+    return jsonify({
+        'success': True,
+        'type': 'quick',
+        'content': text,
+        'chart': None,
+        'metadata': meta,
+        'suggestions': [],
+        'message_id': user_msg.id,
+        'assistant_message_id': assistant_msg.id,
+        'thinking_steps': thinking_steps,
+    })
+
+
 def handle_post_message(cid, user, conv, data):
     """Procesa un mensaje de usuario y genera respuesta (rápida o análisis IA).
 
@@ -160,6 +211,15 @@ def handle_post_message(cid, user, conv, data):
     cash_period = data.get('cash_period') or None
     drawer_mode = bool(cash_period)
     pay_methods = extract_payment_methods(content)
+    # ── Memoria del usuario: comando explícito «Recuerda que…» ──────
+    # Gratis, sin LLM y antes de cualquier guarda de madurez: enseñar
+    # un hecho debe funcionar incluso en un restaurante recién creado
+    # (etapa 0). La memoria es por usuario, no por conversación.
+    memory_text = memory_service.detect_memory_command(content)
+    if memory_text is not None:
+        return _memory_command_response(
+            cid, conv, user, user_msg, memory_text, thinking_steps, t0)
+
 
     # ── Gestión de contexto: estimar uso y comprimir si es necesario ──
     g.context_usage = 0
@@ -405,6 +465,12 @@ def handle_post_message(cid, user, conv, data):
             conv.restaurant_id, days=cls['window'],
             include_catalog=catalog_query, depth=analysis_depth,
         )
+        # Memoria del usuario: hechos y preferencias que él mismo
+        # enseñó en conversaciones anteriores (bloque user_memory).
+        _memory_block = memory_service.memory_context_block(user.id)
+        if _memory_block:
+            context['user_memory'] = _memory_block
+
         # Fusión Copilot: contexto de caja del turno. cash_period trae las
         # cifras del periodo que el usuario mira en su pantalla de Caja
         # (misma fuente, base paid_at); con filtro por método, cash_today
