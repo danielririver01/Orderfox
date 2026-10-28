@@ -257,6 +257,26 @@ class TestPlanLimits:
         assert limits['plan_name'] == 'Élite'
         assert limits['auto_suggest'] is True
 
+    def test_trial_is_a_taste_not_the_ceiling(
+            self, db, sample_user, sample_restaurant):
+        # Como los tokens (prueba 50): ni ilimitado ni poco. La mitad
+        # del Emprendedor y jamás el techo de Élite.
+        self._set_plan(db, sample_restaurant, 'trial')
+        limits = memory_service.limits_for(sample_user)
+        assert limits['tier'] == 'trial'
+        assert limits['max_memories'] == 10
+        assert limits['context_items'] == 10
+        assert limits['plan_name'] == 'Prueba Premium'
+        assert limits['auto_suggest'] is False
+        for i in range(10):
+            memory_service.create_memory(
+                sample_user.id, sample_restaurant.id,
+                f'Hecho {i} del negocio', limits=limits)
+        with pytest.raises(ValueError, match='Prueba Premium'):
+            memory_service.create_memory(
+                sample_user.id, sample_restaurant.id,
+                'Un hecho de más', limits=limits)
+
     def test_expired_plan_falls_back_to_free(
             self, db, sample_user, sample_restaurant):
         self._set_plan(db, sample_restaurant, 'elite', days=-30)
