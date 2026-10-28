@@ -1,0 +1,297 @@
+/* ============================================================
+   Velzia — Login «pro» (sistema centrado)
+   Gramática de los logins que la gente ama (Linear/Vercel):
+   columna centrada, luz desde arriba, hairlines, silencio visual.
+   Adaptado a la marca: negro cálido #14110c · dorado #eebf4e ·
+   crema #efe9dc · Manrope · el robot chef como marca, no como héroe.
+   Solo lo carga auth/index.html: register_setup / register_verify
+   siguen con auth.css hasta extender este sistema.
+   Los tokens (--primary, --ink, …) vienen de auth.css.
+   ============================================================ */
+
+body.login-page {
+    background-color: #0d0b08;
+}
+
+/* ---------- Lienzo: capas de luz ---------- */
+.login-bg {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+    background:
+        radial-gradient(ellipse 90% 55% at 50% -10%, rgba(238, 191, 78, 0.13), transparent 60%),
+        radial-gradient(ellipse 60% 40% at 85% 110%, rgba(217, 161, 46, 0.06), transparent 65%),
+        linear-gradient(180deg, #131009 0%, #0d0b08 55%, #0a0806 100%);
+}
+
+/* Rejilla fantasma que se desvanece (profundidad sin ruido) */
+.login-bg::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(239, 233, 220, 0.028) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(239, 233, 220, 0.028) 1px, transparent 1px);
+    background-size: 56px 56px;
+    -webkit-mask-image: radial-gradient(ellipse 70% 50% at 50% 0%, black 30%, transparent 75%);
+    mask-image: radial-gradient(ellipse 70% 50% at 50% 0%, black 30%, transparent 75%);
+}
+
+/* Estela de luz: la firma de Velzia, ahora en susurro */
+.login-arc {
+    position: absolute;
+    top: -3.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(880px, 150vw);
+    height: auto;
+    opacity: 0.5;
+}
+
+/* ---------- Columna centrada ---------- */
+.login-shell {
+    position: relative;
+    z-index: 1;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 3rem 1.25rem 2.5rem;
+}
+
+.login-wrap {
+    width: 100%;
+    max-width: 25rem;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Entrada: la columna sube y aparece por capas */
+@keyframes loginRise {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.login-wrap>* {
+    animation: loginRise 0.6s cubic-bezier(0.22, 0.61, 0.21, 1) both;
+}
+
+.login-wrap>*:nth-child(2) {
+    animation-delay: 0.07s;
+}
+
+.login-wrap>*:nth-child(3) {
+    animation-delay: 0.14s;
+}
+
+.login-wrap>*:nth-child(4) {
+    animation-delay: 0.21s;
+}
+
+/* ---------- Marca + titular ---------- */
+.login-head {
+    text-align: center;
+    margin-bottom: 1.9rem;
+}
+
+.login-mark {
+    width: 3.4rem;
+    height: 3.4rem;
+    margin: 0 auto 1.15rem;
+    border-radius: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(180deg, #2b2110 0%, #1c170f 100%);
+    border: 1px solid rgba(238, 191, 78, 0.3);
+    box-shadow:
+        inset 0 1px 0 rgba(239, 233, 220, 0.08),
+        0 12px 28px -12px rgba(238, 191, 78, 0.4);
+}
+
+.login-mark img {
+    width: 2.15rem;
+    height: 2.15rem;
+}
+
+.login-title {
+    margin: 0 0 0.4rem;
+    font-size: 1.65rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+    color: var(--ink);
+}
+
+.login-title em {
+    font-style: normal;
+    color: var(--primary);
+}
+
+.login-sub {
+    margin: 0 auto;
+    max-width: 19rem;
+    font-size: 0.9rem;
+    line-height: 1.55;
+    color: var(--muted);
+}
+
+/* ---------- Tarjeta: filo de luz arriba ---------- */
+.login-card {
+    position: relative;
+    border-radius: 20px;
+    padding: 2rem 1.9rem 1.7rem;
+    background: linear-gradient(180deg,
+            rgba(238, 191, 78, 0.05) 0%,
+            rgba(255, 255, 255, 0.014) 42%,
+            rgba(255, 255, 255, 0.008) 100%);
+    border: 1px solid rgba(239, 233, 220, 0.09);
+    box-shadow:
+        0 30px 70px -28px rgba(0, 0, 0, 0.75),
+        inset 0 1px 0 rgba(239, 233, 220, 0.05);
+}
+
+/* La luz de arriba roza el borde superior */
+.login-card::before {
+    content: "";
+    position: absolute;
+    top: -1px;
+    left: 12%;
+    right: 12%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(238, 191, 78, 0.55), transparent);
+}
+
+.login-card::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 65%;
+    height: 5.5rem;
+    background: radial-gradient(ellipse at 50% 0%, rgba(238, 191, 78, 0.09), transparent 70%);
+    pointer-events: none;
+}
+
+@media (max-width: 480px) {
+    .login-card {
+        padding: 1.6rem 1.25rem 1.4rem;
+    }
+}
+
+/* ---------- Primera vez ---------- */
+.login-first {
+    margin-top: 1.5rem;
+    text-align: center;
+}
+
+.login-first-title {
+    margin: 0;
+    font-size: 0.95rem;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+}
+
+.login-first-text {
+    margin: 0.3rem auto 0;
+    max-width: 19rem;
+    font-size: 0.88rem;
+    line-height: 1.55;
+    color: var(--muted);
+}
+
+.login-first-text strong {
+    color: var(--ink);
+}
+
+.login-plans-btn {
+    margin-top: 1rem;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 48px;
+    border-radius: 14px;
+    border: 1px solid rgba(238, 191, 78, 0.32);
+    background: rgba(238, 191, 78, 0.06);
+    color: var(--primary);
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+}
+
+.login-plans-btn:hover {
+    background: rgba(238, 191, 78, 0.13);
+    border-color: rgba(238, 191, 78, 0.55);
+    transform: translateY(-1px);
+}
+
+.login-plans-btn .material-symbols-outlined {
+    font-size: 19px;
+}
+
+/* ---------- Pie ---------- */
+.login-footer {
+    margin-top: 2.1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.45rem 0.8rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--dim);
+    text-align: center;
+}
+
+.login-footer .secure {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+}
+
+.login-footer .secure .material-symbols-outlined {
+    font-size: 14px;
+}
+
+.login-foot-link {
+    color: var(--dim);
+    text-decoration: none;
+    transition: color 0.25s ease;
+}
+
+.login-foot-link:hover {
+    color: var(--primary);
+}
+
+.login-dot {
+    width: 3px;
+    height: 3px;
+    border-radius: 9999px;
+    background: rgba(239, 233, 220, 0.22);
+}
+
+/* ---------- Movimiento reducido ---------- */
+@media (prefers-reduced-motion: reduce) {
+    .login-wrap>* {
+        animation: none;
+    }
+
+    .login-plans-btn:hover {
+        transform: none;
+    }
+}
