@@ -81,9 +81,10 @@ def detect_memory_command(content):
 def limits_for(user):
     """Límites de memoria del usuario según su plan.
 
-    Sin suscripción activa (o vencida más allá de la gracia) manda la
-    fila 'free': puede enseñar y acumular hasta el tope Free, pero sus
-    recuerdos solo se inyectan cuando el análisis está disponible.
+    Sin suscripción activa (o vencida más allá de la gracia) mandan
+    las reglas de la Prueba Premium: en Orderfox no hay plan «Free»;
+    quien no paga está en la prueba. Sus recuerdos solo se inyectan
+    cuando el análisis está disponible (con suscripción activa).
     Bajar de plan NUNCA borra recuerdos: solo bloquea crear más y
     recorta el bloque que viaja en el contexto.
     """
@@ -92,12 +93,10 @@ def limits_for(user):
             restaurant, include_grace_period=True):
         tier = restaurant.plan_type or 'emprendedor'
     else:
-        tier = 'free'
+        tier = 'trial'
     limits = dict(AI_MEMORY_LIMITS.get(tier, AI_MEMORY_LIMITS['emprendedor']))
     limits['tier'] = tier
-    if tier == 'free':
-        limits['plan_name'] = 'Free'
-    elif tier == 'trial':
+    if tier == 'trial':
         limits['plan_name'] = 'Prueba Premium'
     else:
         limits['plan_name'] = PLAN_LIMITS.get(tier, {}).get('name', tier)

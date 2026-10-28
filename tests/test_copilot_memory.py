@@ -237,16 +237,18 @@ class TestPlanLimits:
             datetime.now(timezone.utc) + timedelta(days=days))
         db.session.commit()
 
-    def test_free_tier_without_subscription(
+    def test_no_subscription_uses_trial_rules(
             self, db, sample_user, sample_restaurant):
-        # Sin suscripción activa (expires_at None) → fila Free.
+        # Sin suscripción activa (expires_at None) → Prueba Premium:
+        # en Orderfox no hay plan «Free».
         sample_restaurant.subscription_expires_at = None
         db.session.commit()
         limits = memory_service.limits_for(sample_user)
-        assert limits['tier'] == 'free'
+        assert limits['tier'] == 'trial'
         assert limits['max_memories'] == 5
         assert limits['context_items'] == 5
         assert limits['auto_suggest'] is False
+        assert limits['plan_name'] == 'Prueba Premium'
 
     def test_elite_tier(self, db, sample_user, sample_restaurant):
         self._set_plan(db, sample_restaurant, 'elite')
@@ -259,16 +261,16 @@ class TestPlanLimits:
 
     def test_trial_is_a_taste_not_the_ceiling(
             self, db, sample_user, sample_restaurant):
-        # Como los tokens (prueba 50): ni ilimitado ni poco. La mitad
-        # del Emprendedor y jamás el techo de Élite.
+        # Como los tokens (prueba 50): ni ilimitado ni poco. La
+        # entrada de la escalera (5) y jamás el techo de Élite.
         self._set_plan(db, sample_restaurant, 'trial')
         limits = memory_service.limits_for(sample_user)
         assert limits['tier'] == 'trial'
-        assert limits['max_memories'] == 10
-        assert limits['context_items'] == 10
+        assert limits['max_memories'] == 5
+        assert limits['context_items'] == 5
         assert limits['plan_name'] == 'Prueba Premium'
         assert limits['auto_suggest'] is False
-        for i in range(10):
+        for i in range(5):
             memory_service.create_memory(
                 sample_user.id, sample_restaurant.id,
                 f'Hecho {i} del negocio', limits=limits)
@@ -277,10 +279,12 @@ class TestPlanLimits:
                 sample_user.id, sample_restaurant.id,
                 'Un hecho de más', limits=limits)
 
-    def test_expired_plan_falls_back_to_free(
+    def test_expired_plan_falls_back_to_trial(
             self, db, sample_user, sample_restaurant):
         self._set_plan(db, sample_restaurant, 'elite', days=-30)
-        assert memory_service.limits_for(sample_user)['tier'] == 'free'
+        limits = memory_service.limits_for(sample_user)
+        assert limits['tier'] == 'trial'
+        assert limits['max_memories'] == 5
 
     def test_create_respects_tier_cap(
             self, db, sample_user, sample_restaurant):
@@ -309,8 +313,9 @@ class TestPlanLimits:
 
     def test_downgrade_never_deletes(
             self, db, sample_user, sample_restaurant):
-        # Con Élite guarda 8; al caer a Free conserva los 8 (solo no
-        # puede crear más y el bloque se recorta a 5).
+        # Con Élite guarda 8; al vencer el plan (reglas de prueba)
+        # conserva los 8: solo no puede crear más y el bloque se
+        # recorta a 5.
         self._set_plan(db, sample_restaurant, 'elite')
         for i in range(8):
             memory_service.create_memory(
@@ -318,18 +323,18 @@ class TestPlanLimits:
                 f'Hecho {i} del negocio',
                 limits=memory_service.limits_for(sample_user))
         self._set_plan(db, sample_restaurant, 'elite', days=-30)
-        free_limits = memory_service.limits_for(sample_user)
+        trial_limits = memory_service.limits_for(sample_user)
         assert memory_service.count_active(sample_user.id) == 8
         assert len(memory_service.memory_context_block(
-            sample_user.id, limits=free_limits)) == 5
+            sample_user.id, limits=trial_limits)) == 5
         with pytest.raises(ValueError):
             memory_service.create_memory(
                 sample_user.id, sample_restaurant.id,
-                'Otro hecho', limits=free_limits)
+                'Otro hecho', limits=trial_limits)
 
-    def test_handler_enforces_free_cap(
+    def test_handler_enforces_trial_cap_on_expired_plan(
             self, db, sample_user, sample_restaurant):
-        # Plan vencido → capa Free (tope 5) aplicada vía handler.
+        # Plan vencido → reglas de prueba (tope 5) vía handler.
         self._set_plan(db, sample_restaurant, 'emprendedor', days=-30)
         conv = cs.create_conversation(sample_user.id, sample_restaurant.id)
         for i in range(5):
@@ -341,7 +346,7 @@ class TestPlanLimits:
             conv.id, sample_user, conv,
             {'content': 'Recuerda que un hecho extra del negocio'})
         content = resp.get_json()['content']
-        assert 'límite' in content and 'Free' in content
+        assert 'límite' in content and 'Prueba Premium' in content
         assert memory_service.count_active(sample_user.id) == 5
 
 

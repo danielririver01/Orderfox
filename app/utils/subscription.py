@@ -75,11 +75,12 @@ AI_TOKEN_LIMITS = {
 # max_memories: cuántos puede guardar; context_items/context_chars:
 # cuántos viajan en el contexto de cada análisis; auto_suggest: si el
 # Copilot puede proponer recuerdos solo (con confirmación del usuario).
-# 'free' = sin suscripción activa. El Trial hereda los números de Élite:
-# la prueba debe mostrar la magia completa.
+# En Orderfox NO hay plan «Free»: quien no paga está en Prueba Premium
+# (o cayó de ella), así que sin suscripción activa mandan las reglas
+# 'trial'. Como con los tokens (prueba con 50): la prueba prueba —
+# 5 recuerdos que se sienten rápido y empujan a suscribirse.
 AI_MEMORY_LIMITS = {
-    'free':        {'max_memories': 5,   'context_items': 5,  'context_chars': 400,  'auto_suggest': False},
-    'trial':       {'max_memories': 10,  'context_items': 10, 'context_chars': 700,  'auto_suggest': False},
+    'trial':       {'max_memories': 5,   'context_items': 5,  'context_chars': 400,  'auto_suggest': False},
     'emprendedor': {'max_memories': 20,  'context_items': 10, 'context_chars': 700,  'auto_suggest': False},
     'crecimiento': {'max_memories': 40,  'context_items': 15, 'context_chars': 1000, 'auto_suggest': True},
     'elite':       {'max_memories': 100, 'context_items': 25, 'context_chars': 1600, 'auto_suggest': True},
