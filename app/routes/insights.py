@@ -547,6 +547,7 @@ def api_list_memory():
     user = _current_user()
     if not user:
         return jsonify({'success': False, 'error': 'unauthorized'}), 401
+    limits = memory_service.limits_for(user)
     return jsonify({
         'success': True,
         'data': {
@@ -555,6 +556,13 @@ def api_list_memory():
             'pending': [memory_service.serialize(m)
                         for m in memory_service.list_memories(
                             user.id, status='pending')],
+        },
+        'limits': {
+            'tier': limits['tier'],
+            'plan_name': limits['plan_name'],
+            'max_memories': limits['max_memories'],
+            'used': memory_service.count_active(user.id),
+            'auto_suggest': limits['auto_suggest'],
         },
     })
 
@@ -570,7 +578,8 @@ def api_create_memory():
     try:
         memory, created = memory_service.create_memory(
             user.id, user.restaurant_id, data.get('content') or '',
-            kind=data.get('kind') or 'fact', source='explicit')
+            kind=data.get('kind') or 'fact', source='explicit',
+            limits=memory_service.limits_for(user))
     except ValueError as e:
         return jsonify({
             'success': False, 'error': 'invalid_memory',

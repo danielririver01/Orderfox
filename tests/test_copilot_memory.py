@@ -224,3 +224,102 @@ class TestMigrationChain:
         assert "revision = 'b8c9d0e1f2a3'" in text
         assert "down_revision = 'f6a7b8c9d0e1'" in text
         assert 'copilot_memories' in text
+
+
+class TestPlanLimits:
+    """La memoria respira según el plan (tabla aprobada por producto)."""
+
+    def _set_plan(self, db, restaurant, plan_type, days=30):
+        from datetime import datetime, timedelta, timezone
+        restaurant.plan_type = plan_type
+        restaurant.is_active = True
+        restaurant.subscription_expires_at = (
+            datetime.now(timezone.utc) + timedelta(days=days))
+        db.session.commit()
+
+    def test_free_tier_without_subscription(
+            self, db, sample_user, sample_restaurant):
+        # Sin suscripción activa (expires_at None) → fila Free.
+        sample_restaurant.subscription_expires_at = None
+        db.session.commit()
+        limits = memory_service.limits_for(sample_user)
+        assert limits['tier'] == 'free'
+        assert limits['max_memories'] == 5
+        assert limits['context_items'] == 5
+        assert limits['auto_suggest'] is False
+
+    def test_elite_tier(self, db, sample_user, sample_restaurant):
+        self._set_plan(db, sample_restaurant, 'elite')
+        limits = memory_service.limits_for(sample_user)
+        assert limits['tier'] == 'elite'
+        assert limits['max_memories'] == 100
+        assert limits['context_items'] == 25
+        assert limits['plan_name'] == 'Élite'
+        assert limits['auto_suggest'] is True
+
+    def test_expired_plan_falls_back_to_free(
+            self, db, sample_user, sample_restaurant):
+        self._set_plan(db, sample_restaurant, 'elite', days=-30)
+        assert memory_service.limits_for(sample_user)['tier'] == 'free'
+
+    def test_create_respects_tier_cap(
+            self, db, sample_user, sample_restaurant):
+        self._set_plan(db, sample_restaurant, 'emprendedor')
+        limits = memory_service.limits_for(sample_user)
+        for i in range(20):
+            memory_service.create_memory(
+                sample_user.id, sample_restaurant.id,
+                f'Hecho {i} del negocio', limits=limits)
+        with pytest.raises(ValueError, match='Emprendedor'):
+            memory_service.create_memory(
+                sample_user.id, sample_restaurant.id,
+                'Un hecho de más', limits=limits)
+
+    def test_block_respects_tier_items(
+            self, db, sample_user, sample_restaurant):
+        self._set_plan(db, sample_restaurant, 'crecimiento')
+        limits = memory_service.limits_for(sample_user)
+        for i in range(20):
+            memory_service.create_memory(
+                sample_user.id, sample_restaurant.id,
+                f'Hecho {i} del negocio')
+        block = memory_service.memory_context_block(
+            sample_user.id, limits=limits)
+        assert len(block) == 15
+
+    def test_downgrade_never_deletes(
+            self, db, sample_user, sample_restaurant):
+        # Con Élite guarda 8; al caer a Free conserva los 8 (solo no
+        # puede crear más y el bloque se recorta a 5).
+        self._set_plan(db, sample_restaurant, 'elite')
+        for i in range(8):
+            memory_service.create_memory(
+                sample_user.id, sample_restaurant.id,
+                f'Hecho {i} del negocio',
+                limits=memory_service.limits_for(sample_user))
+        self._set_plan(db, sample_restaurant, 'elite', days=-30)
+        free_limits = memory_service.limits_for(sample_user)
+        assert memory_service.count_active(sample_user.id) == 8
+        assert len(memory_service.memory_context_block(
+            sample_user.id, limits=free_limits)) == 5
+        with pytest.raises(ValueError):
+            memory_service.create_memory(
+                sample_user.id, sample_restaurant.id,
+                'Otro hecho', limits=free_limits)
+
+    def test_handler_enforces_free_cap(
+            self, db, sample_user, sample_restaurant):
+        # Plan vencido → capa Free (tope 5) aplicada vía handler.
+        self._set_plan(db, sample_restaurant, 'emprendedor', days=-30)
+        conv = cs.create_conversation(sample_user.id, sample_restaurant.id)
+        for i in range(5):
+            resp = handle_post_message(
+                conv.id, sample_user, conv,
+                {'content': f'Recuerda que hecho {i} del negocio'})
+            assert 'lo recordaré' in resp.get_json()['content']
+        resp = handle_post_message(
+            conv.id, sample_user, conv,
+            {'content': 'Recuerda que un hecho extra del negocio'})
+        content = resp.get_json()['content']
+        assert 'límite' in content and 'Free' in content
+        assert memory_service.count_active(sample_user.id) == 5

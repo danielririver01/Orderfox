@@ -18,6 +18,11 @@ gratis, como la vía rápida de datos.
 import re
 
 from app.models import CopilotMemory, db
+from app.utils.subscription import (
+    AI_MEMORY_LIMITS,
+    PLAN_LIMITS,
+    is_subscription_active,
+)
 
 MAX_ACTIVE_MEMORIES = 50
 MAX_CONTENT_CHARS = 300
@@ -73,6 +78,44 @@ def detect_memory_command(content):
     return None
 
 
+def limits_for(user):
+    """Límites de memoria del usuario según su plan.
+
+    Sin suscripción activa (o vencida más allá de la gracia) manda la
+    fila 'free': puede enseñar y acumular hasta el tope Free, pero sus
+    recuerdos solo se inyectan cuando el análisis está disponible.
+    Bajar de plan NUNCA borra recuerdos: solo bloquea crear más y
+    recorta el bloque que viaja en el contexto.
+    """
+    restaurant = getattr(user, 'restaurant', None)
+    if restaurant is not None and is_subscription_active(
+            restaurant, include_grace_period=True):
+        tier = restaurant.plan_type or 'emprendedor'
+    else:
+        tier = 'free'
+    limits = dict(AI_MEMORY_LIMITS.get(tier, AI_MEMORY_LIMITS['emprendedor']))
+    limits['tier'] = tier
+    if tier == 'free':
+        limits['plan_name'] = 'Free'
+    elif tier == 'trial':
+        limits['plan_name'] = 'Prueba Premium'
+    else:
+        limits['plan_name'] = PLAN_LIMITS.get(tier, {}).get('name', tier)
+    return limits
+
+
+def _cap_error(limits):
+    max_active = (limits or {}).get('max_memories', MAX_ACTIVE_MEMORIES)
+    plan_name = (limits or {}).get('plan_name')
+    if plan_name:
+        return ValueError(
+            f'Llegaste al límite de {max_active} recuerdos de tu plan '
+            f'{plan_name}. Borra alguno o sube de plan para guardar más.')
+    return ValueError(
+        f'Ya tienes {max_active} cosas en tu memoria, el máximo. '
+        'Borra alguna y vuelve a intentarlo.')
+
+
 def detect_kind(content):
     """'preference' si suena a gusto («prefiero…»); si no, 'fact'."""
     return 'preference' if _PREFERENCE_RE.search(content or '') else 'fact'
@@ -98,7 +141,7 @@ def get_memory(memory_id, user_id):
 
 
 def create_memory(user_id, restaurant_id, content, kind='fact',
-                  source='explicit', status='active'):
+                  source='explicit', status='active', limits=None):
     """Crea una memoria del usuario. Devuelve (memoria, created).
 
     Si ya existe una activa con el mismo texto, la devuelve con
@@ -121,10 +164,10 @@ def create_memory(user_id, restaurant_id, content, kind='fact',
         for existing in list_memories(user_id):
             if _dup_key(existing.content) == key:
                 return existing, False
-        if count_active(user_id) >= MAX_ACTIVE_MEMORIES:
-            raise ValueError(
-                f'Ya tienes {MAX_ACTIVE_MEMORIES} cosas en tu memoria, '
-                'el máximo. Borra alguna y vuelve a intentarlo.')
+        max_active = (limits or {}).get(
+            'max_memories', MAX_ACTIVE_MEMORIES)
+        if count_active(user_id) >= max_active:
+            raise _cap_error(limits)
     memory = CopilotMemory(
         user_id=user_id, restaurant_id=restaurant_id, content=content,
         kind=kind, source=source, status=status)
@@ -159,15 +202,14 @@ def delete_memory(memory_id, user_id):
     return True
 
 
-def confirm_memory(memory_id, user_id):
+def confirm_memory(memory_id, user_id, limits=None):
     """Confirma una propuesta automática (pending → active)."""
     memory = get_memory(memory_id, user_id)
     if memory is None or memory.status != 'pending':
         return None
-    if count_active(user_id) >= MAX_ACTIVE_MEMORIES:
-        raise ValueError(
-            f'Ya tienes {MAX_ACTIVE_MEMORIES} cosas en tu memoria, '
-            'el máximo. Borra alguna y vuelve a intentarlo.')
+    max_active = (limits or {}).get('max_memories', MAX_ACTIVE_MEMORIES)
+    if count_active(user_id) >= max_active:
+        raise _cap_error(limits)
     memory.status = 'active'
     db.session.commit()
     return memory
@@ -183,17 +225,19 @@ def dismiss_memory(memory_id, user_id):
     return memory
 
 
-def memory_context_block(user_id):
+def memory_context_block(user_id, limits=None):
     """Recuerdos activos listos para el contexto del análisis.
 
     Devuelve una lista de textos (puede ir vacía). Los topes de ítems
     y caracteres protegen el presupuesto de tokens del análisis.
     """
+    max_items = (limits or {}).get('context_items', BLOCK_MAX_ITEMS)
+    max_chars = (limits or {}).get('context_chars', BLOCK_MAX_CHARS)
     block = []
     total = 0
     for memory in list_memories(user_id):
-        if (len(block) >= BLOCK_MAX_ITEMS
-                or total + len(memory.content) > BLOCK_MAX_CHARS):
+        if (len(block) >= max_items
+                or total + len(memory.content) > max_chars):
             break
         block.append(memory.content)
         total += len(memory.content)

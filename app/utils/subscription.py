@@ -71,6 +71,20 @@ AI_TOKEN_LIMITS = {
     'elite':       1000,
 }
 
+# Límites de la memoria persistente del Copilot (recuerdos por usuario).
+# max_memories: cuántos puede guardar; context_items/context_chars:
+# cuántos viajan en el contexto de cada análisis; auto_suggest: si el
+# Copilot puede proponer recuerdos solo (con confirmación del usuario).
+# 'free' = sin suscripción activa. El Trial hereda los números de Élite:
+# la prueba debe mostrar la magia completa.
+AI_MEMORY_LIMITS = {
+    'free':        {'max_memories': 5,   'context_items': 5,  'context_chars': 400,  'auto_suggest': False},
+    'trial':       {'max_memories': 100, 'context_items': 25, 'context_chars': 1600, 'auto_suggest': True},
+    'emprendedor': {'max_memories': 20,  'context_items': 10, 'context_chars': 700,  'auto_suggest': False},
+    'crecimiento': {'max_memories': 40,  'context_items': 15, 'context_chars': 1000, 'auto_suggest': True},
+    'elite':       {'max_memories': 100, 'context_items': 25, 'context_chars': 1600, 'auto_suggest': True},
+}
+
 # Paquetes de recarga (Top-ups) — Copilot VZ / Scanner IA
 TOP_UP_PACKS = {
     '25': {
