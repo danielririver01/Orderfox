@@ -15,7 +15,7 @@
 | Arranque | **Fase 0 primero**: auditar, decidir y dejar backlog fino antes de construir |
 | Gestión | Proyecto nuevo en Linear (equipo VLZ), épicos por fase con cadena de bloqueos |
 
-## Auditoría exprés contra el repo (preliminar — la fina es VLZ-39)
+## Auditoría exprés contra el repo (detalle fino: [AUDITORIA-BACKEND.md](AUDITORIA-BACKEND.md) — VLZ-39 ✅)
 
 **Reutilizable:** Flask modular (`api_orders`, `api_products`, `api_public`, `api_webhooks`…),
 pagos Mercado Pago + webhooks, menú Astro por restaurante, auth Clerk, Copilot VZ,
