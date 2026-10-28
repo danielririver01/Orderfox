@@ -26,6 +26,14 @@ invierte el centro: el **cliente final** descubre muchas tiendas. No existen hoy
 cliente final, descubrimiento/búsqueda multitienda, cobertura geográfica (PostGIS), red de
 repartidores y despacho, libro de comisiones/liquidaciones multiactor, push ni apps móviles.
 
+## Documentos de la Fase 0
+
+| Documento | Contenido | Tarea |
+|---|---|---|
+| [AUDITORIA-BACKEND.md](AUDITORIA-BACKEND.md) | Qué sirve, se adapta o se construye del Flask actual | VLZ-39 ✅ |
+| [MAPA-DE-BRECHAS.md](MAPA-DE-BRECHAS.md) | Las 12 brechas con decisión (extender vs. construir) | VLZ-40 ✅ |
+| [DISENO-DE-DATOS.md](DISENO-DE-DATOS.md) | DER, entidades, integridad y plan de migraciones M1–M6 | VLZ-43 ✅ |
+
 ## Índice de tareas (Linear, equipo VLZ)
 
 | Issue | Contenido |
