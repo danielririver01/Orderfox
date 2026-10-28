@@ -27,13 +27,13 @@ fail() { echo -e "\033[1;31m[upgrade-py] ERROR:\033[0m $*" >&2; exit 1; }
 log "Instalando $PY..."
 if ! command -v "$PY" >/dev/null 2>&1; then
     if apt-cache show "python3.12-venv" >/dev/null 2>&1; then
-        sudo apt install -y "$PY" "$PY-venv" "$PY-distutils"
+        sudo apt install -y "$PY" "$PY-venv"
     else
         log "No está en apt nativo; agregando PPA deadsnakes..."
         sudo apt install -y software-properties-common
         sudo add-apt-repository -y ppa:deadsnakes/ppa
         sudo apt update
-        sudo apt install -y "$PY" "$PY-venv" "$PY-distutils"
+        sudo apt install -y "$PY" "$PY-venv"
     fi
 fi
 "$PY" --version || fail "$PY no quedó instalado"
@@ -71,7 +71,7 @@ sleep 5
 sudo systemctl is-active --quiet "$SERVICE" || fail "$SERVICE no arrancó. Ver: journalctl -u $SERVICE -n 50"
 log "Servicio activo ✓"
 
-curl -sf -o /dev/null http://127.0.0.1:5000/health && log "health check OK ✓" \
+curl -sf -o /dev/null http://127.0.0.1:8000/health && log "health check OK ✓" \
     || fail "health check falló. Ver: journalctl -u $SERVICE -n 50"
 
 log "LISTO. Python del server alineado con CI. El próximo push a main desplegará normal."
