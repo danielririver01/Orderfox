@@ -26,6 +26,11 @@
    oferta es lo pagado** — nunca se descuenta nada del pago prometido al repartidor.
 7. **Sin secretos por oscuridad:** ningún actor necesita ver el negocio de otro, pero ningún número de
    *su* dinero le es oculto a su dueño. Si mañana alguien pregunta, todo se puede mostrar.
+8. **Cobertura sin muro** (decisión del fundador): el polígono de `delivery_zones` define qué podemos
+   **prometer** (tarifa estándar + ETA firme), jamás si podemos **vender**. La viabilidad de cada pedido
+   la deciden la ruta comercio→cliente, el precio/tiempo mostrados antes de pagar y la aceptación de un
+   repartidor. Fuera de zona = cobertura extendida (`zone_id` nulo en el pedido), nunca rechazo por
+   geografía; el mapa de calor de la demanda real alimenta la expansión de la zona de promesa.
 
 ## Diagrama (núcleo)
 
@@ -80,7 +85,7 @@ no duplica el pedido (la columna `idempotency_key` ya existe).
 **Cliente y cobertura**
 - `customers` — `clerk_id` único nullable, nombre, teléfono, email nullable, `is_active`. (B1: `users` no se toca.)
 - `customer_addresses` — `customer_id` FK, etiqueta, texto, `location` Point, `zone_id` FK (calculado al guardar), instrucciones, `is_default`.
-- `delivery_zones` — ciudad, nombre, `polygon geometry(Polygon, 4326)` (GiST), `base_fee`, `min_order` nullable, `is_active`. Los polígonos de Riosucio llegan en VLZ-46.
+- `delivery_zones` — ciudad, nombre, `polygon geometry(Polygon, 4326)` (GiST), `base_fee`, `min_order` nullable, `is_active`. Es la **zona de promesa/tarifa** (principio 8): una dirección fuera de toda zona no se rechaza — se clasifica como cobertura extendida y su `zone_id` queda nulo. La zona v1 de Riosucio y las reglas de extendida llegan en VLZ-46.
 - `marketplace_categories` + `restaurant_marketplace_categories` (PK compuesta) — taxonomía global sin tocar el `Category` interno. (B3)
 - `business_hours` — `restaurant_id`, `weekday` 0–6, abre/cierra; único `(restaurant_id, weekday)`. «Abierto ahora» se calcula; `is_open` queda de override manual. (B4)
 
@@ -110,7 +115,7 @@ no duplica el pedido (la columna `idempotency_key` ya existe).
 | Comisión que cambia a mitad de camino | Snapshot en `orders` al confirmar; reglas versionadas, nunca editadas |
 | Dos repartidores aceptan la misma oferta | `UPDATE ... SET status='accepted' WHERE id=? AND status='offered' AND expires_at>now()` — gana quien afecte 1 fila; respaldo: único parcial de aceptada por entrega |
 | Alguien «corrige» el libro mayor | Trigger que prohíbe UPDATE/DELETE en `ledger_entries`; corrección = contra-asiento con `reversal_of` |
-| Pedido fuera de cobertura | `ST_Contains(zona.polygon, dirección.location)` validado en el servidor **dentro de la transacción** que crea el pedido, antes de pagar |
+| Pedido en cobertura extendida | `ST_Contains(zona.polygon, dirección.location)` solo **clasifica** el nivel de servicio (promesa vs extendida) dentro de la transacción que crea el pedido; la viabilidad la deciden precio/tiempo mostrados antes de pagar + aceptación atómica de un repartidor. Sin aceptación en la ventana: recogida en tienda o reembolso |
 
 ## PostGIS en el entorno real (Oracle) — paso 0 honesto
 

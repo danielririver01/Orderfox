@@ -66,7 +66,7 @@ Comisiones v1 (el 12% del dossier es ilustrativo) · pasarela y reparto del dine
 vía `marketplace_fee` (VLZ-41 ✅; mecánica en CO por validar. Al repartidor le paga
 VELZIA desde su comisión; las tarifas que cuadran el circuito salen de VLZ-37) ·
 efectivo contraentrega sí/no ·
-contratos y clasificación laboral de repartidores en Colombia · polígonos de Riosucio ·
+contratos y clasificación laboral de repartidores en Colombia · zona de promesa de Riosucio y reglas de cobertura extendida (sin muro: el polígono promete, no prohíbe — VLZ-46) ·
 cotizaciones de mapas/push/tiendas/nube.
 
 ## Cómo se trabaja esto

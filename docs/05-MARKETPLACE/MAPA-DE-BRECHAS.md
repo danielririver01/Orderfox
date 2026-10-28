@@ -44,9 +44,14 @@ dossier pide disponibilidad visible, no inventario fino. · *Build Fase 1*
 
 ### B5 · Cobertura geográfica
 Hoy no hay nada geo (ni siquiera dirección en `Restaurant`).
-**Decisión: construir `delivery_zones`** (ciudad, nombre, polígono PostGIS, tarifa base, activa). Regla dura:
-sin zona válida no hay checkout — la validación ocurre en el servidor **antes** de pagar.
-Los polígonos v1 de Riosucio salen de VLZ-46. · *Diseño VLZ-43 · datos VLZ-46 · build Fase 1*
+**Decisión: construir `delivery_zones`** (ciudad, nombre, polígono PostGIS, tarifa base, activa) como
+**zonas de promesa y tarifa, no como frontera de ventas** (decisión del fundador: *cobertura sin muro*).
+Dentro de la zona: tarifa estándar y ETA garantizado. Fuera: **cobertura extendida** — la app calcula
+por ruta el domicilio y el tiempo, los muestra **antes** de pagar, y el pedido sale como oferta mejor
+pagada; si un repartidor acepta, hay venta. Sin aceptación en la ventana definida: recogida en tienda o
+reembolso sin fricción. Ningún checkout se bloquea solo por caer fuera del polígono; los únicos «no»
+son hechos (comercio cerrado, dirección imposible, nadie acepta la oferta).
+La zona de promesa v1 de Riosucio y las reglas de extendida salen de VLZ-46. · *Diseño VLZ-43 · datos VLZ-46 · build Fase 1*
 
 ### B6 · El pedido marketplace
 Hoy `Order` es de un restaurante, con pago registrado en caja.
