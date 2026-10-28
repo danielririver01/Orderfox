@@ -109,7 +109,7 @@ con los flujos, no antes. · *Diseño VLZ-44 · build Fases 1 y 3*
 | D1 | Un solo `Restaurant` = un comercio, doble vitrina opt-in; mismo catálogo para QR y marketplace |
 | D2 | Clientes y repartidores son **entidades nuevas**; la tabla `users` (staff) no se toca |
 | D3 | `orders` se extiende con *nullables*; `restaurant_id NOT NULL` permanece (1 pedido = 1 tienda) |
-| D4 | El dinero vive en satélites **inmutables** (reglas, libro mayor, liquidaciones); el pedido guarda snapshots |
+| D4 | El dinero **no pasa por VELZIA** (Mercado Pago Connect, directo a la cuenta del comercio); satélites inmutables registran reglas, fees y movimientos; el pedido guarda snapshots |
 | D5 | Todo lo geo nace con PostGIS y alcance por zona **desde la Fase 1** (no se re-hace en la Fase 5) |
 | D6 | API nueva bajo `/api/v1/marketplace/*`; ningún contrato actual del SaaS se rompe |
 

@@ -52,8 +52,10 @@ Cadena de dependencias: F0 → F1 → F2 → F3 → F4 → F5 (relaciones *block
 
 ## Detalles por pulir (viven en la Fase 0)
 
-Comisiones v1 (el 12% del dossier es ilustrativo) · pasarela y reparto del dinero
-(validar split en Mercado Pago vs Wompi/PayU) · efectivo contraentrega sí/no ·
+Comisiones v1 (el 12% del dossier es ilustrativo) · pasarela y reparto del dinero:
+**decidido — Mercado Pago Connect**, dinero directo a la cuenta del comercio y comisión
+vía `marketplace_fee` (VLZ-41 ✅; mecánica en CO por validar y pago al repartidor por
+definir en VLZ-37) · efectivo contraentrega sí/no ·
 contratos y clasificación laboral de repartidores en Colombia · polígonos de Riosucio ·
 cotizaciones de mapas/push/tiendas/nube.
 
