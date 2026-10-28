@@ -1,0 +1,188 @@
+/* Memoria del Copilot — panel «Lo que el Copilot recuerda de ti»
+   dentro del modal de Ajustes (M2). Archivo propio a propósito: no
+   engorda insights.css ni insights_panels.css. */
+
+.vz-memory-usage { margin-bottom: 12px; padding: 0 4px; }
+
+.vz-memory-usage-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+}
+
+#memory-usage-plan { color: var(--text-dim); font-size: 11px; }
+
+.vz-memory-bar {
+    height: 6px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    overflow: hidden;
+}
+
+#memory-usage-bar {
+    height: 100%;
+    width: 0%;
+    border-radius: 999px;
+    background: var(--primary);
+    transition: width 0.3s ease;
+}
+
+#memory-usage-bar.at-cap { background: var(--error); }
+
+.vz-memory-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.vz-memory-item {
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.vz-memory-main { flex: 1; min-width: 0; }
+
+.vz-memory-text {
+    font-size: 13px;
+    color: var(--text-main);
+    line-height: 1.45;
+    word-break: break-word;
+}
+
+.vz-memory-badge {
+    display: inline-block;
+    margin-top: 6px;
+    padding: 1px 8px;
+    border-radius: 999px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--text-muted);
+}
+
+.vz-memory-badge.preference {
+    background: color-mix(in srgb, var(--primary) 18%, transparent);
+    color: var(--primary);
+}
+
+.vz-memory-actions { display: flex; gap: 2px; flex-shrink: 0; }
+
+.vz-memory-iconbtn {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    background: transparent;
+    color: var(--text-dim);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.vz-memory-iconbtn:hover {
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--text-main);
+}
+
+.vz-memory-iconbtn .material-symbols-outlined { font-size: 17px; }
+
+.vz-memory-iconbtn.danger:hover { color: var(--error); }
+
+.vz-memory-iconbtn.armed {
+    width: auto;
+    padding: 0 8px;
+    font-size: 11px;
+    font-weight: 700;
+    color: #fff;
+    background: var(--error);
+}
+
+.vz-memory-empty,
+.vz-memory-off {
+    font-size: 12px;
+    color: var(--text-dim);
+    line-height: 1.5;
+    padding: 0 4px;
+    margin-bottom: 12px;
+}
+
+.vz-memory-add { display: flex; gap: 8px; }
+
+#memory-new-input {
+    flex: 1;
+    min-width: 0;
+    padding: 9px 12px;
+    border-radius: 10px;
+    background: var(--bg-input);
+    border: 1px solid var(--border-subtle);
+    color: var(--text-main);
+    font-size: 13px;
+    outline: none;
+}
+
+#memory-new-input:focus { border-color: var(--primary); }
+
+#memory-new-input:disabled { opacity: 0.5; }
+
+#memory-add-btn {
+    padding: 9px 14px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    background: var(--primary);
+    color: #1a1a1a;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+#memory-add-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.vz-memory-error {
+    font-size: 12px;
+    color: var(--error);
+    margin-top: 8px;
+    padding: 0 4px;
+    line-height: 1.5;
+}
+
+.vz-memory-edit { display: flex; gap: 6px; width: 100%; }
+
+.vz-memory-edit input {
+    flex: 1;
+    min-width: 0;
+    padding: 7px 10px;
+    border-radius: 8px;
+    background: var(--bg-input);
+    border: 1px solid var(--primary);
+    color: var(--text-main);
+    font-size: 13px;
+    outline: none;
+}
+
+.vz-memory-edit button {
+    padding: 7px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--border-subtle);
+    background: transparent;
+    color: var(--text-muted);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.vz-memory-edit button.save {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #1a1a1a;
+}

@@ -551,6 +551,7 @@ def api_list_memory():
     return jsonify({
         'success': True,
         'data': {
+            'enabled': memory_service.memory_enabled(user),
             'active': [memory_service.serialize(m)
                        for m in memory_service.list_memories(user.id)],
             'pending': [memory_service.serialize(m)
@@ -578,8 +579,11 @@ def api_create_memory():
     try:
         memory, created = memory_service.create_memory(
             user.id, user.restaurant_id, data.get('content') or '',
-            kind=data.get('kind') or 'fact', source='explicit',
-            limits=memory_service.limits_for(user))
+            kind=data.get('kind') or memory_service.detect_kind(
+                data.get('content') or ''),
+            source='explicit',
+            limits=memory_service.limits_for(user),
+            enabled=memory_service.memory_enabled(user))
     except ValueError as e:
         return jsonify({
             'success': False, 'error': 'invalid_memory',
@@ -621,3 +625,20 @@ def api_delete_memory(mid):
     if not memory_service.delete_memory(mid, user.id):
         return jsonify({'success': False, 'error': 'not_found'}), 404
     return jsonify({'success': True})
+
+
+@csrf.exempt
+@insights_bp.route('/api/memory/settings', methods=['PUT'])
+@require_auth
+def api_update_memory_settings():
+    """Interruptor general de la memoria (por usuario, no por restaurante)."""
+    user = _current_user()
+    if not user:
+        return jsonify({'success': False, 'error': 'unauthorized'}), 401
+    data = request.get_json(silent=True) or {}
+    enabled = data.get('enabled')
+    if not isinstance(enabled, bool):
+        return jsonify({'success': False, 'error': 'enabled_required'}), 400
+    user.copilot_memory_enabled = enabled
+    db.session.commit()
+    return jsonify({'success': True, 'data': {'enabled': enabled}})

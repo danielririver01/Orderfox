@@ -20,6 +20,7 @@
 
 <link rel="stylesheet" href="{{ url_for('static', filename='CSS/insights.css') }}?v={{ APP_VERSION }}">
 <link rel="stylesheet" href="{{ url_for('static', filename='CSS/insights_panels.css') }}?v={{ APP_VERSION }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='CSS/insights_memory.css') }}?v={{ APP_VERSION }}">
 {% endblock %}
 
 {% block extra_js %}
@@ -29,6 +30,7 @@
 <script src="{{ url_for('static', filename='js/insights_api.js') }}"></script>
 <script src="{{ url_for('static', filename='js/insights_export.js') }}"></script>
 <script src="{{ url_for('static', filename='js/insights_render.js') }}"></script>
+<script src="{{ url_for('static', filename='js/insights_memory.js') }}"></script>
 <script src="{{ url_for('static', filename='js/insights.js') }}"></script>
 <script src="{{ url_for('static', filename='js/insights_greetings.js') }}"></script>
 {% endblock %}

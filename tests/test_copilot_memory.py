@@ -323,3 +323,63 @@ class TestPlanLimits:
         content = resp.get_json()['content']
         assert 'límite' in content and 'Free' in content
         assert memory_service.count_active(sample_user.id) == 5
+
+
+class TestMemoryToggle:
+    """Interruptor general de la memoria (Ajustes del Copilot, M2)."""
+
+    def test_enabled_by_default(self, db, sample_user):
+        assert memory_service.memory_enabled(sample_user) is True
+
+    def test_block_empty_when_disabled(
+            self, db, sample_user, sample_restaurant):
+        memory_service.create_memory(
+            sample_user.id, sample_restaurant.id, 'Cerramos los lunes')
+        assert memory_service.memory_context_block(
+            sample_user.id, enabled=False) == []
+        assert memory_service.memory_context_block(sample_user.id) == [
+            'Cerramos los lunes']
+
+    def test_create_blocked_when_disabled(
+            self, db, sample_user, sample_restaurant):
+        with pytest.raises(ValueError, match='desactivada'):
+            memory_service.create_memory(
+                sample_user.id, sample_restaurant.id,
+                'Cerramos los lunes', enabled=False)
+        assert memory_service.count_active(sample_user.id) == 0
+
+    def test_command_reports_disabled_and_saves_nothing(
+            self, db, sample_user, sample_restaurant):
+        sample_user.copilot_memory_enabled = False
+        db.session.commit()
+        conv = cs.create_conversation(sample_user.id, sample_restaurant.id)
+        resp = handle_post_message(
+            conv.id, sample_user, conv,
+            {'content': 'Recuerda que cerramos los lunes'})
+        data = resp.get_json()
+        assert data['metadata']['type'] == 'memory'
+        assert 'desactivada' in data['content']
+        assert memory_service.count_active(sample_user.id) == 0
+
+    def test_pending_creation_not_blocked_by_toggle(
+            self, db, sample_user, sample_restaurant):
+        # El interruptor frena guardados activos; una propuesta pending
+        # (M3) puede nacer igual: el usuario decide al confirmarla.
+        memory, created = memory_service.create_memory(
+            sample_user.id, sample_restaurant.id, 'Sugerencia futura',
+            source='auto', status='pending', enabled=False)
+        assert created and memory.status == 'pending'
+
+    def test_settings_route_registered(self, app):
+        rules = {str(r) for r in app.url_map.iter_rules()}
+        assert '/insights/api/memory/settings' in rules
+
+
+class TestMemoryToggleMigration:
+    def test_toggle_migration_chains_from_memory_migration(self):
+        text = Path(
+            'migrations/versions/'
+            'e1f2a3b4c5d6_user_copilot_memory_enabled.py').read_text()
+        assert "revision = 'e1f2a3b4c5d6'" in text
+        assert "down_revision = '7a1c2d3e4f5b'" in text
+        assert 'copilot_memory_enabled' in text

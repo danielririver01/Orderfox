@@ -104,6 +104,11 @@ def limits_for(user):
     return limits
 
 
+def memory_enabled(user):
+    """Interruptor general de la memoria (Ajustes del Copilot)."""
+    return bool(getattr(user, 'copilot_memory_enabled', True))
+
+
 def _cap_error(limits):
     max_active = (limits or {}).get('max_memories', MAX_ACTIVE_MEMORIES)
     plan_name = (limits or {}).get('plan_name')
@@ -141,7 +146,8 @@ def get_memory(memory_id, user_id):
 
 
 def create_memory(user_id, restaurant_id, content, kind='fact',
-                  source='explicit', status='active', limits=None):
+                  source='explicit', status='active', limits=None,
+                  enabled=True):
     """Crea una memoria del usuario. Devuelve (memoria, created).
 
     Si ya existe una activa con el mismo texto, la devuelve con
@@ -159,6 +165,10 @@ def create_memory(user_id, restaurant_id, content, kind='fact',
             f'resúmelo a menos de {MAX_CONTENT_CHARS}.')
     if kind not in ('fact', 'preference'):
         kind = 'fact'
+    if status == 'active' and not enabled:
+        raise ValueError(
+            'Tu memoria está desactivada. Actívala en los Ajustes '
+            'del Copilot para que vuelva a guardar recuerdos.')
     if status == 'active':
         key = _dup_key(content)
         for existing in list_memories(user_id):
@@ -225,12 +235,14 @@ def dismiss_memory(memory_id, user_id):
     return memory
 
 
-def memory_context_block(user_id, limits=None):
+def memory_context_block(user_id, limits=None, enabled=True):
     """Recuerdos activos listos para el contexto del análisis.
 
     Devuelve una lista de textos (puede ir vacía). Los topes de ítems
     y caracteres protegen el presupuesto de tokens del análisis.
     """
+    if not enabled:
+        return []
     max_items = (limits or {}).get('context_items', BLOCK_MAX_ITEMS)
     max_chars = (limits or {}).get('context_chars', BLOCK_MAX_CHARS)
     block = []

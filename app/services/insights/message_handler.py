@@ -106,7 +106,8 @@ def _memory_command_response(cid, conv, user, user_msg, memory_text,
         memory, created = memory_service.create_memory(
             user.id, conv.restaurant_id, memory_text,
             kind=memory_service.detect_kind(memory_text), source='explicit',
-            limits=memory_service.limits_for(user))
+            limits=memory_service.limits_for(user),
+            enabled=memory_service.memory_enabled(user))
         if created:
             text = (
                 f'\U0001f9e0 Listo, lo recordaré: «{memory.content}».\n\n'
@@ -469,7 +470,8 @@ def handle_post_message(cid, user, conv, data):
         # Memoria del usuario: hechos y preferencias que él mismo
         # enseñó en conversaciones anteriores (bloque user_memory).
         _memory_block = memory_service.memory_context_block(
-            user.id, limits=memory_service.limits_for(user))
+            user.id, limits=memory_service.limits_for(user),
+            enabled=memory_service.memory_enabled(user))
         if _memory_block:
             context['user_memory'] = _memory_block
 
