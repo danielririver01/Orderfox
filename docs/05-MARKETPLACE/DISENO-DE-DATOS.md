@@ -19,6 +19,13 @@
 5. **PostGIS solo donde aporta:** puntos (comercio, dirección, repartidor) y polígonos (zonas). El resto
    son índices B-tree de toda la vida. Se adopta **GeoAlchemy2** (la librería estándar para esto; única
    dependencia nueva, justificada: sin ella tocaría SQL crudo inmantenible).
+6. **Visibilidad por actor** (decisión del fundador): el modelo lo guarda todo, pero la API solo muestra
+   a cada quien **su** plata. El repartidor ve su pago y sus bonos — jamás el % de comisión (ese se le
+   cobra al comercio; no sale de su bolsillo) —; el comercio ve sus ventas, la tarifa de MP y su comisión;
+   el cliente ve el total antes de pagar; el libro mayor es interno. Regla de oro: **lo ofrecido en una
+   oferta es lo pagado** — nunca se descuenta nada del pago prometido al repartidor.
+7. **Sin secretos por oscuridad:** ningún actor necesita ver el negocio de otro, pero ningún número de
+   *su* dinero le es oculto a su dueño. Si mañana alguien pregunta, todo se puede mostrar.
 
 ## Diagrama (núcleo)
 
