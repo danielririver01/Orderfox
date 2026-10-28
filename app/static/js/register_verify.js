@@ -43,6 +43,7 @@ if (!window.__registerVerifyLoaded) {
             // Absoluta: al completar un sign-up con Google, Clerk debe volver
             // al puente de sync (crea el usuario local) y NO a '/' (que cae en
             // la landing sin sesión).
+            signUpDiv.innerHTML = ''; // fuera el placeholder SSR: Clerk monta al lado, no encima
             window.Clerk.mountSignUp(signUpDiv, {
                 afterSignUpUrl: window.location.origin + '/api/sync-clerk-redirect',
                 appearance: {

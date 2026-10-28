@@ -68,6 +68,7 @@ async function initAuth() {
 
         // Mount Clerk SignIn with warm amber theme
         const signInDiv = document.getElementById('clerk-signin');
+        signInDiv.innerHTML = ''; // fuera el placeholder SSR: Clerk monta al lado, no encima
 
         window.Clerk.mountSignIn(signInDiv, {
             afterSignInUrl: SYNC_BRIDGE_URL,
