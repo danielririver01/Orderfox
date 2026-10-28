@@ -21,7 +21,7 @@
 pagos Mercado Pago + webhooks, menú Astro por restaurante, auth Clerk, Copilot VZ,
 panel del comercio Warm-Dark (productos/pedidos/caja).
 
-**Brechas (detalle en VLZ-40):** el modelo actual es *1 restaurante = 1 tenant*. El marketplace
+**Brechas (detalle fino: [MAPA-DE-BRECHAS.md](MAPA-DE-BRECHAS.md) — VLZ-40 ✅):** el modelo actual es *1 restaurante = 1 tenant*. El marketplace
 invierte el centro: el **cliente final** descubre muchas tiendas. No existen hoy: cuentas de
 cliente final, descubrimiento/búsqueda multitienda, cobertura geográfica (PostGIS), red de
 repartidores y despacho, libro de comisiones/liquidaciones multiactor, push ni apps móviles.
