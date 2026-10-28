@@ -406,5 +406,5 @@ class TestMemoryToggleMigration:
             'migrations/versions/'
             'e1f2a3b4c5d6_user_copilot_memory_enabled.py').read_text()
         assert "revision = 'e1f2a3b4c5d6'" in text
-        assert "down_revision = '7a1c2d3e4f5b'" in text
+        assert "down_revision = 'b8c9d0e1f2a3'" in text
         assert 'copilot_memory_enabled' in text
