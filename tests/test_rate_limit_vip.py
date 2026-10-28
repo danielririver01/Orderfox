@@ -121,3 +121,16 @@ class TestStorageFallback:
         for _ in range(3):
             assert client.get('/libre').status_code == 200
         assert client.get('/libre').status_code == 429
+
+
+class TestStaticAssetsExemptFromDefaults:
+    """Los assets no gastan el presupuesto anónimo: cada página pide ~10
+    (CSS/JS/imágenes) y contarlos dejaba el login en 429 tras unas pocas
+    recargas en ventana privada, sin ningún abuso de por medio."""
+
+    def test_static_requests_never_429(self):
+        client = _mini_app().test_client()
+        # El archivo no existe (404), pero jamás debe mutar a 429: si el
+        # endpoint 'static' contara, el 4.º request ya sería 429 (límite 3/día).
+        for _ in range(6):
+            assert client.get('/static/no-existe.css').status_code == 404

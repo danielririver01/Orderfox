@@ -19,6 +19,10 @@ def default_limits_exempt():
     """A quién NO se aplican los límites GLOBALES (defaults) de Flask-Limiter.
 
     - El scanner IA (server-to-server con ``x-api-key`` válida).
+    - Los archivos estáticos (endpoint ``static``): no son vector de abuso
+      y cada página pide ~10 (CSS/JS/imágenes/fuentes). Contarlos quemaba
+      el límite anónimo con unas pocas recargas — el login en una ventana
+      privada caía en 429 tras ~5 cargas, sin ningún ataque de por medio.
     - Sesiones iniciadas: el "Pase VIP" (R-08 / VLZ-16). Los defaults están
       pensados para tráfico anónimo; aplicarlos al uso legítimo del dashboard
       lo rompería (200/día no alcanza para trabajar).
@@ -29,6 +33,8 @@ def default_limits_exempt():
     ``request_filter`` global que eximía de TODO; ver VLZ-16.
     """
     if exempt_from_limiter():
+        return True
+    if request.endpoint == 'static':
         return True
     return 'user_id' in session
 
