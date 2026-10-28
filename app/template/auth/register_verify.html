@@ -19,73 +19,52 @@
     <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
     <script src="{{ url_for('static', filename='js/register_verify.js') }}"></script>
     <link rel="stylesheet" href="{{ url_for('static', filename='CSS/auth.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='CSS/auth_login.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='CSS/register_verify.css') }}">
 </head>
 
-<body class="antialiased">
+<body class="antialiased login-page">
 
-    <!-- Ambient orbs -->
-    <div class="auth-ambient">
-        <div class="auth-orb auth-orb--1"></div>
-        <div class="auth-orb auth-orb--2"></div>
-        <div class="auth-orb auth-orb--3"></div>
+    <!-- Lienzo: luz desde arriba + estela de la casa -->
+    <div class="login-bg" aria-hidden="true">
+        <svg class="login-arc" viewBox="0 0 880 200" preserveAspectRatio="xMidYMin meet"
+            xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <linearGradient id="loginTrailGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" style="stop-color:#eebf4e;stop-opacity:0" />
+                    <stop offset="38%" style="stop-color:#eebf4e;stop-opacity:0.55" />
+                    <stop offset="62%" style="stop-color:#d9a12e;stop-opacity:0.55" />
+                    <stop offset="100%" style="stop-color:#d9a12e;stop-opacity:0" />
+                </linearGradient>
+            </defs>
+            <path d="M -20 168 C 220 48, 660 48, 900 168" fill="none" stroke="url(#loginTrailGrad)"
+                stroke-width="1.2" stroke-linecap="round" />
+            <path d="M -20 190 C 240 84, 640 84, 900 190" fill="none" stroke="url(#loginTrailGrad)"
+                stroke-width="0.8" stroke-linecap="round" opacity="0.45" />
+        </svg>
     </div>
 
-    <div class="auth-split-screen">
+    <div class="login-layout">
 
-        <!-- LEFT — Robot chef hero (same as login) -->
-        <div class="auth-hero">
-            <svg class="auth-light-trails" viewBox="0 0 600 700" preserveAspectRatio="xMidYMid slice"
-                xmlns="http://www.w3.org/2000/svg">
-                <defs>
-                    <linearGradient id="trailGrad1" x1="0%" y1="0%" x2="100%" y2="0%">
-                        <stop offset="0%" style="stop-color:#eebf4e;stop-opacity:0" />
-                        <stop offset="40%" style="stop-color:#eebf4e;stop-opacity:1" />
-                        <stop offset="70%" style="stop-color:#fbbf24;stop-opacity:1" />
-                        <stop offset="100%" style="stop-color:#fbbf24;stop-opacity:0" />
-                    </linearGradient>
-                    <linearGradient id="trailGrad2" x1="0%" y1="0%" x2="100%" y2="0%">
-                        <stop offset="0%" style="stop-color:#fbbf24;stop-opacity:0" />
-                        <stop offset="35%" style="stop-color:#fbbf24;stop-opacity:0.8" />
-                        <stop offset="65%" style="stop-color:#eebf4e;stop-opacity:0.8" />
-                        <stop offset="100%" style="stop-color:#eebf4e;stop-opacity:0" />
-                    </linearGradient>
-                </defs>
-                <path class="auth-trail auth-trail--1"
-                    d="M -300 220 C -100 120, 150 50, 350 180 C 550 310, 700 200, 900 100" />
-                <path class="auth-trail auth-trail--2"
-                    d="M -300 580 C -50 680, 150 500, 350 550 C 550 600, 700 450, 900 520" />
-                <path class="auth-trail auth-trail--3"
-                    d="M -200 400 C 50 300, 250 380, 400 300 C 550 220, 700 300, 900 200" />
-            </svg>
+        {% set showcase_title = 'Todo tu restaurante,<br>en un solo lugar.' %}
+        {% set showcase_sub = 'Menú QR, pedidos, caja y tu Copiloto con IA. Activa tu Prueba Premium en menos de un minuto.' %}
+        {% set showcase_points = ['60 días de Prueba Premium', 'Sin tarjeta requerida', 'En español, pensado para tu operación'] %}
+        {% include 'components/auth_showcase.html' %}
 
-            <div class="auth-hero-robot">
-                <img src="{{ url_for('static', filename='img/velzia-mark.svg') }}" alt="Velzia Robot Chef"
-                    loading="eager">
-            </div>
-        </div>
+        <!-- DERECHA — Formulario (en móvil es la única columna) -->
+        <div class="login-shell">
+            <main class="login-wrap">
 
-        <!-- RIGHT — Sign up form -->
-        <div class="auth-form-panel">
-            <main class="w-full max-w-[420px] mx-auto">
+                <!-- Marca + titular -->
+                <div class="login-head">
+                    <div class="login-mark">
+                        <img src="{{ url_for('static', filename='img/velzia-mark.svg') }}" alt="Velzia">
+                    </div>
+                    <h1 class="login-title">{% if step == 'otp' %}Verifica tu <em>email</em>{% else %}Únete a <em>Velzia</em>{% endif %}</h1>
+                    <p class="login-sub">{% if step == 'otp' %}Hemos enviado un código de 6 dígitos a {{ session.get('register_email', '') }}{% else %}Crea tu cuenta y digitaliza tu restaurante.{% endif %}</p>
+                </div>
 
-                <div class="auth-card">
-                    <div class="auth-card-content">
-
-                        <!-- Mobile icon -->
-                        <div class="auth-card-icon md:hidden">
-                            <img src="{{ url_for('static', filename='img/velzia-mark.svg') }}" alt="Velzia"
-                                class="w-7 h-7">
-                        </div>
-
-                        <h1 class="auth-card-title hidden md:block">
-                            {% if step == 'otp' %}Verifica tu <em>email</em>{% else %}Únete a <em>Velzia</em>{% endif %}
-                        </h1>
-                        <p class="auth-card-sub hidden md:block">
-                            {% if step == 'otp' %}Hemos enviado un código de 6 dígitos a {{
-                            session.get('register_email', '') }}{% else %}Crea tu cuenta y digitaliza tu restaurante.{%
-                            endif %}
-                        </p>
+                <div class="login-card">
 
                         <!-- Flash Messages -->
                         {% if get_flashed_messages() %}
@@ -137,18 +116,21 @@
                                     class="auth-link-soft font-bold ml-1" style="color: #eebf4e;">Contáctanos</a>
                             </span>
                         </div>
-                    </div>
-
-                    <!-- Card footer -->
-                    <div class="auth-card-footer">
-                        <span>© 2026 Velzia</span>
-                        <a href="{{ url_for('auth.legal') }}#faq"
-                            class="auth-link-soft flex items-center gap-1 font-bold text-[10px] uppercase tracking-widest">
-                            <span class="material-symbols-outlined text-[13px]">mail</span>
-                            Ayuda
-                        </a>
-                    </div>
                 </div>
+
+                <!-- Pie -->
+                <footer class="login-footer">
+                    <span>© 2026 Velzia</span>
+                    <span class="login-dot" aria-hidden="true"></span>
+                    <span class="secure">
+                        <span class="material-symbols-outlined">lock</span>
+                        Conexión segura
+                    </span>
+                    <span class="login-dot" aria-hidden="true"></span>
+                    <a class="login-foot-link" href="{{ url_for('auth.legal') }}#faq">Ayuda</a>
+                    <span class="login-dot" aria-hidden="true"></span>
+                    <a class="login-foot-link" href="{{ url_for('auth.legal') }}">Legal</a>
+                </footer>
 
             </main>
         </div>
