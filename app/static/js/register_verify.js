@@ -3,7 +3,7 @@ tailwind.config = { darkMode: 'class' };
 if (!window.__registerVerifyLoaded) {
     window.__registerVerifyLoaded = true;
 
-    window.addEventListener('load', async function () {
+    async function initRegisterVerify() {
         if (window.Clerk) {
             await window.Clerk.load({
                 localization: {
@@ -76,5 +76,11 @@ if (!window.__registerVerifyLoaded) {
                 }
             });
         }
-    });
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initRegisterVerify);
+    } else {
+        initRegisterVerify();
+    }
 }

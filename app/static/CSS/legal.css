@@ -1,12 +1,12 @@
 /* ============ LEGAL PAGE STYLES ============ */
 :root {
-    --legal-primary: #f97316;
-    --legal-primary-dark: #c2410c;
-    --legal-bg-dark: #0a0a0a;
-    --legal-bg-card: #141414;
-    --legal-border: #262626;
-    --legal-text: #e5e5e5;
-    --legal-text-muted: #a1a1aa;
+    --legal-primary: #eebf4e;
+    --legal-primary-dark: #d9a12e;
+    --legal-bg-dark: #100d09;
+    --legal-bg-card: #1d1913;
+    --legal-border: rgba(239, 233, 220, 0.09);
+    --legal-text: #efe9dc;
+    --legal-text-muted: #b3aa97;
 }
 
 html {
@@ -14,8 +14,11 @@ html {
 }
 
 body {
-    font-family: 'Inter', sans-serif;
-    background: #050505;
+    font-family: 'Manrope', sans-serif;
+    background:
+        radial-gradient(ellipse 90% 45% at 50% -5%, rgba(238, 191, 78, 0.07), transparent 60%),
+        linear-gradient(180deg, #131009 0%, #0d0b08 40%, #0a0806 100%);
+    background-attachment: fixed;
     color: var(--legal-text);
 }
 
@@ -62,7 +65,7 @@ body {
 .legal-sidebar-title {
     font-size: 1.5rem;
     font-weight: 900;
-    color: white;
+    color: var(--legal-text);
     letter-spacing: -0.02em;
     text-transform: uppercase;
 }
@@ -93,11 +96,11 @@ body {
 
 .legal-nav-link:hover {
     background: rgba(255, 255, 255, 0.04);
-    color: white;
+    color: var(--legal-text);
 }
 
 .legal-nav-link.active {
-    background: rgba(249, 115, 22, 0.1);
+    background: rgba(238, 191, 78, 0.1);
     color: var(--legal-primary);
     border-left: 3px solid var(--legal-primary);
     padding-left: calc(1rem - 3px);
@@ -155,7 +158,7 @@ body {
     background: var(--legal-bg-card);
     border: 1px solid var(--legal-border);
     border-radius: 0.75rem;
-    color: white;
+    color: var(--legal-text);
     cursor: pointer;
 }
 
@@ -243,7 +246,7 @@ body {
     width: 3rem;
     height: 3rem;
     border-radius: 1rem;
-    background: rgba(249, 115, 22, 0.1);
+    background: rgba(238, 191, 78, 0.1);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -258,7 +261,7 @@ body {
 .legal-section-title {
     font-size: 1.5rem;
     font-weight: 900;
-    color: white;
+    color: var(--legal-text);
     letter-spacing: -0.02em;
 }
 
@@ -286,7 +289,7 @@ body {
 .legal-subsection-title {
     font-size: 1rem;
     font-weight: 700;
-    color: white;
+    color: var(--legal-text);
     display: flex;
     align-items: center;
     gap: 0.5rem;
@@ -363,7 +366,7 @@ body {
     margin-bottom: 1rem;
     font-size: 0.875rem;
     font-weight: 600;
-    color: white;
+    color: var(--legal-text);
 }
 
 .legal-active-section .material-symbols-outlined {
@@ -401,13 +404,13 @@ body {
     height: 2.75rem;
     border-radius: 50%;
     background: var(--legal-primary);
-    color: white;
+    color: #1f1809;
     border: none;
     cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
-    box-shadow: 0 8px 24px rgba(249, 115, 22, 0.35);
+    box-shadow: 0 8px 24px rgba(238, 191, 78, 0.35);
     z-index: 30;
     opacity: 0;
     visibility: hidden;
@@ -424,7 +427,7 @@ body {
 .legal-back-to-top:hover {
     background: var(--legal-primary-dark);
     transform: translateY(-3px);
-    box-shadow: 0 12px 28px rgba(249, 115, 22, 0.45);
+    box-shadow: 0 12px 28px rgba(238, 191, 78, 0.45);
 }
 
 .legal-back-to-top:active {

@@ -8,6 +8,8 @@
 
     <link href="https://fonts.googleapis.com" rel="preconnect" />
     <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link rel="preconnect" href="https://oriented-tortoise-50.clerk.accounts.dev" crossorigin />
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
     <link
         href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
         rel="stylesheet" />
@@ -78,7 +80,12 @@
                     {% include 'components/flash_messages.html' %}
 
                     <!-- Clerk SignIn mounts here -->
-                    <div id="clerk-signin" class="w-full min-h-[300px] flex justify-center"></div>
+                    <div id="clerk-signin" class="w-full min-h-[300px] flex justify-center">
+                    <div class="flex flex-col items-center justify-center py-12">
+                        <div class="auth-spinner"></div>
+                        <p class="text-sm font-semibold text-[#b3aa97] mt-4">Cargando tu acceso…</p>
+                    </div>
+                </div>
                 </div>
 
                 <!-- ¿Primera vez aquí? Un usuario sin cuenta no sabía

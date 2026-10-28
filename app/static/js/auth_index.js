@@ -8,7 +8,7 @@ tailwind.config = {
 // dashboard) → landing sin sesión. Absoluta = siempre vuelve al sync.
 var SYNC_BRIDGE_URL = window.location.origin + '/api/sync-clerk-redirect';
 
-window.addEventListener('load', async function () {
+async function initAuth() {
     if (window.Clerk) {
         await window.Clerk.load({
             localization: {
@@ -117,7 +117,13 @@ window.addEventListener('load', async function () {
             }
         });
     }
-});
+}
+
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initAuth);
+} else {
+    initAuth();
+}
 
 async function waitForClerkReady(maxWait = 5000) {
     const start = Date.now();

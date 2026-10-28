@@ -10,7 +10,7 @@
 <link rel="apple-touch-icon" href="{{ url_for('static', filename='img/velzia-mark-180.png') }}">
     <link href="https://fonts.googleapis.com" rel="preconnect" />
     <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap"
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap"
         rel="stylesheet" />
     <link href="{{ url_for('static', filename='CSS/material-symbols.css') }}"
         rel="stylesheet" />
@@ -21,13 +21,18 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='CSS/legal.css') }}">
 </head>
 
-<body class="antialiased min-h-screen selection:bg-primary/20">
+<body class="antialiased min-h-screen selection:bg-[#eebf4e]/25">
 
     <div class="legal-layout">
 
         <!-- ===== Sidebar Desktop/Tablet ===== -->
         <aside class="legal-sidebar">
             <div class="legal-sidebar-header">
+                <div style="display:flex; align-items:center; gap:0.6rem; margin-bottom:1rem;">
+                    <img src="{{ url_for('static', filename='img/velzia-mark.svg') }}" alt="Velzia"
+                        style="width:30px; height:30px; border-radius:8px;">
+                    <span style="font-weight:800; letter-spacing:-0.01em; color:var(--legal-text);">Velzia</span>
+                </div>
                 <h2 class="legal-sidebar-title">Legal</h2>
                 <p class="legal-sidebar-subtitle">Velzia · 2026</p>
             </div>

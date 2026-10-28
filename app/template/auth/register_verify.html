@@ -10,6 +10,8 @@
     <link rel="apple-touch-icon" href="{{ url_for('static', filename='img/velzia-mark-180.png') }}">
     <link href="https://fonts.googleapis.com" rel="preconnect" />
     <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link rel="preconnect" href="https://oriented-tortoise-50.clerk.accounts.dev" crossorigin />
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
         rel="stylesheet" />
     <link
@@ -105,7 +107,12 @@
                         {% endif %}
 
                         <!-- Clerk SignUp container -->
-                        <div id="clerk-signup" class="w-full min-h-[380px] flex justify-center"></div>
+                        <div id="clerk-signup" class="w-full min-h-[380px] flex justify-center">
+                        <div class="flex flex-col items-center justify-center py-12">
+                            <div class="auth-spinner"></div>
+                            <p class="text-sm font-semibold text-[#b3aa97] mt-4">Creando tu cuenta…</p>
+                        </div>
+                    </div>
 
                         <!-- Footer link -->
                         <div class="mt-6 text-center border-t pt-5 w-full"
