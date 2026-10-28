@@ -1,7 +1,9 @@
 /* ============================================================
-   Velzia — Login «pro» (sistema centrado)
+   Velzia — Login «pro»
    Gramática de los logins que la gente ama (Linear/Vercel):
-   columna centrada, luz desde arriba, hairlines, silencio visual.
+   silencio visual, luz desde arriba, hairlines, el producto primero.
+   En móvil: columna centrada. En desktop ≥1024px: dos actos —
+   panel del producto a la izquierda, login a la derecha.
    Adaptado a la marca: negro cálido #14110c · dorado #eebf4e ·
    crema #efe9dc · Manrope · el robot chef como marca, no como héroe.
    Solo lo carga auth/index.html: register_setup / register_verify
@@ -50,10 +52,15 @@ body.login-page {
     opacity: 0.5;
 }
 
-/* ---------- Columna centrada ---------- */
-.login-shell {
+/* ---------- Layout ---------- */
+.login-layout {
     position: relative;
     z-index: 1;
+}
+
+/* ---------- Columna del login ---------- */
+.login-shell {
+    position: relative;
     min-height: 100dvh;
     display: flex;
     flex-direction: column;
@@ -285,9 +292,389 @@ body.login-page {
     background: rgba(239, 233, 220, 0.22);
 }
 
+/* ============================================================
+   DESKTOP ≥1024px — Dos actos: producto | login
+   ============================================================ */
+.login-showcase {
+    display: none;
+}
+
+@media (min-width: 1024px) {
+    .login-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+        min-height: 100dvh;
+    }
+
+    .login-shell {
+        min-height: 0;
+        height: 100dvh;
+        overflow-y: auto;
+    }
+
+    /* La marca ya vive en el panel izquierdo */
+    .login-mark {
+        display: none;
+    }
+
+    .login-head {
+        margin-bottom: 1.6rem;
+    }
+
+    /* ----- Panel izquierdo ----- */
+    .login-showcase {
+        display: flex;
+        flex-direction: column;
+        position: relative;
+        overflow: hidden;
+        padding: 2.6rem 3rem 2.4rem;
+        border-right: 1px solid rgba(239, 233, 220, 0.07);
+        background:
+            radial-gradient(ellipse 80% 50% at 18% -5%, rgba(238, 191, 78, 0.1), transparent 60%),
+            linear-gradient(165deg, #171208 0%, #100d09 55%, #0c0a07 100%);
+    }
+
+    .login-showcase>* {
+        animation: loginRise 0.7s cubic-bezier(0.22, 0.61, 0.21, 1) both;
+    }
+
+    .login-showcase>*:nth-child(2) {
+        animation-delay: 0.08s;
+    }
+
+    .login-showcase>*:nth-child(3) {
+        animation-delay: 0.16s;
+    }
+
+    .login-showcase>*:nth-child(4) {
+        animation-delay: 0.24s;
+    }
+
+    .showcase-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+    }
+
+    .showcase-brand {
+        display: flex;
+        align-items: center;
+        gap: 0.65rem;
+    }
+
+    .showcase-mark {
+        width: 2.1rem;
+        height: 2.1rem;
+        border-radius: 0.6rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(180deg, #2b2110 0%, #1c170f 100%);
+        border: 1px solid rgba(238, 191, 78, 0.3);
+    }
+
+    .showcase-mark img {
+        width: 1.35rem;
+        height: 1.35rem;
+    }
+
+    .showcase-name {
+        font-size: 1.05rem;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        color: var(--ink);
+    }
+
+    .showcase-live,
+    .mock-live {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        color: var(--muted);
+    }
+
+    .live-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 9999px;
+        background: var(--primary);
+        flex-shrink: 0;
+        animation: livePulse 2.2s ease-in-out infinite;
+    }
+
+    @keyframes livePulse {
+        0%,
+        100% {
+            box-shadow: 0 0 0 0 rgba(238, 191, 78, 0.45);
+        }
+
+        50% {
+            box-shadow: 0 0 0 6px rgba(238, 191, 78, 0);
+        }
+    }
+
+    .showcase-copy {
+        margin-top: clamp(2rem, 6vh, 4.2rem);
+    }
+
+    .showcase-title {
+        margin: 0 0 0.8rem;
+        font-size: clamp(2.1rem, 3.4vw, 3rem);
+        font-weight: 800;
+        letter-spacing: -0.035em;
+        line-height: 1.05;
+        color: var(--ink);
+    }
+
+    .showcase-sub {
+        margin: 0;
+        max-width: 26rem;
+        font-size: 1rem;
+        line-height: 1.6;
+        color: var(--muted);
+    }
+
+    /* ----- Maqueta del panel ----- */
+    .showcase-visual {
+        position: relative;
+        margin-top: clamp(1.6rem, 4vh, 2.6rem);
+        max-width: 35rem;
+    }
+
+    .mock {
+        border-radius: 18px;
+        padding: 1.2rem 1.3rem 1.3rem;
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.008));
+        border: 1px solid rgba(239, 233, 220, 0.09);
+        box-shadow: 0 40px 80px -32px rgba(0, 0, 0, 0.8);
+    }
+
+    .mock-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding-bottom: 0.9rem;
+        border-bottom: 1px solid rgba(239, 233, 220, 0.07);
+    }
+
+    .mock-title {
+        font-size: 0.8rem;
+        font-weight: 800;
+        letter-spacing: -0.01em;
+        color: var(--ink);
+    }
+
+    .mock-kpis {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1rem;
+        padding: 1rem 0 1.1rem;
+    }
+
+    .mock-kpi {
+        display: flex;
+        flex-direction: column;
+        gap: 0.15rem;
+        min-width: 0;
+    }
+
+    .mock-kpi-label {
+        font-size: 0.62rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--dim);
+    }
+
+    .mock-kpi-value {
+        font-size: 1.28rem;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        color: var(--ink);
+        white-space: nowrap;
+    }
+
+    .mock-kpi-delta {
+        font-size: 0.68rem;
+        font-weight: 700;
+        color: var(--primary);
+    }
+
+    .mock-chart {
+        display: flex;
+        align-items: flex-end;
+        gap: 6px;
+        height: 84px;
+        padding-bottom: 0.9rem;
+        border-bottom: 1px solid rgba(239, 233, 220, 0.07);
+    }
+
+    .mock-chart span {
+        flex: 1;
+        border-radius: 4px 4px 2px 2px;
+        background: linear-gradient(180deg, rgba(239, 233, 220, 0.26), rgba(239, 233, 220, 0.07));
+    }
+
+    .mock-chart span.hot {
+        background: linear-gradient(180deg, rgba(238, 191, 78, 0.95), rgba(217, 161, 46, 0.5));
+    }
+
+    .mock-orders {
+        display: flex;
+        flex-direction: column;
+        gap: 0.55rem;
+        padding-top: 1rem;
+    }
+
+    .mock-order {
+        display: flex;
+        align-items: center;
+        gap: 0.7rem;
+        padding: 0.6rem 0.7rem;
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.025);
+        border: 1px solid rgba(239, 233, 220, 0.05);
+    }
+
+    .mock-order-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 9999px;
+        background: var(--primary);
+        flex-shrink: 0;
+    }
+
+    .mock-order-text {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .mock-order-main {
+        margin: 0;
+        font-size: 0.8rem;
+        font-weight: 700;
+        color: var(--ink);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .mock-order-sub {
+        margin: 0;
+        font-size: 0.68rem;
+        color: var(--dim);
+    }
+
+    .mock-chip {
+        flex-shrink: 0;
+        font-size: 0.65rem;
+        font-weight: 700;
+        padding: 0.28rem 0.55rem;
+        border-radius: 9999px;
+        color: var(--muted);
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(239, 233, 220, 0.08);
+    }
+
+    .mock-chip--new {
+        color: #1f1809;
+        background: var(--primary);
+        border-color: transparent;
+    }
+
+    /* Tarjetas flotantes: las capas que dan profundidad */
+    .float-chip {
+        position: absolute;
+        display: flex;
+        align-items: center;
+        gap: 0.65rem;
+        padding: 0.65rem 0.8rem;
+        border-radius: 14px;
+        background: rgba(26, 21, 14, 0.92);
+        border: 1px solid rgba(239, 233, 220, 0.1);
+        box-shadow: 0 24px 48px -20px rgba(0, 0, 0, 0.85);
+        backdrop-filter: blur(8px);
+    }
+
+    .float-chip--order {
+        top: -1.1rem;
+        right: -0.9rem;
+    }
+
+    .float-chip--copilot {
+        bottom: -1.2rem;
+        left: -1rem;
+    }
+
+    .float-title {
+        margin: 0;
+        font-size: 0.74rem;
+        font-weight: 800;
+        color: var(--ink);
+        line-height: 1.25;
+    }
+
+    .float-sub {
+        margin: 0;
+        font-size: 0.68rem;
+        color: var(--muted);
+        line-height: 1.35;
+        white-space: nowrap;
+    }
+
+    .float-avatar {
+        width: 1.9rem;
+        height: 1.9rem;
+        border-radius: 0.6rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        font-size: 0.66rem;
+        font-weight: 800;
+        letter-spacing: 0.03em;
+        color: var(--primary);
+        background: rgba(238, 191, 78, 0.12);
+        border: 1px solid rgba(238, 191, 78, 0.3);
+    }
+
+    /* ----- Puntos de valor ----- */
+    .showcase-points {
+        margin: auto 0 0;
+        padding: 2rem 0 0;
+        list-style: none;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.55rem 1.6rem;
+    }
+
+    .showcase-points li {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        font-size: 0.82rem;
+        font-weight: 600;
+        color: var(--muted);
+    }
+
+    .showcase-points .material-symbols-outlined {
+        font-size: 16px;
+        color: var(--primary);
+    }
+}
+
 /* ---------- Movimiento reducido ---------- */
 @media (prefers-reduced-motion: reduce) {
-    .login-wrap>* {
+    .login-wrap>*,
+    .login-showcase>* {
+        animation: none;
+    }
+
+    .live-dot {
         animation: none;
     }
 
