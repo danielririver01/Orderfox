@@ -4,6 +4,15 @@ if (!window.__registerVerifyLoaded) {
     window.__registerVerifyLoaded = true;
 
     async function initRegisterVerify() {
+        // El SDK de Clerk viaja async: esperarlo en vez de salir en
+        // silencio y dejar el spinner eterno (mismo arreglo del login).
+        if (!window.Clerk) {
+            const start = Date.now();
+            while (!window.Clerk && Date.now() - start < 10000) {
+                await new Promise(r => setTimeout(r, 100));
+            }
+        }
+
         if (window.Clerk) {
             await window.Clerk.load({
                 localization: {
@@ -76,6 +85,22 @@ if (!window.__registerVerifyLoaded) {
                     }
                 }
             });
+        } else {
+            const signUpDiv = document.getElementById('clerk-signup');
+            if (signUpDiv) {
+                signUpDiv.innerHTML = `
+                    <div class="flex flex-col items-center justify-center py-12 px-6">
+                        <p class="text-sm font-bold text-[#efe9dc] text-center mb-2">No pudimos cargar el registro</p>
+                        <p class="text-sm text-[#b3aa97] text-center leading-relaxed mb-5">
+                            Revisa tu conexión y vuelve a intentarlo.
+                        </p>
+                        <button onclick="window.location.reload()"
+                            class="px-6 min-h-[44px] bg-[#eebf4e] hover:bg-[#f2ca6b] text-[#1f1809] rounded-xl font-bold text-sm transition-colors">
+                            Intentar de nuevo
+                        </button>
+                    </div>
+                `;
+            }
         }
     }
 
