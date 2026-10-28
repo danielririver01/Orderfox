@@ -5,7 +5,9 @@
     <meta charset="utf-8" />
     <meta content="width=device-width, initial-scale=1.0" name="viewport" />
     <title>{{ 'Velzia · Verifica tu email' if step == 'otp' else 'Velzia · Crea tu cuenta' }}</title>
-    <link rel="icon" href="{{ url_for('static', filename='img/velzia_robot_chef.png') }}" type="image/png">
+<link rel="icon" href="{{ url_for('static', filename='img/velzia-mark.svg') }}" type="image/svg+xml">
+    <link rel="icon" href="{{ url_for('static', filename='img/velzia-mark-32.png') }}" type="image/png" sizes="32x32">
+    <link rel="apple-touch-icon" href="{{ url_for('static', filename='img/velzia-mark-180.png') }}">
     <link href="https://fonts.googleapis.com" rel="preconnect" />
     <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
@@ -58,7 +60,7 @@
             </svg>
 
             <div class="auth-hero-robot">
-                <img src="{{ url_for('static', filename='img/velzia_robot_chef.png') }}" alt="Velzia Robot Chef"
+                <img src="{{ url_for('static', filename='img/velzia-mark.svg') }}" alt="Velzia Robot Chef"
                     loading="eager">
             </div>
         </div>
@@ -72,7 +74,7 @@
 
                         <!-- Mobile icon -->
                         <div class="auth-card-icon md:hidden">
-                            <img src="{{ url_for('static', filename='img/velzia_robot_chef.png') }}" alt="Velzia"
+                            <img src="{{ url_for('static', filename='img/velzia-mark.svg') }}" alt="Velzia"
                                 class="w-7 h-7">
                         </div>
 

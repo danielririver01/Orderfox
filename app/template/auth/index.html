@@ -11,7 +11,9 @@
     <link
         href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
         rel="stylesheet" />
-    <link rel="icon" href="{{ url_for('static', filename='img/velzia_robot_chef.png') }}" type="image/png">
+<link rel="icon" href="{{ url_for('static', filename='img/velzia-mark.svg') }}" type="image/svg+xml">
+    <link rel="icon" href="{{ url_for('static', filename='img/velzia-mark-32.png') }}" type="image/png" sizes="32x32">
+    <link rel="apple-touch-icon" href="{{ url_for('static', filename='img/velzia-mark-180.png') }}">
 
     <link
         href="{{ url_for('static', filename='CSS/material-symbols.css') }}"
@@ -58,7 +60,7 @@
             <div class="showcase-top">
                 <div class="showcase-brand">
                     <span class="showcase-mark">
-                        <img src="{{ url_for('static', filename='img/velzia_robot_chef.png') }}" alt="">
+                        <img src="{{ url_for('static', filename='img/velzia-mark.svg') }}" alt="">
                     </span>
                     <span class="showcase-name">Velzia</span>
                 </div>
@@ -152,7 +154,7 @@
                 <!-- Marca + titular -->
                 <div class="login-head">
                     <div class="login-mark">
-                        <img src="{{ url_for('static', filename='img/velzia_robot_chef.png') }}" alt="Velzia">
+                        <img src="{{ url_for('static', filename='img/velzia-mark.svg') }}" alt="Velzia">
                     </div>
                     <h1 class="login-title">Bienvenido a <em>Velzia</em></h1>
                     <p class="login-sub">Entra para ver tus pedidos, tus ventas y tu caja del día.</p>
