@@ -1,0 +1,746 @@
+/* ============================================================
+   Velzia — Login «pro»
+   Gramática de los logins que la gente ama (Linear/Vercel):
+   silencio visual, luz desde arriba, hairlines, el producto primero.
+   En móvil: columna centrada. En desktop ≥1024px: dos actos —
+   panel del producto a la izquierda, login a la derecha.
+   Adaptado a la marca: negro cálido #14110c · dorado #eebf4e ·
+   crema #efe9dc · Manrope · el robot chef como marca, no como héroe.
+   Solo lo carga auth/index.html: register_setup / register_verify
+   siguen con auth.css hasta extender este sistema.
+   Los tokens (--primary, --ink, …) vienen de auth.css.
+   ============================================================ */
+
+body.login-page {
+    background-color: #0d0b08;
+}
+
+/* ---------- Lienzo: capas de luz ---------- */
+.login-bg {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+    background:
+        radial-gradient(ellipse 90% 55% at 50% -10%, rgba(238, 191, 78, 0.13), transparent 60%),
+        radial-gradient(ellipse 60% 40% at 85% 110%, rgba(217, 161, 46, 0.06), transparent 65%),
+        linear-gradient(180deg, #131009 0%, #0d0b08 55%, #0a0806 100%);
+}
+
+/* Rejilla fantasma que se desvanece (profundidad sin ruido) */
+.login-bg::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(239, 233, 220, 0.028) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(239, 233, 220, 0.028) 1px, transparent 1px);
+    background-size: 56px 56px;
+    -webkit-mask-image: radial-gradient(ellipse 70% 50% at 50% 0%, black 30%, transparent 75%);
+    mask-image: radial-gradient(ellipse 70% 50% at 50% 0%, black 30%, transparent 75%);
+}
+
+/* Estela de luz: la firma de Velzia, ahora en susurro */
+.login-arc {
+    position: absolute;
+    top: -3.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(880px, 150vw);
+    height: auto;
+    opacity: 0.5;
+}
+
+/* ---------- Layout ---------- */
+.login-layout {
+    position: relative;
+    z-index: 1;
+}
+
+/* ---------- Columna del login ---------- */
+.login-shell {
+    position: relative;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 3rem 1.25rem 2.5rem;
+}
+
+.login-wrap {
+    width: 100%;
+    max-width: 25rem;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Entrada: la columna sube y aparece por capas */
+@keyframes loginRise {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.login-wrap>* {
+    animation: loginRise 0.6s cubic-bezier(0.22, 0.61, 0.21, 1) both;
+}
+
+.login-wrap>*:nth-child(2) {
+    animation-delay: 0.07s;
+}
+
+.login-wrap>*:nth-child(3) {
+    animation-delay: 0.14s;
+}
+
+.login-wrap>*:nth-child(4) {
+    animation-delay: 0.21s;
+}
+
+/* ---------- Marca + titular ---------- */
+.login-head {
+    text-align: center;
+    margin-bottom: 1.9rem;
+}
+
+.login-mark {
+    width: 3.4rem;
+    height: 3.4rem;
+    margin: 0 auto 1.15rem;
+}
+
+.login-mark img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    border-radius: 1rem;
+    box-shadow: 0 14px 30px -12px rgba(238, 191, 78, 0.5);
+}
+
+.login-title {
+    margin: 0 0 0.4rem;
+    font-size: 1.65rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+    color: var(--ink);
+}
+
+.login-title em {
+    font-style: normal;
+    color: var(--primary);
+}
+
+.login-sub {
+    margin: 0 auto;
+    max-width: 19rem;
+    font-size: 0.9rem;
+    line-height: 1.55;
+    color: var(--muted);
+}
+
+/* ---------- Tarjeta: filo de luz arriba ---------- */
+.login-card {
+    position: relative;
+    border-radius: 20px;
+    padding: 2rem 1.9rem 1.7rem;
+    background: linear-gradient(180deg,
+            rgba(238, 191, 78, 0.05) 0%,
+            rgba(255, 255, 255, 0.014) 42%,
+            rgba(255, 255, 255, 0.008) 100%);
+    border: 1px solid rgba(239, 233, 220, 0.09);
+    box-shadow:
+        0 30px 70px -28px rgba(0, 0, 0, 0.75),
+        inset 0 1px 0 rgba(239, 233, 220, 0.05);
+}
+
+/* La luz de arriba roza el borde superior */
+.login-card::before {
+    content: "";
+    position: absolute;
+    top: -1px;
+    left: 12%;
+    right: 12%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(238, 191, 78, 0.55), transparent);
+}
+
+.login-card::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 65%;
+    height: 5.5rem;
+    background: radial-gradient(ellipse at 50% 0%, rgba(238, 191, 78, 0.09), transparent 70%);
+    pointer-events: none;
+}
+
+@media (max-width: 480px) {
+    .login-card {
+        padding: 1.6rem 1.25rem 1.4rem;
+    }
+}
+
+/* ---------- Primera vez ---------- */
+.login-first {
+    margin-top: 1.5rem;
+    text-align: center;
+}
+
+.login-first-title {
+    margin: 0;
+    font-size: 0.95rem;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+}
+
+.login-first-text {
+    margin: 0.3rem auto 0;
+    max-width: 19rem;
+    font-size: 0.88rem;
+    line-height: 1.55;
+    color: var(--muted);
+}
+
+.login-first-text strong {
+    color: var(--ink);
+}
+
+.login-plans-btn {
+    margin-top: 1rem;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 48px;
+    border-radius: 14px;
+    border: 1px solid rgba(238, 191, 78, 0.32);
+    background: rgba(238, 191, 78, 0.06);
+    color: var(--primary);
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+}
+
+.login-plans-btn:hover {
+    background: rgba(238, 191, 78, 0.13);
+    border-color: rgba(238, 191, 78, 0.55);
+    transform: translateY(-1px);
+}
+
+.login-plans-btn .material-symbols-outlined {
+    font-size: 19px;
+}
+
+/* ---------- Pie ---------- */
+.login-footer {
+    margin-top: 2.1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.45rem 0.8rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--dim);
+    text-align: center;
+}
+
+.login-footer .secure {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+}
+
+.login-footer .secure .material-symbols-outlined {
+    font-size: 14px;
+}
+
+.login-foot-link {
+    color: var(--dim);
+    text-decoration: none;
+    transition: color 0.25s ease;
+}
+
+.login-foot-link:hover {
+    color: var(--primary);
+}
+
+.login-dot {
+    width: 3px;
+    height: 3px;
+    border-radius: 9999px;
+    background: rgba(239, 233, 220, 0.22);
+}
+
+/* ============================================================
+   DESKTOP ≥1024px — Dos actos: producto | login
+   ============================================================ */
+.login-showcase {
+    display: none;
+}
+
+@media (min-width: 1024px) {
+    .login-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+        min-height: 100dvh;
+    }
+
+    .login-shell {
+        min-height: 100dvh;
+    }
+
+    /* La marca ya vive en el panel izquierdo */
+    .login-mark {
+        display: none;
+    }
+
+    .login-head {
+        margin-bottom: 1.6rem;
+    }
+
+    /* ----- Panel izquierdo ----- */
+    .login-showcase {
+        display: flex;
+        flex-direction: column;
+        position: sticky;
+        top: 0;
+        height: 100dvh;
+        align-self: start;
+        overflow: hidden;
+        padding: 2.2rem 3rem 2rem;
+        border-right: 1px solid rgba(239, 233, 220, 0.07);
+        background:
+            radial-gradient(ellipse 80% 50% at 18% -5%, rgba(238, 191, 78, 0.1), transparent 60%),
+            linear-gradient(165deg, #171208 0%, #100d09 55%, #0c0a07 100%);
+    }
+
+    .login-showcase>* {
+        animation: loginRise 0.7s cubic-bezier(0.22, 0.61, 0.21, 1) both;
+    }
+
+    .login-showcase>*:nth-child(2) {
+        animation-delay: 0.08s;
+    }
+
+    .login-showcase>*:nth-child(3) {
+        animation-delay: 0.16s;
+    }
+
+    .login-showcase>*:nth-child(4) {
+        animation-delay: 0.24s;
+    }
+
+    .showcase-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+    }
+
+    .showcase-brand {
+        display: flex;
+        align-items: center;
+        gap: 0.65rem;
+    }
+
+    .showcase-mark {
+        width: 2.1rem;
+        height: 2.1rem;
+    }
+
+    .showcase-mark img {
+        width: 100%;
+        height: 100%;
+        display: block;
+        border-radius: 0.6rem;
+    }
+
+    .showcase-name {
+        font-size: 1.05rem;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        color: var(--ink);
+    }
+
+    .showcase-live,
+    .mock-live {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        color: var(--muted);
+    }
+
+    .live-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 9999px;
+        background: var(--primary);
+        flex-shrink: 0;
+        animation: livePulse 2.2s ease-in-out infinite;
+    }
+
+    @keyframes livePulse {
+        0%,
+        100% {
+            box-shadow: 0 0 0 0 rgba(238, 191, 78, 0.45);
+        }
+
+        50% {
+            box-shadow: 0 0 0 6px rgba(238, 191, 78, 0);
+        }
+    }
+
+    .showcase-copy {
+        margin-top: clamp(1.4rem, 4vh, 3rem);
+    }
+
+    .showcase-title {
+        margin: 0 0 0.8rem;
+        font-size: clamp(2rem, 3.2vw, 2.8rem);
+        font-weight: 800;
+        letter-spacing: -0.035em;
+        line-height: 1.05;
+        color: var(--ink);
+    }
+
+    .showcase-sub {
+        margin: 0;
+        max-width: 26rem;
+        font-size: 1rem;
+        line-height: 1.6;
+        color: var(--muted);
+    }
+
+    /* ----- Maqueta del panel ----- */
+    .showcase-visual {
+        position: relative;
+        margin-top: clamp(2.5rem, 5vh, 3.1rem);
+        max-width: 35rem;
+    }
+
+    .mock {
+        border-radius: 18px;
+        padding: 1.05rem 1.2rem 1.15rem;
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.008));
+        border: 1px solid rgba(239, 233, 220, 0.09);
+        box-shadow: 0 40px 80px -32px rgba(0, 0, 0, 0.8);
+    }
+
+    .mock-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding-bottom: 0.9rem;
+        border-bottom: 1px solid rgba(239, 233, 220, 0.07);
+    }
+
+    .mock-title {
+        font-size: 0.8rem;
+        font-weight: 800;
+        letter-spacing: -0.01em;
+        color: var(--ink);
+    }
+
+    .mock-kpis {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1rem;
+        padding: 1rem 0 1.1rem;
+    }
+
+    .mock-kpi {
+        display: flex;
+        flex-direction: column;
+        gap: 0.15rem;
+        min-width: 0;
+    }
+
+    .mock-kpi-label {
+        font-size: 0.62rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--dim);
+    }
+
+    .mock-kpi-value {
+        font-size: 1.28rem;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        color: var(--ink);
+        white-space: nowrap;
+    }
+
+    .mock-kpi-delta {
+        font-size: 0.68rem;
+        font-weight: 700;
+        color: var(--primary);
+    }
+
+    .mock-chart {
+        display: flex;
+        align-items: flex-end;
+        gap: 6px;
+        height: 68px;
+        padding-bottom: 0.9rem;
+        border-bottom: 1px solid rgba(239, 233, 220, 0.07);
+    }
+
+    .mock-chart span {
+        flex: 1;
+        border-radius: 4px 4px 2px 2px;
+        background: linear-gradient(180deg, rgba(239, 233, 220, 0.26), rgba(239, 233, 220, 0.07));
+    }
+
+    .mock-chart span.hot {
+        background: linear-gradient(180deg, rgba(238, 191, 78, 0.95), rgba(217, 161, 46, 0.5));
+    }
+
+    .mock-orders {
+        display: flex;
+        flex-direction: column;
+        gap: 0.55rem;
+        padding-top: 1rem;
+    }
+
+    .mock-order {
+        display: flex;
+        align-items: center;
+        gap: 0.7rem;
+        padding: 0.6rem 0.7rem;
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.025);
+        border: 1px solid rgba(239, 233, 220, 0.05);
+    }
+
+    .mock-order-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 9999px;
+        background: var(--primary);
+        flex-shrink: 0;
+    }
+
+    .mock-order-text {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .mock-order-main {
+        margin: 0;
+        font-size: 0.8rem;
+        font-weight: 700;
+        color: var(--ink);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .mock-order-sub {
+        margin: 0;
+        font-size: 0.68rem;
+        color: var(--dim);
+    }
+
+    .mock-chip {
+        flex-shrink: 0;
+        font-size: 0.65rem;
+        font-weight: 700;
+        padding: 0.28rem 0.55rem;
+        border-radius: 9999px;
+        color: var(--muted);
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(239, 233, 220, 0.08);
+    }
+
+    .mock-chip--new {
+        color: #1f1809;
+        background: var(--primary);
+        border-color: transparent;
+    }
+
+    /* Tarjetas flotantes: las capas que dan profundidad */
+    .float-chip {
+        position: absolute;
+        display: flex;
+        align-items: center;
+        gap: 0.65rem;
+        padding: 0.65rem 0.8rem;
+        border-radius: 14px;
+        background: rgba(26, 21, 14, 0.92);
+        border: 1px solid rgba(239, 233, 220, 0.1);
+        box-shadow: 0 24px 48px -20px rgba(0, 0, 0, 0.85);
+        backdrop-filter: blur(8px);
+    }
+
+    .float-chip--order {
+        top: -2.35rem;
+        right: -0.75rem;
+    }
+
+    .float-chip--copilot {
+        bottom: -1.2rem;
+        left: -1rem;
+    }
+
+    .float-title {
+        margin: 0;
+        font-size: 0.74rem;
+        font-weight: 800;
+        color: var(--ink);
+        line-height: 1.25;
+    }
+
+    .float-sub {
+        margin: 0;
+        font-size: 0.68rem;
+        color: var(--muted);
+        line-height: 1.35;
+        white-space: nowrap;
+    }
+
+    .float-avatar {
+        width: 1.9rem;
+        height: 1.9rem;
+        border-radius: 0.6rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        font-size: 0.66rem;
+        font-weight: 800;
+        letter-spacing: 0.03em;
+        color: var(--primary);
+        background: rgba(238, 191, 78, 0.12);
+        border: 1px solid rgba(238, 191, 78, 0.3);
+    }
+
+    /* ----- Puntos de valor ----- */
+    .showcase-points {
+        margin: auto 0 0;
+        padding: 1.5rem 0 0;
+        list-style: none;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.55rem 1.6rem;
+    }
+
+    .showcase-points li {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        font-size: 0.82rem;
+        font-weight: 600;
+        color: var(--muted);
+    }
+
+    .showcase-points .material-symbols-outlined {
+        font-size: 16px;
+        color: var(--primary);
+    }
+}
+
+/* Laptops bajas: compactar antes que desbordar */
+@media (min-width: 1024px) and (max-height: 800px) {
+    .showcase-copy {
+        margin-top: 1rem;
+    }
+
+    .showcase-visual {
+        margin-top: 2.3rem;
+    }
+
+    .mock-chart {
+        height: 52px;
+    }
+
+    .showcase-points {
+        display: none;
+    }
+}
+
+/* ============================================================
+   Páginas de estado (sincronización / cierre de sesión)
+   Intersticiales del flujo Clerk: viven en el sistema del login,
+   NUNCA dentro del layout del dashboard.
+   ============================================================ */
+.login-status {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 1.1rem;
+    animation: loginRise 0.5s cubic-bezier(0.22, 0.61, 0.21, 1) both;
+}
+
+.login-status .auth-spinner {
+    margin: 0 auto;
+}
+
+.login-status-msg {
+    margin: 0;
+    max-width: 21rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    line-height: 1.55;
+    color: var(--muted);
+}
+
+.login-status .login-plans-btn {
+    width: auto;
+    margin-top: 0.25rem;
+    padding: 0 1.6rem;
+}
+
+/* Utilidades que sync_clerk.js prende y apaga (hidden / colores de
+   estado); antes las proveía el Tailwind del layout del dashboard. */
+.hidden {
+    display: none !important;
+}
+
+.text-amber-500 {
+    color: #f0b429;
+}
+
+.text-green-500 {
+    color: #3ecf8e;
+}
+
+.text-red-500 {
+    color: #e8785a;
+}
+
+/* ---------- Movimiento reducido ---------- */
+@media (prefers-reduced-motion: reduce) {
+    .login-wrap>*,
+    .login-showcase>*,
+    .login-status {
+        animation: none;
+    }
+
+    .live-dot {
+        animation: none;
+    }
+
+    .login-plans-btn:hover {
+        transform: none;
+    }
+}

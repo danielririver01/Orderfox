@@ -3,7 +3,16 @@ tailwind.config = { darkMode: 'class' };
 if (!window.__registerVerifyLoaded) {
     window.__registerVerifyLoaded = true;
 
-    window.addEventListener('load', async function () {
+    async function initRegisterVerify() {
+        // El SDK de Clerk viaja async: esperarlo en vez de salir en
+        // silencio y dejar el spinner eterno (mismo arreglo del login).
+        if (!window.Clerk) {
+            const start = Date.now();
+            while (!window.Clerk && Date.now() - start < 10000) {
+                await new Promise(r => setTimeout(r, 100));
+            }
+        }
+
         if (window.Clerk) {
             await window.Clerk.load({
                 localization: {
@@ -43,6 +52,7 @@ if (!window.__registerVerifyLoaded) {
             // Absoluta: al completar un sign-up con Google, Clerk debe volver
             // al puente de sync (crea el usuario local) y NO a '/' (que cae en
             // la landing sin sesión).
+            signUpDiv.innerHTML = ''; // fuera el placeholder SSR: Clerk monta al lado, no encima
             window.Clerk.mountSignUp(signUpDiv, {
                 afterSignUpUrl: window.location.origin + '/api/sync-clerk-redirect',
                 appearance: {
@@ -75,6 +85,28 @@ if (!window.__registerVerifyLoaded) {
                     }
                 }
             });
+        } else {
+            const signUpDiv = document.getElementById('clerk-signup');
+            if (signUpDiv) {
+                signUpDiv.innerHTML = `
+                    <div class="flex flex-col items-center justify-center py-12 px-6">
+                        <p class="text-sm font-bold text-[#efe9dc] text-center mb-2">No pudimos cargar el registro</p>
+                        <p class="text-sm text-[#b3aa97] text-center leading-relaxed mb-5">
+                            Revisa tu conexión y vuelve a intentarlo.
+                        </p>
+                        <button onclick="window.location.reload()"
+                            class="px-6 min-h-[44px] bg-[#eebf4e] hover:bg-[#f2ca6b] text-[#1f1809] rounded-xl font-bold text-sm transition-colors">
+                            Intentar de nuevo
+                        </button>
+                    </div>
+                `;
+            }
         }
-    });
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initRegisterVerify);
+    } else {
+        initRegisterVerify();
+    }
 }

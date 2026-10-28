@@ -1,21 +1,69 @@
-{% extends "common/base.html" %}
+<!DOCTYPE html>
+<html lang="es">
 
-{% block title %}Sincronizando...{% endblock %}
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Sincronizando tu cuenta · Velzia</title>
 
-{% block content %}
-<div id="sync-container" class="flex flex-col items-center justify-center min-h-[60vh]">
-    <div id="sync-spinner" class="animate-spin rounded-full h-12 w-12 border-b-2 border-primary mb-4"></div>
-    <p id="sync-message" class="text-gray-600 dark:text-gray-400 font-medium">Sincronizando tu cuenta...</p>
-    <div id="error-container" class="hidden mt-4 text-center">
-        <a href="{{ url_for('auth.login') }}" class="px-4 py-2 bg-primary text-white rounded-lg font-bold">Volver a
-            intentar</a>
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet" />
+    <link rel="icon" href="{{ url_for('static', filename='img/velzia-mark.svg') }}" type="image/svg+xml">
+    <link rel="icon" href="{{ url_for('static', filename='img/velzia-mark-32.png') }}" type="image/png" sizes="32x32">
+    <link rel="apple-touch-icon" href="{{ url_for('static', filename='img/velzia-mark-180.png') }}">
+
+    <link rel="preconnect" href="https://oriented-tortoise-50.clerk.accounts.dev" crossorigin />
+    <link rel="stylesheet" href="{{ url_for('static', filename='CSS/auth.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='CSS/auth_login.css') }}">
+</head>
+
+<body class="antialiased login-page">
+
+    <!-- Lienzo: luz desde arriba + estela de la casa -->
+    <div class="login-bg" aria-hidden="true">
+        <svg class="login-arc" viewBox="0 0 880 200" preserveAspectRatio="xMidYMin meet"
+            xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <linearGradient id="loginTrailGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" style="stop-color:#eebf4e;stop-opacity:0" />
+                    <stop offset="38%" style="stop-color:#eebf4e;stop-opacity:0.55" />
+                    <stop offset="62%" style="stop-color:#d9a12e;stop-opacity:0.55" />
+                    <stop offset="100%" style="stop-color:#d9a12e;stop-opacity:0" />
+                </linearGradient>
+            </defs>
+            <path d="M -20 168 C 220 48, 660 48, 900 168" fill="none" stroke="url(#loginTrailGrad)"
+                stroke-width="1.2" stroke-linecap="round" />
+            <path d="M -20 190 C 240 84, 640 84, 900 190" fill="none" stroke="url(#loginTrailGrad)"
+                stroke-width="0.8" stroke-linecap="round" opacity="0.45" />
+        </svg>
     </div>
-</div>
-{% endblock %}
 
-{% block extra_js %}
-<script>
-    var LOGIN_URL = "{{ url_for('auth.login') }}";
-</script>
-<script src="{{ url_for('static', filename='js/sync_clerk.js') }}"></script>
-{% endblock %}
+    <div class="login-shell">
+        <main id="sync-container" class="login-status">
+            <div class="login-mark">
+                <img src="{{ url_for('static', filename='img/velzia-mark.svg') }}" alt="Velzia">
+            </div>
+            <div id="sync-spinner" class="auth-spinner"></div>
+            <p id="sync-message" class="login-status-msg">Sincronizando tu cuenta...</p>
+            <div id="error-container" class="hidden">
+                <a href="{{ url_for('auth.login') }}" class="login-plans-btn">Volver a intentar</a>
+            </div>
+        </main>
+    </div>
+
+    <!-- Clerk SDK (antes lo proveía el layout del dashboard) -->
+    {% if config.CLERK_PUBLISHABLE_KEY %}
+    <script async crossorigin="anonymous" data-clerk-publishable-key="{{ config.CLERK_PUBLISHABLE_KEY }}"
+        src="https://oriented-tortoise-50.clerk.accounts.dev/npm/@clerk/clerk-js@latest/dist/clerk.browser.js"
+        type="text/javascript"></script>
+    {% endif %}
+    <script>
+        var LOGIN_URL = "{{ url_for('auth.login') }}";
+    </script>
+    <script src="{{ url_for('static', filename='js/sync_clerk.js') }}"></script>
+</body>
+
+</html>

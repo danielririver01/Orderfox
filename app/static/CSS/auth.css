@@ -173,8 +173,8 @@ body {
 .auth-hero-robot {
     position: relative;
     z-index: 2;
-    width: 360px;
-    height: 360px;
+    width: 230px;
+    height: 230px;
     display: flex;
     align-items: center;
     justify-content: center;

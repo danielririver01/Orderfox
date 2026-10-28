@@ -127,7 +127,7 @@ if (!isNotFound && restaurant) {
       </main>
     </PublicLayout>
   ) : (
-    <PublicLayout title={`Menú - ${restaurantName}`}>
+    <PublicLayout title={`${restaurantName} · Menú`}>
       <slot name="head">
         <meta property="og:title" content={`Menú - ${restaurantName}`} />
         <meta property="og:description" content="Descubre nuestro menú digital" />

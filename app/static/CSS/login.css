@@ -8,12 +8,12 @@
    }
 
    ::-webkit-scrollbar-thumb {
-       background: #e8d5ce;
+       background: #3a3226;
        border-radius: 4px;
    }
 
    ::-webkit-scrollbar-thumb:hover {
-       background: #d4b5ab;
+       background: #57492c;
    }
 
    /* 1. DEFINICIÓN DE COLORES (Variables dinámicas) */
@@ -27,15 +27,15 @@
    /* Si el sistema del usuario está en modo oscuro */
    @media (prefers-color-scheme: dark) {
        :root {
-           --autofill-bg: #0a0a0a;
-           --autofill-text: #ffffff;
+           --autofill-bg: #14110c;
+           --autofill-text: #efe9dc;
        }
    }
 
    /* Si usas una clase .dark (común en Tailwind/Dashboard) */
    .dark {
-       --autofill-bg: #0a0a0a;
-       --autofill-text: #ffffff;
+       --autofill-bg: #14110c;
+       --autofill-text: #efe9dc;
    }
 
    /* 2. APLICACIÓN DEL AUTOFILL DINÁMICO */

@@ -8,9 +8,17 @@ tailwind.config = {
 // dashboard) → landing sin sesión. Absoluta = siempre vuelve al sync.
 var SYNC_BRIDGE_URL = window.location.origin + '/api/sync-clerk-redirect';
 
-window.addEventListener('load', async function () {
+async function initAuth() {
+    // El SDK de Clerk viaja async y DOMContentLoaded puede ganarle la
+    // carrera: hay que esperarlo aquí. Salir en silencio cuando aún no
+    // llegaba dejaba el spinner girando para siempre.
+    if (!window.Clerk && !(await waitForClerkSdk())) {
+        showLoadError();
+        return;
+    }
+
     if (window.Clerk) {
-        await window.Clerk.load({
+        const clerkLoaded = await window.Clerk.load({
             localization: {
                 socialButtonsBlockButton__google: "Continuar con Google",
                 signIn: {
@@ -55,7 +63,11 @@ window.addEventListener('load', async function () {
                     }
                 }
             }
-        });
+        }).then(() => true).catch(() => false);
+        if (!clerkLoaded) {
+            showLoadError();
+            return;
+        }
 
         // Esperar a que Clerk esté listo y la sesión restaurada
         await waitForClerkReady();
@@ -68,6 +80,7 @@ window.addEventListener('load', async function () {
 
         // Mount Clerk SignIn with warm amber theme
         const signInDiv = document.getElementById('clerk-signin');
+        signInDiv.innerHTML = ''; // fuera el placeholder SSR: Clerk monta al lado, no encima
 
         window.Clerk.mountSignIn(signInDiv, {
             afterSignInUrl: SYNC_BRIDGE_URL,
@@ -117,7 +130,40 @@ window.addEventListener('load', async function () {
             }
         });
     }
-});
+}
+
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initAuth);
+} else {
+    initAuth();
+}
+
+// Espera a que el SDK async de Clerk exista (máx. ~10 s)
+async function waitForClerkSdk(maxWait = 10000) {
+    const start = Date.now();
+    while (Date.now() - start < maxWait) {
+        if (window.Clerk) return true;
+        await new Promise(r => setTimeout(r, 100));
+    }
+    return !!window.Clerk;
+}
+
+function showLoadError() {
+    const signInDiv = document.getElementById('clerk-signin');
+    if (!signInDiv) return;
+    signInDiv.innerHTML = `
+        <div class="flex flex-col items-center justify-center py-12 px-6">
+            <p class="text-sm font-bold text-[#efe9dc] text-center mb-2">No pudimos cargar el acceso</p>
+            <p class="text-sm text-[#b3aa97] text-center leading-relaxed mb-5">
+                Revisa tu conexión y vuelve a intentarlo.
+            </p>
+            <button onclick="window.location.reload()"
+                class="px-6 min-h-[44px] bg-[#eebf4e] hover:bg-[#f2ca6b] text-[#1f1809] rounded-xl font-bold text-sm transition-colors">
+                Intentar de nuevo
+            </button>
+        </div>
+    `;
+}
 
 async function waitForClerkReady(maxWait = 5000) {
     const start = Date.now();
