@@ -1,0 +1,65 @@
+# VELZIA Marketplace — App Android/iOS · Plan de arranque
+
+> **Fuente:** *Dossier de Producto y Tecnología VELZIA* (Edición 1.0, 22-oct-2026, Google Drive):
+> marketplace local multicategoría con apps móviles, sobre el backend Flask actual.
+> **Gestión:** proyecto Linear **«VELZIA Marketplace — App Android/iOS»** (equipo VLZ).
+> **Estado:** Fase 0 · Descubrimiento — auditoría y decisiones, sin código nuevo de producto todavía.
+
+## Decisiones cerradas (2026-10-28)
+
+| Tema | Decisión |
+|---|---|
+| Apps | **Monorepo Expo** (React Native + TypeScript): `apps/clientes`, `apps/comercios`, `apps/repartidores` + paquetes compartidos (api-client, UI Warm-Dark, auth) |
+| Backend | El Flask actual evoluciona a **API versionada**; PostgreSQL + PostGIS como fuente de verdad; Redis para ofertas efímeras y colas |
+| Ciudad piloto | **Riosucio, Caldas** — metas del dossier: 20 comercios, 15 repartidores, primeros 200 pedidos en 60–90 días |
+| Arranque | **Fase 0 primero**: auditar, decidir y dejar backlog fino antes de construir |
+| Gestión | Proyecto nuevo en Linear (equipo VLZ), épicos por fase con cadena de bloqueos |
+
+## Auditoría exprés contra el repo (preliminar — la fina es VLZ-39)
+
+**Reutilizable:** Flask modular (`api_orders`, `api_products`, `api_public`, `api_webhooks`…),
+pagos Mercado Pago + webhooks, menú Astro por restaurante, auth Clerk, Copilot VZ,
+panel del comercio Warm-Dark (productos/pedidos/caja).
+
+**Brechas (detalle en VLZ-40):** el modelo actual es *1 restaurante = 1 tenant*. El marketplace
+invierte el centro: el **cliente final** descubre muchas tiendas. No existen hoy: cuentas de
+cliente final, descubrimiento/búsqueda multitienda, cobertura geográfica (PostGIS), red de
+repartidores y despacho, libro de comisiones/liquidaciones multiactor, push ni apps móviles.
+
+## Índice de tareas (Linear, equipo VLZ)
+
+| Issue | Contenido |
+|---|---|
+| VLZ-33 | **Fase 0 · Descubrimiento** (épico, prioridad alta) |
+| VLZ-39 → VLZ-46, VLZ-37, VLZ-38, VLZ-42 a VLZ-45 | Subtareas F0.1–F0.10 (ver épico VLZ-33; F0.5 legal es *urgente*) |
+| VLZ-32 | **Fase 1 · Núcleo comercial** — compra simulada y panel de tienda |
+| VLZ-31 | **Fase 2 · Pedido y pago** — pedido pagado conciliable |
+| VLZ-34 | **Fase 3 · Despacho** — entrega punta a punta en pruebas |
+| VLZ-35 | **Fase 4 · Piloto Riosucio** — publicación en tiendas y operación |
+| VLZ-36 | **Fase 5 · Escalado** — replicar por ciudad con KPIs |
+
+Cadena de dependencias: F0 → F1 → F2 → F3 → F4 → F5 (relaciones *blocks* en Linear).
+
+## Reglas del modelo (del dossier, no negociables sin rediseñar)
+
+- Comisión por comercio/categoría **versionada y congelada al confirmar la compra**;
+  carrito de **una sola tienda por pedido**.
+- Repartidores independientes verificados: conexión voluntaria, ofertas con vencimiento,
+  **aceptación atómica**. GPS solo con permiso explícito y captura mínima.
+- VELZIA no compra inventario; el comercio responde por catálogo, disponibilidad y preparación.
+- Sin categorías reguladas sin validación jurídica. Flujos tipo iFood solo como referencia
+  pública: código e identidad propios.
+
+## Detalles por pulir (viven en la Fase 0)
+
+Comisiones v1 (el 12% del dossier es ilustrativo) · pasarela y reparto del dinero
+(validar split en Mercado Pago vs Wompi/PayU) · efectivo contraentrega sí/no ·
+contratos y clasificación laboral de repartidores en Colombia · polígonos de Riosucio ·
+cotizaciones de mapas/push/tiendas/nube.
+
+## Cómo se trabaja esto
+
+1. Una tarea a la vez desde Linear; la Fase 0 cierra con decisiones **escritas**, no verbales.
+2. Nada llega a `main` sin PR desde la rama de sesión.
+3. La demo que define el MVP (checklist en VLZ-45):
+   cliente → pago de prueba → comercio → repartidor → entrega → comisión → liquidación.
