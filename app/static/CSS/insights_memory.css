@@ -2,6 +2,25 @@
    dentro del modal de Ajustes (M2). Archivo propio a propósito: no
    engorda insights.css ni insights_panels.css. */
 
+/* El modal de Ajustes creció con la sección de Memoria (pasa la
+   altura de la ventana y el backdrop lo centraba dejando los
+   extremos fuera de vista): se acota a la ventana y scrollea por
+   dentro. Alcance solo a este modal; los demás .vz-modal no cambian. */
+#settings-modal .vz-modal {
+    max-height: calc(100vh - 2rem);
+    max-height: calc(100dvh - 2rem);
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.18) transparent;
+}
+
+#settings-modal .vz-modal::-webkit-scrollbar { width: 6px; }
+
+#settings-modal .vz-modal::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.18);
+    border-radius: 999px;
+}
+
 .vz-memory-usage { margin-bottom: 12px; padding: 0 4px; }
 
 .vz-memory-usage-head {
@@ -37,6 +56,20 @@
     flex-direction: column;
     gap: 8px;
     margin-bottom: 12px;
+    /* Con decenas de recuerdos la lista no empuja el resto del
+       modal: altura tope y scroll propio, discreto. */
+    max-height: 248px;
+    overflow-y: auto;
+    padding-right: 4px;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.18) transparent;
+}
+
+.vz-memory-list::-webkit-scrollbar { width: 6px; }
+
+.vz-memory-list::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.18);
+    border-radius: 999px;
 }
 
 .vz-memory-item {
@@ -117,7 +150,7 @@
     margin-bottom: 12px;
 }
 
-.vz-memory-add { display: flex; gap: 8px; }
+.vz-memory-add { display: flex; gap: 8px; margin-bottom: 12px; }
 
 #memory-new-input {
     flex: 1;
