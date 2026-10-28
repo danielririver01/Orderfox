@@ -297,13 +297,11 @@ body.login-page {
     .login-layout {
         display: grid;
         grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
-        height: 100dvh;
+        min-height: 100dvh;
     }
 
     .login-shell {
-        min-height: 0;
-        height: 100%;
-        overflow-y: auto;
+        min-height: 100dvh;
     }
 
     /* La marca ya vive en el panel izquierdo */
@@ -319,7 +317,10 @@ body.login-page {
     .login-showcase {
         display: flex;
         flex-direction: column;
-        position: relative;
+        position: sticky;
+        top: 0;
+        height: 100dvh;
+        align-self: start;
         overflow: hidden;
         padding: 2.2rem 3rem 2rem;
         border-right: 1px solid rgba(239, 233, 220, 0.07);
