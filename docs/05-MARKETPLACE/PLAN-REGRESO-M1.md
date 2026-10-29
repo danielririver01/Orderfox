@@ -214,3 +214,28 @@ una vez; firma inválida y pago pendiente no acreditan. Se requiere CI para la r
 correspondiente. Esto no prueba concurrencia ni entrega o reintentos reales del
 proveedor, no resuelve la recuperación después de una restauración y no implementa
 pagos de pedidos del marketplace.
+
+## Restaurar el esquema completo y abrirlo con la versión anterior
+
+El ensayo `test_m1_full_restore.py`, exclusivo del PostgreSQL desechable de GitHub
+CI, utiliza la BD sintética con el esquema completo y M1 instalada. Hace un respaldo
+lógico, modifica **después** el importe de un pedido ficticio y restaura la copia en
+otra BD vacía. Comprueba las tablas y la revisión Alembic, y que el pedido restaurado
+conserva el importe anterior, no el cambio posterior. Luego carga el código anterior
+fijo `8872134a0aa0881b7f1952ea3bb095402e8578fb` mediante Flask test client: debe leer
+el pedido y responder `/health` 200 sobre la copia restaurada.
+
+El script exige activación explícita en GitHub CI, dos nombres exactos de BD locales,
+URL sin opciones, una carpeta anterior dentro de `RUNNER_TEMP` y destino vacío. El
+smoke bloquea conexiones Python externas, no carga `.env` ni inicia scheduler. El
+archivo generado es temporal y solo contiene datos de la prueba; no usar el script en
+máquinas con datos reales. Estos controles evitan errores comunes; no son un sandbox
+contra quien manipule deliberadamente el entorno.
+
+**Límites:** se prueba la estructura generada por migraciones en CI, no un respaldo
+real ni equivalencia integral de todos los datos y permisos; no se ensayan roles
+PostgreSQL globales, procesos de servidor, conciliación real, Mercado Pago ni escrituras
+posteriores recuperadas. El tiempo que se imprime no representa un RTO de producción.
+La compatibilidad observada se limita a los accesos y a la versión fija probados; no se
+ha verificado que dicha versión sea la que atiende el servicio real. El resultado de CI
+para la revisión concreta debe comprobarse antes de declarar aprobado este paso.

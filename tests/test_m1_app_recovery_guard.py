@@ -23,9 +23,10 @@ def test_rejects_dangerous_urls(url):
         smoke.validate_url(url)
 
 
-def test_only_synthetic_ci_database_is_accepted():
-    url = 'postgresql://orderfox:test@127.0.0.1:5432/orderfox_m1_test'
-    assert smoke.validate_url(url).database == 'orderfox_m1_test'
+@pytest.mark.parametrize('database', ['orderfox_m1_test', 'orderfox_full_restore_m1_test'])
+def test_only_synthetic_ci_database_is_accepted(database):
+    url = f'postgresql://orderfox:test@127.0.0.1:5432/{database}'
+    assert smoke.validate_url(url).database == database
 
 
 def test_refuses_to_run_without_ci(monkeypatch):

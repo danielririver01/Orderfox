@@ -70,6 +70,17 @@ jobs:
           M1_APP_REHEARSAL=yes M1_OLD_APP_DIR="$RUNNER_TEMP/orderfox-old-app" \
           POSTGIS_TEST_DATABASE_URL=postgresql://orderfox:orderfox2026@127.0.0.1:5432/orderfox_m1_test python scripts/marketplace/test_m1_postgis.py
 
+      - name: Rehearse full-schema restore and previous app
+        env:
+          PGPASSWORD: orderfox2026
+          M1_FULL_RECOVERY_SYNTHETIC_ONLY: "yes"
+          M1_FULL_RECOVERY_SOURCE_URL: postgresql://orderfox:orderfox2026@127.0.0.1:5432/orderfox_m1_test
+          M1_FULL_RECOVERY_TARGET_URL: postgresql://orderfox:orderfox2026@127.0.0.1:5432/orderfox_full_restore_m1_test
+          M1_OLD_APP_DIR: ${{ runner.temp }}/orderfox-old-app
+        run: |
+          createdb -h 127.0.0.1 -U orderfox --template=template0 orderfox_full_restore_m1_test
+          python scripts/marketplace/test_m1_full_restore.py
+
       - name: Rehearse M1 recovery with synthetic data
         env:
           PGPASSWORD: orderfox2026
