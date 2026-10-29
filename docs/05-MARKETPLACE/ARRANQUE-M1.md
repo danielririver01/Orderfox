@@ -79,8 +79,8 @@ docker exec orderfox-postgis-m1 createdb -U postgres -T template0 orderfox_repea
 No hace falta retirar extensiones ni esquemas con `CASCADE`: usar una base nueva.
 No ejecutar comandos de limpieza sobre una instancia con datos reales. Al crear un
 contenedor local nuevo, publicar el puerto solo en loopback (p. ej. `127.0.0.1:5435:5432`),
-no en todas las interfaces. CI crea una base separada; su ejecución en GitHub aún
-no ha sido confirmada.
+no en todas las interfaces. CI crea una base separada y el test pasó en GitHub para el commit
+`f45f2ba`; el despliegue no se ejecutó en ese PR.
 
 ### Evidencia
 
@@ -90,15 +90,16 @@ local desechable. Salida reportada: `M1: guard, upgrade, PostGIS/GiST, legado,
 downgrade y re-upgrade OK`. No tenemos el log completo adjunto ni verificamos esa
 ejecución de manera independiente. No se tocó Oracle ni la base local habitual.
 Esta prueba no sustituye la validación en una BD espejo restaurada ni el paso 0 de
-Oracle. **VLZ-48 sigue en progreso**, no se debe marcar Done todavía.
+Oracle; la evidencia posterior de la prueba espejo está más abajo. **VLZ-48 sigue en progreso**, no se debe marcar Done todavía.
 
 Evidencia local del 2026-10-29: suite SaaS **816 pruebas aprobadas** con las variables
 ficticias de Clerk de CI; sintaxis Python y generación SQL offline de M1 correctas.
 En el sandbox de desarrollo no había PostgreSQL/PostGIS para repetir la prueba; la
-evidencia externa consta arriba. Además `pip-audit --strict` informa
-dos vulnerabilidades en la dependencia preexistente `filelock==3.20.3`
+evidencia externa consta arriba. En aquella revisión `pip-audit --strict` informó
+dos vulnerabilidades en la dependencia entonces existente `filelock==3.20.3`
 (CVE-2026-112909 y CVE-2026-112910): la puerta de seguridad CI puede fallar y hay que
-resolverlo por separado, sin declarar esta tarea terminada.
+resolverlo por separado, sin declarar esta tarea terminada. El commit `69693ef`
+retiró `safety` y actualizó `filelock`; CI aprobó la auditoría posteriormente.
 
 La unión de cabezas no cambia tablas por sí misma; si un entorno aún tiene migraciones
 anteriores pendientes, Alembic también las aplicará antes de M1. Hay que revisar el
@@ -110,44 +111,70 @@ El 2026-10-29 `pip-audit --strict -r requirements-dev.txt` volvió a reportar
 CVE-2026-112909 y CVE-2026-112910 para `filelock==3.20.3`; señala como corrección
 `4.2.1`. `safety==3.6.2`, usado en dependencias de desarrollo, exige `filelock<4.0`;
 la metadata de `safety==3.8.1` conserva ese límite. **No basta subir `filelock` a 4.x**
-sin resolver la compatibilidad: se tratará separadamente y no se ha modificado el pin.
+sin resolver la compatibilidad. Posteriormente se retiró `safety` del entorno de
+desarrollo y se actualizó el pin a `4.2.4` (commit `69693ef`).
 `pip-audit --strict -r requirements.txt` no reportó vulnerabilidades en esa revisión;
 esto no equivale a asegurar la ausencia de riesgos en producción. CI audita
-`requirements-dev.txt` y puede fallar mientras persista el conflicto.
+`requirements-dev.txt`; ese gate pasó en la corrida de `f45f2ba`.
 
 ## Ensayo en base espejo (2026-10-29)
 
 Respaldo real: orderfox_2026-10-29_03-00.sql.gz (cron diario del servidor),
 restaurado en el contenedor aislado orderfox-mirror (PostgreSQL 14 + PostGIS,
-misma major que el servidor: cliente 14.24). Nada se ejecut� contra producci�n:
-solo se ley� el archivo de respaldo por SSH.
+según el informe, el cliente PostgreSQL del servidor era 14.24; eso por sí solo
+no confirma la versión del servidor). Según el informe, nada se ejecutó contra producción:
+solo se leyó el archivo de respaldo por SSH.
 
-- Revisi�n de producci�n en el respaldo: `e1f2a3b4c5d6`, es decir **una sola
-  de las dos cabezas**; la rama `f6a7b8c9d0e1` sigue pendiente all� y el
+- Revisión de producción en el respaldo: `e1f2a3b4c5d6`, es decir **una sola
+  de las dos cabezas**; la rama `f6a7b8c9d0e1` sigue pendiente allá y el
   upgrade la aplica antes de M1.
 - Snapshot previo: 8.722 filas en 35 tablas (incluye vistas de PostGIS).
 - `flask db upgrade` -> `downgrade 9f0e1d2c3b4a` -> `upgrade`: OK.
 - Tablas nuevas de M1: `delivery_zones`, `marketplace_categories`,
   `push_devices`, `restaurant_marketplace_categories`.
-- Ninguna tabla del legado desapareci� ni cambi� su conteo de filas. El �nico
-  cambio es `geometry_columns` 0 -> 1 (metadato de PostGIS por la geometr�a
+- Ninguna tabla del legado desapareció ni cambió su conteo de filas. El único
+  cambio es `geometry_columns` 0 -> 1 (metadato de PostGIS por la geometría
   de `delivery_zones`), esperado.
 - El SaaS arranca contra la espejo y lee sus datos: 4 restaurantes, 20 pedidos,
   7 usuarios; `alembic_version` queda en `2f01a1b2c3d4`.
 
-El respaldo y la base espejo contienen datos reales: permanecen fuera de git
-(`backups/mirror/` ignorado) y deben destruirse al cerrar el ensayo. Esto
+El respaldo y la base espejo contenían datos reales y se mantuvieron fuera de git
+(`backups/mirror/` ignorado). Ver el cierre del ensayo a continuación. Esto
 **no sustituye** la ventana controlada en Oracle ni autoriza desplegar.
 
 ### Cierre del ensayo espejo (2026-10-29)
 
 Copias de prueba eliminadas del equipo: dump local borrado y contenedor
-`orderfox-mirror` eliminado junto con **su** volumen an�nimo
+`orderfox-mirror` eliminado junto con **su** volumen anónimo
 (`docker volume rm` del volumen exacto del contenedor, sin tocar otros
-vol�menes ni servicios). El respaldo original sigue intacto en Oracle
+volúmenes ni servicios). El respaldo original sigue intacto en Oracle
 (`orderfox_2026-10-29_03-00.sql.gz`, 23.939 bytes, sin cambios).
 
 La evidencia del ensayo se conserva en este documento y en VLZ-48. El ensayo
 **no autoriza el despliegue**: falta la ventana en Oracle con respaldo
-verificado de ese momento y la revisi�n de las migraciones previas pendientes
+verificado de ese momento y la revisión de las migraciones previas pendientes
 (`f6a7b8c9d0e1`) antes de M1.
+
+## Pausa de seguridad del ensayo automatizado
+
+La revisión posterior detectó que el script de ensayo podía aceptar una URL de
+otra máquina y ejecutar migraciones en ella; además informaba cambios de conteos
+sin fallar y su restauración por tubería no detectaba todos los errores. El
+workflow manual también necesitaba verificar la identidad SSH y tratar con más
+cuidado las copias de datos reales. **No se usará esa automatización en su forma
+anterior.**
+
+Como medida preventiva, `scripts/marketplace/run_m1_mirror.py` está deshabilitado:
+termina con error antes de ejecutar comandos o conectarse a una base. El workflow
+manual también está deshabilitado y no usa secretos, red, respaldos ni Docker.
+El resultado del ensayo en espejo reportado arriba se conserva como evidencia,
+pero no prueba por sí solo que el script fuera seguro ni que los datos no hayan
+cambiado fuera de los conteos comprobados.
+
+Para reactivar cualquier ensayo automatizado se requiere un diseño y pruebas
+independientes de aislamiento de extremo a extremo, conexión solo al contenedor
+previsto, detección de fallos de restauración y de diferencias inesperadas,
+privacidad y limpieza incluso ante errores; el acceso remoto necesitará verificar
+la identidad del servidor. No ejecutar contra Oracle ni con datos reales durante
+esas pruebas. La preparación de Oracle, un respaldo recuperable actual y la
+aprobación explícita del fundador siguen pendientes antes de desplegar.

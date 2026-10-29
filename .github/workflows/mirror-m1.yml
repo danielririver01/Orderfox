@@ -1,114 +1,18 @@
-name: M1 mirror rehearsal
+name: M1 mirror rehearsal (disabled)
 
-# Ensayo MANUAL de la migración M1 sobre una copia restaurada de producción.
-# - Solo se dispara a mano (workflow_dispatch); no corre en push ni PR.
-# - El respaldo se trae por SSH al runner, se restaura en un contenedor
-#   efímero y se destruye al terminar. No se publica como artefacto y el
-#   script imprime solo nombres de tablas y conteos, nunca datos de clientes.
-# - No escribe en la base de producción: únicamente lee el archivo de respaldo.
+# Bloqueado hasta que se rediseñen y prueben el aislamiento, la autenticación
+# del servidor y el tratamiento de copias de datos reales. No accede a secretos,
+# repositorios, red ni bases de datos; tampoco despliega ni descarga respaldos.
 on:
   workflow_dispatch:
-    inputs:
-      confirm:
-        description: 'Escribe "espejo" para autorizar el ensayo con un respaldo real'
-        required: true
-        type: string
+
+permissions: {}
 
 jobs:
-  mirror:
-    if: inputs.confirm == 'espejo'
+  disabled:
     runs-on: ubuntu-latest
-    environment: production
-    timeout-minutes: 30
-    env:
-      SECRET_KEY: ci-test-secret-key-do-not-use-in-prod
-      JWT_SECRET_KEY: ci-test-jwt-secret-key-do-not-use-in-prod
-      CLERK_PUBLISHABLE_KEY: pk_test_dummy
-      CLERK_SECRET_KEY: sk_test_dummy
     steps:
-      - uses: actions/checkout@v4
-
-      - uses: webfactory/ssh-agent@v0.9.0
-        with:
-          ssh-private-key: ${{ secrets.SSH_PRIVATE_KEY }}
-
-      - name: Localizar el respaldo más reciente (solo lectura)
-        id: find
-        env:
-          HOST: ${{ secrets.SSH_HOST }}
-          USER: ${{ secrets.SSH_USER }}
-          PORT: ${{ secrets.SSH_PORT || 22 }}
+      - name: Ensayo deshabilitado
         run: |
-          set -euo pipefail
-          ssh-keyscan -p "$PORT" -H "$HOST" >> ~/.ssh/known_hosts 2>/dev/null
-          DUMP=$(ssh -p "$PORT" "$USER@$HOST" \
-            'ls -t /var/www/orderfox/backups/*.dump /var/www/orderfox/logs/backups/*.dump 2>/dev/null | head -n1')
-          if [ -z "$DUMP" ]; then echo "No hay respaldos .dump en el servidor"; exit 1; fi
-          echo "dump=$DUMP" >> "$GITHUB_OUTPUT"
-          echo "Respaldo remoto localizado (ruta oculta del log)."
-
-      - name: Traer respaldo al runner
-        env:
-          HOST: ${{ secrets.SSH_HOST }}
-          USER: ${{ secrets.SSH_USER }}
-          PORT: ${{ secrets.SSH_PORT || 22 }}
-          REMOTE_DUMP: ${{ steps.find.outputs.dump }}
-        run: |
-          set -euo pipefail
-          scp -P "$PORT" "$USER@$HOST:$REMOTE_DUMP" /tmp/prod.dump
-          ls -l /tmp/prod.dump
-
-      - name: Detectar versión de PostgreSQL del respaldo
-        id: ver
-        run: |
-          set -euo pipefail
-          docker pull -q postgis/postgis:18-3.6
-          VER=$(docker run --rm -v /tmp:/tmp postgis/postgis:18-3.6 \
-            pg_restore -l /tmp/prod.dump \
-            | sed -n 's/.*Dumped from database version \([0-9]\+\).*/\1/p' | head -n1)
-          if [ -z "$VER" ]; then echo "No se pudo detectar la versión del respaldo"; exit 1; fi
-          IMG=""
-          for minor in 3.6 3.5 3.4; do
-            if docker manifest inspect "postgis/postgis:${VER}-${minor}" >/dev/null 2>&1; then
-              IMG="postgis/postgis:${VER}-${minor}"; break
-            fi
-          done
-          if [ -z "$IMG" ]; then echo "No hay imagen PostGIS para PostgreSQL $VER"; exit 1; fi
-          echo "version=$VER" >> "$GITHUB_OUTPUT"
-          echo "image=$IMG" >> "$GITHUB_OUTPUT"
-          echo "PostgreSQL del respaldo: $VER — imagen: $IMG"
-
-      - name: Levantar espejo aislado (${{ steps.ver.outputs.image }})
-        run: |
-          set -euo pipefail
-          docker run -d --name orderfox-mirror \
-            -e POSTGRES_USER=orderfox -e POSTGRES_PASSWORD=mirror_local_only \
-            -e POSTGRES_DB=orderfox_mirror -p 5436:5432 \
-            "${{ steps.ver.outputs.image }}"
-          for i in $(seq 1 30); do
-            if docker exec orderfox-mirror pg_isready -q -U orderfox -d orderfox_mirror; then break; fi
-            sleep 2
-          done
-          docker exec orderfox-mirror pg_isready -U orderfox -d orderfox_mirror
-
-      - name: Preparar Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-
-      - name: Instalar dependencias
-        run: |
-          python -m pip install --upgrade pip
-          pip install -r requirements-dev.txt
-
-      - name: Ensayo M1 — upgrade, downgrade, re-upgrade sobre la espejo
-        env:
-          MIRROR_DATABASE_URL: postgresql://orderfox:mirror_local_only@localhost:5436/orderfox_mirror
-          M1_DUMP: /tmp/prod.dump
-        run: python scripts/marketplace/run_m1_mirror.py
-
-      - name: Destruir espejo y respaldo del runner
-        if: always()
-        run: |
-          docker rm -f orderfox-mirror 2>/dev/null || true
-          rm -f /tmp/prod.dump
+          echo 'Ensayo deshabilitado por seguridad. Consulte ARRANQUE-M1.md.'
+          exit 1
