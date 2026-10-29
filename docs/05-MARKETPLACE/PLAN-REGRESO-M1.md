@@ -1,0 +1,119 @@
+# Plan de regreso de M1 — proteger el SaaS actual
+
+**Estado: borrador operativo; no ensayado de punta a punta.** No autoriza fusionar,
+desplegar, instalar extensiones ni restaurar producción. Responsable: operador
+identificado y fundador; llenar los datos de cada ventana en un registro interno
+protegido, nunca con credenciales ni datos personales en Git, Linear o chat.
+
+## La idea en cristiano
+
+Si al instalar los cimientos del marketplace algo falla, primero detenemos el cambio y
+protegemos pedidos y pagos. Después identificamos si falló el código, la migración o la
+base. Recuperamos el Velzia anterior **solo cuando sabemos que esa versión y la base son
+compatibles**; restaurar toda la base es la última alternativa, porque puede borrar
+pedidos y pagos recibidos después del respaldo. Nadie pulsa «deshacer» a ciegas.
+
+## Lo que sabemos y lo que falta confirmar
+
+- El CI del PR es un ensayo, no un despliegue. Un push a `main` con CI aprobado puede
+  activar el deploy automático; **un merge no es un simulacro**. El estado y las reglas
+  de aprobación del environment `production` se deben verificar, no dar por hechos.
+- `deploy/update_server.sh` del repo actualiza el checkout, instala dependencias y
+  construye CSS **antes** del backup y las migraciones; luego reinicia `orderfox` y
+  verifica `/health`. Puede fallar después de cambiar código o dependencias sin que haya
+  un rollback automático. Un proceso anterior podría seguir en memoria, pero no asumir
+  qué versión atiende sin verificarla. El Astro público se despliega por otro carril.
+- El script de deploy hace un respaldo cuando detecta migraciones; **un archivo creado
+  no equivale a un respaldo restaurado y comprobado**. El respaldo diario reportado en
+  el ensayo fue una copia anterior, no una protección actual para una futura ventana.
+- Una marca de Alembic en un respaldo no asegura la revisión real de hoy ni la
+  integridad del esquema. El servidor real, las extensiones, las migraciones y todos
+  los procesos escritores se deben verificar en la ventana. La prueba espejo reportada
+  comparó conteos: no prueba igualdad completa de contenido.
+- El ensayo automático anterior está **deshabilitado**; no depender de él. No usar
+  `flask db downgrade`, `git reset --hard`, `docker volume prune`, `DROP DATABASE` o
+  una restauración sobre producción como diagnóstico o ensayo.
+
+## Puerta de entrada: antes de autorizar el merge
+
+Todo debe estar **verificado y registrado**, no solo planeado. Si falta algo: NO-GO.
+
+1. **Personas y tiempos.** Nombrar operador, responsable de decisión, respaldo de
+   contacto y canal de avisos; elegir ventana, hora límite para detenerse y cuándo
+   avisar a comercios. Definir con el fundador recuperación objetivo (RTO), pérdida de
+   datos aceptable (RPO) y duración máxima de interrupción; no hay cifras aprobadas aún.
+2. **Destinos y servicios.** Identificar y verificar fuera del chat la base real, el
+   servidor PostgreSQL y su versión, la revisión y esquema efectivos, la extensión y
+   permisos de PostGIS/`pg_trgm`, espacio y salud. Inventariar procesos que escriben:
+   web/workers, scheduler y jobs, webhooks/pagos, cron, scanner y cualquier integración
+   que comparta la base. El Compose y los scripts del repo no prueban cuáles están
+   activos en Oracle. Registrar cómo aislar cada escritor y confirmar su responsable.
+3. **Foto de regreso.** Identificar el commit y los artefactos/dependencias de la
+   versión *realmente en servicio*, no solo el HEAD del repo; conservarlos y comprobar
+   que se pueden volver a instalar sin descargar código incierto. Revisar compatibilidad
+   de esa versión con cada estado posible de la base. Identificar por separado el estado
+   de Astro, configuración, secretos y extensiones; nunca exportar secretos a los logs.
+4. **Respaldo recuperable reciente.** Diseñar cómo congelar escrituras para una foto
+   consistente y verificar un respaldo actual y protegido, con recuperación ensayada en
+   base aislada. El respaldo debe cubrir el alcance real de datos y esquema, incluidas
+   dependencias externas pertinentes; comprobar por separado roles, permisos y objetos
+   globales si hacen falta: un `pg_dump` de una BD no garantiza cubrirlos. Registrar
+   ubicación protegida, formato, fecha, integridad, permisos, tamaño, responsable y
+   resultado de restauración, sin publicar su contenido.
+5. **Dos caminos de recuperación.** Ensayar el regreso del código sin restaurar BD
+   cuando sea compatible, y el procedimiento excepcional de recuperación completa con
+   respaldo aislado. Medir tiempos y verificar pérdida potencial de datos. No asumir que
+   `git revert` o un downgrade de Alembic restauran automáticamente el servicio.
+6. **Pagos y pedidos.** Establecer cómo pausar o recibir webhooks sin perder eventos,
+   preservar evidencia y conciliar pagos/órdenes posteriores al respaldo con el
+   proveedor. No asumir que los eventos se reentregan automáticamente o que un reintento
+   es inocuo. Sin estrategia comprobada para recuperar escrituras posteriores al backup,
+   una restauración puede causar pérdida de información o duplicar operaciones: NO-GO.
+7. **Ensayo aislado y privacidad.** Preparar réplica de infraestructura y datos
+   sintéticos o copia autorizada con permisos mínimos; sin llaves productivas, redes
+   a servicios externos, webhooks reales, jobs, correos ni cobros. Probar fallos descritos
+   abajo; proteger y eliminar copias según el plan. No exponer la BD de prueba en red.
+8. **Autorización final.** Revisar CI, versión exacta del PR, bloqueos/permisos,
+   comprobación de `/health`, validación funcional y plan de comunicación. El fundador
+   decide explícitamente si autoriza la ventana y el merge. Un CI verde no los autoriza.
+
+## Si falla durante la ventana: detener, preservar, decidir
+
+**Ante cualquier alarma:** no repetir el deploy automáticamente. El operador avisa,
+congela cambios concurrentes y controla el acceso y los escritores según el plan
+ensayado. No reiniciar procesos repetidamente ni habilitar pagos/webhooks sin conocer su
+estado. Registrar horas, versión, paso que falló y síntomas sin volcar secretos o datos
+personales. Si la información es insuficiente, mantener la operación detenida y escalar.
+
+| Punto detectado | Comprobación y respuesta |
+|---|---|
+| Antes de migrar: falló actualización, dependencias, backup o preflight | Confirmar con evidencia que no se inició ninguna migración y verificar qué versión de código/dependencias atiende. Si la BD está intacta y la versión anterior es compatible, seguir el procedimiento de regreso de código ensayado. No restaurar BD por reflejo. |
+| Durante migración o resultado incierto | No asumir commit ni rollback. Investigar estado de Alembic **y** esquema efectivo, transacciones y bloqueos; conservar logs y, cuando sea seguro, una copia protegida del estado posterior al fallo. No cambiar la marca con `stamp` ni reintentar hasta entender el estado. |
+| Migración terminada; servicio o salud falla | Determinar si el problema es aplicación/configuración, BD o dependencia externa. Si la versión anterior es compatible con la BD actual y no afecta datos nuevos, aplicar el regreso de código ensayado. Dejar las tablas aditivas no usadas puede ser más seguro que borrarlas; no asumir compatibilidad sin pruebas. |
+| Base dañada o incompatibilidad confirmada | Parar escritores y proteger evidencia/estado posterior. Evaluar punto de restauración, órdenes y pagos posteriores y su reconciliación. Solo ante decisión explícita del responsable y fundador usar el procedimiento de recuperación de BD ensayado y validado; restaurar encima puede perder datos. |
+| Recuperación completa | Comprobar aplicación y dependencias, revisar consistencia de pedidos/pagos/eventos y reconciliar con proveedores antes de reabrir escrituras. Confirmar que los jobs y webhooks se reanudan de manera controlada; avisar a comercios. Registrar causa, duración y acciones pendientes. |
+
+El responsable puede consultar los logs de CI y el estado de servicios/health para
+orientarse, pero **`/health` en verde no demuestra que pagos, pedidos y webhooks estén
+correctos**. Si no hay prueba de qué commit atiende, el estado es desconocido.
+
+## Simulacro mínimo en un entorno aislado — pendiente
+
+Registrar fecha, versión, responsable, datos sintéticos, resultado y tiempo. No hacerlo
+en Oracle ni con servicios productivos conectados. Antes de la ventana:
+
+- [ ] Restaurar un backup de ensayo en otra BD y verificar esquema, datos relevantes,
+      revisión, permisos/extensiones y capacidad de iniciar una copia aislada del SaaS.
+- [ ] Simular fallo **antes** de migrar y volver al código anterior compatible.
+- [ ] Simular fallo de migración y verificar el estado real antes de decidir; también
+      simular fallo de health después de aplicar M1. Probar el regreso de código sin
+      destruir tablas cuando sea compatible.
+- [ ] Ensayar recuperación desde respaldo en una BD nueva, validar datos, pagos y
+      pedidos sintéticos posteriores y cómo se reconciliarían; demostrar tiempos y RPO.
+- [ ] Comprobar aislamiento de webhooks, tareas y servicios externos, limpieza segura
+      de copias y que no se borran backups ni volúmenes ajenos.
+- [ ] Registrar go/no-go con RTO/RPO, responsables y plan de comunicación aprobados.
+
+**Estado de este documento:** plan preparado, simulacro integral y parámetros de
+recuperación pendientes. [RUTA-MIGRACION-M1.md](RUTA-MIGRACION-M1.md) describe la
+ruta de Alembic; [ARRANQUE-M1.md](ARRANQUE-M1.md) conserva la evidencia reportada.

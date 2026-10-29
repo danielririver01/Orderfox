@@ -53,3 +53,5 @@ extrapolar este camino: generar y revisar su plan específico en una copia aisla
 
 El ensayo automatizado antiguo está deshabilitado por seguridad. No lo reutilizar ni
 reactivarlo hasta rediseñarlo y probarlo como se explica en `ARRANQUE-M1.md`.
+
+Para el procedimiento de contingencia y su simulacro previo, ver [PLAN-REGRESO-M1.md](PLAN-REGRESO-M1.md).
