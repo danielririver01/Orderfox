@@ -117,3 +117,25 @@ en Oracle ni con servicios productivos conectados. Antes de la ventana:
 **Estado de este documento:** plan preparado, simulacro integral y parámetros de
 recuperación pendientes. [RUTA-MIGRACION-M1.md](RUTA-MIGRACION-M1.md) describe la
 ruta de Alembic; [ARRANQUE-M1.md](ARRANQUE-M1.md) conserva la evidencia reportada.
+
+## Simulacro sintético parcial en CI
+
+Se añadió `scripts/marketplace/test_m1_recovery.py` al CI del PR. Utiliza dos bases
+vacías creadas desde `template0` **en el PostgreSQL desechable de CI** y únicamente
+registros ficticios. El programa exige `CI=true`, una habilitación explícita y dos
+nombres de base concretos en `127.0.0.1:5432`, rechaza opciones en la URL, esquemas no sistema, tablas, vistas, secuencias y
+extensiones adicionales, y no hereda las opciones `PG*` del entorno. Son barreras contra
+errores de operación, no un sandbox contra actores maliciosos. No ejecutarlo en una
+máquina con datos reales ni en Oracle; no recibe ni restaura respaldos de producción.
+
+El ejercicio cubre: respaldo lógico y rechazo de un archivo corrupto; fallo inducido
+antes del commit de los cambios M1 y comprobación de que las tablas nuevas se revierten;
+lectura de filas ficticias después de aplicar M1; restauración del backup a otra BD
+vacía; y demostración de que un pedido ficticio posterior al backup **no se recupera**
+automáticamente. El resultado de CI debe comprobarse para la revisión correspondiente.
+
+**Límites:** es una prueba parcial de transacciones y datos inventados, ejecuta la
+migración mediante Alembic sobre un esquema reducido y no ensaya el deploy real, el
+arranque de la versión anterior, un fallo real de salud, roles globales, pagos,
+webhooks, conciliación ni los tiempos/RPO de Oracle. No resuelve ni marca completos los
+puntos pendientes del simulacro integral de arriba y no autoriza desplegar.

@@ -64,6 +64,17 @@ jobs:
           createdb -h localhost -U orderfox --template=template0 orderfox_m1_test
           POSTGIS_TEST_DATABASE_URL=postgresql://orderfox:orderfox2026@localhost:5432/orderfox_m1_test python scripts/marketplace/test_m1_postgis.py
 
+      - name: Rehearse M1 recovery with synthetic data
+        env:
+          PGPASSWORD: orderfox2026
+          M1_RECOVERY_SYNTHETIC_ONLY: "yes"
+          M1_RECOVERY_SOURCE_URL: postgresql://orderfox:orderfox2026@127.0.0.1:5432/orderfox_recovery_src_m1_test
+          M1_RECOVERY_TARGET_URL: postgresql://orderfox:orderfox2026@127.0.0.1:5432/orderfox_recovery_dst_m1_test
+        run: |
+          createdb -h 127.0.0.1 -U orderfox --template=template0 orderfox_recovery_src_m1_test
+          createdb -h 127.0.0.1 -U orderfox --template=template0 orderfox_recovery_dst_m1_test
+          python scripts/marketplace/test_m1_recovery.py
+
       - name: Run database migrations
         run: |
           export FLASK_APP=app
