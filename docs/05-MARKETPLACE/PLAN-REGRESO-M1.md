@@ -117,6 +117,8 @@ en Oracle ni con servicios productivos conectados. Antes de la ventana:
 **Estado de este documento:** plan preparado, simulacro integral y parámetros de
 recuperación pendientes. [RUTA-MIGRACION-M1.md](RUTA-MIGRACION-M1.md) describe la
 ruta de Alembic; [ARRANQUE-M1.md](ARRANQUE-M1.md) conserva la evidencia reportada.
+[SIMULACRO-MESA-M1.md](SIMULACRO-MESA-M1.md) contiene un guion para practicar
+las decisiones con personas; prepararlo no significa que se haya realizado.
 
 ## Simulacro sintético parcial en CI
 
@@ -277,5 +279,10 @@ instancia Flask** viva durante otra caída del mismo servicio desechable: se com
 200 y lectura del pedido antes, 503 durante la desconexión real y 200 con lectura tras
 reiniciar. Usa las mismas guardas, reinicio en `finally`, red externa bloqueada y un
 entorno de variables mínimo. Sigue siendo un cliente de prueba, no Gunicorn/systemd ni
-tráfico real. El resultado de esta ampliación debe verificarse en CI para el commit
-correspondiente; no inferirlo del ensayo anterior.
+tráfico real.
+
+**Evidencia:** [CI 40933650265](https://github.com/danielririver01/Orderfox/actions/runs/40933650265)
+aprobó «Rehearse outage in one running Flask instance» en el commit
+`c5131cad48fb375d7b3779fb2d616afa384ea32c`; el otro ensayo de caída y la suite también
+pasaron. En local se aprobaron 59 pruebas focales. Esto no completa el simulacro
+operativo integral ni demuestra recuperación de escrituras o pagos reales.
