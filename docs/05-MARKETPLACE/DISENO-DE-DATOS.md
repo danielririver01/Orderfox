@@ -106,6 +106,9 @@ no duplica el pedido (la columna `idempotency_key` ya existe).
 - `courier_stats` — foto calculada por job (ventanas 7/30 días): ofertas **bien ofrecidas**, aceptadas, completadas, canceladas tras aceptar. De aquí sale el `level` y la prioridad de ofertas (VLZ-47).
 - `support_requests` — reclamo atado al pedido (actor, motivo, estado, resolución). El MVP de soporte (B11), sin sistema de tickets.
 
+**Reputación (piloto)**
+- `store_reviews` — reseña de tienda por pedido entregado: `order_id` FK **único** (una reseña por pedido), `restaurant_id` FK, `customer_id` FK, `rating` entero 1–5, `tags` JSON, `comment` nullable, `status` (`published/pending_moderation/removed`), `merchant_reply` nullable + `merchant_reply_at` nullable, `created_at`. Solo la puede crear el cliente dueño de un pedido `delivered`, dentro de 7 días. En el piloto **no** existe reseña del repartidor ni reseña pública por producto
+
 ## Integridad y concurrencia (las recetas que no pueden fallar)
 
 | Riesgo | Mecanismo |
@@ -144,7 +147,7 @@ SELECT name, default_version FROM pg_available_extensions WHERE name IN ('postgi
 | **M3** | `customers`, `customer_addresses` | Nulo | Drop |
 | **M4** | `orders` +9 columnas + `commission_rules`, `payments`, `payment_events`, `ledger_entries` (+trigger) | Bajo: índices sobre `orders` en horario valle | Drop |
 | **M5** | `couriers`, `deliveries`, `delivery_offers`, `courier_locations` | Nulo | Drop |
-| **M6** | `courier_payouts`, `missions`, `courier_mission_progress`, `courier_stats`, `support_requests` | Nulo | Drop |
+| **M6** | `courier_payouts`, `missions`, `courier_mission_progress`, `courier_stats`, `support_requests`, `store_reviews` | Nulo | Drop |
 
 Reglas de despliegue: migración **antes** que el código que la usa; el backend viejo ignora todo lo nuevo
 (por eso lo nullable importa); las apps móviles se publican después y toleran backend sin marketplace
