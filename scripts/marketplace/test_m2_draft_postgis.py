@@ -5,6 +5,7 @@ una base local desechable que debe estar vacía al arrancar.
 """
 import os
 from pathlib import Path
+import re
 import subprocess
 import sys
 import tempfile
@@ -24,6 +25,29 @@ from scripts.marketplace.test_m1_recovery import (  # noqa: E402
 )
 
 STAGE = 'inicio'
+M2_ACTION = 'sin operación'
+
+
+class TracedOperations:
+    """Identifica solo la operación y objeto de esquema, nunca SQL o datos."""
+    def __init__(self, operations):
+        self.operations = operations
+
+    def __getattr__(self, name):
+        operation = getattr(self.operations, name)
+
+        def invoke(*args, **kwargs):
+            global M2_ACTION
+            target = args[0] if args and isinstance(args[0], str) else ''
+            if not re.fullmatch(r'[a-z0-9_]*', target):
+                target = ''
+            M2_ACTION = f'{name}:{target}'
+            return operation(*args, **kwargs)
+        return invoke
+
+
+def traced(conn):
+    return TracedOperations(Operations(MigrationContext.configure(conn)))
 
 
 def validate():
@@ -123,7 +147,7 @@ def run():
         STAGE = 'fallo M2 antes del commit'
         try:
             with dst_engine.begin() as conn:
-                draft.upgrade(Operations(MigrationContext.configure(conn)))
+                draft.upgrade(traced(conn))
                 raise RuntimeError('fallo inducido de M2')
         except RuntimeError as exc:
             if str(exc) != 'fallo inducido de M2':
@@ -133,7 +157,7 @@ def run():
             require(schema(conn) == before and fake_order(conn) == (12500, 'cash'), 'se alteró el legado')
         STAGE = 'aplicar M2 de prueba'
         with dst_engine.begin() as conn:
-            draft.upgrade(Operations(MigrationContext.configure(conn)))
+            draft.upgrade(traced(conn))
         with dst_engine.connect() as conn:
             after = schema(conn)
             for table, columns in before.items():
@@ -152,7 +176,7 @@ def run():
                 transaction.rollback()  # Solo datos de la prueba, nunca cambios persistentes.
         STAGE = 'deshacer M2 en base desechable'
         with dst_engine.begin() as conn:
-            draft.downgrade(Operations(MigrationContext.configure(conn)))
+            draft.downgrade(traced(conn))
         with dst_engine.connect() as conn:
             require(schema(conn) == before and fake_order(conn) == (12500, 'cash'), 'el legado cambió')
             require('customers' not in inspect(conn).get_table_names(), 'quedaron tablas prototipo')
@@ -167,5 +191,9 @@ if __name__ == '__main__':
     try:
         run()
     except Exception as exc:
-        print(f'::error::Prototipo M2 falló en {STAGE}: {type(exc).__name__}', file=sys.stderr)
+        code = getattr(getattr(exc, 'orig', None), 'pgcode', '') or ''
+        if not re.fullmatch(r'[0-9A-Z]{0,5}', code):
+            code = ''
+        print(f'::error::Prototipo M2 falló en {STAGE}, operación {M2_ACTION}: '
+              f'{type(exc).__name__} SQLSTATE={code}', file=sys.stderr)
         sys.exit(1)
