@@ -52,6 +52,31 @@ promedio y etiquetas **privados**.
 - Los modelos de los grandes (iFood/DiDi) son referencia pública de flujos; el diseño,
   los textos y la identidad son propios.
 
+## Método: apoyarse en los grandes (sin clonar)
+
+El fundador no tiene por qué inventar — ni validar como experto en frontend — cómo va cada
+elemento: eso ya lo probaron millones de usuarios. **La maqueta se construye sobre los
+patrones UX públicos de los marketplaces maduros**, pantalla por pantalla, y cada pantalla
+clave deja anotado qué patrón toma y qué adapta a Velzia.
+
+| Referencia | Qué tomamos como patrón (el «cómo va») | Qué jamás tomamos |
+|---|---|---|
+| **iFood** | Página de tienda y menú, reseñas tienda/entrega por separado, onboarding de comercios y repartidores, estados del pedido | Su marca, colores, textos, íconos ni fotos |
+| **Uber Eats** | Checkout con totales claros, seguimiento en vivo con mapa y ETA, tarjeta de oferta al repartidor (pago/tiempo/distancia) | Su identidad visual ni sus textos |
+| **Mercado Libre** | Tarjetas de producto, filtros y facetas (marca/precio), reputación y respuestas del vendedor, confianza en el checkout | Su identidad, su termómetro ni sus contenidos |
+| **Rappi / DiDi** (apoyo) | Ofertas y ganancias del repartidor, misiones y niveles | Su marca y sus reglas de negocio |
+
+Reglas del método:
+
+- **Patrón ≠ clon:** tomamos la *costumbre* (dónde va el botón, cómo se lee un seguimiento,
+  cómo se filtra) porque el usuario ya la trae aprendida; el diseño final es Velzia:
+  Warm-Dark, V dorada, textos propios en español de Colombia, fotos y contenidos nuestros.
+- **No todo patrón sirve:** si un patrón choca con una ley de Velzia, se adapta o se
+  descarta (ej.: nada de «preferidos» pagos que rompan el descubrimiento justo; la
+  visibilidad de la plata es por actor, no como la muestre otro).
+- **El fundador aprueba recorriendo, no diseñando:** su trabajo es caminar el prototipo
+  como cliente/comercio/repartidor de Riosucio y decir «esto se entiende / esto no».
+
 ## Validación y puerta de salida
 
 1. El fundador recorre el prototipo y aprueba o pide correcciones (como con el login y la
