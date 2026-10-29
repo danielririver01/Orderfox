@@ -2,6 +2,7 @@
 from types import SimpleNamespace
 
 import pytest
+import sqlalchemy as sa
 from alembic.script import ScriptDirectory
 from sqlalchemy.engine import make_url
 
@@ -27,6 +28,30 @@ def enabled(monkeypatch, tmp_path):
         'M2_DRAFT_DATABASE_URL': 'postgresql://orderfox:fake@127.0.0.1:5432/orderfox_m2_draft_test',
     }.items():
         monkeypatch.setenv(key, value)
+
+
+def test_geometria_nullable_en_tienda_aunque_direccion_exija_ubicacion(monkeypatch):
+    """GeoAlchemy2 muta el tipo: reutilizarlo propagaba NOT NULL a la tienda."""
+    tables = {}
+    metadata = sa.MetaData()
+
+    class RecordingOp:
+        def create_table(self, name, *items):
+            tables[name] = sa.Table(name, metadata, *items)
+
+        def add_column(self, name, column):
+            if name not in tables:
+                tables[name] = sa.Table(name, metadata)
+            tables[name].append_column(column)
+
+        def __getattr__(self, name):
+            return lambda *args, **kwargs: None
+
+    monkeypatch.setattr(draft, 'guard', lambda op: None)
+    draft.upgrade(RecordingOp())
+    assert tables['customer_addresses'].c.location.nullable is False
+    assert tables['restaurants'].c.location.nullable is True
+    assert tables['customer_addresses'].c.location.type is not tables['restaurants'].c.location.type
 
 
 def test_prototipo_fuera_de_la_cadena_de_migraciones():

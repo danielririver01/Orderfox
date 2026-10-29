@@ -23,9 +23,14 @@ def guard(op):
         raise RuntimeError('Prototipo M2 requiere PostgreSQL aislado')
 
 
+def point_type():
+    # GeoAlchemy2 sincroniza mutablemente nullable con la columna al asociarla;
+    # compartir el tipo haría NOT NULL una columna que debe aceptar NULL.
+    return Geometry('POINT', srid=4326, spatial_index=False)
+
+
 def upgrade(op):
     guard(op)
-    point = Geometry('POINT', srid=4326, spatial_index=False)
     op.create_table(
         'customers',
         sa.Column('id', sa.Integer, primary_key=True),
@@ -41,7 +46,7 @@ def upgrade(op):
         sa.Column('customer_id', sa.Integer, sa.ForeignKey('customers.id'), nullable=False),
         sa.Column('label', sa.String(80), nullable=False),
         sa.Column('address', sa.Text, nullable=False),
-        sa.Column('location', point, nullable=False),
+        sa.Column('location', point_type(), nullable=False),
         # Zona NULL significa cobertura extendida, nunca rechazo por geografía.
         sa.Column('zone_id', sa.Integer, sa.ForeignKey('delivery_zones.id'), nullable=True),
         sa.Column('instructions', sa.Text, nullable=True),
@@ -66,7 +71,7 @@ def upgrade(op):
                                            server_default=sa.text("'none'")))
     op.add_column('restaurants', sa.Column('marketplace_status_reason', sa.Text, nullable=True))
     op.add_column('restaurants', sa.Column('address', sa.Text, nullable=True))
-    op.add_column('restaurants', sa.Column('location', point, nullable=True))
+    op.add_column('restaurants', sa.Column('location', point_type(), nullable=True))
     op.add_column('restaurants', sa.Column('zone_id', sa.Integer, nullable=True))
     op.create_foreign_key('fk_m2_draft_restaurants_zone', 'restaurants', 'delivery_zones', ['zone_id'], ['id'])
     op.create_index('ix_m2_draft_restaurants_location_gist', 'restaurants', ['location'],

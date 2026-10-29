@@ -41,7 +41,10 @@ class TracedOperations:
             target = args[0] if args and isinstance(args[0], str) else ''
             if not re.fullmatch(r'[a-z0-9_]*', target):
                 target = ''
-            M2_ACTION = f'{name}:{target}'
+            column = getattr(args[1], 'name', '') if name == 'add_column' and len(args) > 1 else ''
+            if not isinstance(column, str) or not re.fullmatch(r'[a-z0-9_]*', column):
+                column = ''
+            M2_ACTION = f'{name}:{target}:{column}'
             return operation(*args, **kwargs)
         return invoke
 
@@ -194,6 +197,11 @@ if __name__ == '__main__':
         code = getattr(getattr(exc, 'orig', None), 'pgcode', '') or ''
         if not re.fullmatch(r'[0-9A-Z]{0,5}', code):
             code = ''
+        diag = getattr(getattr(exc, 'orig', None), 'diag', None)
+        column = getattr(diag, 'column_name', '') or ''
+        table = getattr(diag, 'table_name', '') or ''
+        if not re.fullmatch(r'[a-z0-9_]*', column) or not re.fullmatch(r'[a-z0-9_]*', table):
+            column, table = '', ''
         print(f'::error::Prototipo M2 falló en {STAGE}, operación {M2_ACTION}: '
-              f'{type(exc).__name__} SQLSTATE={code}', file=sys.stderr)
+              f'{type(exc).__name__} SQLSTATE={code} tabla={table} columna={column}', file=sys.stderr)
         sys.exit(1)
