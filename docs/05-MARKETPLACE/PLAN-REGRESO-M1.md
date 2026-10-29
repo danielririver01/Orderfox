@@ -147,3 +147,25 @@ el job de despliegue no se ejecutó por ser un PR. En desarrollo se aprobaron 83
 pruebas locales (antes de añadir el reporte de etapas al simulacro). Los controles de
 URL/entorno fueron probados aparte. Este resultado corresponde únicamente al alcance
 parcial descrito; los ensayos integrales y la preparación operativa siguen pendientes.
+
+## Ensayo de aplicación anterior y fallo de salud simulado
+
+Se amplió el ensayo sintético de CI para extraer el código anterior fijo a este PR
+(commit `8872134a0aa0881b7f1952ea3bb095402e8578fb`) y ejecutar una copia de la app
+actual y otra de la anterior en procesos aislados, mediante Flask test client. En la
+base desechable con el esquema completo se crea un restaurante y un pedido con pago
+**ficticios**. Se inyecta un error de conexión en `/health` de la app actual y se
+comprueba 503; luego la app anterior debe leer ese pedido y responder 200 tanto antes
+como después de aplicar M1, sin borrar las nuevas tablas. También se revisa tras la
+ida y vuelta de la migración. El resultado se comprueba en CI para el commit ejecutado.
+
+Los procesos de prueba no cargan `.env`, no arrancan scheduler, usan credenciales de
+prueba y bloquean conexiones Python externas. El destino PostgreSQL se valida como la
+BD sintética local de CI. Los tiempos que se imprimen miden el smoke en ese entorno,
+no son RTO/RPO reales ni una promesa de recuperación en Oracle.
+
+**Aún no es un despliegue ni rollback integral:** no arranca/revierte systemd o
+Gunicorn, no cambia código real de un servidor, el fallo se inyecta y no es una caída
+real de la base, y no prueba Mercado Pago, reintentos de webhook, conciliación de
+pedidos posteriores ni recuperación de todos los servicios/escritores de producción.
+Los controles, responsables, backup actualizado y ventana autorizada siguen pendientes.

@@ -1,0 +1,86 @@
+"""Smoke aislado de una versión de la app sobre datos sintéticos de M1 (solo CI).
+
+Importa la aplicación de una carpeta especificada, sin cargar .env, arrancar
+scheduler, conectarse a servicios HTTP externos o usar credenciales reales.
+"""
+import os
+import socket
+import sys
+from unittest.mock import patch
+
+from sqlalchemy.engine import make_url
+from sqlalchemy.exc import ArgumentError, SQLAlchemyError
+
+
+def validate_url(raw):
+    try:
+        url = make_url(raw)
+        valid = (url.drivername == 'postgresql' and url.host == '127.0.0.1'
+                 and url.port == 5432 and url.database == 'orderfox_m1_test'
+                 and url.username == 'orderfox' and bool(url.password) and not url.query)
+    except (ArgumentError, ValueError, TypeError):
+        valid = False
+    if not valid:
+        raise ValueError('Solo se permite la BD sintética local de CI')
+    return url
+
+
+def run():
+    if os.environ.get('CI') != 'true' or os.environ.get('M1_APP_SYNTHETIC_ONLY') != 'yes':
+        raise RuntimeError('Smoke exclusivo de CI con autorización sintética explícita')
+    validate_url(os.environ.get('DATABASE_URL', ''))
+    mode = os.environ.get('M1_HEALTH_MODE')
+    if mode not in ('healthy', 'db_failure'):
+        raise ValueError('Modo de salud sintética no permitido')
+    # La carpeta del código se entrega como PYTHONPATH por el proceso de CI.
+    # Nunca heredar opciones libpq de una instalación local.
+    for name in list(os.environ):
+        if name.startswith('PG'):
+            del os.environ[name]
+    os.environ['PYTHON_DOTENV_DISABLED'] = '1'
+    os.environ['RATELIMIT_STORAGE_URL'] = 'memory://'
+
+    # La prueba Flask es interna; bloquear conexiones Python externas. La
+    # conexión psycopg usa libpq en C y se limita mediante la URL anterior.
+    original_connect = socket.socket.connect
+
+    def connect_local_only(sock, address):
+        if not isinstance(address, tuple) or address[0] != '127.0.0.1' or address[1] != 5432:
+            raise RuntimeError('Conexión de red fuera del simulacro bloqueada')
+        return original_connect(sock, address)
+
+    with patch.object(socket.socket, 'connect', connect_local_only):
+        from app.extensions import scheduler
+        from app import create_app
+        from app.models import db, Restaurant, Order
+        import app.tasks
+        # No hay cron, scheduler ni peticiones reales a servicios de terceros.
+        with patch.object(scheduler, 'start'), patch.object(app.tasks, 'init_tasks'):
+            application = create_app()
+        application.config['TESTING'] = True
+        with application.app_context():
+            restaurant = Restaurant.query.filter_by(slug='m1-prueba').one()
+            order = Order.query.filter_by(restaurant_id=restaurant.id, order_number='M1-FAKE-1').one()
+            if restaurant.name != 'M1 prueba' or order.total != 12500 or order.payment_method != 'cash':
+                raise RuntimeError('Datos sintéticos inesperados')
+            client = application.test_client()
+            if mode == 'db_failure':
+                with patch('app.routes.health.db.session.execute', side_effect=SQLAlchemyError('simulated')):
+                    status = client.get('/health').status_code
+                expected = 503
+            else:
+                status = client.get('/health').status_code
+                expected = 200
+            if status != expected:
+                raise RuntimeError('Resultado de salud distinto del esperado')
+            db.session.remove()
+            db.engine.dispose()
+    print('Smoke de app sintética OK')
+
+
+if __name__ == '__main__':
+    try:
+        run()
+    except Exception as exc:
+        print(f'::error::Smoke sintético falló: {type(exc).__name__}', file=sys.stderr)
+        sys.exit(1)
