@@ -11,7 +11,7 @@ jobs:
     runs-on: ubuntu-latest
     services:
       postgres:
-        image: postgres:14
+        image: postgis/postgis:14-3.4
         env:
           POSTGRES_USER: orderfox
           POSTGRES_PASSWORD: orderfox2026
@@ -55,6 +55,14 @@ jobs:
 
       - name: Build CSS
         run: npm run build:css
+
+      - name: Prepare PostGIS and isolated M1 test database
+        env:
+          PGPASSWORD: orderfox2026
+        run: |
+          psql -h localhost -U orderfox -d orderfox_test -c 'CREATE EXTENSION IF NOT EXISTS postgis; CREATE EXTENSION IF NOT EXISTS pg_trgm;'
+          createdb -h localhost -U orderfox orderfox_m1_test
+          POSTGIS_TEST_DATABASE_URL=postgresql://orderfox:orderfox2026@localhost:5432/orderfox_m1_test python scripts/marketplace/test_m1_postgis.py
 
       - name: Run database migrations
         run: |
