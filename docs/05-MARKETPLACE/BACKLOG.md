@@ -34,7 +34,7 @@
 | VLZ-37 Tarifas | Números del fundador: comisión, domicilio base/km, pago al repartidor, bolsa de incentivos | 2.3 en producción y 4.1 (sí el desarrollo en sandbox) |
 | VLZ-42 Cotizaciones | Google Maps Platform, Apple Developer, Expo/EAS, push | 1.5 (proveedor final) y 4.5 publicación |
 | VLZ-46 Campo Riosucio | Zona de promesa v1, reglas extendida, lista de 20 comercios y 15 repartidores | 4.1 y 4.2 |
-| VLZ-38 Legal | Contrato comercios, acuerdo repartidores, términos/privacidad (borradores propios + revisión puntual) | 4.2 (firmas) — nunca el código |
+| VLZ-38 Legal | Contrato comercios, acuerdo repartidores, términos/privacidad (paquete propio v1.0 ✅ + revisión puntual cuando haya caja) | 4.2 (firmas) — nunca el código |
 
 ---
 
@@ -52,6 +52,7 @@
 | 1.6 | **Monorepo `mobile/`**: 3 apps Expo Router + paquetes `api-client`/`ui`/`auth`/`config`; EAS dev; versión mínima desde backend | M | 1.3, 1.4 | Apps Clientes y Comercios corren en Android real; ninguna app importa de otra; actualización forzada amable funciona |
 | 1.7 | **App Clientes (lectura)**: home por categorías, tiendas, tienda+menú, direcciones con pin ajustable | L | 1.4, 1.6 | Un cliente descubre una tienda y arma el carrito en dispositivo real; el pin define la cotización |
 | 1.8 | **App Comercios + consola operador**: alta marketplace (opt-in, dirección+pin, categorías, horarios), aprobación con motivo | M | 1.2, 1.6 | Un comercio SaaS existente activa su vitrina **sin suscripción nueva**; el operador aprueba/rechaza y el motivo queda registrado |
+| 1.9 | **Onboarding documental digital**: al registrarse, el actor (comercio o repartidor) completa sus datos y el sistema genera su documento v1.0 **ya diligenciado en PDF** con huella (hash) y versión; lo firma en pantalla, con código de verificación (OTP) o sube el PDF firmado escaneado; la plataforma valida automáticamente (campos completos, documento intacto, nombres que coinciden, adjuntos y vigencias) y activa o deja «observado» con el motivo. Solo las excepciones pasan a revisión del operador: **nadie visita a nadie** | M | 1.2, 1.3 | 300 altas se procesan sin una sola visita; cada activación guarda documento, firma/aceptación, fecha/hora y resultado de la validación; un documento alterado o con datos que no coinciden no activa |
 
 ## Fase 2 · Pedido y pago (épico VLZ-31)
 
@@ -76,7 +77,7 @@ La tarea 3.1 (incentivos) ya existe como VLZ-47.*
 
 | Código | Tarea | Tamaño | Depende de | Aceptación verificable |
 |---|---|---|---|---|
-| 3.2 | **Alta y verificación del repartidor**: identidad, selfie, vehículo/placa, cuenta de pago a su nombre; activarse/desactivarse voluntario | M | 1.3 | Repartidor verificado en persona queda activo; cuenta de terceros rechazada; nadie recibe ofertas estando inactivo |
+| 3.2 | **Alta y verificación digital del repartidor**: identidad, selfie, vehículo/placa, cuenta de pago a su nombre; acuerdo firmado y validado en la plataforma (tarea 1.9); activarse/desactivarse voluntario | M | 1.3, 1.9 | Repartidor verificado 100% remoto queda activo; cuenta de terceros rechazada; nadie recibe ofertas estando inactivo |
 | 3.3 | **Motor de ofertas**: nace al «listo», vence en el servidor, **aceptación atómica** (UPDATE condicional), prioridad por nivel sin castigar el rechazo | L | 2.5, 3.2 | Dos repartidores aceptando a la vez → gana uno solo (prueba de concurrencia); la oferta vencida no se puede aceptar ni con la app abierta |
 | 3.4 | **Triple llave**: recogida confirmada por el comercio, GPS solo en entrega activa (`courier_locations`, purga 30 días), PIN del cliente, foto en la app | L | 3.3 | Sin confirmación de recogida no inicia el viaje; sin PIN no se cierra; el GPS fuera de entrega no se captura |
 | 3.5 | **Protocolo no-show y retorno**: geocerca de llegada + permanencia, llamadas/chat en la app, espera, retorno confirmado por la tienda o desecho autorizado | M | 3.4 | «No apareció» exige presencia probada en el pin; el paquete siempre vuelve o se deshecha con foto; el repartidor que cumple cobra el intento |
@@ -92,7 +93,7 @@ La tarea 3.1 (incentivos) ya existe como VLZ-47.*
 | Código | Tarea | Tamaño | Depende de | Aceptación verificable |
 |---|---|---|---|---|
 | 4.1 | **Carga operativa Riosucio**: zona de promesa v1 + reglas de extendida (VLZ-46) y tarifas finales (VLZ-37) en datos | S | 1.1, VLZ-46, VLZ-37 | La zona y las tarifas viven en BD (no en código); cambiarlas no exige publicar app |
-| 4.2 | **Reclutamiento y activación**: 20 comercios y 15 repartidores verificados en persona; acuerdos firmados (VLZ-38) | L | 4.1, 1.8, 3.2, VLZ-38 | Lista con estado por actor: invitado → verificado → activo; nadie opera sin acuerdo firmado |
+| 4.2 | **Reclutamiento y activación**: 20 comercios y 15 repartidores verificados de forma digital (tarea 1.9); acuerdos firmados y validados en la plataforma (VLZ-38) | L | 4.1, 1.8, 3.2, VLZ-38 | Lista con estado por actor: invitado → documentos validados → activo; nadie opera sin acuerdo firmado y validado; cero visitas |
 | 4.3 | **Mesa de ayuda y playbooks**: no-show, reclamos, incidentes Sev 1/2/3, horarios de operación y canales | M | 2.6, 3.5 | Cada playbook tiene dueño y tiempos de respuesta; un reclamo real se resuelve siguiendo el papel |
 | 4.4 | **Tablero del piloto**: pedidos, aceptación de ofertas, tiempos vs. promesa, reclamos, economía por pedido | M | 2.4, 3.7 | Revisión semanal con números; cada pedido muestra si dejó o costó plata |
 | 4.5 | **Ensayo general y go/no-go**: demo MVP completa con pedidos reales controlados (ver checklist) | M | 4.2, 4.3, VLZ-42 | La checklist pasa entera en Riosucio; si algo falla, no hay lanzamiento «a ver qué pasa» |

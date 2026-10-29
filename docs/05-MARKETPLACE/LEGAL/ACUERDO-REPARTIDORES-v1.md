@@ -77,6 +77,14 @@ Los datos se tratan conforme a la Política de Privacidad del marketplace y la L
 acuerdo se rige por las leyes de Colombia; las diferencias se buscarán resolver de forma directa y de
 buena fe.
 
+## 9. Firma y aceptación por la plataforma
+
+Las partes aceptan que este acuerdo, generado por la plataforma con los datos de EL REPARTIDOR, pueda
+firmarse de forma manuscrita sobre el documento descargado y cargado de nuevo, firmarse en pantalla o
+aceptarse mediante los mecanismos electrónicos de la plataforma. La plataforma registrará la versión
+firmada, su huella digital, la fecha y hora y el resultado de su validación; ese registro hace parte
+integral de este acuerdo.
+
 ---
 
 **EL REPARTIDOR** — Nombre: [___] · CC: [___] · Teléfono: [___] · Correo: [___] ·

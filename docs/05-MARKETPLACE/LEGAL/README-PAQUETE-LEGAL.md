@@ -38,12 +38,29 @@ problema, nadie podrá decir que no sabíamos; y nadie afuera fue engañado con 
 5. **GPS con permiso y propósito**: solo durante entrega activa, visible para el repartidor, y se
    borra a los 30 días.
 
+## Firma y validación remota (decisión del fundador: nadie visita a nadie)
+
+La activación es **100% digital** (tarea 1.9 del backlog, pensada para escalar a cientos de altas):
+
+1. El comercio o repartidor completa sus datos en la aplicación; el sistema genera su documento
+   v1.0 **ya diligenciado en PDF**, con huella (hash) y versión.
+2. Lo firma en pantalla, confirma con código de verificación (OTP) o **sube el PDF firmado
+   escaneado/fotografiado**, como prefiera.
+3. La plataforma valida automáticamente: campos completos, documento intacto (la huella coincide),
+   nombres coherentes entre documento y adjuntos (identidad, RUT, SOAT, cuenta), vigencias al día.
+4. Resultado: **activo**, u **observado** con el motivo exacto para que corrija y reintente. Solo las
+   excepciones llegan a revisión humana del operador — desde un panel, no yendo a ver a nadie.
+5. Todo queda con traza: quién, cuándo, qué versión firmó y qué validó el sistema.
+
+Esto es validación operativa de documentos, no certificación notarial: si algún día un caso de alto
+valor exige firma digital certificada, se añade como nivel extra sin cambiar el flujo.
+
 ## Checklist antes de la primera firma (Fase 4, tarea [4.2])
 
 - [ ] Reemplazar todos los `[corchetes]` (razón social, NIT, ciudad, correos de contacto/PQRS).
 - [ ] Verificar RUT y datos de facturación de la comisión con el contador actual del SaaS.
-- [ ] Imprimir/firmar primero con 1 comercio y 1 repartidor amigos y leerlo en voz alta con ellos:
-      si algo no se entiende, se reescribe antes de firmar con los demás.
+- [ ] Probar el flujo completo con 1 comercio y 1 repartidor amigos **desde su propio celular**:
+      si algo no se entiende sin ayuda, se reescribe antes de abrir el registro a los demás.
 - [ ] Intentar la revisión gratuita: consultorio jurídico universitario (Manizales) o Cámara de
       Comercio. Si se logra, este README registra fecha y quién lo miró.
 - [ ] Separar de las primeras ganancias el presupuesto de revisión profesional **antes de escalar**.
