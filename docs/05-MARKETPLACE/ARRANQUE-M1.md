@@ -62,14 +62,40 @@ POSTGIS_TEST_DATABASE_URL=postgresql://USUARIO:CLAVE@HOST:5432/orderfox_m1_test 
   python scripts/marketplace/test_m1_postgis.py
 ```
 
-La suite general se ejecuta con las variables de prueba de CI, usando SQLite. La prueba
-PostGIS y la validación en Oracle/espejo quedan pendientes hasta ejecutarse en esos
-entornos. No marcar VLZ-48 como Done hasta completar sus criterios de aceptación.
+### Repetición con la imagen PostGIS
+
+La imagen `postgis/postgis:14-3.4` inicializa PostGIS y otras extensiones en la
+base indicada por `POSTGRES_DB`. No usar esa base inicial para el script: requiere
+una BD vacía sin `postgis` ni `pg_trgm` para probar el guard. En el contenedor
+**desechable y verificado**, crear otra base a partir de `template0`, por ejemplo:
+
+```powershell
+# Solo dentro del contenedor de prueba; usar un nombre nuevo que termine en _m1_test.
+docker exec orderfox-postgis-m1 createdb -U postgres -T template0 orderfox_repeat_m1_test
+# Configurar POSTGIS_TEST_DATABASE_URL apuntando a esa nueva base, con las credenciales
+# locales de prueba, y ejecutar el script anterior desde el repositorio.
+```
+
+No hace falta retirar extensiones ni esquemas con `CASCADE`: usar una base nueva.
+No ejecutar comandos de limpieza sobre una instancia con datos reales. Al crear un
+contenedor local nuevo, publicar el puerto solo en loopback (p. ej. `127.0.0.1:5435:5432`),
+no en todas las interfaces. CI crea una base separada; su ejecución en GitHub aún
+no ha sido confirmada.
+
+### Evidencia
+
+Según el informe del agente de terminal compartido por Daniel, la prueba pasó en
+PostgreSQL 14 + PostGIS 3.4.3 real, dentro de `orderfox_m1_test` en un contenedor
+local desechable. Salida reportada: `M1: guard, upgrade, PostGIS/GiST, legado,
+downgrade y re-upgrade OK`. No tenemos el log completo adjunto ni verificamos esa
+ejecución de manera independiente. No se tocó Oracle ni la base local habitual.
+Esta prueba no sustituye la validación en una BD espejo restaurada ni el paso 0 de
+Oracle. **VLZ-48 sigue en progreso**, no se debe marcar Done todavía.
 
 Evidencia local del 2026-10-29: suite SaaS **816 pruebas aprobadas** con las variables
 ficticias de Clerk de CI; sintaxis Python y generación SQL offline de M1 correctas.
-No había PostgreSQL/PostGIS disponible en el entorno, así que la prueba PostGIS
-preparada para CI **aún no se ha ejecutado aquí**. Además `pip-audit --strict` informa
+En el sandbox de desarrollo no había PostgreSQL/PostGIS para repetir la prueba; la
+evidencia externa consta arriba. Además `pip-audit --strict` informa
 dos vulnerabilidades en la dependencia preexistente `filelock==3.20.3`
 (CVE-2026-112909 y CVE-2026-112910): la puerta de seguridad CI puede fallar y hay que
 resolverlo por separado, sin declarar esta tarea terminada.
@@ -77,3 +103,14 @@ resolverlo por separado, sin declarar esta tarea terminada.
 La unión de cabezas no cambia tablas por sí misma; si un entorno aún tiene migraciones
 anteriores pendientes, Alembic también las aplicará antes de M1. Hay que revisar el
 estado y el plan de migración de la BD espejo y de Oracle, no asumir que solo corre M1.
+
+### Revisión inicial de `filelock`
+
+El 2026-10-29 `pip-audit --strict -r requirements-dev.txt` volvió a reportar
+CVE-2026-112909 y CVE-2026-112910 para `filelock==3.20.3`; señala como corrección
+`4.2.1`. `safety==3.6.2`, usado en dependencias de desarrollo, exige `filelock<4.0`;
+la metadata de `safety==3.8.1` conserva ese límite. **No basta subir `filelock` a 4.x**
+sin resolver la compatibilidad: se tratará separadamente y no se ha modificado el pin.
+`pip-audit --strict -r requirements.txt` no reportó vulnerabilidades en esa revisión;
+esto no equivale a asegurar la ausencia de riesgos en producción. CI audita
+`requirements-dev.txt` y puede fallar mientras persista el conflicto.
