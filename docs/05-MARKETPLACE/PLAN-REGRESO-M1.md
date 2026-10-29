@@ -139,3 +139,11 @@ migración mediante Alembic sobre un esquema reducido y no ensaya el deploy real
 arranque de la versión anterior, un fallo real de salud, roles globales, pagos,
 webhooks, conciliación ni los tiempos/RPO de Oracle. No resuelve ni marca completos los
 puntos pendientes del simulacro integral de arriba y no autoriza desplegar.
+
+**Evidencia del 2026-10-29:** en el commit `e4808ac`, la corrida de GitHub
+[40923928586](https://github.com/danielririver01/Orderfox/actions/runs/40923928586)
+aprobó el paso «Rehearse M1 recovery with synthetic data», además del resto de CI;
+el job de despliegue no se ejecutó por ser un PR. En desarrollo se aprobaron 835
+pruebas locales (antes de añadir el reporte de etapas al simulacro). Los controles de
+URL/entorno fueron probados aparte. Este resultado corresponde únicamente al alcance
+parcial descrito; los ensayos integrales y la preparación operativa siguen pendientes.
