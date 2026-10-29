@@ -15,6 +15,7 @@
 | Arranque | **Fase 0 primero**: auditar, decidir y dejar backlog fino antes de construir |
 | Gestión | Proyecto nuevo en Linear (equipo VLZ), épicos por fase con cadena de bloqueos |
 | Web vs. marketplace | **La web no la reemplaza el marketplace: se complementan.** La web/menú propio con su link y su marca es la **suscripción** de siempre (su «casa propia»); el marketplace es el «centro comercial»: **entrar no cobra mensualidad**, se paga la comisión v1 (12%/10%) **solo cuando se vende**. Vender un solo producto en el marketplace jamás exige suscripción; quien quiera su casa propia, toma la suscripción |
+| Descubrimiento justo | **Sin preferidos secretos:** nadie compra posición con la suscripción ni por llegar primero. El orden usa disponibilidad, relevancia (categoría/marca), calificación verificada, precio total, domicilio y ETA; con **rotación de exposición para vendedores nuevos**, tope por tienda en la primera pantalla y filtros del cliente (marca, tienda, precio, abierto ahora). La publicidad pagada solo podrá existir post-piloto, etiquetada como «Publicidad» y separada del orden orgánico |
 
 ## Auditoría exprés contra el repo (detalle fino: [AUDITORIA-BACKEND.md](AUDITORIA-BACKEND.md) — VLZ-39 ✅)
 
