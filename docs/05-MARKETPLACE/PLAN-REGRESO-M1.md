@@ -259,11 +259,23 @@ El programa exige activación explícita, las URL y el directorio sintéticos ya
 un identificador de contenedor del servicio de CI y un runner hospedado. También
 comprueba imagen, estado y puerto antes de detenerlo y no hereda `DOCKER_HOST`. Estos
 controles reducen errores, no son protección contra manipulación deliberada. Nunca
-usarlo en máquinas propias ni con servicios o datos reales. El resultado solo puede
-darse por aprobado después de verificar la corrida de la revisión correspondiente.
+usarlo en máquinas propias ni con servicios o datos reales.
+
+**Evidencia del 2026-10-29:** en el commit `4f82f0f9484475e1e60cefd26c48d5e55284699f`,
+[CI 40932862997](https://github.com/danielririver01/Orderfox/actions/runs/40932862997)
+aprobó «Rehearse real PostGIS outage and recovery in CI» y la suite. Se validaron en
+local 56 pruebas focales, incluidas las guardas y el reinicio ante errores del ensayo.
 
 **Límites:** la caída es real para ese contenedor desechable, no reproduce todas las
 fallas posibles ni el comportamiento de servicios en producción. La aplicación corre
 como Flask test client en procesos nuevos, no como Gunicorn/systemd ni con tráfico,
 webhooks o trabajos en vuelo. El ensayo no demuestra cómo recuperar escrituras perdidas,
 ni mide el RTO/RPO real. El tiempo de CI no es una promesa de recuperación.
+
+Se preparó un segundo ensayo `test_m1_same_app_outage.py` para mantener **una misma
+instancia Flask** viva durante otra caída del mismo servicio desechable: se comprueba
+200 y lectura del pedido antes, 503 durante la desconexión real y 200 con lectura tras
+reiniciar. Usa las mismas guardas, reinicio en `finally`, red externa bloqueada y un
+entorno de variables mínimo. Sigue siendo un cliente de prueba, no Gunicorn/systemd ni
+tráfico real. El resultado de esta ampliación debe verificarse en CI para el commit
+correspondiente; no inferirlo del ensayo anterior.
