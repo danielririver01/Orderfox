@@ -3,6 +3,11 @@
 > Todos los montos en COP. **Aprobadas por el fundador el 2026-10-28** (paquete v1 tal como se
 > propuso). Estas tarifas son la **versión 1** de las `commission_rules`: al confirmarse cada
 > pedido, la regla aplicada queda congelada en el pedido y no cambia después.
+>
+> **Acceso al marketplace:** entrar **no cobra mensualidad**. La comisión por venta es el costo
+> del canal: un vendedor que venda un solo producto (la crema de mano del ejemplo) no paga nada
+> mientras no venda. La web/menú propio con link y marca sigue siendo la **suscripción** de
+> siempre — es otro canal (su «casa propia»), opcional, y jamás requisito para vender aquí.
 
 ## 1. Las tarifas
 

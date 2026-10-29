@@ -14,6 +14,7 @@
 | Ciudad piloto | **Riosucio, Caldas** — metas del dossier: 20 comercios, 15 repartidores, primeros 200 pedidos en 60–90 días |
 | Arranque | **Fase 0 primero**: auditar, decidir y dejar backlog fino antes de construir |
 | Gestión | Proyecto nuevo en Linear (equipo VLZ), épicos por fase con cadena de bloqueos |
+| Web vs. marketplace | **La web no la reemplaza el marketplace: se complementan.** La web/menú propio con su link y su marca es la **suscripción** de siempre (su «casa propia»); el marketplace es el «centro comercial»: **entrar no cobra mensualidad**, se paga la comisión v1 (12%/10%) **solo cuando se vende**. Vender un solo producto en el marketplace jamás exige suscripción; quien quiera su casa propia, toma la suscripción |
 
 ## Auditoría exprés contra el repo (detalle fino: [AUDITORIA-BACKEND.md](AUDITORIA-BACKEND.md) — VLZ-39 ✅)
 
