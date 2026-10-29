@@ -17,7 +17,7 @@ def validate_url(raw):
         url = make_url(raw)
         valid = (url.drivername == 'postgresql' and url.host == '127.0.0.1'
                  and url.port == 5432 and url.database in {
-                     'orderfox_m1_test', 'orderfox_full_restore_m1_test'}
+                     'orderfox_m1_test', 'orderfox_full_restore_m1_test', 'orderfox_m2_draft_test'}
                  and url.username == 'orderfox' and bool(url.password) and not url.query)
     except (ArgumentError, ValueError, TypeError):
         valid = False

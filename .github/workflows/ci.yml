@@ -101,6 +101,19 @@ jobs:
           M1_OLD_APP_DIR: ${{ runner.temp }}/orderfox-old-app
         run: python scripts/marketplace/test_m1_same_app_outage.py
 
+      - name: Exercise isolated M2 draft on synthetic PostgreSQL
+        env:
+          PGPASSWORD: orderfox2026
+          M2_DRAFT_SYNTHETIC_ONLY: "yes"
+          M2_DRAFT_DATABASE_URL: postgresql://orderfox:orderfox2026@127.0.0.1:5432/orderfox_m2_draft_test
+          M1_FULL_RECOVERY_SYNTHETIC_ONLY: "yes"
+          M1_FULL_RECOVERY_SOURCE_URL: postgresql://orderfox:orderfox2026@127.0.0.1:5432/orderfox_m1_test
+          M1_FULL_RECOVERY_TARGET_URL: postgresql://orderfox:orderfox2026@127.0.0.1:5432/orderfox_full_restore_m1_test
+          M1_OLD_APP_DIR: ${{ runner.temp }}/orderfox-old-app
+        run: |
+          createdb -h 127.0.0.1 -U orderfox --template=template0 orderfox_m2_draft_test
+          python scripts/marketplace/test_m2_draft_postgis.py
+
       - name: Rehearse M1 recovery with synthetic data
         env:
           PGPASSWORD: orderfox2026

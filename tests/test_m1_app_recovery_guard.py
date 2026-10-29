@@ -23,7 +23,7 @@ def test_rejects_dangerous_urls(url):
         smoke.validate_url(url)
 
 
-@pytest.mark.parametrize('database', ['orderfox_m1_test', 'orderfox_full_restore_m1_test'])
+@pytest.mark.parametrize('database', ['orderfox_m1_test', 'orderfox_full_restore_m1_test', 'orderfox_m2_draft_test'])
 def test_only_synthetic_ci_database_is_accepted(database):
     url = f'postgresql://orderfox:test@127.0.0.1:5432/{database}'
     assert smoke.validate_url(url).database == database
