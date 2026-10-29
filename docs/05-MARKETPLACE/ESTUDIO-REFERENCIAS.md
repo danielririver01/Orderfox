@@ -14,7 +14,9 @@ El fundador envió los otros tres comprimidos con 7-Zip: cada uno cupo en una so
 | Rappi | `com.grability.rappi`, 8.41.20261021-90044 | `3510c62591b40d060a117e1032924284286052fc1bb68d5fc30db90354b22bdb` | Declara ser Rappi; no se ejecutó. |
 | Uber Eats | `com.ubercab.eats`, 6.346.10005 | `1b025f21f2ae856f072d0610a9e33f81c74071114e1f725b805ac863f7d9ef68` | Declara ser Uber Eats; no se ejecutó. |
 
-Los hashes confirman que los extraídos son iguales a los originales compartidos, no su autenticidad. REA no verificó criptográficamente las firmas y no detectó el payload Flutter AOT buscado en los tres; eso no caracteriza su arquitectura completa. No se han observado sus pantallas en ejecución.
+Los hashes confirman que los extraídos son iguales a los originales compartidos, no su autenticidad. REA no verificó criptográficamente las firmas y no detectó el payload Flutter AOT buscado en los tres; eso no caracteriza su arquitectura completa. Los cuatro APK base declaran `com.android.vending.splits.required=true`, por lo que podrían faltar componentes necesarios para su instalación o para analizar otras partes; la ausencia de un payload en los archivos recibidos no demuestra su ausencia en la aplicación completa. No se han observado sus pantallas en ejecución.
+
+El resultado del bloque y las propuestas para Velzia están en [ANALISIS-UX-REFERENCIAS.md](ANALISIS-UX-REFERENCIAS.md).
 
 ## Primera entrega: archivos y verificación
 
