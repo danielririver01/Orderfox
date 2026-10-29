@@ -11,5 +11,7 @@ flake8==7.2.0
 # Security scanning
 bandit==1.8.3
 pip-audit==2.10.1
-filelock==3.20.3  # transitivo vulnerable (safety/virtualenv): fijado por la auditoría
-safety==3.6.2
+# filelock==4.2.4: corregidos CVE-2026-112909 / CVE-2026-112910.
+# Nota: safety (>=3.8.1) sigue exigiendo filelock<4.0; si se reintrodujera
+# safety, moverlo a un archivo aparte no auditado por pip-audit.
+filelock==4.2.4
