@@ -19,6 +19,10 @@ Abrir el servidor en el navegador. En computador se ve una presentación con un 
 - Aún faltan estados y pantallas del recorrido de clientes, las superficies de comercios, repartidores y operador, y sus revisiones respectivas. El mapa completo está en [MAPA-PANTALLAS.md](../MAPA-PANTALLAS.md).
 - La aprobación se solicita pantalla por pantalla; esta propuesta no completa D.1 ni D.2 y no autoriza implementar las pantallas del producto.
 
+## Caché del navegador
+
+Los CSS y scripts de `index.html` llevan el mismo parámetro `v`. Al cambiar cualquiera de esos archivos, actualiza el valor en **todos** los recursos; así se evita mezclar el catálogo nuevo con un `app.js` antiguo almacenado por el navegador o el proxy. La prueba `tests/test_marketplace_prototype_cache.py` comprueba que usen la misma versión y que exista un mensaje si JavaScript no carga.
+
 ## Comprobaciones de esta propuesta
 
 El 29 de octubre de 2026 se verificaron localmente sintaxis y recorridos automatizados en Chromium (1440 × 950, 390 × 844 y 320 × 568): entrada a las cuatro categorías, filtros, selección y compra simulada de productos distintos de comida, búsqueda global sin sensibilidad a tildes, carrito y rechazo de cambio de tienda. También se probaron opciones de hamburguesa, sustitución aceptada de tienda, regreso al filtro, dirección y búsqueda con texto escapado. No se detectó desbordamiento horizontal en el inicio ni errores JavaScript durante esos recorridos. Esto no sustituye pruebas en dispositivos reales, accesibilidad completa, mala conexión ni revisión visual del fundador.
