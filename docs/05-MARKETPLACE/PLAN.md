@@ -35,6 +35,7 @@ repartidores y despacho, libro de comisiones/liquidaciones multiactor, push ni a
 | [DISENO-DE-DATOS.md](DISENO-DE-DATOS.md) | DER, entidades, integridad y plan de migraciones M1–M6 | VLZ-43 ✅ |
 | [ARQUITECTURA-MOVIL.md](ARQUITECTURA-MOVIL.md) | Monorepo Expo: 3 apps, paquetes compartidos, auth, push, publicación | VLZ-44 ✅ |
 | [BACKLOG.md](BACKLOG.md) | Backlog fino Fases 1–5: tareas con aceptación, dependencias, tamaños y demo de cierre del MVP | VLZ-45 ✅ |
+| [COTIZACIONES.md](COTIZACIONES.md) | Costos del piloto: mapas (Google gana, US$0 en piloto), Expo/EAS, tiendas, nube y WhatsApp; costo por pedido | VLZ-42 ✅ |
 
 ## Índice de tareas (Linear, equipo VLZ)
 
