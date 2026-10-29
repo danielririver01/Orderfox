@@ -178,3 +178,34 @@ Gunicorn, no cambia código real de un servidor, el fallo se inyecta y no es una
 real de la base, y no prueba Mercado Pago, reintentos de webhook, conciliación de
 pedidos posteriores ni recuperación de todos los servicios/escritores de producción.
 Los controles, responsables, backup actualizado y ventana autorizada siguen pendientes.
+
+## Comparación de evidencia ficticia después de restaurar
+
+El ensayo `test_m1_recovery.py` también crea una tabla **de juguete**, que no es el
+modelo de pagos del producto. Tras el respaldo inventa un pedido y pagos posteriores y
+conserva una lista de observaciones ficticias en memoria, separada del backup. Al
+restaurar compara esa lista con las filas restauradas: señala un pedido ausente, un
+pago ausente de un pedido que sí existía y un identificador con observaciones
+contradictorias; avisos idénticos no generan hallazgos duplicados. La comparación no
+escribe, reenvía ni reconstruye nada. `synthetic_reconciliation.py` y sus pruebas son
+solo un ejemplo didáctico con identificadores marcados `fake-`, no una herramienta
+para datos reales ni un sistema de conciliación.
+
+**Limitaciones decisivas:** el supuesto libro externo se fabricó para el ensayo; no
+se ha demostrado dónde conservar evidencia real fuera de la BD, ni su integridad,
+completitud, fuente, protección o conciliación. No se consultó al proveedor ni se probó
+el flujo del marketplace (todavía por implementar). Los importes y estados del ejemplo
+no representan todos los casos reales, como pagos parciales, reembolsos o disputas.
+Coincidir en esta comparación no autoriza reabrir ni hacer movimientos. La revisión
+humana y un procedimiento operativo verificado siguen siendo necesarios.
+
+### Hallazgo separado: recarga de tokens del SaaS
+
+Al probar con proveedor simulado una notificación firmada de recarga de tokens ya
+existente, se reprodujo un error 500 (`UnboundLocalError`): una importación local de
+`User` ocultaba la importación del módulo. Se corrigió esa importación y se agregaron
+pruebas del endpoint con SDK simulado: firma válida y duplicado **secuencial** acreditan
+una vez; firma inválida y pago pendiente no acreditan. Se requiere CI para la revisión
+correspondiente. Esto no prueba concurrencia ni entrega o reintentos reales del
+proveedor, no resuelve la recuperación después de una restauración y no implementa
+pagos de pedidos del marketplace.

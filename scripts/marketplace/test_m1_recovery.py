@@ -95,6 +95,11 @@ def run():
     target = validated_url(os.environ.get('M1_RECOVERY_TARGET_URL', ''), TARGET)
     if source.password != target.password:
         raise ValueError('Las dos bases de prueba deben usar el mismo usuario de CI')
+    # El módulo de ejemplo no toca la red ni escribe datos, solo compara pruebas ficticias.
+    if str(ROOT) not in sys.path:
+        sys.path.insert(0, str(ROOT))
+    from scripts.marketplace.synthetic_reconciliation import FakePayment, compare_synthetic
+
     # Evitar que variables libpq del entorno modifiquen host, servicio o conexión.
     for name in list(os.environ):
         if name.startswith('PG'):
@@ -113,8 +118,12 @@ def run():
             conn.execute(text('CREATE TABLE restaurants (id integer PRIMARY KEY, name text NOT NULL)'))
             conn.execute(text('CREATE TABLE orders (id integer PRIMARY KEY, restaurant_id integer '
                               'NOT NULL REFERENCES restaurants(id), label text NOT NULL, amount integer NOT NULL)'))
+            conn.execute(text('CREATE TABLE toy_payments (id text PRIMARY KEY, order_id integer '
+                              'NOT NULL REFERENCES orders(id), amount integer NOT NULL)'))
             conn.execute(text("INSERT INTO restaurants VALUES (1, 'Restaurante ficticio')"))
             conn.execute(text("INSERT INTO orders VALUES (1, 1, 'Pedido ficticio previo', 12500)"))
+            conn.execute(text("INSERT INTO orders VALUES (3, 1, 'Pedido previo sin pago ficticio', 4200)"))
+            conn.execute(text("INSERT INTO toy_payments VALUES ('fake-payment-before', 1, 12500)"))
         with src_engine.connect() as conn:
             before = rows(conn)
 
@@ -163,17 +172,42 @@ def run():
             # Escribir después del respaldo demuestra que restaurarlo puede perder datos.
             with src_engine.begin() as conn:
                 conn.execute(text("INSERT INTO orders VALUES (2, 1, 'Pedido ficticio posterior', 8000)"))
-                require(len(rows(conn)) == 2, 'no se conservó el pedido posterior')
+                conn.execute(text("INSERT INTO toy_payments VALUES ('fake-payment-after', 2, 8000)"))
+                conn.execute(text("INSERT INTO toy_payments VALUES ('fake-payment-late', 3, 4200)"))
+                require(len(rows(conn)) == 3, 'no se conservó el pedido posterior')
+            # Libro externo INVENTADO mantenido en memoria independientemente del respaldo.
+            # El duplicado y la contradicción representan avisos, no un proveedor real.
+            provider = [
+                FakePayment('fake-payment-before', 'fake-order-1', 12500, 'approved'),
+                FakePayment('fake-payment-after', 'fake-order-2', 8000, 'approved'),
+                FakePayment('fake-payment-after', 'fake-order-2', 8000, 'approved'),
+                FakePayment('fake-payment-late', 'fake-order-3', 4200, 'approved'),
+                FakePayment('fake-payment-conflict', 'fake-order-1', 12500, 'approved'),
+                FakePayment('fake-payment-conflict', 'fake-order-1', 12500, 'pending'),
+            ]
             subprocess.run(['pg_restore', '--exit-on-error', '--no-owner', '--no-privileges',
                             '--dbname', TARGET, backup], env=clean_environment(target), check=True,
                            stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
             with dst_engine.connect() as conn:
                 require(rows(conn) == before, 'cambió el legado sintético')
-                require(len(rows(conn)) == 1, 'el pedido posterior apareció en el respaldo previo')
+                require(len(rows(conn)) == 2, 'el pedido posterior apareció en el respaldo previo')
                 require(not M1_TABLES.intersection(inspect(conn).get_table_names()),
-                        'quedaron tablas M1 tras abortar')
-        print('Simulacro sintético OK: fallo transaccional, lectura legado y restauración aislada; '
-              'el pedido posterior requiere conciliación')
+                        'aparecieron tablas M1 en el respaldo anterior')
+                STAGE = 'comparar evidencia ficticia sin corregir datos'
+                restored_orders = {f'fake-order-{r.id}': r.amount for r in
+                                   conn.execute(text('SELECT id, amount FROM orders'))}
+                restored_payments = {r.id: (f'fake-order-{r.order_id}', r.amount) for r in
+                                     conn.execute(text('SELECT id, order_id, amount FROM toy_payments'))}
+                findings = compare_synthetic(restored_orders, restored_payments, provider)
+                require(findings == {'fake-payment-before': 'coincide_en_ejercicio',
+                                     'fake-payment-after': 'pedido_ausente',
+                                     'fake-payment-late': 'pago_ausente',
+                                     'fake-payment-conflict': 'evidencia_conflictiva'},
+                        'la comparación ficticia no detectó las diferencias esperadas')
+                require(len(rows(conn)) == 2 and len(restored_payments) == 1,
+                        'la comparación no debe modificar los registros')
+        print('Simulacro sintético OK: fallo transaccional, restauración y comparación ficticia; '
+              'las diferencias requieren revisión humana')
     finally:
         src_engine.dispose()
         dst_engine.dispose()
