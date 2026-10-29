@@ -107,9 +107,11 @@ Inicio operativo con estado abierto/cerrado y cola de pedidos. Nuevos → acepta
 
 Pantalla de disponibilidad voluntaria; oferta con pago propio, trayecto/tiempo y bonos propios relevantes, más aceptar o rechazar sin castigo. Tras aceptación confirmada: recogida, navegación, entrega y ayuda contextual. El detalle de ganancias muestra pagos, propinas y bonos propios; propina 100% del repartidor y ningún porcentaje de comisión del comercio. Misiones/niveles no anulan el piso de pago. Los mecanismos de confirmación y escenarios de fallo deben validarse antes de implementar.
 
-## 5. Comparación con la maqueta actual
+## 5. Comparación con la primera maqueta
 
-La maqueta aislada es una primera propuesta visual, no un producto. Evaluación de sus archivos locales, no de apps externas:
+**Corrección tras revisión de Daniel:** la primera propuesta parecía un menú digital en aplicación, no un marketplace. Faltaba elegir claramente entre tipos de compra y descubrir productos fuera de comida. Se preparó una nueva iteración con categorías de Comida, Mercado, Farmacia y Tiendas, búsqueda global y productos/comercios ficticios para explorar. Esta corrección es una propuesta pendiente de revisión, no aprobación. Farmacia ilustra cuidado personal, no venta de medicamentos. Ver [README del prototipo](prototipo/README.md) para su alcance actual.
+
+La tabla siguiente conserva la evaluación de la **versión anterior** como evidencia del diagnóstico, no como descripción de la nueva maqueta:
 
 | Prioridad | Situación actual | Próxima propuesta para revisión |
 |---|---|---|
@@ -123,7 +125,7 @@ La maqueta aislada es una primera propuesta visual, no un producto. Evaluación 
 | Posterior | Pedidos y cuenta son estados de muestra; no hay seguimiento, ayuda ni calificación. | Diseñar estados futuros sin afirmar que estén en el alcance operativo de la Fase 1. |
 | Pendiente | Hay datos, imágenes, notas, ETA y precios ficticios; hay chequeos de escritorio/móvil, no una auditoría completa. | Probar contraste, tamaños táctiles, lector de pantalla, navegación y mala conexión en las iteraciones pertinentes. |
 
-No se han aplicado estos cambios ni aprobado pantallas en este bloque.
+Algunas brechas de esta tabla se abordaron en la nueva iteración descrita arriba; otras siguen pendientes. No hay pantallas aprobadas.
 
 ## 6. Secuencia recomendada al retomar
 

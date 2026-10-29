@@ -2,25 +2,8 @@
    No conecta servicios, no autentica, no guarda datos y no procesa pagos. */
 'use strict';
 
-const shops = [
-  { id: 'mesa', name: 'La Mesa del Parque', kind: 'Comida casera', category: 'Comida', img: 'assets/mesa-riosucio.jpg', rating: '4.8', reviews: '48', time: '25–35 min', minutes: 25, fee: 5300, description: 'Sabores de casa, hechos con cariño.', badge: 'Comida casera', menu: [
-    { id: 'almuerzo', name: 'Almuerzo de la casa', description: 'Pollo a la plancha, arroz, arepa, aguacate y ensalada.', price: 18500, img: 'assets/mesa-riosucio.jpg', choice: { title: 'Elige tu acompañante', values: ['Arroz blanco', 'Ensalada adicional'] }, extra: { name: 'Aguacate extra', price: 2500 } },
-    { id: 'bowl', name: 'Bowl de pollo y maduro', description: 'Pollo asado, arroz, maduro y ensalada fresca.', price: 21000, img: 'assets/bowl.jpg' },
-  ]},
-  { id: 'brasa', name: 'La Esquina Burger', kind: 'Hamburguesas', category: 'Hamburguesas', img: 'assets/burger.jpg', rating: null, reviews: null, time: '30–40 min', minutes: 30, fee: 6100, description: 'Hamburguesas artesanales para disfrutar.', badge: 'Nuevo', menu: [
-    { id: 'burger', name: 'Hamburguesa de la casa', description: 'Carne a la parrilla, queso, vegetales y papas.', price: 24500, img: 'assets/burger.jpg', choice: { title: 'Elige tu acompañante', values: ['Papas a la francesa', 'Ensalada fresca'] }, extra: { name: 'Queso extra', price: 2000 } },
-  ]},
-  { id: 'patio', name: 'El Patio', kind: 'Comida casera', category: 'Comida', img: 'assets/bowl.jpg', rating: '4.7', reviews: '32', time: '30–45 min', minutes: 30, fee: 5300, description: 'Una buena pausa, con sabor de casa.', badge: 'Comida casera', menu: [
-    { id: 'patio-bowl', name: 'Plato del patio', description: 'Pollo, arroz, maduro, aguacate y ensalada.', price: 19500, img: 'assets/bowl.jpg' },
-  ]},
-];
-const categories = [
-  { name: 'Todos', icon: 'apps' },
-  { name: 'Comida', img: 'assets/bowl.jpg' },
-  { name: 'Hamburguesas', img: 'assets/burger.jpg' },
-  { name: 'Tiendas', icon: 'storefront' },
-];
-const state = { page: 'home', category: 'Todos', query: '', order: 'relevancia', store: null, cart: [], modal: null, quantity: 1, location: 'Centro, Riosucio', choice: '', extra: false, cartBack: 'home' };
+
+const state = { page: 'home', category: 'Todos', subcategory: 'Todos', storeBack: 'home', query: '', order: 'relevancia', store: null, cart: [], modal: null, quantity: 1, location: 'Centro, Riosucio', choice: '', extra: false, cartBack: 'home' };
 const app = document.querySelector('#app');
 const overlay = document.querySelector('#overlay-root');
 const icon = (name) => `<span class="icon" aria-hidden="true">${name}</span>`;
@@ -42,30 +25,53 @@ function globalCart() {
   return state.cart.length ? `<div class="global-cart"><button data-action="open-cart"><span class="cart-badge">${cartCount()}</span><span>Ver carrito <small>${escapeText(cartStore().name)}</small></span><strong>${money(subtotal())}</strong>${icon('arrow_forward')}</button></div>` : '';
 }
 function searchForm() {
-  return `<form class="search-form" id="search-form" role="search">${icon('search')}<input name="q" value="${escapeText(state.query)}" aria-label="Buscar tiendas o productos" placeholder="¿Qué se te antoja hoy?" autocomplete="off"><button type="submit" aria-label="Buscar">${icon('arrow_forward')}</button></form>`;
+  return `<form class="search-form" id="search-form" role="search">${icon('search')}<input name="q" value="${escapeText(state.query)}" aria-label="Buscar tiendas o productos" placeholder="Busca productos o comercios" autocomplete="off"><button type="submit" aria-label="Buscar">${icon('arrow_forward')}</button></form>`;
 }
 function categoryBar() {
-  return `<div class="categories" aria-label="Categorías">${categories.map((item) => `<button class="category ${state.category === item.name ? 'active' : ''}" data-action="category" data-category="${item.name}" aria-pressed="${state.category === item.name}"><span class="category-image">${item.img ? `<img src="${item.img}" alt="">` : icon(item.icon)}</span><span>${item.name}</span></button>`).join('')}</div>`;
+  return `<div class="market-categories" aria-label="Tipos de compra">${categories.map((item, index) => `<button class="market-category" data-action="category" data-category="${item.name}"><img src="${item.img}" alt=""><span class="category-shade"></span><span class="category-copy"><span class="category-number">0${index + 1} / EXPLORAR</span><strong>${item.name}</strong><small>${item.subtitle}</small></span><span class="category-arrow">${icon('arrow_outward')}</span></button>`).join('')}</div>`;
+}
+function productCard(shop, item) {
+  return `<button class="discover-product" data-action="discover-product" data-id="${item.id}" data-store="${shop.id}" aria-label="Ver ${item.name} de ${shop.name}"><img src="${item.img}" alt=""><span class="discover-product-copy"><strong>${item.name}</strong><small>${shop.name} · ${shop.category}</small><b>${money(item.price)}</b></span><span class="product-arrow">${icon('add')}</span></button>`;
+}
+const normalize = (value) => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase('es');
+function matchingProducts(query = '', category = 'Todos', subcategory = 'Todos') {
+  const q = normalize(query.trim());
+  return shops.filter((shop) => category === 'Todos' || shop.category === category).flatMap((shop) => shop.menu.filter((item) => (subcategory === 'Todos' || item.type === subcategory) && (!q || normalize(`${item.name} ${item.description} ${item.type}`).includes(q))).map((item) => ({ shop, item })));
 }
 function shopCard(shop) {
   return `<button class="shop-card" data-action="store" data-id="${shop.id}" aria-label="Ver ${escapeText(shop.name)}"><div class="shop-image"><img src="${shop.img}" alt=""><span class="shop-overlay"></span><span class="shop-pill ${shop.badge === 'Nuevo' ? 'new' : ''}">${shop.badge}</span></div><div class="shop-details"><div><div class="shop-title">${shop.name}</div><div class="shop-subtitle">${shop.kind} · Riosucio</div></div><div class="shop-rating">${shop.rating ? `<span class="star">★</span> ${shop.rating} <span style="color:#978c7a;font-weight:500">(${shop.reviews})</span>` : '<span style="color:#d9c592">Nuevo</span>'}</div></div><div class="shop-meta"><span>${icon('schedule')} ${shop.time}</span><span>${icon('delivery_dining')} Domicilio ${money(shop.fee)}</span></div></button>`;
 }
 function filteredShops() {
-  const q = state.query.trim().toLocaleLowerCase('es');
-  let result = shops.filter((shop) => (state.category === 'Todos' || shop.category === state.category) && (!q || `${shop.name} ${shop.kind} ${shop.menu.map((item) => `${item.name} ${item.description}`).join(' ')}`.toLocaleLowerCase('es').includes(q)));
+  const q = normalize(state.query.trim());
+  let result = shops.filter((shop) => (state.category === 'Todos' || shop.category === state.category) && (state.subcategory === 'Todos' || shop.menu.some((item) => item.type === state.subcategory)) && (!q || normalize(`${shop.name} ${shop.kind} ${shop.category} ${shop.menu.map((item) => `${item.name} ${item.description}`).join(' ')}`).includes(q)));
   if (state.order === 'delivery') result = [...result].sort((a, b) => a.fee - b.fee);
   if (state.order === 'time') result = [...result].sort((a, b) => a.minutes - b.minutes);
   return result;
 }
+function sortChips() {
+  return `<div class="filters"><button class="chip ${state.order === 'relevancia' ? 'selected' : ''}" data-action="sort" data-order="relevancia">Para explorar</button><button class="chip ${state.order === 'delivery' ? 'selected' : ''}" data-action="sort" data-order="delivery">Menor domicilio</button><button class="chip ${state.order === 'time' ? 'selected' : ''}" data-action="sort" data-order="time">Más rápidos</button></div>`;
+}
+function marketplaceHeader() {
+  return `<div class="phone-header"><div class="top-row"><div><div class="delivery-label">ENTREGAR EN</div><button class="location-button" data-action="location">${icon('location_on')} ${escapeText(state.location)} <span class="icon chevron" aria-hidden="true">keyboard_arrow_down</span></button></div><button class="avatar" data-action="nav" data-page="profile" aria-label="Abrir cuenta de ejemplo"><img src="assets/velzia-mark.svg" alt=""></button></div><p class="greeting">TU CIUDAD, MÁS CERCA</p><h1 class="home-title market-title">Todo lo que necesitas,<br><em>en un solo lugar.</em></h1>${searchForm()}</div>`;
+}
 function home() {
   const results = filteredShops();
-  const filtered = state.category !== 'Todos' || state.query;
-  return `<div class="phone-scroll"><div class="phone-header"><div class="top-row"><div><div class="delivery-label">ENTREGAR EN</div><button class="location-button" data-action="location">${icon('location_on')} ${escapeText(state.location)} <span class="icon chevron" aria-hidden="true">keyboard_arrow_down</span></button></div><button class="avatar" data-action="nav" data-page="profile" aria-label="Abrir cuenta de ejemplo"><img src="assets/velzia-mark.svg" alt=""></button></div><p class="greeting">Hola, <b>vecino</b></p><h1 class="home-title">¿Qué se te antoja?</h1>${searchForm()}</div><div class="phone-content"><div class="section-head"><div><h2>Explora por categoría</h2><p>Para todos los antojos</p></div><button class="text-button" data-action="reset">Ver todo</button></div>${categoryBar()}<div class="section-head"><div><h2>${filtered ? 'Tus resultados' : 'Descubre comercios'}</h2><p>${filtered ? 'Tiendas de ejemplo para explorar' : 'Conoce lo que hay cerca de ti'}</p></div></div><div class="filters"><button class="chip ${state.order === 'relevancia' ? 'selected' : ''}" data-action="sort" data-order="relevancia">Para explorar</button><button class="chip ${state.order === 'delivery' ? 'selected' : ''}" data-action="sort" data-order="delivery">Menor domicilio</button><button class="chip ${state.order === 'time' ? 'selected' : ''}" data-action="sort" data-order="time">Más rápidos</button></div><div class="shop-list">${results.length ? results.map(shopCard).join('') : '<div class="empty-results">No hay resultados de ejemplo para esa búsqueda.<br>Prueba otra categoría o palabra.</div>'}</div><p class="mock-note">Comercios, calificaciones, tiempos y precios ficticios para revisar el diseño.</p></div></div>${globalCart()}${navigation('home')}`;
+  const products = state.query ? matchingProducts(state.query) : [];
+  const found = Boolean(results.length || products.length);
+  const resultsContent = state.query ? `<div class="result-heading"><div><span class="market-eyebrow">BÚSQUEDA DE EJEMPLO</span><h2>Resultados para “${escapeText(state.query)}”</h2></div><button class="text-button" data-action="reset">Limpiar</button></div>${products.length ? `<h3 class="market-subhead">Productos</h3><div class="product-list">${products.map(({shop,item}) => productCard(shop,item)).join('')}</div>` : ''}${results.length ? `<h3 class="market-subhead">Comercios</h3><div class="shop-list">${results.map(shopCard).join('')}</div>` : ''}${!found ? '<div class="empty-results">No encontramos resultados de ejemplo.<br>Intenta otra palabra o explora una categoría.</div>' : ''}` : `<div class="market-section-head"><div><span class="market-eyebrow">EXPLORA VELZIA</span><h2>¿Qué necesitas hoy?</h2><p>Elige una categoría para empezar</p></div></div>${categoryBar()}<div class="market-section-head discovery-head"><div><span class="market-eyebrow">CERCA DE TI</span><h2>Conoce los comercios</h2><p>Ejemplos de tu ciudad, en un solo lugar</p></div></div>${sortChips()}<div class="shop-list">${results.map(shopCard).join('')}</div>`;
+  return `<div class="phone-scroll">${marketplaceHeader()}<div class="phone-content">${resultsContent}<p class="mock-note">Maqueta con comercios, productos, precios y tiempos ficticios. No indica disponibilidad real.</p></div></div>${globalCart()}${navigation('home')}`;
+}
+function categoryPage() {
+  const selected = categories.find((item) => item.name === state.category);
+  if (!selected) { state.category = 'Todos'; state.subcategory = 'Todos'; state.page = 'home'; return home(); }
+  const results = filteredShops();
+  const products = matchingProducts('', state.category, state.subcategory);
+  return `${header(selected.name, 'home')}<div class="phone-scroll"><div class="category-hero"><img src="${selected.img}" alt=""><div><span class="market-eyebrow">EXPLORA POR CATEGORÍA</span><h1>${selected.name}</h1><p>${selected.subtitle}</p></div></div><div class="phone-content category-content"><div class="category-heading"><h2>Encuentra lo que buscas</h2><p>Escoge un tipo de producto</p></div><div class="category-filters" aria-label="Filtrar por tipo de producto">${selected.filters.map((filter) => `<button class="chip ${state.subcategory === filter ? 'selected' : ''}" data-action="subcategory" data-filter="${filter}" aria-pressed="${state.subcategory === filter}">${filter}</button>`).join('')}</div><div class="category-heading"><span class="market-eyebrow">PRODUCTOS DE EJEMPLO</span><h2>Explora productos</h2><p>Selecciona uno para ver sus detalles</p></div><div class="product-list">${products.length ? products.map(({shop,item}) => productCard(shop,item)).join('') : '<div class="empty-results">No hay productos de ejemplo en este filtro.</div>'}</div><div class="category-heading"><span class="market-eyebrow">TAMBIÉN PUEDES EXPLORAR</span><h2>Comercios de ${selected.name.toLocaleLowerCase('es')}</h2><p>Abre una tienda para ver su catálogo</p></div>${sortChips()}<div class="shop-list">${results.length ? results.map(shopCard).join('') : '<div class="empty-results">No hay comercios de ejemplo en este filtro.</div>'}</div><p class="mock-note">Estos nombres, productos, precios y tiempos son ficticios.</p></div></div>${globalCart()}${navigation('home')}`;
 }
 function storePage() {
   const shop = selectedStore();
   if (!shop) { state.page = 'home'; return home(); }
-  return `${header('Tienda')}<div class="phone-scroll"><div class="store-cover"><img src="${shop.img}" alt=""></div><div class="store-content"><span class="hero-kicker">COMERCIO DE EJEMPLO</span><h1 class="store-title">${shop.name}</h1><div class="store-desc">${shop.description}</div><div class="store-data"><span>${icon('star')} ${shop.rating ? `${shop.rating} (${shop.reviews} reseñas)` : 'Nuevo'}</span><span>${icon('schedule')} ${shop.time}</span><span>${icon('delivery_dining')} ${money(shop.fee)}</span></div><div class="store-divider"></div><div class="section-head"><div><h2>Su menú</h2><p>Preparado para antojarte</p></div></div>${shop.menu.map((item) => `<button class="menu-row" data-action="product" data-id="${item.id}"><div><h4>${item.name}</h4><p>${item.description}</p><strong>${money(item.price)}</strong></div><div class="menu-img-wrap"><img class="menu-img" src="${item.img}" alt=""><span class="menu-add" aria-hidden="true">+</span></div></button>`).join('')}<p class="mock-note">Este menú y sus precios son de ejemplo.</p></div></div>${state.cart.length ? `<div class="cart-sticky"><button class="primary" data-action="go" data-page="cart"><span>${cartCount()}</span> Ver mi carrito <span>${money(subtotal())}</span></button></div>` : ''}`;
+  return `${header('Tienda', state.storeBack)}<div class="phone-scroll"><div class="store-cover"><img src="${shop.img}" alt=""></div><div class="store-content"><span class="hero-kicker">COMERCIO DE EJEMPLO</span><h1 class="store-title">${shop.name}</h1><div class="store-desc">${shop.description}</div><div class="store-data"><span>${icon('star')} ${shop.rating ? `${shop.rating} (${shop.reviews} reseñas)` : 'Nuevo'}</span><span>${icon('schedule')} ${shop.time}</span><span>${icon('delivery_dining')} ${money(shop.fee)}</span></div><div class="store-divider"></div><div class="section-head"><div><h2>${shop.category === 'Comida' ? 'Su menú' : 'Su catálogo'}</h2><p>${shop.category === 'Comida' ? 'Preparado para antojarte' : 'Productos de ejemplo'}</p></div></div>${shop.menu.map((item) => `<button class="menu-row" data-action="product" data-id="${item.id}"><div><h4>${item.name}</h4><p>${item.description}</p><strong>${money(item.price)}</strong></div><div class="menu-img-wrap"><img class="menu-img" src="${item.img}" alt=""><span class="menu-add" aria-hidden="true">+</span></div></button>`).join('')}<p class="mock-note">Este catálogo y sus precios son de ejemplo.</p></div></div>${state.cart.length ? `<div class="cart-sticky"><button class="primary" data-action="go" data-page="cart"><span>${cartCount()}</span> Ver mi carrito <span>${money(subtotal())}</span></button></div>` : ''}`;
 }
 function cartPage() {
   const shop = cartStore();
@@ -99,6 +105,7 @@ function renderModal() {
 }
 function render() {
   if (state.page === 'home') app.innerHTML = home();
+  else if (state.page === 'category') app.innerHTML = categoryPage();
   else if (state.page === 'store') app.innerHTML = storePage();
   else if (state.page === 'cart') app.innerHTML = cartPage();
   else if (state.page === 'checkout') app.innerHTML = checkoutPage();
@@ -107,6 +114,7 @@ function render() {
   renderModal();
 }
 function go(page) {
+  if (page === 'home' && state.page === 'category') { state.category = 'Todos'; state.subcategory = 'Todos'; }
   if ((page === 'cart' || page === 'checkout') && cartStore()) state.store = cartStore().id;
   state.modal = null; state.page = page; render();
 }
@@ -120,19 +128,21 @@ function changeQuantity(id, delta) {
 document.addEventListener('click', (event) => {
   const button = event.target.closest('[data-action]');
   if (!button) return;
-  const { action, page, id, category, order } = button.dataset;
+  const { action, page, id, category, order, filter } = button.dataset;
   if (action === 'backdrop' && event.target !== button) return;
   if (action === 'go') { if (page === 'cart') state.cartBack = state.page; go(page); }
   else if (action === 'open-cart') { state.cartBack = state.page; go('cart'); }
   else if (action === 'nav') {
-    if (page === 'search') { go('home'); app.querySelector('input[name="q"]')?.focus(); }
-    else go(page);
+    if (page === 'search') { state.category = 'Todos'; state.subcategory = 'Todos'; go('home'); app.querySelector('input[name="q"]')?.focus(); }
+    else { if (page === 'home') { state.category = 'Todos'; state.subcategory = 'Todos'; state.query = ''; } go(page); }
   } else if (action === 'location') { state.modal = 'location'; renderModal(); }
   else if (action === 'close' || action === 'backdrop') { state.modal = null; renderModal(); }
-  else if (action === 'reset') { state.category = 'Todos'; state.query = ''; state.order = 'relevancia'; render(); }
-  else if (action === 'category') { state.category = category; state.query = ''; render(); }
+  else if (action === 'reset') { state.category = 'Todos'; state.subcategory = 'Todos'; state.query = ''; state.order = 'relevancia'; go('home'); }
+  else if (action === 'category') { state.category = category; state.subcategory = 'Todos'; state.query = ''; state.order = 'relevancia'; go('category'); }
+  else if (action === 'subcategory') { state.subcategory = filter; render(); }
   else if (action === 'sort') { state.order = order; render(); }
-  else if (action === 'store') { state.store = id; go('store'); }
+  else if (action === 'store') { state.storeBack = state.page; state.store = id; go('store'); }
+  else if (action === 'discover-product') { state.storeBack = state.page; state.store = button.dataset.store; state.page = 'store'; state.quantity = 1; state.choice = ''; state.extra = false; state.modal = id; render(); }
   else if (action === 'product') { state.quantity = 1; state.choice = ''; state.extra = false; state.modal = id; renderModal(); }
   else if (action === 'modal-minus') { state.quantity = Math.max(1, state.quantity - 1); renderModal(); }
   else if (action === 'modal-plus') { state.quantity = Math.min(20, state.quantity + 1); renderModal(); }
@@ -172,8 +182,8 @@ document.addEventListener('submit', (event) => {
   if (event.target.id !== 'search-form') return;
   event.preventDefault();
   state.query = new FormData(event.target).get('q').toString().slice(0, 100);
-  state.category = 'Todos'; state.page = 'home'; render();
-  app.querySelector('.shop-list')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  state.category = 'Todos'; state.subcategory = 'Todos'; state.page = 'home'; render();
+  app.querySelector('.result-heading')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 });
 document.addEventListener('keydown', (event) => { if (event.key === 'Escape' && state.modal) { state.modal = null; renderModal(); } });
 render();
