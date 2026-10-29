@@ -199,6 +199,11 @@ no representan todos los casos reales, como pagos parciales, reembolsos o disput
 Coincidir en esta comparación no autoriza reabrir ni hacer movimientos. La revisión
 humana y un procedimiento operativo verificado siguen siendo necesarios.
 
+**Evidencia del 2026-10-29:** el commit `a164e412e2440baae652b3f43ae2fc1629145521`
+aprobó [CI 40928459874](https://github.com/danielririver01/Orderfox/actions/runs/40928459874),
+incluidos los pasos de recuperación sintética y pruebas. Localmente se aprobaron 859
+pruebas; la comparación tras `pg_restore` se ejecutó en el PostgreSQL de CI.
+
 ### Hallazgo separado: recarga de tokens del SaaS
 
 Al probar con proveedor simulado una notificación firmada de recarga de tokens ya
