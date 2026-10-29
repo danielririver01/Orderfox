@@ -17,6 +17,7 @@
 | Web vs. marketplace | **La web no la reemplaza el marketplace: se complementan.** La web/menú propio con su link y su marca es la **suscripción** de siempre (su «casa propia»); el marketplace es el «centro comercial»: **entrar no cobra mensualidad**, se paga la comisión v1 (12%/10%) **solo cuando se vende**. Vender un solo producto en el marketplace jamás exige suscripción; quien quiera su casa propia, toma la suscripción |
 | Descubrimiento justo | **Sin preferidos secretos:** nadie compra posición con la suscripción ni por llegar primero. El orden usa disponibilidad, relevancia (categoría/marca), calificación verificada, precio total, domicilio y ETA; con **rotación de exposición para vendedores nuevos**, tope por tienda en la primera pantalla y filtros del cliente (marca, tienda, precio, abierto ahora). La publicidad pagada solo podrá existir post-piloto, etiquetada como «Publicidad» y separada del orden orgánico |
 | Calificaciones (piloto) | **Doble calificación (decisión del fundador, corrige la anterior):** tras una entrega, el cliente califica **tienda y repartidor por separado** (1–5 cada uno, etiquetas rápidas y comentario opcional), estilo iFood adaptado; solo compra verificada y plazo de 7 días; cada quien ve y responde **solo lo suyo**: la tienda responde sus reseñas públicas y el repartidor ve su promedio/etiquetas propios, sin nota pública de perfil. Las notas jamás mezclan culpas (una mala entrega no ensucia a la tienda ni viceversa) y no cambian el pago de nadie (lo ofrecido es lo pagado); solo alimentan ranking de tiendas e indicadores de calidad con muestra mínima — sin reseñas suficientes, la tienda se muestra «Nuevo». Las reseñas por producto se evalúan post-piloto |
+| Etapa de diseño (maqueta) | **Ninguna pantalla se programa sin prototipo aprobado (decisión del fundador):** antes de construir [1.7], [1.8] y [3.9] se recorre la **Etapa D — Diseño UX/UI** (mapa de pantallas, prototipo navegable de las 3 apps + consola del operador, sistema visual Warm-Dark móvil) y el fundador la aprueba pantalla por pantalla. El prototipo aprobado es la «foto oficial» que el desarrollo copia (DISENO-UX.md) |
 
 ## Auditoría exprés contra el repo (detalle fino: [AUDITORIA-BACKEND.md](AUDITORIA-BACKEND.md) — VLZ-39 ✅)
 
@@ -42,6 +43,7 @@ repartidores y despacho, libro de comisiones/liquidaciones multiactor, push ni a
 | [LEGAL/](LEGAL/) | Paquete legal de arranque v1.0 firmable (comercios, repartidores, clientes, privacidad, devoluciones) + registro interno de riesgo | VLZ-38 ✅ |
 | [ZONA-RIOSUCIO.md](ZONA-RIOSUCIO.md) | Zona de promesa v0 desde datos (isocrona/huella urbana), validación con actores del piloto y mapa de calor — sin depender del fundador | VLZ-46 ✅ |
 | [TARIFAS-V1.md](TARIFAS-V1.md) | Tarifas v1 aprobadas: comisión 12%/10%, domicilio por ruta, pago al repartidor, bolsa 10% + simulaciones y proyección de 200 pedidos | VLZ-37 ✅ |
+| [DISENO-UX.md](DISENO-UX.md) | Etapa D: mapa de pantallas, prototipo navegable (3 apps + consola) y sistema visual Warm-Dark móvil; ninguna pantalla se programa sin su aprobación | Etapa D (D.1–D.3) |
 
 ## Índice de tareas (Linear, equipo VLZ)
 
@@ -80,5 +82,7 @@ Riosucio y cobertura extendida sin muro (VLZ-46 ✅) · cotizaciones de mapas/pu
 
 1. Una tarea a la vez desde Linear; la Fase 0 cierra con decisiones **escritas**, no verbales.
 2. Nada llega a `main` sin PR desde la rama de sesión.
-3. La demo que define el MVP (checklist en VLZ-45):
+3. **La Etapa D (diseño) va antes que las pantallas**: [1.7], [1.8] y [3.9] no arrancan sin el
+   prototipo aprobado por el fundador (DISENO-UX.md).
+4. La demo que define el MVP (checklist en VLZ-45):
    cliente → pago de prueba → comercio → repartidor → entrega → comisión → liquidación.
