@@ -14,7 +14,8 @@ Abrir `/prototipo-claro/` en ese servidor. Se necesita también la carpeta herma
 
 ## Qué permite revisar
 
-- Inicio con dirección de ejemplo, búsqueda de comercio o producto, categorías compactas, una pieza editorial y distintos comercios.
+- Apertura simulada con la V y el nombre; luego la marca desaparece para dar paso al inicio. La maqueta es web: no crea un APK ni instala un ícono en el teléfono.
+- Inicio centrado en la dirección de ejemplo, búsqueda de comercio o producto, categorías compactas, una pieza editorial y distintos comercios, sin saludo ni marca permanente.
 - Categorías de ejemplo con filtros, comercios y productos; **Más** explica que el catálogo real aún no se ha definido.
 - Detalle de comercio y producto; selección obligatoria y extra en los productos de ejemplo que los tienen. Un comercio de muestra aparece cerrado y no deja agregar productos.
 - Carrito de una tienda, confirmación antes de sustituirlo, dirección editable ficticia, resumen y confirmación simulada. Pedidos y cuenta son estados de ejemplo.

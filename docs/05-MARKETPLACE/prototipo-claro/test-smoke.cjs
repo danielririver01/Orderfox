@@ -19,6 +19,8 @@ const assert = require('node:assert/strict');
     elements.map((element) => new URL(element.src || element.href).searchParams.get('v')));
   assert.equal(versions.length, 6);
   assert.ok(versions[0] && versions.every((version) => version === versions[0]));
+  await page.locator('.launch-screen').waitFor({ state: 'hidden' });
+  assert.equal(await page.locator('#app').getByText(/bienvenido a tu ciudad|hola, vecino|velzia/i).count(), 0);
   assert.equal(await page.locator('.market-category').count(), 8);
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
   assert.match(await page.locator('.shop-card').nth(0).innerText(), /La Mesa/);

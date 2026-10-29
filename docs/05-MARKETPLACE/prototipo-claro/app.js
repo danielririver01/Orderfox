@@ -53,7 +53,7 @@ function sortChips() {
   return `<div class="filters"><button class="chip ${state.order === 'relevancia' ? 'selected' : ''}" data-action="sort" data-order="relevancia">Para explorar</button><button class="chip ${state.order === 'delivery' ? 'selected' : ''}" data-action="sort" data-order="delivery">Menor domicilio</button><button class="chip ${state.order === 'time' ? 'selected' : ''}" data-action="sort" data-order="time">Más rápidos</button></div>`;
 }
 function marketplaceHeader() {
-  return `<div class="phone-header"><div class="location-row"><div><span class="delivery-label">ENTREGAR EN · EJEMPLO</span><button class="location-button" data-action="location">${icon('location_on')} ${escapeText(state.location)} ${icon('keyboard_arrow_down')}</button></div><span class="brand-word">velzia<span>.</span></span></div><div class="greeting-row"><div><p class="greeting">Bienvenido a tu ciudad</p><h1 class="home-title">Hola, vecino<span>.</span></h1></div><span class="welcome-mark" aria-hidden="true">V</span></div>${searchForm()}</div>`;
+  return `<div class="phone-header"><h1 class="visually-hidden">Inicio</h1><div class="location-row"><div><span class="delivery-label">ENTREGAR EN · EJEMPLO</span><button class="location-button" data-action="location">${icon('location_on')} ${escapeText(state.location)} ${icon('keyboard_arrow_down')}</button></div></div>${searchForm()}</div>`;
 }
 function home() {
   const results = filteredShops();
@@ -89,7 +89,7 @@ function confirmation() {
 }
 function emptyPage(page) {
   const isOrders = page === 'orders';
-  return `${header(isOrders ? 'Mis pedidos' : 'Mi cuenta')}<div class="phone-scroll"><div class="empty-view"><div><div class="empty-icon">${icon(isOrders ? 'receipt_long' : 'person')}</div><h2>${isOrders ? 'Tus pedidos estarán aquí' : 'Tu espacio en Velzia'}</h2><p>${isOrders ? 'Esta vista es una muestra. Todavía no hay pedidos reales.' : 'Esta es una vista de ejemplo; no se ha iniciado sesión ni creado una cuenta.'}</p><button class="secondary" data-action="go" data-page="home">Volver al inicio</button></div></div></div>${globalCart()}${navigation(page)}`;
+  return `${header(isOrders ? 'Mis pedidos' : 'Mi cuenta')}<div class="phone-scroll"><div class="empty-view"><div><div class="empty-icon">${icon(isOrders ? 'receipt_long' : 'person')}</div><h2>${isOrders ? 'Tus pedidos estarán aquí' : 'Tu cuenta'}</h2><p>${isOrders ? 'Esta vista es una muestra. Todavía no hay pedidos reales.' : 'Esta es una vista de ejemplo; no se ha iniciado sesión ni creado una cuenta.'}</p><button class="secondary" data-action="go" data-page="home">Volver al inicio</button></div></div></div>${globalCart()}${navigation(page)}`;
 }
 function renderModal() {
   if (!state.modal) { overlay.innerHTML = ''; return; }
