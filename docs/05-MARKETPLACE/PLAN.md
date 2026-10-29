@@ -34,6 +34,7 @@ repartidores y despacho, libro de comisiones/liquidaciones multiactor, push ni a
 | [MAPA-DE-BRECHAS.md](MAPA-DE-BRECHAS.md) | Las 12 brechas con decisión (extender vs. construir) | VLZ-40 ✅ |
 | [DISENO-DE-DATOS.md](DISENO-DE-DATOS.md) | DER, entidades, integridad y plan de migraciones M1–M6 | VLZ-43 ✅ |
 | [ARQUITECTURA-MOVIL.md](ARQUITECTURA-MOVIL.md) | Monorepo Expo: 3 apps, paquetes compartidos, auth, push, publicación | VLZ-44 ✅ |
+| [BACKLOG.md](BACKLOG.md) | Backlog fino Fases 1–5: tareas con aceptación, dependencias, tamaños y demo de cierre del MVP | VLZ-45 ✅ |
 
 ## Índice de tareas (Linear, equipo VLZ)
 
