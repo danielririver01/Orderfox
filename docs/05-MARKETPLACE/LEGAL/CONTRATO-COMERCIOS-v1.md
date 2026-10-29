@@ -74,13 +74,14 @@ Privacidad del marketplace y la Ley 1581 de 2012, usándolos solo para ejecutar 
 Este contrato se rige por las leyes de Colombia. Las diferencias se buscarán resolver primero de
 forma directa y de buena fe; en su defecto, ante los jueces de [ciudad].
 
-## 9. Firma y aceptación por la plataforma
+## 9. Aceptación electrónica en la plataforma
 
-Las partes aceptan que este documento, generado por la plataforma con los datos de EL COMERCIO,
-pueda firmarse de forma manuscrita sobre el documento descargado y cargado de nuevo, firmarse en
-pantalla o aceptarse mediante los mecanismos electrónicos de la plataforma. La plataforma registrará
-la versión firmada, su huella digital, la fecha y hora y el resultado de su validación; ese registro
-hace parte integral de este contrato.
+Este contrato se acepta dentro de la plataforma: EL COMERCIO lo lee en pantalla y manifiesta su
+aceptación con el botón de aceptación y el código de verificación que la plataforma le envía. La
+plataforma conservará el registro de esa aceptación — cuenta, fecha y hora, dispositivo, versión y
+huella digital del texto aceptado, documentos cargados y validaciones realizadas —, el cual hace
+parte integral de este contrato. La copia en PDF generada por la plataforma es la constancia de EL
+COMERCIO y puede incluir su firma dibujada al aceptar.
 
 ---
 

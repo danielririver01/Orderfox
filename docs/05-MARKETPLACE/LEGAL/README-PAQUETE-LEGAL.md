@@ -38,21 +38,27 @@ problema, nadie podrá decir que no sabíamos; y nadie afuera fue engañado con 
 5. **GPS con permiso y propósito**: solo durante entrega activa, visible para el repartidor, y se
    borra a los 30 días.
 
-## Firma y validación remota (decisión del fundador: nadie visita a nadie)
+## Activación digital tipo iFood/DiDi (decisión del fundador: sin vueltas de papel)
 
-La activación es **100% digital** (tarea 1.9 del backlog, pensada para escalar a cientos de altas):
+La activación es **100% dentro de la aplicación** (tarea 1.9 del backlog), como lo hacen las
+plataformas grandes, pensada para escalar a cientos o miles de altas sin complicarle la vida a nadie:
 
-1. El comercio o repartidor completa sus datos en la aplicación; el sistema genera su documento
-   v1.0 **ya diligenciado en PDF**, con huella (hash) y versión.
-2. Lo firma en pantalla, confirma con código de verificación (OTP) o **sube el PDF firmado
-   escaneado/fotografiado**, como prefiera.
-3. La plataforma valida automáticamente: campos completos, documento intacto (la huella coincide),
-   nombres coherentes entre documento y adjuntos (identidad, RUT, SOAT, cuenta), vigencias al día.
-4. Resultado: **activo**, u **observado** con el motivo exacto para que corrija y reintente. Solo las
-   excepciones llegan a revisión humana del operador — desde un panel, no yendo a ver a nadie.
-5. Todo queda con traza: quién, cuándo, qué versión firmó y qué validó el sistema.
+1. El comercio o repartidor completa sus datos en la app y sube sus documentos (identidad, RUT,
+   licencia, SOAT, cuenta de pago, según el actor).
+2. Se hace la **selfie de verificación** y el sistema cruza los datos: lectura de documentos,
+   nombres coincidentes, selfie contra la foto del documento, vigencias al día.
+3. Lee su documento v1.0 **en pantalla** y lo acepta con «Acepto y activo mi cuenta» + código de
+   verificación (OTP). El sistema guarda el **paquete de evidencia**: cuenta, fecha/hora,
+   dispositivo, versión y huella (hash) del documento aceptado, documentos cargados y resultado de
+   cada validación.
+4. Resultado: **activo**, u **observado** con el motivo exacto para que corrija y reintente desde su
+   celular. Solo las excepciones llegan a revisión humana del operador — desde un panel.
+5. El **PDF ya diligenciado queda como constancia descargable** del actor (el sistema puede estampar
+   su firma dibujada al aceptar). **Nadie imprime, firma en papel, escanea ni sube documentos
+   firmados**: ese camino viejo quedó descartado por lento y por débil (una firma escaneada se
+   copia; este paquete de evidencia, no).
 
-Esto es validación operativa de documentos, no certificación notarial: si algún día un caso de alto
+Esto es validación operativa con evidencia, no certificación notarial: si algún día un caso de alto
 valor exige firma digital certificada, se añade como nivel extra sin cambiar el flujo.
 
 ## Checklist antes de la primera firma (Fase 4, tarea [4.2])

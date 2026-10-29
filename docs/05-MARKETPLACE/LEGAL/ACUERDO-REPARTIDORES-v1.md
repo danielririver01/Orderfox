@@ -77,13 +77,14 @@ Los datos se tratan conforme a la Política de Privacidad del marketplace y la L
 acuerdo se rige por las leyes de Colombia; las diferencias se buscarán resolver de forma directa y de
 buena fe.
 
-## 9. Firma y aceptación por la plataforma
+## 9. Aceptación electrónica en la plataforma
 
-Las partes aceptan que este acuerdo, generado por la plataforma con los datos de EL REPARTIDOR, pueda
-firmarse de forma manuscrita sobre el documento descargado y cargado de nuevo, firmarse en pantalla o
-aceptarse mediante los mecanismos electrónicos de la plataforma. La plataforma registrará la versión
-firmada, su huella digital, la fecha y hora y el resultado de su validación; ese registro hace parte
-integral de este acuerdo.
+Este acuerdo se acepta dentro de la plataforma: EL REPARTIDOR lo lee en pantalla y manifiesta su
+aceptación con el botón de aceptación y el código de verificación que la plataforma le envía. La
+plataforma conservará el registro de esa aceptación — cuenta, fecha y hora, dispositivo, versión y
+huella digital del texto aceptado, documentos cargados y validaciones realizadas —, el cual hace
+parte integral de este acuerdo. La copia en PDF generada por la plataforma es su constancia y puede
+incluir su firma dibujada al aceptar.
 
 ---
 
