@@ -33,7 +33,7 @@
 |---|---|---|
 | VLZ-37 Tarifas | Números del fundador: comisión, domicilio base/km, pago al repartidor, bolsa de incentivos | 2.3 en producción y 4.1 (sí el desarrollo en sandbox) |
 | VLZ-42 Cotizaciones | Google Maps Platform, Apple Developer, Expo/EAS, push | 1.5 (proveedor final) y 4.5 publicación |
-| VLZ-46 Campo Riosucio | Zona de promesa v1, reglas extendida, lista de 20 comercios y 15 repartidores | 4.1 y 4.2 |
+| VLZ-46 Campo Riosucio | Método escritorio ✅: zona v0 por isocrona/huella urbana; la validación fina la hacen los actores del piloto y el mapa de calor | 4.1 y 4.2 |
 | VLZ-38 Legal | Contrato comercios, acuerdo repartidores, términos/privacidad (paquete propio v1.0 ✅ + revisión puntual cuando haya caja) | 4.2 (firmas) — nunca el código |
 
 ---
