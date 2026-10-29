@@ -6,7 +6,15 @@
 
 En una segunda entrega el fundador compartió `iFood.apk`, `DiDi.apk`, `Rappi.apk` y `Uber Eats.apk`. El nuevo iFood, descargado y examinado estáticamente con Androguard, declara paquete `br.com.brainweb.ifood` y versión 10.146.0; sus bytes coinciden con el SHA-256 registrado en Drive (`1b58cb1002fe0335fc0f3215fd3e5038bc14518d787781f54f069c7b862e94c9`). REA no detectó un payload Flutter AOT de los que busca. Esto no verifica su procedencia ni su diseño en ejecución. Es un paquete y una versión diferentes a la primera entrega.
 
-Los nuevos archivos DiDi, Rappi y Uber Eats pesan respectivamente 225.470.513, 211.880.302 y 209.585.718 bytes. Superan el límite de descarga de 100 MiB del conector en este entorno; por ello **no se han descargado ni verificado sus contenidos**. Se pueden analizar si se facilitan en partes menores que el límite para reconstruir y cotejar el hash. No se han visto sus pantallas en ejecución.
+El fundador envió los otros tres comprimidos con 7-Zip: cada uno cupo en una sola parte `.001` de menos de 100 MiB. Se descargaron, extrajeron en un directorio temporal y se verificó que el SHA-256 de cada APK extraído coincide con su APK original en Drive. Androguard leyó los manifiestos; REA revisó firmas estructuralmente e identificó Flutter, sin ejecutar el software:
+
+| APK | Identificador y versión declarados | SHA-256 del APK extraído | Alcance |
+|---|---|---|---|
+| DiDi | `com.didiglobal.passenger`, 7.7.4 | `f1872ac028cefab852643997c51fabd8a97e5bf0cb4220704219f7c94e65cc58` | App de pasajeros; no es el paquete identificado para DiDi Repartidor. No se comprobó qué servicios ofrece en esta versión/región. |
+| Rappi | `com.grability.rappi`, 8.41.20261021-90044 | `3510c62591b40d060a117e1032924284286052fc1bb68d5fc30db90354b22bdb` | Declara ser Rappi; no se ejecutó. |
+| Uber Eats | `com.ubercab.eats`, 6.346.10005 | `1b025f21f2ae856f072d0610a9e33f81c74071114e1f725b805ac863f7d9ef68` | Declara ser Uber Eats; no se ejecutó. |
+
+Los hashes confirman que los extraídos son iguales a los originales compartidos, no su autenticidad. REA no verificó criptográficamente las firmas y no detectó el payload Flutter AOT buscado en los tres; eso no caracteriza su arquitectura completa. No se han observado sus pantallas en ejecución.
 
 ## Primera entrega: archivos y verificación
 
@@ -34,6 +42,8 @@ Estas capturas son de fuentes públicas, no son capturas de los APK recibidos; p
 | [iFood Brasil · fragmento de menú, 2025](https://tecnoblog.net/noticias/ifood-ate-libera-ia-em-fotos-de-cardapios-mas-recomenda-cautela/) | Productos agrupados por sección, texto y precio a un lado, imagen pequeña al otro. | Priorizar nombre, descripción breve, precio y foto en filas fáciles de recorrer. |
 | [iFood · ejemplo de pago, 2021](https://www.buscape.com.br/celular/conteudo/ifood) | En el ejemplo se ven entrega, subtotal, domicilio, total, elección del medio de pago y una confirmación posterior. Es una referencia histórica. | Resumen claro, total visible y oportunidad de revisar antes de confirmar; los medios y reglas de Velzia siguen las decisiones propias. |
 | [Uber Eats · inicio Android, Mobbin](https://mobbin.com/explore/screens/9b0ca411-1d0b-4a5a-bbcd-78c538f4d910) | Dirección y búsqueda arriba; comercios con imagen, nombre, calificación, tarifa de entrega y tiempo; navegación inferior. La captura no tiene fecha verificada aquí. | Ayudar a comparar comercios con tiempo y costo visibles, sin prometer que la misma pantalla esté vigente en todas las regiones. |
+| [Uber Eats · selección de producto, Mobbin](https://mobbin.com/explore/flows/fc1be6df-3208-4027-a321-4a3f83082ebe) | Capturas muestran grupos de opciones, cargos adicionales, selector de cantidad y botón inferior con precio resultante. No se ha verificado fecha ni el comportamiento del APK compartido. | En Velzia, opciones obligatorias claramente identificadas y total del producto actualizado antes de agregarlo, cuando corresponda. |
+| [Rappi Turbo · categorías, 2023](https://restofworld.org/2023/rappi-everything-app-latin-america/) | Imagen de la sección «Pasillos» con búsqueda y categorías en cuadrícula; no representa necesariamente toda la aplicación. | Hacer explorables las categorías sin obligar al cliente a saber el nombre de un comercio. |
 | [DiDi Entrega · explicación oficial para repartidores](https://web.didiglobal.com/co/food/repartidores/preguntas-frecuentes/como-funciona-didi-entrega-para-repartidores/) | Una ilustración de oferta de entrega muestra monto estimado, distancia y aceptar/rechazar; otras muestran recolección y código. Es DiDi Entrega, no observación del APK de DiDi Food. | En Velzia mostrar la remuneración ofrecida y distancia de forma clara antes de aceptar; mantener nuestras reglas de pago y seguridad. |
 
 ## Primeras propuestas para la siguiente iteración
@@ -47,4 +57,4 @@ Estas son **hipótesis de diseño propias**, basadas en una muestra parcial, no 
 
 ## Siguiente paso
 
-Conseguir los APK reales de Uber Eats y DiDi Repartidor, o capturas/grabaciones que muestren sus pantallas. Para contrastar los flujos de iFood, se necesitan pantallas de la app en uso o un entorno Android autorizado: los archivos estáticos por sí solos no revelan la jerarquía visual completa. Antes de usar cualquier APK, revisar origen y permisos. Continuar REA con JADX cuando se pueda obtener el proveedor desde una fuente accesible y verificable. No modificar ni aprobar la maqueta hasta terminar la revisión acordada con el fundador.
+Para contrastar los flujos de iFood, Uber Eats y Rappi se necesitan pantallas de las apps en uso o un entorno Android autorizado: los archivos estáticos por sí solos no revelan la jerarquía visual completa. Para estudiar la superficie de repartidores de DiDi hará falta su APK específico o material visual equivalente; el APK recibido es el de pasajeros. Antes de usar cualquier APK, revisar origen y permisos. Continuar REA con JADX cuando se pueda obtener el proveedor desde una fuente accesible y verificable. No modificar ni aprobar la maqueta hasta terminar la revisión acordada con el fundador.
