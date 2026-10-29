@@ -1,8 +1,15 @@
 # [1.2] Preparación M2 — clientes, direcciones y horarios (VLZ-49)
 
 **Estado: prototipo aislado, no migración de producto ni tarea terminada.** Depende
-de M1 y no cambia la aplicación, sus modelos ni la cadena activa de migraciones. La
-prueba PostgreSQL debe verificarse para cada commit antes de atribuirle resultados.
+de M1 y no cambia la aplicación, sus modelos ni la cadena activa de migraciones.
+
+**Evidencia del 2026-10-29:** [CI 40938053691](https://github.com/danielririver01/Orderfox/actions/runs/40938053691)
+aprobó «Exercise isolated M2 draft on synthetic PostgreSQL» en el commit
+`6359028394056263673f257c8925f6bdbe0b6918` y la suite del PR. Las primeras corridas
+rechazaron el prototipo porque una columna espacial del comercio se hizo obligatoria
+por compartir una instancia de tipo con la dirección; se corrigió usando tipos separados
+y se añadió una prueba de regresión. El ensayo es sintético y no equivale a una
+migración de producto ni a haber terminado [1.2].
 
 ## En cristiano
 
