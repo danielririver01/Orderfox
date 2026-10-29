@@ -244,3 +244,26 @@ ha verificado que dicha versión sea la que atiende el servicio real.
 aprobó el paso «Rehearse full-schema restore and previous app» y el resto del job de
 pruebas. En desarrollo pasaron 45 pruebas focales de controles y ejemplos sintéticos.
 La observación se limita al escenario de prueba descrito arriba.
+
+## Caída real del PostgreSQL desechable de CI
+
+El ensayo `test_m1_db_outage.py` se diseñó para ejecutarse **solo en el runner
+hospedado de GitHub Actions**, después de restaurar la copia sintética de esquema
+completo. Comprueba que la app anterior lee el pedido y devuelve `/health` 200, detiene
+el contenedor PostGIS del job, comprueba un 503 de conexión real (sin inyectar una
+excepción), vuelve a arrancar el contenedor y verifica de nuevo la lectura y el 200.
+El contenedor se reinicia incluso si falla la prueba de la caída; no se borran datos,
+contenedores ni volúmenes deliberadamente.
+
+El programa exige activación explícita, las URL y el directorio sintéticos ya validados,
+un identificador de contenedor del servicio de CI y un runner hospedado. También
+comprueba imagen, estado y puerto antes de detenerlo y no hereda `DOCKER_HOST`. Estos
+controles reducen errores, no son protección contra manipulación deliberada. Nunca
+usarlo en máquinas propias ni con servicios o datos reales. El resultado solo puede
+darse por aprobado después de verificar la corrida de la revisión correspondiente.
+
+**Límites:** la caída es real para ese contenedor desechable, no reproduce todas las
+fallas posibles ni el comportamiento de servicios en producción. La aplicación corre
+como Flask test client en procesos nuevos, no como Gunicorn/systemd ni con tráfico,
+webhooks o trabajos en vuelo. El ensayo no demuestra cómo recuperar escrituras perdidas,
+ni mide el RTO/RPO real. El tiempo de CI no es una promesa de recuperación.

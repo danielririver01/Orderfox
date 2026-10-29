@@ -31,7 +31,7 @@ def run():
         raise RuntimeError('Smoke exclusivo de CI con autorización sintética explícita')
     validate_url(os.environ.get('DATABASE_URL', ''))
     mode = os.environ.get('M1_HEALTH_MODE')
-    if mode not in ('healthy', 'db_failure'):
+    if mode not in ('healthy', 'db_failure', 'database_offline'):
         raise ValueError('Modo de salud sintética no permitido')
     # La carpeta del código se entrega como PYTHONPATH por el proceso de CI.
     # Nunca heredar opciones libpq de una instalación local.
@@ -60,15 +60,24 @@ def run():
             application = create_app()
         application.config['TESTING'] = True
         with application.app_context():
-            restaurant = Restaurant.query.filter_by(slug='m1-prueba').one()
-            order = Order.query.filter_by(restaurant_id=restaurant.id, order_number='M1-FAKE-1').one()
-            if restaurant.name != 'M1 prueba' or order.total != 12500 or order.payment_method != 'cash':
-                raise RuntimeError('Datos sintéticos inesperados')
+            # Si el servidor está detenido de verdad, la lectura ORM no puede
+            # funcionar: comprobarla en los smokes sanos antes y después.
+            if mode != 'database_offline':
+                restaurant = Restaurant.query.filter_by(slug='m1-prueba').one()
+                order = Order.query.filter_by(restaurant_id=restaurant.id, order_number='M1-FAKE-1').one()
+                if restaurant.name != 'M1 prueba' or order.total != 12500 or order.payment_method != 'cash':
+                    raise RuntimeError('Datos sintéticos inesperados')
             client = application.test_client()
             if mode == 'db_failure':
                 with patch('app.routes.health.db.session.execute', side_effect=SQLAlchemyError('simulated')):
                     status = client.get('/health').status_code
                 expected = 503
+            elif mode == 'database_offline':
+                response = client.get('/health')  # sin mock de DB: debe fallar la conexión real
+                status = response.status_code
+                expected = 503
+                if response.get_json().get('db') != 'down':
+                    raise RuntimeError('La caída real no fue reportada como DB indisponible')
             else:
                 status = client.get('/health').status_code
                 expected = 200

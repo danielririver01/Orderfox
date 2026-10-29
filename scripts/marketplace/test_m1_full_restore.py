@@ -51,10 +51,12 @@ def fake_order(conn):
     """)).one()
 
 
-def old_app_smoke(target, old_app):
+def old_app_smoke(target, old_app, mode='healthy'):
+    if mode not in ('healthy', 'database_offline'):
+        raise ValueError('Modo no permitido para la app anterior')
     script = ROOT / 'scripts' / 'marketplace' / 'test_m1_app_recovery_smoke.py'
     env = {'PATH': os.environ.get('PATH', ''), 'CI': 'true',
-           'M1_APP_SYNTHETIC_ONLY': 'yes', 'M1_HEALTH_MODE': 'healthy',
+           'M1_APP_SYNTHETIC_ONLY': 'yes', 'M1_HEALTH_MODE': mode,
            'DATABASE_URL': target.render_as_string(hide_password=False),
            'SECRET_KEY': 'ci-test-secret-key-do-not-use-in-prod',
            'JWT_SECRET_KEY': 'ci-test-jwt-secret-key-do-not-use-in-prod',
@@ -62,8 +64,8 @@ def old_app_smoke(target, old_app):
            'PYTHON_DOTENV_DISABLED': '1', 'PYTHONPATH': str(old_app),
            'RATELIMIT_STORAGE_URL': 'memory://'}
     result = subprocess.run([sys.executable, str(script)], cwd=str(old_app), env=env,
-                            capture_output=True, text=True)
-    require(result.returncode == 0, 'falló el smoke de la app anterior sobre el respaldo restaurado')
+                            capture_output=True, text=True, timeout=60)
+    require(result.returncode == 0, f'falló el smoke ({mode}) de la app anterior sobre el respaldo restaurado')
 
 
 def run():

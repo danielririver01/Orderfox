@@ -81,6 +81,16 @@ jobs:
           createdb -h 127.0.0.1 -U orderfox --template=template0 orderfox_full_restore_m1_test
           python scripts/marketplace/test_m1_full_restore.py
 
+      - name: Rehearse real PostGIS outage and recovery in CI
+        env:
+          M1_DB_OUTAGE_SYNTHETIC_ONLY: "yes"
+          M1_FULL_RECOVERY_SYNTHETIC_ONLY: "yes"
+          M1_CI_POSTGRES_CONTAINER_ID: ${{ job.services.postgres.id }}
+          M1_FULL_RECOVERY_SOURCE_URL: postgresql://orderfox:orderfox2026@127.0.0.1:5432/orderfox_m1_test
+          M1_FULL_RECOVERY_TARGET_URL: postgresql://orderfox:orderfox2026@127.0.0.1:5432/orderfox_full_restore_m1_test
+          M1_OLD_APP_DIR: ${{ runner.temp }}/orderfox-old-app
+        run: python scripts/marketplace/test_m1_db_outage.py
+
       - name: Rehearse M1 recovery with synthetic data
         env:
           PGPASSWORD: orderfox2026
