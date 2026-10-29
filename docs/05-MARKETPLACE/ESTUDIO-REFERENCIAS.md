@@ -2,7 +2,13 @@
 
 **Estado: exploración parcial, no es aprobación de diseño.** Fecha: 29 de octubre de 2026. Objetivo: aprender jerarquías, recorridos y patrones generales para proponer una interfaz propia, sin copiar código, marca ni imágenes de terceros. No se ha recorrido ninguno de los APK en un dispositivo o emulador.
 
-## Archivos recibidos y verificación
+## Nuevos archivos recibidos
+
+En una segunda entrega el fundador compartió `iFood.apk`, `DiDi.apk`, `Rappi.apk` y `Uber Eats.apk`. El nuevo iFood, descargado y examinado estáticamente con Androguard, declara paquete `br.com.brainweb.ifood` y versión 10.146.0; sus bytes coinciden con el SHA-256 registrado en Drive (`1b58cb1002fe0335fc0f3215fd3e5038bc14518d787781f54f069c7b862e94c9`). REA no detectó un payload Flutter AOT de los que busca. Esto no verifica su procedencia ni su diseño en ejecución. Es un paquete y una versión diferentes a la primera entrega.
+
+Los nuevos archivos DiDi, Rappi y Uber Eats pesan respectivamente 225.470.513, 211.880.302 y 209.585.718 bytes. Superan el límite de descarga de 100 MiB del conector en este entorno; por ello **no se han descargado ni verificado sus contenidos**. Se pueden analizar si se facilitan en partes menores que el límite para reconstruir y cotejar el hash. No se han visto sus pantallas en ejecución.
+
+## Primera entrega: archivos y verificación
 
 Carpeta compartida por el fundador en Drive. Se revisaron en lectura estática; los APK no se incorporan al repositorio.
 
