@@ -84,6 +84,10 @@ def main():
     if not os.path.exists(dump):
         die(f"No existe el respaldo: {dump}")
 
+    run(["docker", "exec", CONTAINER, "psql", "-U", "orderfox", "-d", "postgres", "-c",
+         f"DROP DATABASE IF EXISTS {CONTAINER_DB}"], check=True)
+    run(["docker", "exec", CONTAINER, "psql", "-U", "orderfox", "-d", "postgres", "-c",
+         f"CREATE DATABASE {CONTAINER_DB} TEMPLATE template0"], check=True)
     subprocess.run(
         ["docker", "exec", CONTAINER, "psql", "-U", "orderfox", "-d", CONTAINER_DB,
          "-v", "ON_ERROR_STOP=1", "-c",
@@ -92,18 +96,23 @@ def main():
 
     dump_name = os.path.basename(dump)
     run(["docker", "cp", os.path.abspath(dump), f"{CONTAINER}:/tmp/{dump_name}"], check=True)
-    run(["docker", "exec", CONTAINER, "pg_restore", "-U", "orderfox", "-d", CONTAINER_DB,
-         "--no-owner", "--no-privileges", "--exit-on-error", f"/tmp/{dump_name}"], check=True)
+    if dump.endswith(".gz"):
+        run(["docker", "exec", CONTAINER, "bash", "-c",
+             f"gunzip -c /tmp/{dump_name} "
+             f"| sed -e 's/^\\\\restrict.*//' -e 's/^\\\\unrestrict.*//' "
+             f"| psql -U orderfox -d {CONTAINER_DB} -v ON_ERROR_STOP=1 -q"],
+            check=True)
+    else:
+        run(["docker", "exec", CONTAINER, "pg_restore", "-U", "orderfox", "-d", CONTAINER_DB,
+             "--no-owner", "--no-privileges", "--exit-on-error", f"/tmp/{dump_name}"], check=True)
     run(["docker", "exec", CONTAINER, "rm", "-f", f"/tmp/{dump_name}"])
 
     before = fetch_tables(url)
     print(f"  snapshot inicial: {sum(before.values())} filas en {len(before)} tablas")
 
     env = {**os.environ, "FLASK_APP": "app", "DATABASE_URL": url}
-    venv_bin = os.path.join(REPO, ".venv", "Scripts" if os.name == "nt" else "bin")
-    flask_bin = os.path.join(venv_bin, "flask.exe" if os.name == "nt" else "flask")
     for phase in ["upgrade", "downgrade", "upgrade"]:
-        args = [flask_bin, "db"]
+        args = [sys.executable, "-m", "flask", "db"]
         if phase == "downgrade":
             args += ["downgrade", TWOHEADS]
         else:

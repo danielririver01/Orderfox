@@ -114,3 +114,27 @@ sin resolver la compatibilidad: se tratarÃ¡ separadamente y no se ha modificado 
 `pip-audit --strict -r requirements.txt` no reportÃ³ vulnerabilidades en esa revisiÃ³n;
 esto no equivale a asegurar la ausencia de riesgos en producciÃ³n. CI audita
 `requirements-dev.txt` y puede fallar mientras persista el conflicto.
+
+## Ensayo en base espejo (2026-10-29)
+
+Respaldo real: orderfox_2026-10-29_03-00.sql.gz (cron diario del servidor),
+restaurado en el contenedor aislado orderfox-mirror (PostgreSQL 14 + PostGIS,
+misma major que el servidor: cliente 14.24). Nada se ejecutó contra producción:
+solo se leyó el archivo de respaldo por SSH.
+
+- Revisión de producción en el respaldo: `e1f2a3b4c5d6`, es decir **una sola
+  de las dos cabezas**; la rama `f6a7b8c9d0e1` sigue pendiente allá y el
+  upgrade la aplica antes de M1.
+- Snapshot previo: 8.722 filas en 35 tablas (incluye vistas de PostGIS).
+- `flask db upgrade` -> `downgrade 9f0e1d2c3b4a` -> `upgrade`: OK.
+- Tablas nuevas de M1: `delivery_zones`, `marketplace_categories`,
+  `push_devices`, `restaurant_marketplace_categories`.
+- Ninguna tabla del legado desapareció ni cambió su conteo de filas. El único
+  cambio es `geometry_columns` 0 -> 1 (metadato de PostGIS por la geometría
+  de `delivery_zones`), esperado.
+- El SaaS arranca contra la espejo y lee sus datos: 4 restaurantes, 20 pedidos,
+  7 usuarios; `alembic_version` queda en `2f01a1b2c3d4`.
+
+El respaldo y la base espejo contienen datos reales: permanecen fuera de git
+(`backups/mirror/` ignorado) y deben destruirse al cerrar el ensayo. Esto
+**no sustituye** la ventana controlada en Oracle ni autoriza desplegar.
