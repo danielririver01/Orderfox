@@ -237,5 +237,10 @@ real ni equivalencia integral de todos los datos y permisos; no se ensayan roles
 PostgreSQL globales, procesos de servidor, conciliación real, Mercado Pago ni escrituras
 posteriores recuperadas. El tiempo que se imprime no representa un RTO de producción.
 La compatibilidad observada se limita a los accesos y a la versión fija probados; no se
-ha verificado que dicha versión sea la que atiende el servicio real. El resultado de CI
-para la revisión concreta debe comprobarse antes de declarar aprobado este paso.
+ha verificado que dicha versión sea la que atiende el servicio real.
+
+**Evidencia del 2026-10-29:** en el commit `67580712848468e46562d297bc2aa47efd3664ae`,
+[CI 40931110886](https://github.com/danielririver01/Orderfox/actions/runs/40931110886)
+aprobó el paso «Rehearse full-schema restore and previous app» y el resto del job de
+pruebas. En desarrollo pasaron 45 pruebas focales de controles y ejemplos sintéticos.
+La observación se limita al escenario de prueba descrito arriba.
