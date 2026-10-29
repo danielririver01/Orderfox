@@ -100,8 +100,10 @@ def main():
     print(f"  snapshot inicial: {sum(before.values())} filas en {len(before)} tablas")
 
     env = {**os.environ, "FLASK_APP": "app", "DATABASE_URL": url}
+    venv_bin = os.path.join(REPO, ".venv", "Scripts" if os.name == "nt" else "bin")
+    flask_bin = os.path.join(venv_bin, "flask.exe" if os.name == "nt" else "flask")
     for phase in ["upgrade", "downgrade", "upgrade"]:
-        args = [os.path.join(REPO, ".venv", "Scripts", "flask.exe"), "db"]
+        args = [flask_bin, "db"]
         if phase == "downgrade":
             args += ["downgrade", TWOHEADS]
         else:
