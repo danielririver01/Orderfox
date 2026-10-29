@@ -6,7 +6,9 @@ para llegar a `main` y el paso 0 operativo son independientes de escribir el có
 
 ## Qué se construyó
 
-- `9f0e1d2c3b4a` une dos cabezas Alembic existentes sin cambiar el esquema. M1
+- `9f0e1d2c3b4a` une las ramas declaradas en el grafo Alembic sin cambiar el esquema.
+  `f6a7b8c9d0e1` es antecesor de `e1f2a3b4c5d6`, no una cabeza independiente
+  pendiente en ese estado; ver [RUTA-MIGRACION-M1.md](RUTA-MIGRACION-M1.md). M1
   `2f01a1b2c3d4` exige que `postgis` y `pg_trgm` estén **ya instaladas en la base**;
   falla antes de crear tablas si falta alguna. Nunca instala ni borra extensiones.
 - Añade `delivery_zones` con `geometry(Polygon,4326)` e índice GiST, categorías y su
@@ -125,9 +127,11 @@ según el informe, el cliente PostgreSQL del servidor era 14.24; eso por sí sol
 no confirma la versión del servidor). Según el informe, nada se ejecutó contra producción:
 solo se leyó el archivo de respaldo por SSH.
 
-- Revisión de producción en el respaldo: `e1f2a3b4c5d6`, es decir **una sola
-  de las dos cabezas**; la rama `f6a7b8c9d0e1` sigue pendiente allá y el
-  upgrade la aplica antes de M1.
+- Revisión reportada en el respaldo: `e1f2a3b4c5d6`. **Corrección de la
+  interpretación anterior:** `f6a7b8c9d0e1` es antecesor de esa revisión y no
+  aparece pendiente en el plan de Alembic desde `e1f2a3b4c5d6`. La marca por
+  sí sola no demuestra que el esquema físico esté íntegro ni el estado actual
+  de Oracle; verificar ambos antes de desplegar.
 - Snapshot previo: 8.722 filas en 35 tablas (incluye vistas de PostGIS).
 - `flask db upgrade` -> `downgrade 9f0e1d2c3b4a` -> `upgrade`: OK.
 - Tablas nuevas de M1: `delivery_zones`, `marketplace_categories`,
@@ -152,8 +156,8 @@ volúmenes ni servicios). El respaldo original sigue intacto en Oracle
 
 La evidencia del ensayo se conserva en este documento y en VLZ-48. El ensayo
 **no autoriza el despliegue**: falta la ventana en Oracle con respaldo
-verificado de ese momento y la revisión de las migraciones previas pendientes
-(`f6a7b8c9d0e1`) antes de M1.
+verificado de ese momento y la revisión de la revisión y esquema actuales antes
+de M1. El reporte anterior de `f6a7b8c9d0e1` pendiente fue corregido arriba.
 
 ## Pausa de seguridad del ensayo automatizado
 
