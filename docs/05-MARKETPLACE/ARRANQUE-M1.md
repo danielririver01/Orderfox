@@ -138,3 +138,16 @@ solo se leyó el archivo de respaldo por SSH.
 El respaldo y la base espejo contienen datos reales: permanecen fuera de git
 (`backups/mirror/` ignorado) y deben destruirse al cerrar el ensayo. Esto
 **no sustituye** la ventana controlada en Oracle ni autoriza desplegar.
+
+### Cierre del ensayo espejo (2026-10-29)
+
+Copias de prueba eliminadas del equipo: dump local borrado y contenedor
+`orderfox-mirror` eliminado junto con **su** volumen anónimo
+(`docker volume rm` del volumen exacto del contenedor, sin tocar otros
+volúmenes ni servicios). El respaldo original sigue intacto en Oracle
+(`orderfox_2026-10-29_03-00.sql.gz`, 23.939 bytes, sin cambios).
+
+La evidencia del ensayo se conserva en este documento y en VLZ-48. El ensayo
+**no autoriza el despliegue**: falta la ventana en Oracle con respaldo
+verificado de ese momento y la revisión de las migraciones previas pendientes
+(`f6a7b8c9d0e1`) antes de M1.
