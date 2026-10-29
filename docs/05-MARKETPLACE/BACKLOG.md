@@ -31,7 +31,7 @@
 
 | Puerta | Insumo | Bloquea |
 |---|---|---|
-| VLZ-37 Tarifas | Números del fundador: comisión, domicilio base/km, pago al repartidor, bolsa de incentivos | 2.3 en producción y 4.1 (sí el desarrollo en sandbox) |
+| VLZ-37 Tarifas | ✅ Aprobadas por el fundador (TARIFAS-V1.md): comisión 12%/10%, domicilio por ruta, pago al repartidor, bolsa 10% | Solo queda confirmar la tarifa real de MP por comercio en [2.2] |
 | VLZ-42 Cotizaciones | Google Maps Platform, Apple Developer, Expo/EAS, push | 1.5 (proveedor final) y 4.5 publicación |
 | VLZ-46 Campo Riosucio | Método escritorio ✅: zona v0 por isocrona/huella urbana; la validación fina la hacen los actores del piloto y el mapa de calor | 4.1 y 4.2 |
 | VLZ-38 Legal | Contrato comercios, acuerdo repartidores, términos/privacidad (paquete propio v1.0 ✅ + revisión puntual cuando haya caja) | 4.2 (firmas) — nunca el código |
@@ -62,13 +62,13 @@
 |---|---|---|---|---|
 | 2.1 | **Carrito de una tienda + checkout**: totales del servidor, `idempotency_key`, cotización final de entrega | M | 1.5, 1.7 | Cambiar de tienda exige vaciar el carrito; reintentar el checkout no duplica el pedido; el total se ve completo antes de pagar (Ley 1480) |
 | 2.2 | **MP Connect**: OAuth del comercio, estado de conexión, renovación de tokens (llaves jamás en el teléfono) | M | 1.8 | Comercio conecta su MP en sandbox; sin conexión no vende en línea; desconexión bloquea nuevos cobros, no los viejos |
-| 2.3 | **Cobro con `marketplace_fee` congelado**: preferencia de pago al comercio, `commission_rules` versionadas, snapshot en el pedido | L | 2.2, VLZ-37* | Un pedido de $100.000 + $8.000 domicilio cuadra peso a peso (flujo de `DISENO-DE-DATOS.md`); subir la tarifa no altera pedidos anteriores |
+| 2.3 | **Cobro con `marketplace_fee` congelado**: preferencia de pago al comercio, `commission_rules` versionadas, snapshot en el pedido | L | 2.2, VLZ-37* | El ejemplo A de TARIFAS-V1 (productos $100.000, ruta promesa 1,5 km) cuadra peso a peso (flujo de `DISENO-DE-DATOS.md`); subir la tarifa no altera pedidos anteriores |
 | 2.4 | **Webhooks MP + ledger**: `payments`, `payment_events`, `ledger_entries` inmutable (corrección = contra-asiento) | M | 2.3 | Webhook duplicado = no-op; un solo pago aprobado por pedido; todo peso trazable pedido → pago → asientos |
 | 2.5 | **Ciclo de vida lado comercio**: aceptar/rechazar, preparando, listo; estados auditados en `OrderEvent`; timeout de aceptación | M | 2.4 | El cliente ve estados reales; si el comercio no acepta a tiempo, se dispara reembolso automático |
 | 2.6 | **Cancelaciones, reembolsos y reclamos**: matriz por momento y culpable (comercio/repartidor/cliente/plataforma), `support_requests` atado al pedido con la evidencia | M | 2.4 | Reembolso MP según matriz; el reclamo abre con ruta, horas, fotos y códigos adjuntos; apelar es posible con evidencia |
 | 2.7 | **Apps: pedidos en vivo**: Comercios recibe con push/sonido y gestiona; Clientes paga y confirma | M | 2.5, 1.6 | Pago sandbox de punta a punta en dispositivos reales; el push es aviso, la verdad es el servidor |
 
-\* En sandbox no bloquea: se desarrolla con la tarifa ilustrativa; producción exige los números de VLZ-37.
+\* Tarifas v1 ya aprobadas por el fundador en VLZ-37 (TARIFAS-V1.md); la tarifa exacta de MP de cada comercio se confirma al conectar su cuenta en [2.2], sin cambiar estas tarifas.
 
 ## Fase 3 · Despacho (épico VLZ-34)
 
@@ -123,6 +123,6 @@ La tarea 3.1 (incentivos) ya existe como VLZ-47.*
 ## Cómo se arranca (primera tajada construible)
 
 `1.1 → 1.2 → 1.3 → 1.4 → 1.5` deja el **esqueleto caminando**: datos, identidad, catálogo y
-cotización por ruta, todo demostrable sin tocar un peso real. La Fase 1 puede empezar al día
-siguiente de cerrar la Fase 0; las puertas abiertas (VLZ-37/38/42/46) corren en paralelo y solo
-cierran contra sus fases, como dice la tabla de puertas.
+cotización por ruta, todo demostrable sin tocar un peso real. La Fase 0 quedó cerrada el 2026-10-28
+(10/10, épico VLZ-33), así que la Fase 1 puede empezar ya; lo único que corre en paralelo es la
+confirmación de la tarifa real de MP por comercio (tarea [2.2]).

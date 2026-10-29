@@ -38,6 +38,7 @@ repartidores y despacho, libro de comisiones/liquidaciones multiactor, push ni a
 | [COTIZACIONES.md](COTIZACIONES.md) | Costos del piloto: mapas (Google gana, US$0 en piloto), Expo/EAS, tiendas, nube y WhatsApp; costo por pedido | VLZ-42 ✅ |
 | [LEGAL/](LEGAL/) | Paquete legal de arranque v1.0 firmable (comercios, repartidores, clientes, privacidad, devoluciones) + registro interno de riesgo | VLZ-38 ✅ |
 | [ZONA-RIOSUCIO.md](ZONA-RIOSUCIO.md) | Zona de promesa v0 desde datos (isocrona/huella urbana), validación con actores del piloto y mapa de calor — sin depender del fundador | VLZ-46 ✅ |
+| [TARIFAS-V1.md](TARIFAS-V1.md) | Tarifas v1 aprobadas: comisión 12%/10%, domicilio por ruta, pago al repartidor, bolsa 10% + simulaciones y proyección de 200 pedidos | VLZ-37 ✅ |
 
 ## Índice de tareas (Linear, equipo VLZ)
 
@@ -65,13 +66,12 @@ Cadena de dependencias: F0 → F1 → F2 → F3 → F4 → F5 (relaciones *block
 
 ## Detalles por pulir (viven en la Fase 0)
 
-Comisiones v1 (el 12% del dossier es ilustrativo) · pasarela y reparto del dinero:
-**decidido — Mercado Pago Connect**, dinero directo a la cuenta del comercio y comisión
-vía `marketplace_fee` (VLZ-41 ✅; mecánica en CO por validar. Al repartidor le paga
-VELZIA desde su comisión; las tarifas que cuadran el circuito salen de VLZ-37) ·
-efectivo contraentrega sí/no ·
-contratos y clasificación laboral de repartidores en Colombia · zona de promesa de Riosucio y reglas de cobertura extendida (sin muro: el polígono promete, no prohíbe — VLZ-46) ·
-cotizaciones de mapas/push/tiendas/nube.
+Comisiones y tarifas v1: **aprobadas por el fundador** (VLZ-37 ✅, TARIFAS-V1.md: 12% comida/tiendas,
+10% supermercado; domicilio por ruta; al repartidor le paga VELZIA desde su ingreso logístico
+(comisión + domicilio cobrando vía `marketplace_fee`) · pasarela: **decidido — Mercado Pago Connect**,
+dinero directo a la cuenta del comercio (VLZ-41 ✅; la tarifa exacta de MP por comercio se confirma al
+conectar su cuenta) · paquete legal de arranque v1.0 autogestionado (VLZ-38 ✅) · zona de promesa de
+Riosucio y cobertura extendida sin muro (VLZ-46 ✅) · cotizaciones de mapas/push/tiendas/nube (VLZ-42 ✅).
 
 ## Cómo se trabaja esto
 

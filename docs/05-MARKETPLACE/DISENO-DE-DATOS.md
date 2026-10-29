@@ -151,17 +151,20 @@ Reglas de despliegue: migración **antes** que el código que la usa; el backend
 (el runbook del dossier pide compatibilidad con apps viejas). El despliegue automático a `main` respalda
 la BD antes de migrar — este plan se apoya en eso.
 
-## Aceptación: el flujo completo, peso a peso (pedido tipo $100.000 + domicilio $8.000)
+## Aceptación: el flujo completo, peso a peso (ejemplo A de TARIFAS-V1: productos $100.000, ruta promesa 1,5 km)
 
-1. **Descubrir:** el cliente ve comercios `approved` cuya zona contiene su dirección (`ST_Contains`).
-2. **Pedir:** `orders` nace con `channel='marketplace'`, snapshot de dirección, `delivery_fee=8000` y la
-   comisión **congelada** de `commission_rules` (v3, 12%) → `commission_amount=12000`. Ítems en `order_items`.
+1. **Descubrir:** el cliente ve comercios `approved`; la cotización por ruta clasifica su entrega
+   (promesa vs. extendida) sin jamás bloquear la compra por geografía (cobertura sin muro).
+2. **Pedir:** `orders` nace con `channel='marketplace'`, snapshot de dirección, `delivery_fee=4500`
+   (tarifa v1: base promesa) y la comisión **congelada** de `commission_rules` (12% comida) →
+   `commission_amount=12000`. Ítems en `order_items`.
 3. **Pagar:** `payments` registra el intento; el webhook (deduplicado en `payment_events`) lo deja
-   `approved` con `marketplace_fee=12000`. La plata llega a la cuenta MP **del comercio** (VLZ-41).
+   `approved` con `marketplace_fee=16500` (comisión 12.000 + domicilio 4.500, dos líneas visibles
+   para el comercio). La plata llega a la cuenta MP **del comercio** (VLZ-41).
 4. **Registrar:** `ledger_entries`: `merchant_sale +100000` (informativo del comercio), `platform_fee
-   +12000` (VELZIA). Ni un peso «queda en el aire»: cada monto tiene tabla, actor y momento.
+   +12000` y `delivery_fund +4500` (VELZIA). Ni un peso «queda en el aire»: cada monto tiene tabla, actor y momento.
 5. **Entregar:** `delivery_offers` → un repartidor acepta atómicamente → `deliveries` con
-   `courier_pay_amount=6500` congelado; al entregar, asiento `courier_pay +6500` (+ `courier_bonus` si
+   `courier_pay_amount=5000` congelado (fórmula de TARIFAS-V1); al entregar, asiento `courier_pay +5000` (+ `courier_bonus` si
    completó misión) y todo se suma en su próximo `courier_payouts`.
 6. **Si hay reembolso:** `payments.status='refunded'` + contra-asientos con `reversal_of`. Nada se borra.
 
