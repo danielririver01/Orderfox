@@ -36,6 +36,7 @@ repartidores y despacho, libro de comisiones/liquidaciones multiactor, push ni a
 | [ARQUITECTURA-MOVIL.md](ARQUITECTURA-MOVIL.md) | Monorepo Expo: 3 apps, paquetes compartidos, auth, push, publicación | VLZ-44 ✅ |
 | [BACKLOG.md](BACKLOG.md) | Backlog fino Fases 1–5: tareas con aceptación, dependencias, tamaños y demo de cierre del MVP | VLZ-45 ✅ |
 | [COTIZACIONES.md](COTIZACIONES.md) | Costos del piloto: mapas (Google gana, US$0 en piloto), Expo/EAS, tiendas, nube y WhatsApp; costo por pedido | VLZ-42 ✅ |
+| [LEGAL/](LEGAL/) | Paquete legal de arranque v1.0 firmable (comercios, repartidores, clientes, privacidad, devoluciones) + registro interno de riesgo | VLZ-38 ✅ |
 
 ## Índice de tareas (Linear, equipo VLZ)
 
