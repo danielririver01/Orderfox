@@ -134,11 +134,12 @@ lectura de filas ficticias después de aplicar M1; restauración del backup a ot
 vacía; y demostración de que un pedido ficticio posterior al backup **no se recupera**
 automáticamente. El resultado de CI debe comprobarse para la revisión correspondiente.
 
-**Límites:** es una prueba parcial de transacciones y datos inventados, ejecuta la
-migración mediante Alembic sobre un esquema reducido y no ensaya el deploy real, el
-arranque de la versión anterior, un fallo real de salud, roles globales, pagos,
-webhooks, conciliación ni los tiempos/RPO de Oracle. No resuelve ni marca completos los
-puntos pendientes del simulacro integral de arriba y no autoriza desplegar.
+**Límites de este ensayo de recuperación:** es una prueba parcial de transacciones y
+datos inventados; ejecuta la migración mediante Alembic sobre un esquema reducido. Por
+sí sola no ensaya el deploy ni la versión anterior. El ensayo de aplicación descrito
+abajo añade un smoke separado, pero ninguno prueba un fallo real de salud, roles
+globales, pagos, webhooks, conciliación ni tiempos/RPO de Oracle. No resuelven ni
+marcan completos los puntos pendientes del simulacro integral y no autorizan desplegar.
 
 **Evidencia del 2026-10-29:** en el commit `e4808ac`, la corrida de GitHub
 [40923928586](https://github.com/danielririver01/Orderfox/actions/runs/40923928586)
@@ -163,6 +164,14 @@ Los procesos de prueba no cargan `.env`, no arrancan scheduler, usan credenciale
 prueba y bloquean conexiones Python externas. El destino PostgreSQL se valida como la
 BD sintética local de CI. Los tiempos que se imprimen miden el smoke en ese entorno,
 no son RTO/RPO reales ni una promesa de recuperación en Oracle.
+
+**Evidencia del 2026-10-29:** la corrida de PR
+[40926433675](https://github.com/danielririver01/Orderfox/actions/runs/40926433675),
+para el commit `22e91dd8978348c89eabe6c9baeffbab14f85a81`, aprobó el paso
+«Prepare PostGIS and isolated M1 test database», que ejecuta este ensayo, y el paso
+«Rehearse M1 recovery with synthetic data». El job `test` terminó correctamente y el
+job de despliegue a Oracle fue omitido. La versión anterior probada es la referencia
+fija indicada arriba; no se ha verificado que sea la versión que sirve en producción.
 
 **Aún no es un despliegue ni rollback integral:** no arranca/revierte systemd o
 Gunicorn, no cambia código real de un servidor, el fallo se inyecta y no es una caída
