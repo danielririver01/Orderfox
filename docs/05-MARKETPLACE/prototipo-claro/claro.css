@@ -51,15 +51,38 @@ button:focus-visible, input:focus-visible { outline: 2px solid #0c826c; outline-
 .market-category { min-width: 0; padding: 6px 3px 8px; background: #fff; border: 1px solid #e9eeea; border-radius: 11px; color: #35483b; font-size: 10px; font-weight: 700; text-align: center; }
 .tile-art { width: 100%; height: 46px; display: grid; place-items: center; overflow: hidden; }
 .tile-art img { width: 58px; height: 48px; object-fit: contain; }
-.more-art { color: #669182; }
-.more-art .icon { font-size: 27px; }
-.story-banner { margin-top: 16px; height: 95px; position: relative; overflow: hidden; border-radius: 14px; background: #416d4d; }
-.story-banner img { width: 100%; height: 100%; object-fit: cover; }
-.story-banner::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(17,56,38,.9), rgba(17,56,38,.62) 58%, rgba(17,56,38,.1)); }
-.story-banner div { position: absolute; z-index: 1; left: 15px; top: 13px; color: #fff; }
-.story-banner span { color: #b7e3c9; font-size: 8px; font-weight: 800; letter-spacing: .1em; }
-.story-banner h2 { font-size: 16px; line-height: 1.14; margin: 5px 0 2px; letter-spacing: -.025em; }
-.story-banner p { margin: 0; color: #e2eee6; font-size: 9px; }
+/* Categorías compactas, menú lateral y evento ficticio. */
+.category-toolbar { display: flex; justify-content: flex-end; margin: 7px 0 2px; }
+.more-categories { min-height: 40px; display: flex; align-items: center; gap: 4px; padding: 4px 0 4px 10px; color: #16836b; background: transparent; font-size: 11px; font-weight: 750; }
+.more-categories .icon { font-size: 20px; }
+.category-backdrop { align-items: stretch; justify-content: flex-end; }
+.category-menu { width: min(320px, 88%); height: 100%; max-height: 100%; overflow-y: auto; border-radius: 20px 0 0 20px; padding: 24px 18px; box-shadow: -10px 0 40px #0003; }
+.category-menu h2 { font-size: 18px; margin: 5px 0 16px; }
+.category-menu-list { display: grid; }
+.category-menu-list button { display: flex; align-items: center; gap: 12px; min-height: 58px; padding: 6px 0; border-bottom: 1px solid #edf1ee; color: #26382d; background: #fff; text-align: left; font-size: 13px; font-weight: 700; }
+.category-menu-list img { width: 43px; height: 43px; object-fit: contain; border-radius: 8px; }
+.category-menu-list button > span:not(.icon) { flex: 1; }
+.category-menu-list .icon { color: #8aa295; font-size: 19px; }
+.event-banner { margin-top: 17px; height: 138px; position: relative; overflow: hidden; border-radius: 14px; background: #f7e9e1; }
+.event-banner img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
+.event-banner::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, #fbefe6 0%, #fbefe6ed 38%, #fbefe622 74%); }
+.event-copy { position: absolute; z-index: 1; left: 15px; top: 13px; color: #392d28; }
+.event-copy > span { color: #a45b50; font-size: 8px; font-weight: 800; letter-spacing: .1em; }
+.event-copy h2 { font-size: 18px; line-height: 1.12; margin: 6px 0 3px; letter-spacing: -.035em; }
+.event-copy p { margin: 0; color: #78635b; font-size: 10px; }
+.event-copy button { display: flex; align-items: center; gap: 4px; margin-top: 10px; padding: 7px 9px; border-radius: 7px; background: #80504a; color: white; font-size: 10px; font-weight: 750; }
+.event-copy button .icon { font-size: 14px; }
+.search-page { padding-bottom: 28px; }
+.search-page .search-form { margin-top: 4px; }
+.search-hint { margin: 22px 0; color: #82948a; font-size: 12px; }
+.search-privacy { color: #82948a; font-size: 10px; line-height: 1.5; margin: 0 0 5px; }
+.search-section-head { display: flex; align-items: center; justify-content: space-between; margin-top: 24px; }
+.search-section-head h2, .suggested-categories h2 { font-size: 14px; color: #26382d; }
+.recent-search { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; padding: 8px 0; color: #42584b; background: transparent; text-align: left; font-size: 12px; }
+.recent-search span:not(.icon) { flex: 1; }
+.recent-search .icon { color: #819b8d; font-size: 19px; }
+.suggested-categories { margin-top: 25px; }
+.suggestion-chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .stores-head { margin-top: 22px; }
 .section-arrow { color: #18846d; }
 .filters, .category-filters { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }

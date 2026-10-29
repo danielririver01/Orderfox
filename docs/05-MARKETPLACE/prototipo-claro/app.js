@@ -3,7 +3,7 @@
 'use strict';
 
 
-const state = { page: 'home', category: 'Todos', subcategory: 'Todos', storeBack: 'home', query: '', order: 'relevancia', store: null, cart: [], modal: null, quantity: 1, location: 'Centro, Riosucio', choice: '', extra: false, cartBack: 'home' };
+const state = { page: 'home', category: 'Todos', subcategory: 'Todos', storeBack: 'home', query: '', order: 'relevancia', store: null, cart: [], modal: null, quantity: 1, location: 'Centro, Riosucio', choice: '', extra: false, cartBack: 'home', recentSearches: [], categoryScores: {} };
 const app = document.querySelector('#app');
 const overlay = document.querySelector('#overlay-root');
 const icon = (name) => `<span class="icon" aria-hidden="true">${name}</span>`;
@@ -27,9 +27,22 @@ function globalCart() {
 function searchForm() {
   return `<form class="search-form" id="search-form" role="search">${icon('search')}<input name="q" value="${escapeText(state.query)}" aria-label="Buscar tiendas o productos" placeholder="Busca productos o comercios" autocomplete="off"><button type="submit" aria-label="Buscar">${icon('arrow_forward')}</button></form>`;
 }
-function categoryBar() {
-  return `<div class="market-categories" aria-label="Tipos de compra">${categories.map((item) => `<button class="market-category" data-action="category" data-category="${item.name}"><span class="tile-art"><img src="${item.tile}" alt=""></span><span>${item.name}</span></button>`).join('')}<button class="market-category" data-action="more"><span class="tile-art more-art">${icon('more_horiz')}</span><span>Más</span></button></div>`;
+function rankedCategories() {
+  return categories.map((item, index) => ({ item, index }))
+    .sort((a, b) => (state.categoryScores[b.item.name] || 0) - (state.categoryScores[a.item.name] || 0) || a.index - b.index)
+    .map(({ item }) => item);
 }
+function categoryBar(items = rankedCategories().slice(0, 4)) {
+  return `<div class="market-categories" aria-label="Categorías">${items.map((item) => `<button class="market-category" data-action="category" data-category="${escapeText(item.name)}"><span class="tile-art"><img src="${item.tile}" alt=""></span><span>${escapeText(item.name)}</span></button>`).join('')}</div>`;
+}
+function recordSearch(query) {
+  const clean = query.trim();
+  if (!clean) return;
+  state.recentSearches = [clean, ...state.recentSearches.filter((term) => normalize(term) !== normalize(clean))].slice(0, 5);
+  const matches = new Set([...filteredShops().map((shop) => shop.category), ...matchingProducts(clean).map(({shop}) => shop.category)]);
+  for (const name of matches) state.categoryScores[name] = (state.categoryScores[name] || 0) + 1;
+}
+
 function productCard(shop, item) {
   return `<button class="discover-product" data-action="discover-product" data-id="${item.id}" data-store="${shop.id}" aria-label="Ver ${item.name} de ${shop.name}"><img src="${item.img}" alt=""><span class="discover-product-copy"><strong>${item.name}</strong><small>${shop.name} · ${shop.category}</small><b>${money(item.price)}</b></span><span class="product-arrow">${icon('add')}</span></button>`;
 }
@@ -53,15 +66,21 @@ function sortChips() {
   return `<div class="filters"><button class="chip ${state.order === 'relevancia' ? 'selected' : ''}" data-action="sort" data-order="relevancia">Para explorar</button><button class="chip ${state.order === 'delivery' ? 'selected' : ''}" data-action="sort" data-order="delivery">Menor domicilio</button><button class="chip ${state.order === 'time' ? 'selected' : ''}" data-action="sort" data-order="time">Más rápidos</button></div>`;
 }
 function marketplaceHeader() {
-  return `<div class="phone-header"><h1 class="visually-hidden">Inicio</h1><div class="location-row"><div><span class="delivery-label">ENTREGAR EN · EJEMPLO</span><button class="location-button" data-action="location">${icon('location_on')} ${escapeText(state.location)} ${icon('keyboard_arrow_down')}</button></div></div>${searchForm()}</div>`;
+  return `<div class="phone-header"><h1 class="visually-hidden">Inicio</h1><div class="location-row"><div><span class="delivery-label">ENTREGAR EN · EJEMPLO</span><button class="location-button" data-action="location">${icon('location_on')} ${escapeText(state.location)} ${icon('keyboard_arrow_down')}</button></div></div></div>`;
 }
 function home() {
   const results = filteredShops();
+  return `<div class="phone-scroll">${marketplaceHeader()}<div class="phone-content"><div class="category-toolbar"><button class="more-categories" data-action="more" aria-label="Ver todas las categorías">${icon('menu')}<span>Ver más</span></button></div>${categoryBar()}<div class="event-banner"><img src="assets/evento-madre.jpg" alt=""><div class="event-copy"><span>EVENTO DE EJEMPLO</span><h2>Día de la Madre</h2><p>Ideas para celebrar</p><button data-action="category" data-category="Tiendas">Ver tiendas ${icon('arrow_forward')}</button></div></div><div class="section-intro stores-head"><div><h2>Explora comercios</h2><p>Comercios y tiempos de ejemplo</p></div><span class="section-arrow">${icon('arrow_forward')}</span></div><div class="shop-list">${results.map(shopCard).join('')}</div><p class="mock-note">Esta es una maqueta: evento, categorías, comercios, precios y tiempos son ficticios.</p></div></div>${globalCart()}${navigation('home')}`;
+}
+function searchPage() {
+  const results = filteredShops();
   const products = state.query ? matchingProducts(state.query) : [];
   const found = Boolean(results.length || products.length);
-  const resultsContent = state.query ? `<div class="result-heading"><div><span class="market-eyebrow">BÚSQUEDA DE EJEMPLO</span><h2>Resultados para “${escapeText(state.query)}”</h2></div><button class="text-button" data-action="reset">Limpiar</button></div>${products.length ? `<h3 class="market-subhead">Productos</h3><div class="product-list">${products.map(({shop,item}) => productCard(shop,item)).join('')}</div>` : ''}${results.length ? `<h3 class="market-subhead">Comercios</h3><div class="shop-list">${results.map(shopCard).join('')}</div>` : ''}${!found ? '<div class="empty-results">No encontramos resultados de ejemplo.<br>Intenta otra palabra o explora una categoría.</div>' : ''}` : `<div class="section-intro"><div><h2>Explora categorías</h2><p>Lo que necesitas, cerca de ti</p></div><span class="example-tag">DE EJEMPLO</span></div>${categoryBar()}<div class="story-banner"><img src="../prototipo/assets/mercado.jpg" alt=""><div><span>HECHO PARA LO LOCAL</span><h2>Lo bueno de tu ciudad,<br>más cerca.</h2><p>Descubre lo que hay a tu alrededor</p></div></div><div class="section-intro stores-head"><div><h2>Explora comercios</h2><p>Comercios y tiempos de ejemplo</p></div><span class="section-arrow">${icon('arrow_forward')}</span></div><div class="shop-list">${results.map(shopCard).join('')}</div>`;
-  return `<div class="phone-scroll">${marketplaceHeader()}<div class="phone-content">${resultsContent}<p class="mock-note">Esta es una maqueta: categorías, comercios, precios y tiempos son ficticios.</p></div></div>${globalCart()}${navigation('home')}`;
+  const recent = state.recentSearches.length ? `<div class="recent-searches"><div class="search-section-head"><h2>Búsquedas recientes</h2><button class="text-button" data-action="clear-history">Borrar historial</button></div><p class="search-privacy">Solo durante esta visita; al borrarlo se reinician las sugerencias.</p>${state.recentSearches.map((term) => `<button class="recent-search" data-action="suggestion" data-query="${escapeText(term)}">${icon('history')}<span>${escapeText(term)}</span>${icon('north_west')}</button>`).join('')}</div>` : '<p class="search-hint">Tus búsquedas de esta visita aparecerán aquí.</p>';
+  const content = state.query ? `<div class="result-heading"><div><span class="market-eyebrow">BÚSQUEDA DE EJEMPLO</span><h2>Resultados para “${escapeText(state.query)}”</h2></div><button class="text-button" data-action="reset">Limpiar</button></div>${products.length ? `<h3 class="market-subhead">Productos</h3><div class="product-list">${products.map(({shop,item}) => productCard(shop,item)).join('')}</div>` : ''}${results.length ? `<h3 class="market-subhead">Comercios</h3><div class="shop-list">${results.map(shopCard).join('')}</div>` : ''}${!found ? '<div class="empty-results">No encontramos resultados de ejemplo.<br>Intenta otra palabra o explora una categoría.</div>' : ''}` : `${recent}<div class="suggested-categories"><h2>Para explorar</h2><div class="suggestion-chips">${rankedCategories().slice(0, 4).map((item) => `<button class="chip" data-action="category" data-category="${escapeText(item.name)}">${escapeText(item.name)}</button>`).join('')}</div></div>`;
+  return `${header('Buscar')}<div class="phone-scroll"><div class="phone-content search-page">${searchForm()}${content}</div></div>${globalCart()}${navigation('search')}`;
 }
+
 function categoryPage() {
   const selected = categories.find((item) => item.name === state.category);
   if (!selected) { state.category = 'Todos'; state.subcategory = 'Todos'; state.page = 'home'; return home(); }
@@ -98,7 +117,7 @@ function renderModal() {
     return;
   }
   if (state.modal === 'more') {
-    overlay.innerHTML = `<div class="dialog-backdrop" data-action="backdrop"><section class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialog-title"><div class="dialog-handle"></div><div class="dialog-top"><h2 id="dialog-title">Más categorías</h2><button class="close" data-action="close" aria-label="Cerrar">${icon('close')}</button></div><p>Esta maqueta muestra siete categorías de ejemplo. El catálogo real se definirá después.</p><button class="primary" data-action="close">Entendido</button></section></div>`;
+    overlay.innerHTML = `<div class="dialog-backdrop category-backdrop" data-action="backdrop"><section class="dialog category-menu" role="dialog" aria-modal="true" aria-labelledby="dialog-title"><div class="dialog-top"><div><span class="market-eyebrow">CATÁLOGO DE EJEMPLO</span><h2 id="dialog-title">Todas las categorías</h2></div><button class="close" data-action="close" aria-label="Cerrar">${icon('close')}</button></div><div class="category-menu-list">${categories.map((item) => `<button data-action="category" data-category="${escapeText(item.name)}"><img src="${item.tile}" alt=""><span>${escapeText(item.name)}</span>${icon('arrow_forward')}</button>`).join('')}</div></section></div>`;
     return;
   }
   if (state.modal === 'location') {
@@ -114,6 +133,7 @@ function renderModal() {
 }
 function render() {
   if (state.page === 'home') app.innerHTML = home();
+  else if (state.page === 'search') app.innerHTML = searchPage();
   else if (state.page === 'category') app.innerHTML = categoryPage();
   else if (state.page === 'store') app.innerHTML = storePage();
   else if (state.page === 'cart') app.innerHTML = cartPage();
@@ -123,7 +143,7 @@ function render() {
   renderModal();
 }
 function go(page) {
-  if (page === 'home' && state.page === 'category') { state.category = 'Todos'; state.subcategory = 'Todos'; }
+  if (page === 'home') { state.category = 'Todos'; state.subcategory = 'Todos'; state.query = ''; }
   if ((page === 'cart' || page === 'checkout') && cartStore()) state.store = cartStore().id;
   state.modal = null; state.page = page; render();
 }
@@ -142,12 +162,14 @@ document.addEventListener('click', (event) => {
   if (action === 'go') { if (page === 'cart') state.cartBack = state.page; go(page); }
   else if (action === 'open-cart') { state.cartBack = state.page; go('cart'); }
   else if (action === 'nav') {
-    if (page === 'search') { state.category = 'Todos'; state.subcategory = 'Todos'; go('home'); app.querySelector('input[name="q"]')?.focus(); }
+    if (page === 'search') { state.category = 'Todos'; state.subcategory = 'Todos'; state.query = ''; go('search'); app.querySelector('input[name="q"]')?.focus(); }
     else { if (page === 'home') { state.category = 'Todos'; state.subcategory = 'Todos'; state.query = ''; } go(page); }
   } else if (action === 'location') { state.modal = 'location'; renderModal(); }
-  else if (action === 'more') { state.modal = 'more'; renderModal(); }
-  else if (action === 'close' || action === 'backdrop') { state.modal = null; renderModal(); }
-  else if (action === 'reset') { state.category = 'Todos'; state.subcategory = 'Todos'; state.query = ''; state.order = 'relevancia'; go('home'); }
+  else if (action === 'more') { state.modal = 'more'; renderModal(); overlay.querySelector('.category-menu .close')?.focus(); }
+  else if (action === 'close' || action === 'backdrop') { const wasMenu = state.modal === 'more'; state.modal = null; renderModal(); if (wasMenu) app.querySelector('[data-action="more"]')?.focus(); }
+  else if (action === 'reset') { state.query = ''; go('search'); app.querySelector('input[name="q"]')?.focus(); }
+  else if (action === 'clear-history') { state.recentSearches = []; state.categoryScores = {}; render(); }
+  else if (action === 'suggestion') { state.query = button.dataset.query; recordSearch(state.query); render(); }
   else if (action === 'category') { state.category = category; state.subcategory = 'Todos'; state.query = ''; state.order = 'relevancia'; go('category'); }
   else if (action === 'subcategory') { state.subcategory = filter; render(); }
   else if (action === 'sort') { state.order = order; render(); }
@@ -191,9 +213,9 @@ document.addEventListener('submit', (event) => {
   }
   if (event.target.id !== 'search-form') return;
   event.preventDefault();
-  state.query = new FormData(event.target).get('q').toString().slice(0, 100);
-  state.category = 'Todos'; state.subcategory = 'Todos'; state.page = 'home'; render();
+  state.query = new FormData(event.target).get('q').toString().trim().slice(0, 100);
+  state.category = 'Todos'; state.subcategory = 'Todos'; state.page = 'search'; recordSearch(state.query); render();
   app.querySelector('.result-heading')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 });
-document.addEventListener('keydown', (event) => { if (event.key === 'Escape' && state.modal) { state.modal = null; renderModal(); } });
+document.addEventListener('keydown', (event) => { if (event.key === 'Escape' && state.modal) { const wasMenu = state.modal === 'more'; state.modal = null; renderModal(); if (wasMenu) app.querySelector('[data-action="more"]')?.focus(); } });
 render();
