@@ -16,7 +16,7 @@ El fundador envió los otros tres comprimidos con 7-Zip: cada uno cupo en una so
 
 Los hashes confirman que los extraídos son iguales a los originales compartidos, no su autenticidad. REA no verificó criptográficamente las firmas y no detectó el payload Flutter AOT buscado en los tres; eso no caracteriza su arquitectura completa. Los cuatro APK base declaran `com.android.vending.splits.required=true`, por lo que podrían faltar componentes necesarios para su instalación o para analizar otras partes; la ausencia de un payload en los archivos recibidos no demuestra su ausencia en la aplicación completa. No se han observado sus pantallas en ejecución.
 
-El resultado del bloque y las propuestas para Velzia están en [ANALISIS-UX-REFERENCIAS.md](ANALISIS-UX-REFERENCIAS.md).
+El resultado del bloque y las propuestas para Velzia están en [ANALISIS-UX-REFERENCIAS.md](ANALISIS-UX-REFERENCIAS.md). La revisión posterior de Kupa, Yumway y otras referencias de diseño, incluidos el resultado de la prueba con REA y sus límites, está en [ESTUDIO-KITS-DISENO.md](ESTUDIO-KITS-DISENO.md).
 
 ## Primera entrega: archivos y verificación
 
