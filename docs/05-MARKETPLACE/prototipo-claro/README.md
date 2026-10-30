@@ -15,9 +15,9 @@ Abrir `/prototipo-claro/` en ese servidor. Se necesita también la carpeta herma
 ## Qué permite revisar
 
 - Apertura simulada con la V y el nombre; luego la marca desaparece para dar paso al inicio. La maqueta es web: no crea un APK ni instala un ícono en el teléfono.
-- Inicio sin saludo ni marca permanente, con dirección de ejemplo, cuatro categorías visibles, un evento destacado ficticio y comercios. **Ver más** abre un menú lateral con las siete categorías de ejemplo; la lista real está por definir.
+- Inicio sin saludo ni marca permanente, con dirección de ejemplo, cuatro categorías visibles, carruseles comerciales ficticios y comercios. **Ver más** abre un menú lateral con las siete categorías de ejemplo; la lista real está por definir.
 - La búsqueda se abre desde la pestaña **Buscar**. La maqueta conserva hasta cinco búsquedas recientes durante la visita y sube las categorías que coinciden con lo buscado; el orden inicial completa los puestos restantes. También ofrece esas categorías y las búsquedas recientes como sugerencias. **Borrar historial** reinicia ambas cosas; al recargar se pierden. No se envían datos a un servidor, no existe perfil persistente ni recomendador real. Las reglas definitivas de personalización y privacidad requieren diseño y validación.
-- El evento del Día de la Madre es una pieza de ejemplo, sin fechas, descuentos ni campaña real; su botón lleva a la categoría Tiendas, no a una selección real del evento.
+- Cuatro banners manuales con indicadores y desplazamiento táctil. El Día de la Madre lleva a Tiendas; el cupón de 10 % es solo una muestra no redimible y no modifica el carrito. El segundo carrusel muestra productos y precios ficticios coherentes con el catálogo y abre su detalle. No son anuncios pagados ni campañas activas; no cambian las reglas de descubrimiento justo ni autorizan publicidad durante el piloto.
 - Categorías de ejemplo con filtros, comercios y productos.
 - Detalle de comercio y producto; selección obligatoria y extra en los productos de ejemplo que los tienen. Un comercio de muestra aparece cerrado y no deja agregar productos.
 - Carrito de una tienda, confirmación antes de sustituirlo, dirección editable ficticia, resumen y confirmación simulada. Pedidos y cuenta son estados de ejemplo.

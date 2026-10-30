@@ -70,7 +70,7 @@ function marketplaceHeader() {
 }
 function home() {
   const results = filteredShops();
-  return `<div class="phone-scroll">${marketplaceHeader()}<div class="phone-content"><div class="category-toolbar"><button class="more-categories" data-action="more" aria-label="Ver todas las categorías">${icon('menu')}<span>Ver más</span></button></div>${categoryBar()}<div class="event-banner"><img src="assets/evento-madre.jpg" alt=""><div class="event-copy"><span>EVENTO DE EJEMPLO</span><h2>Día de la Madre</h2><p>Ideas para celebrar</p><button data-action="category" data-category="Tiendas">Ver tiendas ${icon('arrow_forward')}</button></div></div><div class="section-intro stores-head"><div><h2>Explora comercios</h2><p>Comercios y tiempos de ejemplo</p></div><span class="section-arrow">${icon('arrow_forward')}</span></div><div class="shop-list">${results.map(shopCard).join('')}</div><p class="mock-note">Esta es una maqueta: evento, categorías, comercios, precios y tiempos son ficticios.</p></div></div>${globalCart()}${navigation('home')}`;
+  return `<div class="phone-scroll">${marketplaceHeader()}<div class="phone-content"><div class="category-toolbar"><button class="more-categories" data-action="more" aria-label="Ver todas las categorías">${icon('menu')}<span>Ver más</span></button></div>${categoryBar()}${heroCarousel()}${promotionalCards()}<div class="section-intro stores-head"><div><h2>Explora comercios</h2><p>Comercios y tiempos de ejemplo</p></div><span class="section-arrow">${icon('arrow_forward')}</span></div><div class="shop-list">${results.map(shopCard).join('')}</div><p class="mock-note">Esta es una maqueta: evento, categorías, comercios, precios y tiempos son ficticios.</p></div></div>${globalCart()}${navigation('home')}`;
 }
 function searchPage() {
   const results = filteredShops();
@@ -112,6 +112,10 @@ function emptyPage(page) {
 }
 function renderModal() {
   if (!state.modal) { overlay.innerHTML = ''; return; }
+  if (state.modal === 'coupon') {
+    overlay.innerHTML = `<div class="dialog-backdrop" data-action="backdrop"><section class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialog-title"><div class="dialog-handle"></div><div class="dialog-top"><h2 id="dialog-title">Cupón de ejemplo</h2><button class="close" data-action="close" aria-label="Cerrar">${icon('close')}</button></div><p>Este cupón es una muestra visual: no se puede redimir ni modifica los precios del carrito.</p><button class="primary" data-action="close">Entendido</button></section></div>`;
+    return;
+  }
   if (state.modal === 'closed') {
     overlay.innerHTML = `<div class="dialog-backdrop" data-action="backdrop"><section class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialog-title"><div class="dialog-handle"></div><div class="dialog-top"><h2 id="dialog-title">Comercio cerrado</h2><button class="close" data-action="close" aria-label="Cerrar">${icon('close')}</button></div><p>Este comercio de ejemplo no recibe pedidos ahora. Puedes explorar otra tienda.</p><button class="primary" data-action="close">Entendido</button></section></div>`;
     return;
@@ -141,6 +145,7 @@ function render() {
   else if (state.page === 'confirmation') app.innerHTML = confirmation();
   else app.innerHTML = emptyPage(state.page);
   renderModal();
+  if (state.page === 'home') bindHeroCarousel(app);
 }
 function go(page) {
   if (page === 'home') { state.category = 'Todos'; state.subcategory = 'Todos'; state.query = ''; }
@@ -165,6 +170,7 @@ document.addEventListener('click', (event) => {
     if (page === 'search') { state.category = 'Todos'; state.subcategory = 'Todos'; state.query = ''; go('search'); app.querySelector('input[name="q"]')?.focus(); }
     else { if (page === 'home') { state.category = 'Todos'; state.subcategory = 'Todos'; state.query = ''; } go(page); }
   } else if (action === 'location') { state.modal = 'location'; renderModal(); }
+  else if (action === 'coupon') { state.modal = 'coupon'; renderModal(); }
   else if (action === 'more') { state.modal = 'more'; renderModal(); overlay.querySelector('.category-menu .close')?.focus(); }
   else if (action === 'close' || action === 'backdrop') { const wasMenu = state.modal === 'more'; state.modal = null; renderModal(); if (wasMenu) app.querySelector('[data-action="more"]')?.focus(); }
   else if (action === 'reset') { state.query = ''; go('search'); app.querySelector('input[name="q"]')?.focus(); }

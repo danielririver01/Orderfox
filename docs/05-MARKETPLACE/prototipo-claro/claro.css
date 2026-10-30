@@ -47,15 +47,44 @@ button:focus-visible, input:focus-visible { outline: 2px solid #0c826c; outline-
 .category-menu-list img { width: 43px; height: 43px; object-fit: contain; border-radius: 8px; }
 .category-menu-list button > span:not(.icon) { flex: 1; }
 .category-menu-list .icon { color: #8aa295; font-size: 19px; }
-.event-banner { margin-top: 17px; height: 138px; position: relative; overflow: hidden; border-radius: 14px; background: #f7e9e1; }
-.event-banner img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
-.event-banner::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, #fbefe6 0%, #fbefe6ed 38%, #fbefe622 74%); }
-.event-copy { position: absolute; z-index: 1; left: 15px; top: 13px; color: #392d28; }
-.event-copy > span { color: #a45b50; font-size: 8px; font-weight: 800; letter-spacing: .1em; }
-.event-copy h2 { font-size: 18px; line-height: 1.12; margin: 6px 0 3px; letter-spacing: -.035em; }
-.event-copy p { margin: 0; color: #78635b; font-size: 10px; }
-.event-copy button { display: flex; align-items: center; gap: 4px; margin-top: 10px; padding: 7px 9px; border-radius: 7px; background: #80504a; color: white; font-size: 10px; font-weight: 750; }
-.event-copy button .icon { font-size: 14px; }
+/* Carruseles separados: campañas y productos de ejemplo. */
+.hero-carousel { margin-top: 17px; }
+.hero-track, .promo-track { display: flex; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.hero-track::-webkit-scrollbar, .promo-track::-webkit-scrollbar { display: none; }
+.hero-track { border-radius: 14px; }
+.hero-slide { position: relative; overflow: hidden; flex: 0 0 100%; height: 148px; border-radius: 14px; background: #f7e9e1; scroll-snap-align: start; }
+.hero-slide img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
+.hero-slide::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, #fbefe6 0%, #fbefe6ed 37%, #fbefe622 75%); }
+.hero-dark::after { background: linear-gradient(90deg, #263a2ff7 0%, #263a2fd9 45%, #263a2f22 85%); }
+.hero-cream::after { background: linear-gradient(90deg, #f8f2dcfa 0%, #f8f2dce8 42%, #f8f2dc22 85%); }
+.hero-sage::after { background: linear-gradient(90deg, #e4f0e8fa 0%, #e4f0e8e8 42%, #e4f0e822 85%); }
+.hero-copy { position: absolute; z-index: 1; left: 15px; top: 13px; width: 56%; color: #392d28; }
+.hero-copy > span { color: #a45b50; font-size: 8px; font-weight: 800; letter-spacing: .1em; }
+.hero-copy h2 { font-size: 18px; line-height: 1.12; margin: 6px 0 3px; letter-spacing: -.035em; }
+.hero-copy p { margin: 0; color: #78635b; font-size: 10px; }
+.hero-copy button { display: flex; align-items: center; gap: 4px; margin-top: 10px; padding: 8px 10px; border-radius: 7px; background: #80504a; color: white; font-size: 10px; font-weight: 750; }
+.hero-copy button .icon { font-size: 14px; }
+.hero-dark .hero-copy, .hero-dark .hero-copy p, .hero-dark .hero-copy > span { color: #fff; }
+.hero-dark .hero-copy button, .hero-sage .hero-copy button { background: #276c55; }
+.hero-cream .hero-copy button { background: #795d35; }
+.hero-dots { display: flex; justify-content: center; gap: 3px; margin-top: 2px; }
+.hero-dot { width: 20px; height: 24px; padding: 0; display: grid; place-items: center; background: transparent; }
+.hero-dot::before { content: ''; width: 6px; height: 6px; border-radius: 8px; background: #cedbd3; }
+.hero-dot.active::before { width: 15px; background: #16836b; }
+.promotions { margin-top: 10px; }
+.promotions-heading { display: flex; align-items: end; justify-content: space-between; gap: 8px; margin-bottom: 11px; }
+.promotions-heading h2 { margin: 0; color: #26382d; font-size: 15px; }
+.promotions-heading p { margin: 4px 0 0; color: #9aa79e; font-size: 10px; }
+.promotions-heading > span { display: flex; align-items: center; gap: 2px; color: #16836b; font-size: 10px; font-weight: 700; }
+.promotions-heading .icon { font-size: 16px; }
+.promo-track { gap: 10px; padding-bottom: 4px; }
+.promo-card { flex: 0 0 145px; overflow: hidden; scroll-snap-align: start; border: 1px solid #e9eeeb; border-radius: 11px; background: #fff; color: #26382d; text-align: left; }
+.promo-card > img { width: 100%; height: 74px; object-fit: cover; }
+.promo-copy { display: grid; gap: 3px; padding: 9px; }
+.promo-copy small { color: #16836b; font-size: 9px; font-weight: 750; }
+.promo-copy strong { font-size: 11px; line-height: 1.25; }
+.promo-copy span { color: #819187; font-size: 9px; }
+.promo-copy b { color: #26382d; font-size: 12px; }
 .search-page { padding-bottom: 28px; }
 .search-page .search-form { margin-top: 4px; }
 .search-hint { margin: 22px 0; color: #82948a; font-size: 12px; }
