@@ -55,6 +55,10 @@
     });
   });
   document.querySelectorAll('[data-add-id]').forEach(button => button.addEventListener('click', () => {
+    if (button.dataset.addId === 'shoyu') {
+      window.location.href = '../producto/';
+      return;
+    }
     cart.add(button.dataset.addId);
     updateCart();
   }));

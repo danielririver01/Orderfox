@@ -15,7 +15,7 @@ assert.match(adapted, /data-open="perfil"/);
 assert.match(adapted, /data-open="carrito"[^>]*aria-label="Carrito"/);
 assert.match(adapted, /data-shop="ramen"/);
 assert.match(adapted, /href="comercio\/" aria-label="Abrir Ramen House"/);
-assert.match(adapted, /src="cart-demo\.js\?v=1"/);
+assert.match(adapted, /src="cart-demo\.js\?v=2"/);
 assert.match(adapted, /id="scroll-top"[^>]*aria-label="Volver arriba" hidden/);
 assert.doesNotMatch(adapted, /data-path="hots"/);
 assert.doesNotMatch(adapted, /Valores de ejemplo en COP; el envío depende de la distancia/);

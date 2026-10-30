@@ -46,7 +46,11 @@
 
   if ('IntersectionObserver' in window) {
     const observer = new IntersectionObserver(entries => {
-      if (entries.some(entry => entry.isIntersecting)) appendBatch();
+      if (entries.some(entry => entry.isIntersecting)) {
+        observer.unobserve(sentinel);
+        appendBatch();
+        observer.observe(sentinel);
+      }
     }, { rootMargin: '400px 0px' });
     observer.observe(sentinel);
   } else {

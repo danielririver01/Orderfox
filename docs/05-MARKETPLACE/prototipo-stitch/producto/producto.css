@@ -1,0 +1,29 @@
+@font-face { font-family: "Plus Jakarta Sans"; src: url("../../prototipo-claro/assets/plus-jakarta-sans-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "Material Symbols Outlined"; src: url("../../prototipo/assets/material-symbols-outlined.woff2") format("woff2"); font-weight: 100 700; font-style: normal; font-display: block; }
+.material-symbols-outlined { font-family: "Material Symbols Outlined"; font-weight: normal; font-style: normal; line-height: 1; letter-spacing: normal; text-transform: none; display: inline-block; white-space: nowrap; word-wrap: normal; direction: ltr; -webkit-font-feature-settings: "liga"; -webkit-font-smoothing: antialiased; }
+html, body { width: 100%; margin: 0; padding: 0; }
+body { overscroll-behavior-y: none; min-height: max(884px, 100dvh); }
+.pb-safe { padding-bottom: env(safe-area-inset-bottom, 0px); }
+.pt-safe { padding-top: env(safe-area-inset-top, 0px); }
+main > :first-child { margin-top: 0 !important; }
+main > :last-child { margin-bottom: 0 !important; }
+::-webkit-scrollbar { display: none; }
+input[name="ramen_size"] + div > div, input[name="ramen_extras"] + div > span { opacity: 0; }
+input[name="ramen_size"]:checked + div > div, input[name="ramen_extras"]:checked + div > span { opacity: 1; }
+input:focus-visible + div { outline: 2px solid #ad2c00; outline-offset: 2px; }
+input:disabled + div { opacity: .45; }
+:focus-visible { outline: 2px solid #ad2c00; outline-offset: 2px; }
+#storage-notice { color: #ba1a1a; font-size: 12px; margin-bottom: 8px; }
+#storage-notice[hidden] { display: none; }
+/* El subtotal en COP debe caber en la barra incluso en teléfonos estrechos. */
+#btnAddToCart, #btnAddToCart > span:first-child { min-width: 0; }
+@media (max-width: 420px) {
+  #btnAddToCart { padding-left: 10px; padding-right: 10px; gap: 4px; }
+  #btnAddToCart > span:first-child { flex: 1; white-space: normal; overflow: visible; font-size: 13px; line-height: 14px; text-align: left; }
+  #totalPriceDisplay { margin-left: 0; font-size: 16px; line-height: 20px; }
+}
+
+@media (max-width: 420px) {
+  #btnAddToCart.compact-amount > span:first-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #btnAddToCart.compact-amount #totalPriceDisplay { font-size: 14px; }
+}

@@ -44,3 +44,5 @@ body, [class*="font-"]:not(.material-symbols-outlined) { font-family: "Tinos", "
 .scroll-top:focus-visible { outline: 2px solid #1a1b22; outline-offset: 3px; }
 .demo-cart-clear { padding: 10px 16px; border-radius: 12px; color: #ad2c00; background: #f4f2fd; font-weight: 700; }
 [data-shop] a:focus-visible { outline: 2px solid #ad2c00; outline-offset: 2px; }
+
+.demo-item-details { display: block; margin-top: 4px; color: #5f5e5e; font-size: 12px; overflow-wrap: anywhere; }

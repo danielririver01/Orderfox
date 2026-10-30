@@ -15,7 +15,7 @@ Daniel pidió quitar las etiquetas «Top 1», «Especialidad» y «Picante» par
 ## Alcance de la maqueta
 
 - Volver al Inicio; seleccionar categorías (Ramen muestra tres productos y las categorías sin ejemplos muestran estado vacío); marcar favorito solo durante la vista.
-- Agregar productos rápidamente al carrito de ejemplo, ver su subtotal y vaciarlo. A solicitud de Daniel, la barra de subtotal permanece oculta mientras el carrito está vacío y aparece al agregar el primer producto; vuelve a ocultarse al vaciarlo. El mismo carrito ficticio queda en la sesión al volver al Inicio; no incluye domicilio. La pantalla de personalización aún no está adaptada y la selección rápida no define cómo serán las opciones reales.
+- Agregar productos al carrito de ejemplo, ver su subtotal y vaciarlo. A solicitud de Daniel, la barra permanece oculta mientras el carrito está vacío y aparece al agregar el primer producto; vuelve a ocultarse al vaciarlo. El mismo carrito ficticio queda en la sesión al volver al Inicio; no incluye domicilio. En este ejemplo, Shoyu Ramen abre la pantalla de opciones y los demás productos se agregan directamente; esto no afirma cuáles opciones existirán en comercios reales.
 - No hay checkout, pedidos, pagos, cupones reales, persistencia de cuenta ni datos reales. Las opciones de compartir y el perfil de la cabecera siguen sin recorrido. Las etiquetas de estado, calificación, distancia, tiempo y horario son ejemplos y no se consultan de una tienda real.
 
 La aprobación corresponde a la pantalla de comercio de la maqueta, no a pantallas posteriores ni a una aplicación real. Las fotografías siguen pendientes de comprobación técnica y las funciones simuladas no constituyen una implementación de producto.

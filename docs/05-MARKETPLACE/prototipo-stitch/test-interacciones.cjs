@@ -117,4 +117,23 @@ const url = process.env.VELZIA_URL || 'http://127.0.0.1:4176/';
     assert.equal(await page.locator('#popular-feed > div').count(), before + 12);
     console.log('Carga manual alternativa OK');
   } finally { await browser.close(); }
+  const ioBrowser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH,
+    args: ['--no-sandbox', '--single-process', '--no-zygote', '--disable-dev-shm-usage'] });
+  try {
+    const page = await ioBrowser.newPage({ viewport: { width: 390, height: 844 } });
+    await page.addInitScript(() => {
+      window.IntersectionObserver = class {
+        constructor(callback) { this.callback = callback; this.observed = 0; this.unobserved = 0; window.mockFeedObserver = this; }
+        observe() { this.observed++; }
+        unobserve() { this.unobserved++; }
+      };
+    });
+    await page.goto(url, { waitUntil: 'networkidle' });
+    const before = await page.locator('#popular-feed > div').count();
+    await page.evaluate(() => window.mockFeedObserver.callback([{ isIntersecting: true }]));
+    assert.equal(await page.locator('#popular-feed > div').count(), before + 6);
+    assert.equal(await page.evaluate(() => window.mockFeedObserver.unobserved), 1);
+    assert.equal(await page.evaluate(() => window.mockFeedObserver.observed), 2);
+    console.log('Observador rearmado tras carga rápida OK');
+  } finally { await ioBrowser.close(); }
 })().catch(error => { console.error(error); process.exitCode = 1; });

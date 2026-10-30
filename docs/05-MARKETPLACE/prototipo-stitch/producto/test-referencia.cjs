@@ -1,0 +1,14 @@
+const fs = require('node:fs');
+const assert = require('node:assert/strict');
+const path = require('node:path');
+const original = fs.readFileSync(path.join(__dirname, 'stitch-original.html.txt'), 'utf8');
+const adapted = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8');
+const photos = text => text.match(/https:\/\/lh3\.googleusercontent\.com\/aida-public\/[^"\s]+/g) || [];
+assert.deepEqual(photos(adapted), photos(original));
+assert.equal(photos(adapted).length, 1);
+for (const price of ['$12.500', '+$2.500', '+$1.500', '+$800', '+$2.200', '+$1.000']) assert.ok(adapted.includes(price));
+assert.doesNotMatch(adapted, /checked="" class="sr-only peer" name="ramen_extras"/);
+assert.doesNotMatch(adapted, /user-scalable=no|cdn\.tailwindcss\.com|onclick=/i);
+assert.ok(adapted.includes('Nota de ejemplo: no se envía al comercio.'));
+assert.match(adapted, /href="\.\.\/comercio\/" aria-label="Cerrar y volver al comercio"/);
+console.log('Producto de Stitch, precios de ejemplo y retorno verificados');
