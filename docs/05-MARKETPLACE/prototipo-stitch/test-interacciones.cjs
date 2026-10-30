@@ -1,0 +1,40 @@
+// Requiere playwright-core y un Chromium; VELZIA_URL apunta al servidor local.
+const { chromium } = require('playwright-core');
+const assert = require('node:assert/strict');
+const url = process.env.VELZIA_URL || 'http://127.0.0.1:4176/';
+(async () => {
+  for (const width of [320, 390, 1440]) {
+    const browser = await chromium.launch({
+      executablePath: process.env.CHROMIUM_PATH,
+      args: ['--no-sandbox', '--single-process', '--no-zygote', '--disable-dev-shm-usage']
+    });
+    try {
+      const page = await browser.newPage({ viewport: { width, height: 844 } });
+      const errors = [];
+      page.on('pageerror', error => errors.push(error.message));
+      await page.goto(url, { waitUntil: 'networkidle' });
+      await page.evaluate(() => document.fonts.ready);
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width);
+      const address = page.locator('header span.truncate');
+      assert.ok(await address.evaluate(el => el.scrollWidth <= el.clientWidth), 'Dirección legible');
+      await page.getByRole('button', { name: 'Buscar', exact: true }).click();
+      await page.getByRole('searchbox').fill('ramen');
+      assert.equal(await page.locator('#dialog-content li').count(), 1);
+      await page.getByRole('searchbox').fill('no existe');
+      assert.match(await page.locator('#dialog-content').innerText(), /Sin resultados/);
+      await page.getByRole('button', { name: 'Cerrar' }).click();
+      await page.getByRole('button', { name: 'Ver más' }).click();
+      assert.equal(await page.locator('#dialog-content li').count(), 8);
+      await page.keyboard.press('Escape');
+      assert.equal(await page.locator('dialog').isVisible(), false);
+      const layout = await page.evaluate(() => {
+        const banner = document.querySelector('h2.text-headline-sm').closest('.relative.overflow-hidden');
+        return { button: banner.querySelector('button').getBoundingClientRect().bottom,
+          dots: banner.querySelector('.absolute.bottom-2\\.5').getBoundingClientRect().top };
+      });
+      assert.ok(layout.button <= layout.dots, 'Indicadores no solapan el botón de la promoción');
+      assert.deepEqual(errors, []);
+      console.log(`${width}px: búsqueda, categorías y distribución OK`);
+    } finally { await browser.close(); }
+  }
+})().catch(error => { console.error(error); process.exitCode = 1; });
