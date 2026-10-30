@@ -38,13 +38,24 @@ const url = process.env.VELZIA_URL || 'http://127.0.0.1:4176/';
       const headerButtons = await page.locator('header [data-open]').all();
       const headerBoxes = await Promise.all(headerButtons.map(button => button.boundingBox()));
       assert.ok(headerBoxes.every((box, i) => !i || headerBoxes[i - 1].x + headerBoxes[i - 1].width <= box.x), 'Controles de cabecera sin solapamiento');
-      const hots = page.locator('[data-path="hots"]');
-      assert.equal(await hots.locator('.material-symbols-outlined').innerText(), 'local_fire_department');
+      const hots = page.locator('header [data-open="hots"]');
+      assert.equal(await hots.locator('.material-symbols-outlined').innerText(), 'diamond');
+      const nav = page.locator('nav');
+      assert.deepEqual(await nav.locator(':scope > div > * > span:last-child').allTextContents(), ['Inicio', 'Buscar', 'Explorar', 'Pedidos', 'Perfil']);
+      const navBoxes = await Promise.all((await nav.locator(':scope > div > *').all()).map(item => item.boundingBox()));
+      assert.ok(navBoxes.every((box, i) => !i || navBoxes[i - 1].x + navBoxes[i - 1].width <= box.x + 0.1), 'Pestañas sin solaparse');
+      await hots.click();
+      assert.equal(await page.locator('#dialog-title').innerText(), 'HOTS');
+      assert.match(await page.locator('#dialog-content').innerText(), /cupones de descuento para comprar/i);
+      await page.getByRole('button', { name: 'Cerrar' }).click();
+      await nav.getByRole('button', { name: 'Perfil', exact: true }).click();
+      assert.equal(await page.locator('#dialog-title').innerText(), 'Perfil');
+      await page.getByRole('button', { name: 'Cerrar' }).click();
       await page.getByRole('button', { name: 'Carrito', exact: true }).click();
       assert.equal(await page.locator('dialog').isVisible(), true);
       assert.match(await page.locator('#dialog-content').innerText(), /carrito de ejemplo está vacío/i);
       await page.getByRole('button', { name: 'Cerrar' }).click();
-      await page.getByRole('button', { name: 'Buscar', exact: true }).click();
+      await nav.getByRole('button', { name: 'Buscar', exact: true }).click();
       await page.getByRole('searchbox').fill('ramen');
       assert.equal(await page.locator('#dialog-content li').count(), 1);
       await page.getByRole('searchbox').fill('no existe');
@@ -68,7 +79,7 @@ const url = process.env.VELZIA_URL || 'http://127.0.0.1:4176/';
       assert.ok(await page.locator('#popular-feed > div').count() >= 21, 'Al bajar se agregan varias tandas');
       assert.equal(await page.locator('#feed-more').isVisible(), false);
       assert.deepEqual(errors, []);
-      console.log(`${width}px: direcciones, carrito, búsqueda, categorías y carga progresiva OK`);
+      console.log(`${width}px: HOTS, perfil, carrito, búsqueda, direcciones y carga progresiva OK`);
     } finally { await browser.close(); }
   }
   const browser = await chromium.launch({

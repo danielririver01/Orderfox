@@ -44,6 +44,15 @@
       content.append(input, help, results);
       dialog.showModal();
       input.focus();
+    } else if (kind === 'hots' || kind === 'perfil') {
+      title.textContent = kind === 'hots' ? 'HOTS' : 'Perfil';
+      const message = document.createElement('p');
+      message.className = 'demo-help';
+      message.textContent = kind === 'hots'
+        ? 'Aquí podrás encontrar cupones de descuento para comprar y aprovechar ofertas.'
+        : 'Aquí estarán los datos y ajustes de tu perfil.';
+      content.append(message);
+      dialog.showModal();
     } else if (kind === 'carrito') {
       title.textContent = 'Carrito';
       const message = document.createElement('p');

@@ -11,7 +11,9 @@ Daniel eligió su diseño de Stitch como dirección visual del Inicio. Se trabaj
 
 ## Navegación inferior
 
-Daniel pidió cambiar el texto «Perfil» por «HOTS». La pestaña usa provisionalmente un icono de llama; la función de HOTS aún no se ha definido ni implementado. Se añadió un carrito en la cabecera; abre una vista vacía de ejemplo, sin agregar productos ni hacer pedidos. El icono de perfil sigue arriba y tampoco abre un recorrido en esta maqueta.
+Daniel aclaró la distribución: Buscar y Perfil van en la navegación inferior, junto con Inicio, Explorar y Pedidos; HOTS va arriba, donde estaba la lupa, con un diamante u otro icono propio distinto del de iFood. El carrito permanece en la cabecera. En la maqueta, Buscar, Perfil, HOTS y carrito abren vistas de ejemplo; no hay compra ni pedidos reales.
+
+HOTS es la sección prevista para que el cliente **compre cupones de descuento para ofertas**. Esta definición es una dirección de producto, no una implementación ni una aprobación de precios o condiciones. La pantalla detallada queda por diseñar y aprobar. El costo de los cupones propios de Velzia sigue siendo asumido por Velzia, sin cargarlo al comercio; queda pendiente definir cómo se relaciona esta regla con la venta de cupones, su pago y liquidación.
 
 ## Desplazamiento continuo del Inicio
 
@@ -27,4 +29,4 @@ En la maqueta, Casa y Trabajo son direcciones ficticias seleccionables solo dura
 
 ## Alcance y pendientes
 
-Solo se está ajustando el Inicio. Comercios, tarifas, descuento y tiempos mostrados son ficticios, no una oferta vigente. El selector de dirección, búsqueda y categorías abren ejemplos locales; los demás recorridos no están implementados en esta base. Las fotos originales se enlazan desde Stitch y fallan en el entorno de pruebas; el paquete compartido contiene captura y HTML, pero no las fotografías sueltas. Se requiere obtenerlas y contrastar el resultado y la tipografía con la captura antes de afirmar fidelidad visual. No hay pagos, pedidos ni promociones reales.
+Solo se está ajustando el Inicio. Comercios, tarifas, descuento y tiempos mostrados son ficticios, no una oferta vigente. El selector de dirección, búsqueda, categorías, Perfil, HOTS y carrito abren ejemplos locales; los demás recorridos no están implementados en esta base. Las fotos originales se enlazan desde Stitch y fallan en el entorno de pruebas; el paquete compartido contiene captura y HTML, pero no las fotografías sueltas. Se requiere obtenerlas y contrastar el resultado y la tipografía con la captura antes de afirmar fidelidad visual. No hay pagos, pedidos ni promociones reales.

@@ -5,7 +5,7 @@ Base separada de la maqueta anterior, creada a partir del paquete de Inicio comp
 ## Ajustes solicitados
 
 - Una referencia de entrega seleccionable entre Casa y Trabajo ficticios; agregar dirección y usar ubicación actual son opciones de muestra aún no implementadas. No solicita ubicación ni calcula proximidad.
-- Se retiró el buscador de la pantalla de Inicio; la lupa abre una búsqueda local de muestra. «Ver más» es la quinta tarjeta de la fila y abre una lista de categorías de muestra.
+- La lupa de la navegación inferior abre una búsqueda local de muestra; Perfil también está en la barra inferior. En la cabecera, un diamante abre una presentación de HOTS, prevista para cupones comprables, sin pagos reales. «Ver más» es la quinta tarjeta de la fila y abre una lista de categorías de muestra.
 - Banner sin Prime ni envío gratuito; importe de domicilio de ejemplo en COP; la dependencia de la distancia se documenta internamente. Se eliminaron la garantía y referencias a Barcelona y euros.
 - El Inicio carga más tarjetas ficticias al desplazarse y repite los ejemplos para simular continuidad; no hay datos reales ni ranking. En navegadores sin detección automática hay un botón para cargar más.
 - La selección de dirección es solo en memoria y no cambia el catálogo. Los demás controles originales no están conectados a recorridos reales. Esta es una pantalla de revisión, no una aplicación completa.
