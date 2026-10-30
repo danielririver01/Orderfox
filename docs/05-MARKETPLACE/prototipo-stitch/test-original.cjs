@@ -7,10 +7,11 @@ const urls = text => text.match(/https:\/\/lh3\.googleusercontent\.com\/aida-pub
 assert.deepEqual(urls(adapted), urls(original), 'Conservar las siete URL de imágenes originales');
 assert.equal(urls(adapted).length, 7);
 assert.match(adapted, /data-open="direcciones"/);
-assert.match(adapted, /Entregar en Casa • Calle 10 # 5-20/);
+assert.match(adapted, /Casa • Calle 10 # 5-20/);
 assert.match(adapted, /Populares hoy en tu zona/);
 assert.match(adapted, /Ver más/);
-assert.match(adapted, /data-path="hots"[^>]*>[\s\S]*?>HOTS<\/span>/);
+assert.match(adapted, /data-path="hots"[^>]*>[\s\S]*?local_fire_department[\s\S]*?>HOTS<\/span>/);
+assert.match(adapted, /data-open="carrito"[^>]*aria-label="Carrito"/);
 assert.doesNotMatch(adapted, /data-path="perfil"/);
 assert.match(adapted, /Valores de ejemplo en COP/);
 assert.match(adapted, /\$4\.500/);

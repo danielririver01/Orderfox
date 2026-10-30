@@ -35,3 +35,5 @@ body, [class*="font-"]:not(.material-symbols-outlined) { font-family: "Tinos", "
 .address-option span { margin-top: 3px; color: #5c4038; font-size: 12px; }
 .address-action { justify-content: center; color: #ad2c00; font-weight: 700; }
 .address-option:focus-visible, .address-action:focus-visible { outline: 2px solid #ad2c00; outline-offset: 2px; }
+
+@media (max-width: 340px) { .delivery-prefix { display: none; } }

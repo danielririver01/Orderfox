@@ -35,6 +35,15 @@ const url = process.env.VELZIA_URL || 'http://127.0.0.1:4176/';
       const boxes = await Promise.all(categories.map(button => button.boundingBox()));
       assert.ok(boxes.every(box => Math.abs(box.y - boxes[0].y) < 1), 'Cinco categorías en la misma fila');
       assert.ok(boxes.every((box, i) => !i || boxes[i - 1].x + boxes[i - 1].width <= box.x), 'Categorías sin solapamiento');
+      const headerButtons = await page.locator('header [data-open]').all();
+      const headerBoxes = await Promise.all(headerButtons.map(button => button.boundingBox()));
+      assert.ok(headerBoxes.every((box, i) => !i || headerBoxes[i - 1].x + headerBoxes[i - 1].width <= box.x), 'Controles de cabecera sin solapamiento');
+      const hots = page.locator('[data-path="hots"]');
+      assert.equal(await hots.locator('.material-symbols-outlined').innerText(), 'local_fire_department');
+      await page.getByRole('button', { name: 'Carrito', exact: true }).click();
+      assert.equal(await page.locator('dialog').isVisible(), true);
+      assert.match(await page.locator('#dialog-content').innerText(), /carrito de ejemplo está vacío/i);
+      await page.getByRole('button', { name: 'Cerrar' }).click();
       await page.getByRole('button', { name: 'Buscar', exact: true }).click();
       await page.getByRole('searchbox').fill('ramen');
       assert.equal(await page.locator('#dialog-content li').count(), 1);
@@ -52,7 +61,7 @@ const url = process.env.VELZIA_URL || 'http://127.0.0.1:4176/';
       });
       assert.ok(layout.button <= layout.dots, 'Indicadores no solapan el botón de la promoción');
       assert.deepEqual(errors, []);
-      console.log(`${width}px: direcciones, búsqueda, categorías y distribución OK`);
+      console.log(`${width}px: direcciones, carrito, búsqueda, categorías y distribución OK`);
     } finally { await browser.close(); }
   }
 })().catch(error => { console.error(error); process.exitCode = 1; });

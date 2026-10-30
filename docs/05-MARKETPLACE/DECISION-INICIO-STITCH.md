@@ -11,7 +11,7 @@ Daniel eligió su diseño de Stitch como dirección visual del Inicio. Se trabaj
 
 ## Navegación inferior
 
-Daniel pidió cambiar el texto «Perfil» por «HOTS». Por ahora solo cambia el nombre de la pestaña en la maqueta; se conserva el icono y no se ha definido ni implementado la función de HOTS.
+Daniel pidió cambiar el texto «Perfil» por «HOTS». La pestaña usa provisionalmente un icono de llama; la función de HOTS aún no se ha definido ni implementado. Se añadió un carrito en la cabecera; abre una vista vacía de ejemplo, sin agregar productos ni hacer pedidos. El icono de perfil sigue arriba y tampoco abre un recorrido en esta maqueta.
 
 ## Selector de dirección aprobado por Daniel
 

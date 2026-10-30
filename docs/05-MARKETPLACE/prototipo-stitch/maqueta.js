@@ -44,6 +44,13 @@
       content.append(input, help, results);
       dialog.showModal();
       input.focus();
+    } else if (kind === 'carrito') {
+      title.textContent = 'Carrito';
+      const message = document.createElement('p');
+      message.className = 'demo-help';
+      message.textContent = 'Tu carrito de ejemplo está vacío. En esta maqueta aún no se pueden agregar productos ni hacer pedidos.';
+      content.append(message);
+      dialog.showModal();
     } else if (kind === 'direcciones') {
       title.textContent = 'Dirección de entrega';
       const help = document.createElement('p');
@@ -63,7 +70,7 @@
         button.append(label, detail);
         button.addEventListener('click', () => {
           selectedAddress = index;
-          document.querySelector('#selected-address').textContent = `Entregar en ${address.name} • ${address.street}`;
+          document.querySelector('#selected-address .address-text').textContent = `${address.name} • ${address.street}`;
           document.querySelector('[data-open="direcciones"]').setAttribute('aria-label', `Cambiar dirección de entrega: ${address.name}, ${address.street}, ejemplo`);
           dialog.close();
         });
