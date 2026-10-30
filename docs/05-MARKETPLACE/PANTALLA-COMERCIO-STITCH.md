@@ -1,6 +1,6 @@
 # Pantalla de comercio: Ramen House de Stitch
 
-**Estado:** maqueta preparada para revisión de Daniel; no aprobada. Se parte del HTML y la captura de Ramen House del paquete de Stitch y de la nueva captura ajustada que compartió después. El Inicio previamente aprobado se conserva y su tarjeta destacada de Ramen House abre esta pantalla.
+**Estado:** pantalla de comercio aprobada por Daniel el 30 de octubre de 2026. Se parte del HTML y la captura de Ramen House del paquete de Stitch y de la nueva captura ajustada que compartió después. El Inicio previamente aprobado se conserva y su tarjeta destacada de Ramen House abre esta pantalla.
 
 ## Base y adaptaciones
 
@@ -18,7 +18,11 @@ Daniel pidió quitar las etiquetas «Top 1», «Especialidad» y «Picante» par
 - Agregar productos rápidamente al carrito de ejemplo, ver su subtotal y vaciarlo. A solicitud de Daniel, la barra de subtotal permanece oculta mientras el carrito está vacío y aparece al agregar el primer producto; vuelve a ocultarse al vaciarlo. El mismo carrito ficticio queda en la sesión al volver al Inicio; no incluye domicilio. La pantalla de personalización aún no está adaptada y la selección rápida no define cómo serán las opciones reales.
 - No hay checkout, pedidos, pagos, cupones reales, persistencia de cuenta ni datos reales. Las opciones de compartir y el perfil de la cabecera siguen sin recorrido. Las etiquetas de estado, calificación, distancia, tiempo y horario son ejemplos y no se consultan de una tienda real.
 
-La aceptación de Inicio no aprueba esta pantalla ni las siguientes. Revisar visualmente con Daniel antes de continuar a producto/personalización o implementar componentes nativos.
+La aprobación corresponde a la pantalla de comercio de la maqueta, no a pantallas posteriores ni a una aplicación real. Las fotografías siguen pendientes de comprobación técnica y las funciones simuladas no constituyen una implementación de producto.
+
+## Compartir comercio
+
+Daniel pidió que compartir no obligue a copiar un enlace. Se propone abrir las opciones de compartir del dispositivo para que el cliente elija una aplicación y envíe el comercio directamente; el menú del sistema podría incluir «copiar enlace» como opción secundaria. El botón de la maqueta aún no está conectado y los enlaces de comercio para la aplicación real quedan por implementar.
 
 ## Popular en la aplicación real
 
