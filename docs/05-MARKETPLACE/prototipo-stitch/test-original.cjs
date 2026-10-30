@@ -10,6 +10,8 @@ assert.match(adapted, /data-open="direcciones"/);
 assert.match(adapted, /Entregar en Casa • Calle 10 # 5-20/);
 assert.match(adapted, /Populares hoy en tu zona/);
 assert.match(adapted, /Ver más/);
+assert.match(adapted, /data-path="hots"[^>]*>[\s\S]*?>HOTS<\/span>/);
+assert.doesNotMatch(adapted, /data-path="perfil"/);
 assert.match(adapted, /Valores de ejemplo en COP/);
 assert.match(adapted, /\$4\.500/);
 assert.doesNotMatch(adapted, /Barcelona|Serrano|€|Envío gratis|envíos ilimitados|Garantía Velzia Express|Velzia Prime|>\s*Prime\s*</i);
