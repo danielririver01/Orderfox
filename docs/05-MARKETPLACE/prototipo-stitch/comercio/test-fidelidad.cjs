@@ -10,6 +10,8 @@ for (const product of ['Shoyu Ramen', 'Tonkotsu Black Garlic', 'Miso Spicy Ramen
 for (const price of ['$12.500', '$14.200', '$13.800', '$6.900', 'Envío $4.500']) assert.ok(adapted.includes(price));
 assert.doesNotMatch(adapted, /Velzia Prime|entrega rápida garantizada|user-scalable=no|cdn\.tailwindcss\.com|onclick=/i);
 assert.match(adapted, /href="\.\.\/" aria-label="Volver al inicio"/);
+assert.match(adapted, /<h1[^>]*>Merchant Storefront<\/h1>/);
+assert.doesNotMatch(adapted, /Velzia Logo|Auténtica cocina de Tokio|Conoce el horario y los detalles del comercio\.|25-35 min/);
 assert.equal((adapted.match(/data-product-card=/g) || []).length, 4);
 assert.match(adapted, /id="cart-summary"\s+hidden/, 'La barra comienza oculta antes de ejecutar JavaScript');
 console.log('Referencia Stitch, productos, importes de maqueta y retorno verificados');

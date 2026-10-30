@@ -1,12 +1,12 @@
 # Pantalla de comercio: Ramen House de Stitch
 
-**Estado:** maqueta preparada para revisión de Daniel; no aprobada. Se parte del HTML y la captura de Ramen House que compartió en el paquete de Stitch. El Inicio previamente aprobado se conserva y su tarjeta destacada de Ramen House abre esta pantalla.
+**Estado:** maqueta preparada para revisión de Daniel; no aprobada. Se parte del HTML y la captura de Ramen House del paquete de Stitch y de la nueva captura ajustada que compartió después. El Inicio previamente aprobado se conserva y su tarjeta destacada de Ramen House abre esta pantalla.
 
 ## Base y adaptaciones
 
-Se conservan la estructura de portada, tarjeta del comercio, indicadores, categorías horizontales, cuatro productos y barra flotante del carrito. El enlace original del logo aparece roto en la captura; se usa el logo local para que se pueda ver. La cabecera y el idioma se adaptan al comercio. Se eliminó la afirmación de garantía y Velzia Prime y se sustituyó por un texto neutral. Se representan valores ficticios en pesos colombianos, sin pretender que sean precios ni conversiones reales; el domicilio se mantiene como ejemplo, no como cálculo.
+Se conservan la estructura de portada, tarjeta del comercio, indicadores, categorías horizontales, cuatro productos y barra flotante del carrito. La nueva captura de Daniel simplifica la cabecera (sin logo, con el texto «Merchant Storefront»), retira las etiquetas sobre la portada y elimina el bloque bajo el horario. Se aplicaron esos cambios, sin reintroducir la afirmación de garantía ni Velzia Prime. Se representan valores ficticios en pesos colombianos, sin pretender que sean precios ni conversiones reales; el domicilio se mantiene como ejemplo, no como cálculo. La barra de subtotal continúa oculta hasta agregar un producto, según la corrección previa de Daniel, aunque su captura muestre dos productos de ejemplo.
 
-Las cinco fotografías de la portada y productos conservan sus enlaces originales. No se pudieron cargar desde el entorno de prueba y el ZIP proporcionado no contiene las imágenes por separado. Tampoco se ha verificado su carga en el teléfono de Daniel, así que la comparación visual completa permanece pendiente. La captura fuente y el HTML de referencia (con espacios finales normalizados) se conservan en `prototipo-stitch/comercio/`.
+Las cinco fotografías de la portada y productos conservan sus enlaces originales. No se pudieron cargar desde el entorno de prueba y el ZIP proporcionado no contiene las imágenes por separado. Tampoco se ha verificado su carga en el teléfono de Daniel, así que la comparación visual completa permanece pendiente. La captura fuente, el HTML de referencia (con espacios finales normalizados) y la nueva captura `stitch-comercio-ajustado-referencia.png` se conservan en `prototipo-stitch/comercio/`.
 
 ## Alcance de la maqueta
 
