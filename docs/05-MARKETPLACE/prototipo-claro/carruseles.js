@@ -8,10 +8,10 @@ const heroExamples = [
   { title: 'Para tus mascotas', subtitle: 'Encuentra lo que necesitan', badge: 'CAMPAÑA DE EJEMPLO', image: 'assets/mascotas.jpg', style: 'sage', category: 'Mascotas', button: 'Ver mascotas' },
 ];
 const productExamples = [
-  ['mesa', 'almuerzo', 'Para el almuerzo'],
-  ['plaza', 'canasta', 'Para tu cocina'],
-  ['botica', 'jabon', 'Cuidado diario'],
-  ['huellas', 'mascota-comida', 'Para tu mascota'],
+  ['mesa', 'almuerzo'],
+  ['plaza', 'canasta'],
+  ['botica', 'jabon'],
+  ['huellas', 'mascota-comida'],
 ];
 
 function heroCarousel() {
@@ -19,11 +19,11 @@ function heroCarousel() {
 }
 
 function promotionalCards() {
-  const cards = productExamples.map(([shopId, productId, label]) => {
+  const cards = productExamples.map(([shopId, productId]) => {
     const shop = shops.find((entry) => entry.id === shopId);
     const item = shop?.menu.find((entry) => entry.id === productId);
     if (!item) return '';
-    return `<button class="promo-card" data-action="discover-product" data-store="${shop.id}" data-id="${item.id}" aria-label="Ver ${item.name} de ${shop.name}"><img src="${item.img}" alt=""><span class="promo-copy"><small>${label}</small><strong>${item.name}</strong><span>${shop.name}</span><b>${money(item.price)}</b></span></button>`;
+    return `<button class="promo-card" data-action="discover-product" data-store="${shop.id}" data-id="${item.id}" aria-label="Ver ${item.name} de ${shop.name}"><span class="promo-image"><img src="${item.img}" alt=""><span class="promo-open" aria-hidden="true">${icon('arrow_outward')}</span></span><span class="promo-copy"><strong>${item.name}</strong><span>${shop.name}</span><b>${money(item.price)}</b></span></button>`;
   }).join('');
   return `<section class="promotions" aria-label="Promociones de ejemplo"><div class="promotions-heading"><div><h2>Promociones</h2><p>Productos y precios de ejemplo</p></div><span aria-hidden="true">Desliza ${icon('arrow_forward')}</span></div><div class="promo-track" tabindex="0" aria-label="Desliza para explorar productos">${cards}</div></section>`;
 }
