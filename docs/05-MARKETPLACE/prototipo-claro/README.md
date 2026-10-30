@@ -1,6 +1,6 @@
 # Velzia · propuesta de inicio del marketplace
 
-**Maqueta navegable para revisión; no aprobada y separada del producto.** El inicio adapta el HTML de Stitch compartido por Daniel: paleta naranja, tipografía Plus Jakarta Sans, categorías con iconos y tarjetas de comercios amplias. Conserva las decisiones anteriores: sin marca fija ni saludo, buscador solo al pulsar Buscar, cuatro categorías y menú para el resto. Se omiten las promesas, precios, suscripción y ubicaciones del ejemplo de Stitch que no corresponden al proyecto. No modifica la aplicación ni implementa pagos o pedidos.
+**Maqueta navegable para revisión; no aprobada y separada del producto.** El inicio adapta el HTML y la captura de Stitch compartidos por Daniel: paleta naranja, tipografía Plus Jakarta Sans con titulares de estilo serif como en la imagen, categorías con iconos y tarjetas de comercios amplias. Conserva las decisiones anteriores: sin marca fija ni saludo, buscador solo al pulsar Buscar, cuatro categorías y menú para el resto. La imagen de referencia muestra toda la página larga; la maqueta se desplaza dentro de la ventana para ver los módulos siguientes. Se omiten las promesas, precios, suscripción y ubicaciones del ejemplo de Stitch que no corresponden al proyecto. No modifica la aplicación ni implementa pagos o pedidos.
 
 ## Cómo verla
 

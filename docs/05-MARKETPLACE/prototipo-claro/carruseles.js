@@ -2,9 +2,9 @@
 'use strict';
 
 const heroExamples = [
+  { title: '10 % OFF', subtitle: 'Cupón no redimible', badge: 'CUPÓN DE EJEMPLO', image: '../prototipo/assets/burger.jpg', style: 'cream', button: 'Ver cupón' },
   { title: 'Día de la Madre', subtitle: 'Ideas para celebrar', badge: 'EVENTO DE EJEMPLO', image: 'assets/evento-madre.jpg', style: 'rose', category: 'Tiendas', button: 'Ver tiendas' },
-  { title: '10 % de ejemplo', subtitle: 'Cupón no redimible', badge: 'CUPÓN DE EJEMPLO', image: '../prototipo/assets/frutas.jpg', style: 'cream', button: 'Ver cupón' },
-  { title: 'Para tu antojo', subtitle: 'Descubre opciones de comida', badge: 'CAMPAÑA DE EJEMPLO', image: '../prototipo/assets/burger.jpg', style: 'dark', category: 'Comida', button: 'Ver comida' },
+  { title: 'Para tu antojo', subtitle: 'Descubre opciones de comida', badge: 'CAMPAÑA DE EJEMPLO', image: '../prototipo/assets/bowl.jpg', style: 'dark', category: 'Comida', button: 'Ver comida' },
   { title: 'Para tus mascotas', subtitle: 'Encuentra lo que necesitan', badge: 'CAMPAÑA DE EJEMPLO', image: 'assets/mascotas.jpg', style: 'sage', category: 'Mascotas', button: 'Ver mascotas' },
 ];
 const productExamples = [
