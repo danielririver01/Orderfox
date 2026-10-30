@@ -2,6 +2,7 @@
 (() => {
   const cart = window.VelziaMockCart;
   const badge = document.querySelector('#cartBadge');
+  const summary = document.querySelector('#cart-summary');
   const total = document.querySelector('#cartTotal');
   const dialog = document.querySelector('#cart-dialog');
   const content = document.querySelector('#cart-content');
@@ -17,8 +18,10 @@
   empty.hidden = true;
   document.querySelector('#menu-list').append(empty);
   function updateCart() {
-    badge.textContent = String(cart.getIds().length);
+    const count = cart.getIds().length;
+    badge.textContent = String(count);
     total.textContent = cart.format(cart.total());
+    summary.hidden = count === 0;
   }
   favorite.addEventListener('click', () => {
     const selected = favorite.getAttribute('aria-pressed') !== 'true';
@@ -60,6 +63,9 @@
     dialog.showModal();
   });
   dialog.querySelector('[data-cart-close]').addEventListener('click', () => dialog.close());
+  dialog.addEventListener('close', () => {
+    if (summary.hidden) document.querySelector('a[aria-label="Volver al inicio"]').focus({ preventScroll: true });
+  });
   window.addEventListener('pageshow', updateCart);
   updateCart();
 })();

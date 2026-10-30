@@ -8,7 +8,7 @@ body { overscroll-behavior-y: none; min-height: 100dvh; }
 main > :first-child { margin-top: 0 !important; }
 main > :last-child { margin-bottom: 0 !important; }
 ::-webkit-scrollbar { display: none; }
-[data-product-card][hidden] { display: none; }
+[data-product-card][hidden], #cart-summary[hidden] { display: none; }
 #cart-dialog { width: min(92vw, 430px); max-height: 85vh; border: 0; border-radius: 16px; padding: 20px; background: #fbf8ff; color: #1a1b22; box-shadow: 0 12px 40px #0003; }
 #cart-dialog::backdrop { background: #0008; }
 .dialog-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; }

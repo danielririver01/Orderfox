@@ -11,7 +11,7 @@ Las cinco fotografías de la portada y productos conservan sus enlaces originale
 ## Alcance de la maqueta
 
 - Volver al Inicio; seleccionar categorías (Ramen muestra tres productos y las categorías sin ejemplos muestran estado vacío); marcar favorito solo durante la vista.
-- Agregar productos rápidamente al carrito de ejemplo, ver su subtotal y vaciarlo. El mismo carrito ficticio queda en la sesión al volver al Inicio; no incluye domicilio. La pantalla de personalización aún no está adaptada y la selección rápida no define cómo serán las opciones reales.
+- Agregar productos rápidamente al carrito de ejemplo, ver su subtotal y vaciarlo. A solicitud de Daniel, la barra de subtotal permanece oculta mientras el carrito está vacío y aparece al agregar el primer producto; vuelve a ocultarse al vaciarlo. El mismo carrito ficticio queda en la sesión al volver al Inicio; no incluye domicilio. La pantalla de personalización aún no está adaptada y la selección rápida no define cómo serán las opciones reales.
 - No hay checkout, pedidos, pagos, cupones reales, persistencia de cuenta ni datos reales. Las opciones de compartir y el perfil de la cabecera siguen sin recorrido. Las etiquetas de estado, calificación, distancia, tiempo y horario son ejemplos y no se consultan de una tienda real.
 
 La aceptación de Inicio no aprueba esta pantalla ni las siguientes. Revisar visualmente con Daniel antes de continuar a producto/personalización o implementar componentes nativos.

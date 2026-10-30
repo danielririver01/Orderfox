@@ -14,7 +14,7 @@ Base separada de la maqueta anterior, creada a partir del paquete de Inicio comp
 
 `comercio/` adapta el HTML y la captura originales de Ramen House. Se accede desde su tarjeta destacada; volver regresa a Inicio. Conserva la portada, ficha, categorías, productos y barra del carrito. Usa el logo local porque el enlace original del logo aparece roto en la referencia; sustituye la garantía/Prime por un texto neutral y muestra precios ficticios en COP. Las cinco fotos siguen enlazadas a las fuentes originales y no cargan en este entorno. La pantalla aún espera revisión del fundador.
 
-La selección rápida de productos y el carrito son **simulaciones de sesión** compartidas entre Inicio y comercio: empiezan vacíos, la barra muestra el subtotal sin domicilio y permiten vaciarse. No hay personalización, checkout ni pedidos/pagos reales. Las categorías sin productos de ejemplo muestran un estado vacío. Compartir y otros controles no están conectados. `cart-demo.js` contiene solo el carrito ficticio; pruebas de comercio: `node comercio/test-fidelidad.cjs` y `comercio/test-comercio.cjs` con Playwright y el servidor.
+La selección rápida de productos y el carrito son **simulaciones de sesión** compartidas entre Inicio y comercio: empiezan vacíos y permiten vaciarse. La barra aparece desde el primer producto, muestra el subtotal sin domicilio y vuelve a ocultarse al vaciar el carrito. No hay personalización, checkout ni pedidos/pagos reales. Las categorías sin productos de ejemplo muestran un estado vacío. Compartir y otros controles no están conectados. `cart-demo.js` contiene solo el carrito ficticio; pruebas de comercio: `node comercio/test-fidelidad.cjs` y `comercio/test-comercio.cjs` con Playwright y el servidor.
 
 ## Archivos y limitaciones
 

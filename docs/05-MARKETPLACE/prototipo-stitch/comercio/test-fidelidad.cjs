@@ -11,4 +11,5 @@ for (const price of ['$12.500', '$14.200', '$13.800', '$6.900', 'Envío $4.500']
 assert.doesNotMatch(adapted, /Velzia Prime|entrega rápida garantizada|user-scalable=no|cdn\.tailwindcss\.com|onclick=/i);
 assert.match(adapted, /href="\.\.\/" aria-label="Volver al inicio"/);
 assert.equal((adapted.match(/data-product-card=/g) || []).length, 4);
+assert.match(adapted, /id="cart-summary"\s+hidden/, 'La barra comienza oculta antes de ejecutar JavaScript');
 console.log('Referencia Stitch, productos, importes de maqueta y retorno verificados');
