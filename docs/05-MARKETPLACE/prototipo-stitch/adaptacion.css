@@ -9,16 +9,21 @@ body { overscroll-behavior: none; }
 main > :first-child { margin-top: 0 !important; }
 main > :last-child { margin-bottom: 0 !important; }
 ::-webkit-scrollbar { display: none; }
-.category-actions { display: flex; align-items: center; justify-content: flex-end; gap: 6px; padding-top: 8px; margin-bottom: 8px; }
-.more-categories { min-height: 40px; display: inline-flex; align-items: center; gap: 4px; padding: 0 8px; color: #ad2c00; font-size: 13px; font-weight: 700; }
-.more-categories .material-symbols-outlined { font-size: 20px; }
+/* La captura compartida usa texto con serifas, a diferencia del HTML exportado. */
+@font-face { font-family: "Tinos"; src: url("fonts/tinos-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Tinos"; src: url("fonts/tinos-latin-700-normal.woff2") format("woff2"); font-weight: 700 900; font-style: normal; font-display: swap; }
+body, [class*="font-"]:not(.material-symbols-outlined) { font-family: "Tinos", "Times New Roman", serif; }
+.category-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); padding-top: 24px; }
+.category-grid > button { min-width: 0; padding: 6px; }
+.category-grid > button > div { width: min(48px, 100%); height: auto; aspect-ratio: 1; flex-shrink: 0; }
+.category-grid > button > span:not(.material-symbols-outlined) { display: block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .example-note { padding: 0 1rem; color: #5c4038; font-size: 11px; line-height: 16px; }
 #demo-dialog { width: min(92vw, 430px); max-height: 85vh; border: 0; border-radius: 16px; padding: 20px; background: #fbf8ff; color: #1a1b22; box-shadow: 0 12px 40px #0003; }
 #demo-dialog::backdrop { background: #0008; }
 .dialog-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
 .dialog-top h2 { font-size: 20px; line-height: 28px; font-weight: 700; }
 .dialog-top button { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 999px; }
-.dialog-top button:focus-visible, .more-categories:focus-visible { outline: 2px solid #ad2c00; outline-offset: 2px; }
+.dialog-top button:focus-visible, .category-grid button:focus-visible { outline: 2px solid #ad2c00; outline-offset: 2px; }
 .demo-input { width: 100%; padding: 12px; border: 1px solid #916f67; border-radius: 12px; background: white; }
 .demo-help { margin: 12px 0; color: #5c4038; font-size: 12px; }
 .demo-list { display: grid; gap: 8px; }

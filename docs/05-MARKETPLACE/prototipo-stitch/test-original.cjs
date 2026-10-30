@@ -7,7 +7,7 @@ const urls = text => text.match(/https:\/\/lh3\.googleusercontent\.com\/aida-pub
 assert.deepEqual(urls(adapted), urls(original), 'Conservar las siete URL de imágenes originales');
 assert.equal(urls(adapted).length, 7);
 assert.match(adapted, /Entregar en Casa • Riosucio/);
-assert.match(adapted, /Populares hoy en Riosucio/);
+assert.match(adapted, /Populares hoy en tu zona/);
 assert.match(adapted, /Ver más/);
 assert.match(adapted, /Valores de ejemplo en COP/);
 assert.match(adapted, /\$4\.500/);

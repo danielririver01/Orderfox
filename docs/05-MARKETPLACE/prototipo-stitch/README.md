@@ -5,14 +5,14 @@ Base separada de la maqueta anterior, creada a partir del paquete de Inicio comp
 ## Ajustes solicitados
 
 - Una sola referencia de entrega, «Casa · Riosucio»; no solicita ubicación ni calcula proximidad.
-- Se retiró el buscador de la pantalla de Inicio; la lupa abre una búsqueda local de muestra. «Ver más» abre una lista de categorías de muestra.
+- Se retiró el buscador de la pantalla de Inicio; la lupa abre una búsqueda local de muestra. «Ver más» es la quinta tarjeta de la fila y abre una lista de categorías de muestra.
 - Banner sin Prime ni envío gratuito; importe de domicilio de ejemplo en COP, con aviso de que depende de la distancia. Se eliminaron la garantía y referencias a Barcelona y euros.
 - Los demás controles originales no están conectados a recorridos reales. Esta es una pantalla de revisión, no una aplicación completa.
 
 ## Archivos y limitaciones
 
-- `stitch-original.html.txt`, `stitch-captura.png` y `stitch-design.md`: exportación de Inicio conservada para comparar. `index.html` contiene la adaptación actual.
-- `stitch.css`: utilidades Tailwind 3.4.17 compiladas con la configuración original. `tailwind.css` y `tailwind.config.cjs` permiten regenerarlas. `adaptacion.css` contiene las fuentes locales y ajustes puntuales; `maqueta.js`, las interacciones simuladas.
+- `stitch-original.html.txt`, `stitch-captura.png` y `stitch-design.md`: exportación inicial conservada para comparar. `stitch-inicio-ajustado-referencia.png` es la captura posterior compartida por Daniel. `index.html` contiene la adaptación actual.
+- `stitch.css`: utilidades Tailwind 3.4.17 compiladas con la configuración original. `tailwind.css` y `tailwind.config.cjs` permiten regenerarlas. `adaptacion.css` contiene las fuentes locales y ajustes puntuales; la fuente Tinos es una aproximación a la letra con serifas que aparece en la captura (el HTML exportado declara Plus Jakarta Sans); `maqueta.js`, las interacciones simuladas.
 - Las siete fotos conservan las URL originales. En este entorno fallan al cargarse; el ZIP incluye una captura, **no las fotografías individuales**. No se sustituyeron por otras. El resultado no puede validarse visualmente hasta disponer de las imágenes originales y comparar la tipografía contra la captura. El navegador del usuario podría cargar esas URL, pero no se ha verificado.
 
 Para servir la carpeta junto con sus recursos compartidos, ejecutar desde `docs/05-MARKETPLACE`: `python3 -m http.server` y abrir `/prototipo-stitch/`. Para regenerar el CSS con una instalación temporal de Tailwind 3.4.17: `tailwindcss -c tailwind.config.cjs -i tailwind.css -o stitch.css --minify`. Prueba de contenido: `node test-original.cjs`.
