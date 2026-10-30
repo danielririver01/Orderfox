@@ -32,8 +32,9 @@ function rankedCategories() {
     .sort((a, b) => (state.categoryScores[b.item.name] || 0) - (state.categoryScores[a.item.name] || 0) || a.index - b.index)
     .map(({ item }) => item);
 }
+const categoryIcons = { Comida: 'restaurant', Mercado: 'shopping_basket', Farmacia: 'local_pharmacy', Tiendas: 'storefront', Panadería: 'bakery_dining', Bebidas: 'local_drink', Mascotas: 'pets' };
 function categoryBar(items = rankedCategories().slice(0, 4)) {
-  return `<div class="market-categories" aria-label="Categorías">${items.map((item) => `<button class="market-category" data-action="category" data-category="${escapeText(item.name)}"><span class="tile-art"><img src="${item.tile}" alt=""></span><span>${escapeText(item.name)}</span></button>`).join('')}</div>`;
+  return `<div class="market-categories" aria-label="Categorías">${items.map((item) => `<button class="market-category" data-action="category" data-category="${escapeText(item.name)}"><span class="tile-art">${icon(categoryIcons[item.name] || 'category')}</span><span>${escapeText(item.name)}</span></button>`).join('')}</div>`;
 }
 function recordSearch(query) {
   const clean = query.trim();
@@ -66,12 +67,13 @@ function sortChips() {
   return `<div class="filters"><button class="chip ${state.order === 'relevancia' ? 'selected' : ''}" data-action="sort" data-order="relevancia">Para explorar</button><button class="chip ${state.order === 'delivery' ? 'selected' : ''}" data-action="sort" data-order="delivery">Menor domicilio</button><button class="chip ${state.order === 'time' ? 'selected' : ''}" data-action="sort" data-order="time">Más rápidos</button></div>`;
 }
 function marketplaceHeader() {
-  return `<div class="phone-header"><h1 class="visually-hidden">Inicio</h1><div class="location-row"><div><span class="delivery-label">ENTREGAR EN · EJEMPLO</span><button class="location-button" data-action="location">${icon('location_on')} ${escapeText(state.location)} ${icon('keyboard_arrow_down')}</button></div></div></div>`;
+  return `<div class="phone-header"><h1 class="visually-hidden">Inicio</h1><div class="location-row"><div class="location-copy"><span class="delivery-label">ENTREGAR EN · EJEMPLO</span><button class="location-button" data-action="location">${icon('location_on')} <span>${escapeText(state.location)}</span> ${icon('keyboard_arrow_down')}</button></div><button class="header-search" data-action="nav" data-page="search" aria-label="Buscar productos o comercios">${icon('search')}</button></div></div>`;
 }
 function home() {
   const results = filteredShops();
-  return `<div class="phone-scroll">${marketplaceHeader()}<div class="phone-content"><div class="category-toolbar"><button class="more-categories" data-action="more" aria-label="Ver todas las categorías">${icon('menu')}<span>Ver más</span></button></div>${categoryBar()}${heroCarousel()}${promotionalCards()}<div class="section-intro stores-head"><div><h2>Explora comercios</h2><p>Comercios y tiempos de ejemplo</p></div><span class="section-arrow">${icon('arrow_forward')}</span></div><div class="shop-list">${results.map(shopCard).join('')}</div><p class="mock-note">Esta es una maqueta: evento, categorías, comercios, precios y tiempos son ficticios.</p></div></div>${globalCart()}${navigation('home')}`;
+  return `<div class="phone-scroll">${marketplaceHeader()}<div class="phone-content"><div class="category-toolbar"><button class="more-categories" data-action="more" aria-label="Ver todas las categorías">${icon('menu')}<span>Ver más</span></button></div>${categoryBar()}${heroCarousel()}<section class="featured-stores" aria-label="Comercios para explorar"><div class="home-section-head"><div><h2>Comercios para explorar</h2><p>Una selección de ejemplo</p></div><button data-action="all-shops">Ver todos ${icon('chevron_right')}</button></div><div class="featured-track" tabindex="0" aria-label="Desliza para ver comercios">${results.slice(0, 5).map(shopCard).join('')}</div></section>${promotionalCards()}<section class="home-shops" id="home-shops"><div class="home-section-head"><div><h2>Explora comercios</h2><p>Comercios y tiempos de ejemplo</p></div></div><div class="shop-list">${results.map(shopCard).join('')}</div></section><p class="mock-note">Esta es una maqueta: eventos, categorías, comercios, precios y tiempos son ficticios.</p></div></div>${globalCart()}${navigation('home')}`;
 }
+
 function searchPage() {
   const results = filteredShops();
   const products = state.query ? matchingProducts(state.query) : [];
@@ -172,6 +174,7 @@ document.addEventListener('click', (event) => {
   } else if (action === 'location') { state.modal = 'location'; renderModal(); }
   else if (action === 'coupon') { state.modal = 'coupon'; renderModal(); }
   else if (action === 'more') { state.modal = 'more'; renderModal(); overlay.querySelector('.category-menu .close')?.focus(); }
+  else if (action === 'all-shops') { app.querySelector('#home-shops')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
   else if (action === 'close' || action === 'backdrop') { const wasMenu = state.modal === 'more'; state.modal = null; renderModal(); if (wasMenu) app.querySelector('[data-action="more"]')?.focus(); }
   else if (action === 'reset') { state.query = ''; go('search'); app.querySelector('input[name="q"]')?.focus(); }
   else if (action === 'clear-history') { state.recentSearches = []; state.categoryScores = {}; render(); }

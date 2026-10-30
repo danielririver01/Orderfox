@@ -1,6 +1,6 @@
 # Velzia · propuesta de inicio del marketplace
 
-**Maqueta navegable para revisión; no aprobada y separada del producto.** Es una interpretación propia del estudio de referencias y de la dirección visual escogida por Daniel, no una copia de un kit. No modifica la aplicación ni implementa pagos o pedidos.
+**Maqueta navegable para revisión; no aprobada y separada del producto.** El inicio adapta el HTML de Stitch compartido por Daniel: paleta naranja, tipografía Plus Jakarta Sans, categorías con iconos y tarjetas de comercios amplias. Conserva las decisiones anteriores: sin marca fija ni saludo, buscador solo al pulsar Buscar, cuatro categorías y menú para el resto. Se omiten las promesas, precios, suscripción y ubicaciones del ejemplo de Stitch que no corresponden al proyecto. No modifica la aplicación ni implementa pagos o pedidos.
 
 ## Cómo verla
 
@@ -10,12 +10,12 @@ Desde la raíz del repositorio, servir la carpeta que contiene ambas propuestas:
 python3 -m http.server 4173 --bind 0.0.0.0 --directory docs/05-MARKETPLACE
 ```
 
-Abrir `/prototipo-claro/` en ese servidor. Se necesita también la carpeta hermana `prototipo/`, de donde esta versión reutiliza las fotografías generadas, el catálogo ficticio, la fuente de símbolos y estilos base. En Arena, la vista previa puede redirigir la raíz directamente a la maqueta.
+Abrir `/prototipo-claro/` en ese servidor. Se necesita también la carpeta hermana `prototipo/`, de donde esta versión reutiliza las fotografías generadas, el catálogo ficticio, la fuente de símbolos y estilos base. La fuente Plus Jakarta Sans se sirve localmente; su licencia SIL OFL está en `assets/PLUS-JAKARTA-LICENSE.txt`. En Arena, la vista previa puede redirigir la raíz directamente a la maqueta.
 
 ## Qué permite revisar
 
 - Apertura simulada con la V y el nombre; luego la marca desaparece para dar paso al inicio. La maqueta es web: no crea un APK ni instala un ícono en el teléfono.
-- Inicio sin saludo ni marca permanente, con dirección de ejemplo, cuatro categorías visibles, carruseles comerciales ficticios y comercios. **Ver más** abre un menú lateral con las siete categorías de ejemplo; la lista real está por definir.
+- Inicio sin saludo ni marca permanente, con dirección de ejemplo, cuatro categorías visibles, carruseles comerciales ficticios y comercios. **Ver más** abre un menú lateral con las siete categorías de ejemplo; la lista real está por definir. La fila horizontal de comercios y la lista completa tienen orden fijo de muestra, no un ranking ni posiciones vendidas.
 - La búsqueda se abre desde la pestaña **Buscar**. La maqueta conserva hasta cinco búsquedas recientes durante la visita y sube las categorías que coinciden con lo buscado; el orden inicial completa los puestos restantes. También ofrece esas categorías y las búsquedas recientes como sugerencias. **Borrar historial** reinicia ambas cosas; al recargar se pierden. No se envían datos a un servidor, no existe perfil persistente ni recomendador real. Las reglas definitivas de personalización y privacidad requieren diseño y validación.
 - Cuatro banners manuales con indicadores y desplazamiento táctil. El Día de la Madre lleva a Tiendas; el cupón de 10 % es solo una muestra no redimible y no modifica el carrito. El segundo carrusel muestra productos y precios ficticios coherentes con el catálogo y abre su detalle. No son anuncios pagados ni campañas activas; no cambian las reglas de descubrimiento justo ni autorizan publicidad durante el piloto. La [decisión sobre quién financia los cupones de Velzia](../DECISION-CUPONES-VELZIA.md) y sus pendientes están documentados por separado.
 - Categorías de ejemplo con filtros, comercios y productos.
