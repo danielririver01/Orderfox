@@ -17,7 +17,6 @@ body, [class*="font-"]:not(.material-symbols-outlined) { font-family: "Tinos", "
 .category-grid > button { min-width: 0; padding: 6px; }
 .category-grid > button > div { width: min(48px, 100%); height: auto; aspect-ratio: 1; flex-shrink: 0; }
 .category-grid > button > span:not(.material-symbols-outlined) { display: block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.example-note { padding: 0 1rem; color: #5c4038; font-size: 11px; line-height: 16px; }
 #demo-dialog { width: min(92vw, 430px); max-height: 85vh; border: 0; border-radius: 16px; padding: 20px; background: #fbf8ff; color: #1a1b22; box-shadow: 0 12px 40px #0003; }
 #demo-dialog::backdrop { background: #0008; }
 .dialog-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; }

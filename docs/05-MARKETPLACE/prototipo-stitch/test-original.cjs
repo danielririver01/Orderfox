@@ -13,7 +13,7 @@ assert.match(adapted, /Ver más/);
 assert.match(adapted, /data-path="hots"[^>]*>[\s\S]*?local_fire_department[\s\S]*?>HOTS<\/span>/);
 assert.match(adapted, /data-open="carrito"[^>]*aria-label="Carrito"/);
 assert.doesNotMatch(adapted, /data-path="perfil"/);
-assert.match(adapted, /Valores de ejemplo en COP/);
+assert.doesNotMatch(adapted, /Valores de ejemplo en COP; el envío depende de la distancia/);
 assert.match(adapted, /\$4\.500/);
 assert.doesNotMatch(adapted, /Barcelona|Serrano|€|Envío gratis|envíos ilimitados|Garantía Velzia Express|Velzia Prime|>\s*Prime\s*</i);
 assert.doesNotMatch(adapted, /¿Qué estás buscando hoy\?/);
