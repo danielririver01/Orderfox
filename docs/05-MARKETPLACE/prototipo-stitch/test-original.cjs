@@ -1,0 +1,13 @@
+const fs = require('node:fs');
+const assert = require('node:assert/strict');
+const path = require('node:path');
+const original = fs.readFileSync(path.join(__dirname, 'stitch-original.html.txt'), 'utf8');
+const adapted = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8');
+const body = html => html.match(/<body\b[^>]*>[\s\S]*?<\/body>/)[0];
+assert.equal(body(adapted), body(original), 'El cuerpo debe mantenerse idéntico al exportado');
+const urls = adapted.match(/https:\/\/lh3\.googleusercontent\.com\/aida-public\/[^"\s]+/g) || [];
+assert.equal(urls.length, 7, 'Conservar las siete URL de imágenes originales');
+assert.ok(!adapted.includes('cdn.tailwindcss.com'));
+assert.ok(!adapted.includes('user-scalable=no'));
+assert.ok(fs.statSync(path.join(__dirname, 'stitch.css')).size > 1000);
+console.log('Cuerpo original, imágenes y adaptación comprobados');

@@ -1,0 +1,330 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"><meta content="mobile_tab" name="shell-type"><link rel="stylesheet" href="stitch.css"><link rel="stylesheet" href="adaptacion.css"><title>Velzia · Inicio de Stitch</title></head><body class="bg-surface font-body-md text-on-surface flex flex-col min-h-screen"><header class="fixed top-0 w-full z-50 pt-safe bg-surface/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-16 px-margin flex items-center justify-between gap-space-sm"><div class="flex items-center gap-space-sm min-w-0"><div class="flex flex-col min-w-0"><div class="flex items-center gap-space-xs"></div><button class="flex items-center gap-space-xs text-left min-w-0 pt-0.5 group"><span class="material-symbols-outlined text-primary text-[16px] flex-shrink-0">location_on</span><span class="font-label-sm text-label-sm text-on-surface truncate font-semibold">Entregar en Casa • Serrano 42</span><span class="material-symbols-outlined text-on-surface-variant text-[16px] flex-shrink-0 transition-transform group-active:translate-y-0.5">expand_more</span></button></div></div><div class="flex items-center gap-space-xs flex-shrink-0"><button aria-label="Buscar" class="w-11 h-11 flex items-center justify-center rounded-full text-on-surface hover:bg-surface-container active:scale-95 transition-all"><span class="material-symbols-outlined text-[22px]">search</span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="flex flex-col relative w-full pt-16 pb-24 bg-surface min-h-screen"><div class="flex flex-col w-full pb-8 space-y-6">
+<!-- Delivery Sub-header & Quick Actions -->
+<div class="px-margin pt-3 flex items-center justify-between gap-space-sm">
+<button aria-label="Cambiar dirección de entrega" class="flex items-center gap-space-xs text-left min-w-0 bg-surface-container-low px-3 py-1.5 rounded-full shadow-sm active:scale-95 transition-transform" type="button">
+<div class="w-6 h-6 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0 text-primary">
+<span class="material-symbols-outlined text-[15px]" style="font-variation-settings: &quot;FILL&quot; 1;">location_on</span>
+</div>
+<div class="flex items-center gap-1.5 min-w-0">
+<span class="bg-primary text-on-primary font-label-sm text-[10px] px-1.5 py-0.5 rounded-full font-bold uppercase tracking-wider">Casa</span>
+<span class="font-label-md text-label-md text-on-surface truncate font-semibold">Av. Diagonal 440, Barcelona</span>
+<span class="material-symbols-outlined text-on-surface-variant text-[16px] flex-shrink-0">expand_more</span>
+</div>
+</button>
+<div class="flex items-center gap-1.5 flex-shrink-0">
+<button aria-label="Notificaciones" class="relative w-10 h-10 rounded-full bg-surface-container-low flex items-center justify-center text-on-surface hover:bg-surface-container active:scale-95 transition-all shadow-sm" type="button">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-primary"></span>
+</button>
+<button aria-label="Promociones" class="w-10 h-10 rounded-full bg-surface-container-low flex items-center justify-center text-on-surface hover:bg-surface-container active:scale-95 transition-all shadow-sm" type="button">
+<span class="material-symbols-outlined text-[20px] text-primary" style="font-variation-settings: &quot;FILL&quot; 1;">local_fire_department</span>
+</button>
+</div>
+</div>
+<!-- Search & Quick Filters Bar -->
+<div class="px-margin">
+<div class="flex items-center gap-space-sm bg-surface-container-low p-1.5 rounded-2xl shadow-sm">
+<div class="flex items-center gap-space-sm flex-1 px-3 py-2">
+<span class="material-symbols-outlined text-primary text-[22px] flex-shrink-0">search</span>
+<input class="w-full bg-transparent font-body-md text-body-md text-on-surface placeholder:text-on-surface-variant focus:outline-none" placeholder="¿Qué estás buscando hoy?" type="text">
+</div>
+<button aria-label="Abrir filtros" class="w-11 h-11 rounded-xl bg-surface-container-lowest flex items-center justify-center text-on-surface shadow-sm active:scale-90 transition-transform flex-shrink-0" type="button">
+<span class="material-symbols-outlined text-[20px] text-primary">tune</span>
+</button>
+</div>
+</div>
+<!-- Main Category Hub -->
+<div class="px-margin">
+<div class="grid grid-cols-4 gap-2.5">
+<!-- Category 1: Restaurantes -->
+<button class="group flex flex-col items-center gap-2 p-2.5 rounded-2xl bg-surface-container-low hover:bg-surface-container active:scale-95 transition-all shadow-sm text-center" type="button">
+<div class="w-13 h-13 w-12 h-12 rounded-xl bg-primary-fixed flex items-center justify-center text-primary group-hover:scale-105 transition-transform shadow-sm">
+<span class="material-symbols-outlined text-[26px]" style="font-variation-settings: &quot;FILL&quot; 1;">restaurant</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface font-semibold tracking-tight leading-none">Restaurantes</span>
+</button>
+<!-- Category 2: Supermercados -->
+<button class="group flex flex-col items-center gap-2 p-2.5 rounded-2xl bg-surface-container-low hover:bg-surface-container active:scale-95 transition-all shadow-sm text-center" type="button">
+<div class="w-12 h-12 rounded-xl bg-surface-container-highest flex items-center justify-center text-tertiary group-hover:scale-105 transition-transform shadow-sm">
+<span class="material-symbols-outlined text-[26px]" style="font-variation-settings: &quot;FILL&quot; 1;">shopping_basket</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface font-semibold tracking-tight leading-none">Súper</span>
+</button>
+<!-- Category 3: Tiendas -->
+<button class="group flex flex-col items-center gap-2 p-2.5 rounded-2xl bg-surface-container-low hover:bg-surface-container active:scale-95 transition-all shadow-sm text-center" type="button">
+<div class="w-12 h-12 rounded-xl bg-surface-container-highest flex items-center justify-center text-on-surface group-hover:scale-105 transition-transform shadow-sm">
+<span class="material-symbols-outlined text-[26px]" style="font-variation-settings: &quot;FILL&quot; 1;">storefront</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface font-semibold tracking-tight leading-none">Tiendas</span>
+</button>
+<!-- Category 4: Farmacias -->
+<button class="group flex flex-col items-center gap-2 p-2.5 rounded-2xl bg-surface-container-low hover:bg-surface-container active:scale-95 transition-all shadow-sm text-center" type="button">
+<div class="w-12 h-12 rounded-xl bg-surface-container-highest flex items-center justify-center text-tertiary group-hover:scale-105 transition-transform shadow-sm">
+<span class="material-symbols-outlined text-[26px]" style="font-variation-settings: &quot;FILL&quot; 1;">local_pharmacy</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface font-semibold tracking-tight leading-none">Farmacias</span>
+</button>
+</div>
+</div>
+<!-- Promotional Campaign Card -->
+<div class="px-margin">
+<div class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-primary-container via-primary to-primary text-on-primary p-5 shadow-lg">
+<!-- Ambient light effect -->
+<div class="absolute -right-10 -bottom-10 w-44 h-44 rounded-full bg-on-primary/10 blur-2xl pointer-events-none"></div>
+<div class="relative z-10 flex flex-col items-start max-w-[65%]">
+<div class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-on-primary/20 backdrop-blur-md mb-2">
+<span class="material-symbols-outlined text-[13px] text-on-primary">stars</span>
+<span class="font-label-sm text-label-sm text-on-primary uppercase font-bold tracking-wider">Velzia Prime</span>
+</div>
+<h2 class="font-headline-sm text-headline-sm text-on-primary leading-tight font-extrabold mb-1">
+          Hasta 30% OFF
+        </h2>
+<p class="font-body-sm text-body-sm text-on-primary/90 mb-3.5 leading-snug">
+          En tu primer pedido con envíos ilimitados a 0€.
+        </p>
+<button class="h-10 px-5 rounded-full bg-surface-container-lowest text-primary font-label-md text-label-md font-bold shadow-md hover:bg-surface-bright active:scale-95 transition-all flex items-center gap-1" type="button">
+<span class="">Aprovechar oferta</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</button>
+</div>
+<!-- Hero Promo Visual -->
+<div class="absolute right-0 bottom-0 top-0 w-2/5 flex items-center justify-center overflow-hidden">
+<img class="w-full h-full object-cover object-center rounded-l-2xl shadow-inner" data-alt="Editorial close-up of a vibrant gourmet poke bowl and smash burger combination, warm studio lighting with fresh herbs, crisp textures, bright natural ingredients, high-end food delivery aesthetic, professional culinary composition" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA_UbERj3TdOdoLnofcKuURPahB56dJ8KHkNXKniuy_9zTWJLSois_wgxSBdVWny4Mu62kltAOBnSpDAH4n3coVqazLkyPef8auOfxZdffbM6kZTbwncFqo7xstjRCKp1jtp-vEY4SGy-XP6wvRHjfTWp2OFT-q7YSrGJGkG9SYAL2LFcFH339ctWYaOxpLo2WNA0YsHYit2ja01Voq4y5r4gWxm4tRCsq74AXLH5w0">
+</div>
+<!-- Pagination Indicator Dots -->
+<div class="absolute bottom-2.5 left-5 flex items-center gap-1.5 z-10">
+<span class="w-4 h-1.5 rounded-full bg-surface-container-lowest"></span>
+<span class="w-1.5 h-1.5 rounded-full bg-on-primary/40"></span>
+<span class="w-1.5 h-1.5 rounded-full bg-on-primary/40"></span>
+</div>
+</div>
+</div>
+<!-- Featured Highlights Rail -->
+<div class="flex flex-col space-y-3">
+<div class="px-margin flex items-center justify-between">
+<div class="flex items-center gap-2">
+<h2 class="font-headline-md text-headline-md text-on-surface tracking-tight">Destacados en tu zona</h2>
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+</div>
+<a class="font-label-md text-label-md text-primary font-bold hover:underline flex items-center" href="#">
+        Ver todos
+        <span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</a>
+</div>
+<!-- Horizontal Store Scroll -->
+<div class="flex gap-4 overflow-x-auto px-margin no-scrollbar pb-1 pt-0.5">
+<!-- Store Card 1: Ramen House -->
+<div class="min-w-[260px] max-w-[260px] rounded-2xl bg-surface-container-lowest shadow-[0_2px_12px_rgba(23,23,23,0.06)] overflow-hidden flex flex-col group cursor-pointer active:scale-[0.98] transition-all">
+<div class="relative h-36 w-full overflow-hidden bg-surface-container">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Authentic traditional Japanese tonkotsu ramen in an artisanal ceramic bowl, rich broth, soft boiled egg, nori seaweed, sliced chashu pork, fresh scallions, warm restaurant lighting, high-end culinary photography" src="https://lh3.googleusercontent.com/aida-public/AB6AXuASD1ET1cjQa0bKGwksen4PO1Uz4coS-wPbIib0i3NY8dovwPbVsgq94epeDHkyVuzXdlc9i5H4iYUFhn-hRF5wNproR-YHd8L72lf0HQ0rlbu2ocNjIjpcf0bAYNuZW_Elf7rD7arYy4T9JeYIAIhT_JrK7-cKDh5t7O0MH2WVWwfbo562DloyHotX7cyPX-liVdJFCNf8K58RVV7LiV87nQpI21oGjioLVDOdSdAz">
+<div class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-full bg-surface-container-lowest/90 backdrop-blur-md flex items-center gap-1 shadow-sm">
+<span class="material-symbols-outlined text-[13px] text-amber-500" style="font-variation-settings: &quot;FILL&quot; 1;">star</span>
+<span class="font-label-sm text-label-sm font-bold text-on-surface">4.9</span>
+<span class="font-body-sm text-[10px] text-on-surface-variant">(320+)</span>
+</div>
+<button aria-label="Guardar en favoritos" class="absolute top-2.5 right-2.5 w-8 h-8 rounded-full bg-surface-container-lowest/90 backdrop-blur-md flex items-center justify-center text-on-surface-variant hover:text-primary transition-colors shadow-sm" type="button">
+<span class="material-symbols-outlined text-[16px]">favorite</span>
+</button>
+</div>
+<div class="p-3.5 flex flex-col justify-between flex-1">
+<div>
+<div class="flex items-center justify-between mb-1">
+<h3 class="font-headline-sm text-headline-sm text-on-surface truncate font-bold">Ramen House</h3>
+<span class="font-label-sm text-label-sm text-primary font-bold">Japonés</span>
+</div>
+<div class="flex items-center gap-3 text-on-surface-variant font-body-sm text-body-sm">
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">schedule</span>
+                25-35 min
+              </span>
+<span class="">•</span>
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">moped</span>
+                1.50 €
+              </span>
+</div>
+</div>
+</div>
+</div>
+<!-- Store Card 2: Green Market Bio -->
+<div class="min-w-[260px] max-w-[260px] rounded-2xl bg-surface-container-lowest shadow-[0_2px_12px_rgba(23,23,23,0.06)] overflow-hidden flex flex-col group cursor-pointer active:scale-[0.98] transition-all">
+<div class="relative h-36 w-full overflow-hidden bg-surface-container">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Rustic wooden crate brimming with fresh vibrant organic fruits, ripe avocados, crisp green kale, and heirloom tomatoes in a boutique grocery setting, soft natural sunlight, clean editorial lifestyle photography" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDU2UGX5yMH6j0zn0uWk_5ye4pF6r4z1O2wLb3z2GPyr7IfquXqmsKK7obII2x51NrX9oNv_gyNjRWnTvtkVfk52j-3YdIS2fETzbhYoeJqITQeostfzZwq_xOuDV7AF_SzKnZ1h-Iv8HtqYM6o4COnsMXcvf61h29V7XLBdx_jjJrInFExIs6xWjLIPCBzZF4USBnqKUu4FkXVsdkPWTxp3VFZWztQgJw1Q6JUE5WA">
+<div class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-full bg-surface-container-lowest/90 backdrop-blur-md flex items-center gap-1 shadow-sm">
+<span class="material-symbols-outlined text-[13px] text-amber-500" style="font-variation-settings: &quot;FILL&quot; 1;">star</span>
+<span class="font-label-sm text-label-sm font-bold text-on-surface">4.8</span>
+<span class="font-body-sm text-[10px] text-on-surface-variant">(180+)</span>
+</div>
+<div class="absolute bottom-2.5 left-2.5 px-2 py-0.5 rounded-md bg-tertiary text-on-tertiary font-label-sm text-[10px] font-bold uppercase tracking-wider shadow-sm">
+            Envío Gratis
+          </div>
+</div>
+<div class="p-3.5 flex flex-col justify-between flex-1">
+<div>
+<div class="flex items-center justify-between mb-1">
+<h3 class="font-headline-sm text-headline-sm text-on-surface truncate font-bold">Green Market Bio</h3>
+<span class="font-label-sm text-label-sm text-tertiary font-bold">Orgánico</span>
+</div>
+<div class="flex items-center gap-3 text-on-surface-variant font-body-sm text-body-sm">
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">schedule</span>
+                20-30 min
+              </span>
+<span class="">•</span>
+<span class="flex items-center gap-1 text-tertiary font-semibold">
+<span class="material-symbols-outlined text-[14px]">local_shipping</span>
+                0.00 €
+              </span>
+</div>
+</div>
+</div>
+</div>
+<!-- Store Card 3: Farmacia Central 24h -->
+<div class="min-w-[260px] max-w-[260px] rounded-2xl bg-surface-container-lowest shadow-[0_2px_12px_rgba(23,23,23,0.06)] overflow-hidden flex flex-col group cursor-pointer active:scale-[0.98] transition-all">
+<div class="relative h-36 w-full overflow-hidden bg-surface-container">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Modern clean Scandinavian style apothecary and pharmacy interior, shelves aligned with premium skincare and wellness products, minimalist medical aesthetics, serene soft studio illumination" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCcVFuv3sDiFEV7x9MBZMINmuIttPWYbx7kqAVdRVeMToVe1PPvqp-rATjOxm2a1C_c0TaRUOd2BRwlOlAXuzHboaen8PxMyoYTrFoLjNC6MEh7AmpCfGS6zG9WmusZAMoz0TbOGhdA-0bJ76Xd9Oi4fB56J1ECGynBr4hSwsR5nF58aex1ugjt1nh-W_mqEX8nME6OyIXdsFOeagDrVMWMudJjI_zJUU3AQCzEWneG">
+<div class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-full bg-surface-container-lowest/90 backdrop-blur-md flex items-center gap-1 shadow-sm">
+<span class="material-symbols-outlined text-[13px] text-amber-500" style="font-variation-settings: &quot;FILL&quot; 1;">star</span>
+<span class="font-label-sm text-label-sm font-bold text-on-surface">4.9</span>
+<span class="font-body-sm text-[10px] text-on-surface-variant">(510+)</span>
+</div>
+<div class="absolute bottom-2.5 left-2.5 px-2 py-0.5 rounded-md bg-primary text-on-primary font-label-sm text-[10px] font-bold uppercase tracking-wider shadow-sm">
+            24 Horas
+          </div>
+</div>
+<div class="p-3.5 flex flex-col justify-between flex-1">
+<div>
+<div class="flex items-center justify-between mb-1">
+<h3 class="font-headline-sm text-headline-sm text-on-surface truncate font-bold">Farmacia Central</h3>
+<span class="font-label-sm text-label-sm text-on-surface-variant font-bold">Salud</span>
+</div>
+<div class="flex items-center gap-3 text-on-surface-variant font-body-sm text-body-sm">
+<span class="flex items-center gap-1 text-primary font-semibold">
+<span class="material-symbols-outlined text-[14px]">bolt</span>
+                15-25 min
+              </span>
+<span class="">•</span>
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">moped</span>
+                2.10 €
+              </span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Popular Near You Feed -->
+<div class="px-margin flex flex-col space-y-3">
+<div class="flex items-center justify-between">
+<h2 class="font-headline-md text-headline-md text-on-surface tracking-tight">Populares hoy en Barcelona</h2>
+<button class="text-on-surface-variant hover:text-on-surface p-1 rounded-lg" type="button">
+<span class="material-symbols-outlined text-[20px]">filter_list</span>
+</button>
+</div>
+<!-- Vertical List of Premium Merchants -->
+<div class="flex flex-col space-y-3.5">
+<!-- Item 1: La Artisan Pizzeria -->
+<div class="p-3 rounded-2xl bg-surface-container-lowest shadow-[0_2px_10px_rgba(23,23,23,0.04)] flex gap-3.5 items-center cursor-pointer active:scale-[0.99] transition-all">
+<div class="relative w-24 h-24 rounded-xl overflow-hidden flex-shrink-0 bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="Artisanal Neapolitan sourdough pizza fresh from a wood fired oven, melted buffalo mozzarella, San Marzano tomato sauce, fresh basil leaves, crispy blistered crust, warm moody lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuANFOg5efgaXm8hIJigWg0Ze4FgF1U72HJu4GFQbPFTqItMC-zDB1aBknqo3gnn5VAt7aliGcyOAS0ZcYmojnarZ8hyaPNs0Sv9aM8JzhdfqaW6V60jAn4ZSaCeCT6iVGayPqwda5Rzh_Sz4y4AJxkF94-0FvwzX-MRQWSm9Dgpjd_f9-KLY2Fhb5zpPtLos77sNUfAfTiaM954_ETWLwzejWsUQKLREwyhpw6HeIdl">
+<span class="absolute top-1 left-1 px-1.5 py-0.5 rounded bg-primary text-on-primary font-label-sm text-[9px] font-bold">
+            -20%
+          </span>
+</div>
+<div class="flex flex-col min-w-0 flex-1 justify-center">
+<div class="flex items-center justify-between gap-1 mb-0.5">
+<h4 class="font-headline-sm text-headline-sm text-on-surface truncate font-bold">La Artisan Pizzeria</h4>
+<div class="flex items-center gap-0.5 text-amber-500 flex-shrink-0">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: &quot;FILL&quot; 1;">star</span>
+<span class="font-label-sm text-label-sm font-bold text-on-surface">4.7</span>
+</div>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate mb-2">
+            Pizzas al horno de leña • Italiana auténtica
+          </p>
+<div class="flex items-center gap-3 font-body-sm text-body-sm text-on-surface-variant">
+<span class="flex items-center gap-1 font-semibold text-on-surface">
+<span class="material-symbols-outlined text-[14px] text-primary">schedule</span>
+              20-30 min
+            </span>
+<span class="">•</span>
+<span class="text-tertiary font-bold">Envío 0,99 €</span>
+</div>
+</div>
+</div>
+<!-- Item 2: Bowl & Greens Co. -->
+<div class="p-3 rounded-2xl bg-surface-container-lowest shadow-[0_2px_10px_rgba(23,23,23,0.04)] flex gap-3.5 items-center cursor-pointer active:scale-[0.99] transition-all">
+<div class="relative w-24 h-24 rounded-xl overflow-hidden flex-shrink-0 bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="Healthy colorful acai bowl topped with sliced bananas, chia seeds, fresh blueberries, and coconut flakes against an airy bright cafe backdrop, natural vibrant food styling" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDe8Llor4Bb3ClaB_pFEGG0723qtY1bYkgW9v3_fiZhnQUFR-VwSXUhKKvsniT_BwI4C61nCapGq0pmjJL-QFGLyfWqSKFIJvjvUOLqmDRxvxDtmMxWOZDgdDA5feF-ZiUMwAM_KXQ4uIHQimP1tojItzMjJltiNM6y6So6kLlG-sFMAoM4Z6JnGnTvOad4uufUBv-X1AU55cT8z4gCpkUB9DQ4QKVpa6p4E1JtnjdM">
+<span class="absolute top-1 left-1 px-1.5 py-0.5 rounded bg-surface-container-lowest/90 text-on-surface font-label-sm text-[9px] font-bold shadow-sm">
+            Prime
+          </span>
+</div>
+<div class="flex flex-col min-w-0 flex-1 justify-center">
+<div class="flex items-center justify-between gap-1 mb-0.5">
+<h4 class="font-headline-sm text-headline-sm text-on-surface truncate font-bold">Bowl &amp; Greens Co.</h4>
+<div class="flex items-center gap-0.5 text-amber-500 flex-shrink-0">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: &quot;FILL&quot; 1;">star</span>
+<span class="font-label-sm text-label-sm font-bold text-on-surface">4.9</span>
+</div>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate mb-2">
+            Bowls saludables • Smoothies detox • Brunch
+          </p>
+<div class="flex items-center gap-3 font-body-sm text-body-sm text-on-surface-variant">
+<span class="flex items-center gap-1 font-semibold text-on-surface">
+<span class="material-symbols-outlined text-[14px] text-primary">schedule</span>
+              15-25 min
+            </span>
+<span class="">•</span>
+<span class="text-tertiary font-bold">Envío Gratis</span>
+</div>
+</div>
+</div>
+<!-- Item 3: Gelatería di Roma -->
+<div class="p-3 rounded-2xl bg-surface-container-lowest shadow-[0_2px_10px_rgba(23,23,23,0.04)] flex gap-3.5 items-center cursor-pointer active:scale-[0.99] transition-all">
+<div class="relative w-24 h-24 rounded-xl overflow-hidden flex-shrink-0 bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="Artisanal Italian gelato cones with scoops of pistachio, dark chocolate, and strawberry sorbet, rich velvety texture, warm European afternoon sidewalk setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBv3KxCxvtgeG7n8BD0fb6gytN0jxkoIU8UmU0EL0WYxu18OkoLYNHMs7U2WIyKu_I4BXKhqmov9IGmL_MdogNCVjjclaQit498AtL3Ishr3hiTaUcUj__6TLHKA-a2YtnJxWx_ak1StMj-wM6MKeYlBMTRxviYpuF5bhhvIkQrTHUHWeHepOoefaFil-Lb05x5630Z4X_yntEtHMYH12OsOWb3xVQXfPoVK7NkvH06">
+</div>
+<div class="flex flex-col min-w-0 flex-1 justify-center">
+<div class="flex items-center justify-between gap-1 mb-0.5">
+<h4 class="font-headline-sm text-headline-sm text-on-surface truncate font-bold">Gelatería di Roma</h4>
+<div class="flex items-center gap-0.5 text-amber-500 flex-shrink-0">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: &quot;FILL&quot; 1;">star</span>
+<span class="font-label-sm text-label-sm font-bold text-on-surface">4.8</span>
+</div>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate mb-2">
+            Helados artesanales • Postres italianos
+          </p>
+<div class="flex items-center gap-3 font-body-sm text-body-sm text-on-surface-variant">
+<span class="flex items-center gap-1 font-semibold text-on-surface">
+<span class="material-symbols-outlined text-[14px] text-primary">schedule</span>
+              10-20 min
+            </span>
+<span class="">•</span>
+<span class="text-on-surface-variant">Envío 1,20 €</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Delivery Guarantee Micro Banner -->
+<div class="px-margin">
+<div class="p-3.5 rounded-2xl bg-surface-container-low flex items-center justify-between gap-3 shadow-sm">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-10 h-10 rounded-full bg-tertiary-container/10 flex items-center justify-center text-tertiary flex-shrink-0">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &quot;FILL&quot; 1;">verified_user</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-sm text-label-sm text-on-surface font-bold leading-tight">Garantía Velzia Express</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate">Tu pedido a tiempo o te devolvemos los gastos de envío.</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant text-[18px] flex-shrink-0">arrow_forward</span>
+</div>
+</div>
+</div></main><nav class="fixed bottom-0 w-full z-50 pb-safe bg-surface/90 backdrop-blur-xl shadow-[0_-2px_12px_rgba(0,0,0,0.05)]" data-active-classes="text-primary font-bold"><div class="flex justify-around items-center h-16 px-space-xs"><a aria-current="page" class="flex flex-col items-center justify-center w-16 h-12 transition-colors text-primary font-bold" data-path="inicio" href="#"><span class="material-symbols-outlined text-[24px]">storefront</span><span class="font-label-sm text-label-sm">Inicio</span></a><a class="flex flex-col items-center justify-center w-16 h-12 text-on-surface-variant transition-colors hover:text-on-surface" data-path="explorar" href="#"><span class="material-symbols-outlined text-[24px]">explore</span><span class="font-label-sm text-label-sm">Explorar</span></a><a class="flex flex-col items-center justify-center w-16 h-12 text-on-surface-variant transition-colors hover:text-on-surface" data-path="pedidos" href="#"><span class="material-symbols-outlined text-[24px]">receipt_long</span><span class="font-label-sm text-label-sm">Pedidos</span></a><a class="flex flex-col items-center justify-center w-16 h-12 text-on-surface-variant transition-colors hover:text-on-surface" data-path="perfil" href="#"><span class="material-symbols-outlined text-[24px]">account_circle</span><span class="font-label-sm text-label-sm">Perfil</span></a></div></nav>
+
+</body></html>
