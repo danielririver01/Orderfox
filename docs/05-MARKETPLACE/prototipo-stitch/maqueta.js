@@ -55,10 +55,7 @@
       dialog.showModal();
     } else if (kind === 'carrito') {
       title.textContent = 'Carrito';
-      const message = document.createElement('p');
-      message.className = 'demo-help';
-      message.textContent = 'Tu carrito de ejemplo está vacío. En esta maqueta aún no se pueden agregar productos ni hacer pedidos.';
-      content.append(message);
+      window.VelziaMockCart.render(content);
       dialog.showModal();
     } else if (kind === 'direcciones') {
       title.textContent = 'Dirección de entrega';
@@ -111,5 +108,9 @@
     }
   }
   document.querySelectorAll('[data-open]').forEach(button => button.addEventListener('click', () => show(button.dataset.open)));
+  const shop = document.querySelector('[data-shop="ramen"]');
+  shop.addEventListener('click', event => {
+    if (!event.target.closest('button, a')) window.location.href = 'comercio/';
+  });
   dialog.querySelector('[data-close]').addEventListener('click', () => dialog.close());
 })();

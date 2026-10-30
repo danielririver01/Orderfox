@@ -1,0 +1,14 @@
+const fs = require('node:fs');
+const assert = require('node:assert/strict');
+const path = require('node:path');
+const original = fs.readFileSync(path.join(__dirname, 'stitch-original.html.txt'), 'utf8');
+const adapted = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8');
+const photos = text => text.match(/https:\/\/lh3\.googleusercontent\.com\/aida-public\/[^"\s]+/g) || [];
+assert.deepEqual(photos(adapted), photos(original), 'Conservar las cinco URL de fotografías de Stitch');
+assert.equal(photos(adapted).length, 5);
+for (const product of ['Shoyu Ramen', 'Tonkotsu Black Garlic', 'Miso Spicy Ramen', 'Gyoza Cerdo y Verduras']) assert.ok(adapted.includes(product));
+for (const price of ['$12.500', '$14.200', '$13.800', '$6.900', 'Envío $4.500']) assert.ok(adapted.includes(price));
+assert.doesNotMatch(adapted, /Velzia Prime|entrega rápida garantizada|user-scalable=no|cdn\.tailwindcss\.com|onclick=/i);
+assert.match(adapted, /href="\.\.\/" aria-label="Volver al inicio"/);
+assert.equal((adapted.match(/data-product-card=/g) || []).length, 4);
+console.log('Referencia Stitch, productos, importes de maqueta y retorno verificados');

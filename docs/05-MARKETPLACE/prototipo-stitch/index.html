@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"><meta content="mobile_tab" name="shell-type"><link rel="stylesheet" href="stitch.css?v=ajustes-4"><link rel="stylesheet" href="adaptacion.css?v=ajustes-7"><title>Velzia · Inicio de Stitch</title></head><body class="bg-surface font-body-md text-on-surface flex flex-col min-h-screen"><header class="fixed top-0 w-full z-50 pt-safe bg-surface/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-16 px-margin flex items-center justify-between gap-space-sm"><div class="flex items-center gap-space-sm min-w-0"><div class="flex flex-col min-w-0"><div class="flex items-center gap-space-xs"></div><button type="button" data-open="direcciones" aria-label="Cambiar dirección de entrega: Casa, Calle 10 # 5-20, ejemplo" class="flex items-center gap-space-xs text-left min-w-0 pt-0.5 group"><span class="material-symbols-outlined text-primary text-[16px] flex-shrink-0">location_on</span><span id="selected-address" class="font-label-sm text-label-sm text-on-surface truncate font-semibold"><span class="delivery-prefix">Entregar en </span><span class="address-text">Casa • Calle 10 # 5-20</span></span><span class="material-symbols-outlined text-on-surface-variant text-[16px] flex-shrink-0 transition-transform group-active:translate-y-0.5">expand_more</span></button></div></div><div class="flex items-center gap-space-xs flex-shrink-0"><button type="button" data-open="hots" aria-label="HOTS: cupones" class="w-11 h-11 flex items-center justify-center rounded-full text-on-surface hover:bg-surface-container active:scale-95 transition-all"><span class="material-symbols-outlined text-[22px]" aria-hidden="true">diamond</span></button>
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"><meta content="mobile_tab" name="shell-type"><link rel="stylesheet" href="stitch.css?v=ajustes-4"><link rel="stylesheet" href="adaptacion.css?v=ajustes-8"><title>Velzia · Inicio de Stitch</title></head><body class="bg-surface font-body-md text-on-surface flex flex-col min-h-screen"><header class="fixed top-0 w-full z-50 pt-safe bg-surface/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-16 px-margin flex items-center justify-between gap-space-sm"><div class="flex items-center gap-space-sm min-w-0"><div class="flex flex-col min-w-0"><div class="flex items-center gap-space-xs"></div><button type="button" data-open="direcciones" aria-label="Cambiar dirección de entrega: Casa, Calle 10 # 5-20, ejemplo" class="flex items-center gap-space-xs text-left min-w-0 pt-0.5 group"><span class="material-symbols-outlined text-primary text-[16px] flex-shrink-0">location_on</span><span id="selected-address" class="font-label-sm text-label-sm text-on-surface truncate font-semibold"><span class="delivery-prefix">Entregar en </span><span class="address-text">Casa • Calle 10 # 5-20</span></span><span class="material-symbols-outlined text-on-surface-variant text-[16px] flex-shrink-0 transition-transform group-active:translate-y-0.5">expand_more</span></button></div></div><div class="flex items-center gap-space-xs flex-shrink-0"><button type="button" data-open="hots" aria-label="HOTS: cupones" class="w-11 h-11 flex items-center justify-center rounded-full text-on-surface hover:bg-surface-container active:scale-95 transition-all"><span class="material-symbols-outlined text-[22px]" aria-hidden="true">diamond</span></button>
 <button type="button" data-open="carrito" aria-label="Carrito" class="w-11 h-11 flex items-center justify-center rounded-full text-on-surface hover:bg-surface-container active:scale-95 transition-all"><span class="material-symbols-outlined text-[22px]" aria-hidden="true">shopping_cart</span></button>
 </div></div></header><main tabindex="-1" class="flex flex-col relative w-full pt-16 pb-24 bg-surface min-h-screen"><div class="flex flex-col w-full pb-8 space-y-6">
 <!-- Main Category Hub -->
@@ -85,7 +85,7 @@
 <!-- Horizontal Store Scroll -->
 <div class="flex gap-4 overflow-x-auto px-margin no-scrollbar pb-1 pt-0.5">
 <!-- Store Card 1: Ramen House -->
-<div class="min-w-[260px] max-w-[260px] rounded-2xl bg-surface-container-lowest shadow-[0_2px_12px_rgba(23,23,23,0.06)] overflow-hidden flex flex-col group cursor-pointer active:scale-[0.98] transition-all">
+<div data-shop="ramen" class="min-w-[260px] max-w-[260px] rounded-2xl bg-surface-container-lowest shadow-[0_2px_12px_rgba(23,23,23,0.06)] overflow-hidden flex flex-col group cursor-pointer active:scale-[0.98] transition-all">
 <div class="relative h-36 w-full overflow-hidden bg-surface-container">
 <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Authentic traditional Japanese tonkotsu ramen in an artisanal ceramic bowl, rich broth, soft boiled egg, nori seaweed, sliced chashu pork, fresh scallions, warm restaurant lighting, high-end culinary photography" src="https://lh3.googleusercontent.com/aida-public/AB6AXuASD1ET1cjQa0bKGwksen4PO1Uz4coS-wPbIib0i3NY8dovwPbVsgq94epeDHkyVuzXdlc9i5H4iYUFhn-hRF5wNproR-YHd8L72lf0HQ0rlbu2ocNjIjpcf0bAYNuZW_Elf7rD7arYy4T9JeYIAIhT_JrK7-cKDh5t7O0MH2WVWwfbo562DloyHotX7cyPX-liVdJFCNf8K58RVV7LiV87nQpI21oGjioLVDOdSdAz">
 <div class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-full bg-surface-container-lowest/90 backdrop-blur-md flex items-center gap-1 shadow-sm">
@@ -100,7 +100,7 @@
 <div class="p-3.5 flex flex-col justify-between flex-1">
 <div>
 <div class="flex items-center justify-between mb-1">
-<h3 class="font-headline-sm text-headline-sm text-on-surface truncate font-bold">Ramen House</h3>
+<h3 class="font-headline-sm text-headline-sm text-on-surface truncate font-bold"><a href="comercio/" aria-label="Abrir Ramen House">Ramen House</a></h3>
 <span class="font-label-sm text-label-sm text-primary font-bold">Japonés</span>
 </div>
 <div class="flex items-center gap-3 text-on-surface-variant font-body-sm text-body-sm">
@@ -288,7 +288,8 @@
   <div class="dialog-top"><h2 id="dialog-title"></h2><button type="button" data-close aria-label="Cerrar"><span class="material-symbols-outlined" aria-hidden="true">close</span></button></div>
   <div id="dialog-content"></div>
 </dialog>
-<script src="maqueta.js?v=ajustes-5" defer></script>
+<script src="cart-demo.js?v=1" defer></script>
+<script src="maqueta.js?v=ajustes-6" defer></script>
 <script src="feed.js?v=1" defer></script>
 <script src="scroll-top.js?v=1" defer></script>
 </body></html>

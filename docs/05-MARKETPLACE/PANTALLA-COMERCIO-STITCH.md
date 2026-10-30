@@ -1,0 +1,17 @@
+# Pantalla de comercio: Ramen House de Stitch
+
+**Estado:** maqueta preparada para revisión de Daniel; no aprobada. Se parte del HTML y la captura de Ramen House que compartió en el paquete de Stitch. El Inicio previamente aprobado se conserva y su tarjeta destacada de Ramen House abre esta pantalla.
+
+## Base y adaptaciones
+
+Se conservan la estructura de portada, tarjeta del comercio, indicadores, categorías horizontales, cuatro productos y barra flotante del carrito. El enlace original del logo aparece roto en la captura; se usa el logo local para que se pueda ver. La cabecera y el idioma se adaptan al comercio. Se eliminó la afirmación de garantía y Velzia Prime y se sustituyó por un texto neutral. Se representan valores ficticios en pesos colombianos, sin pretender que sean precios ni conversiones reales; el domicilio se mantiene como ejemplo, no como cálculo.
+
+Las cinco fotografías de la portada y productos conservan sus enlaces originales. No se pudieron cargar desde el entorno de prueba y el ZIP proporcionado no contiene las imágenes por separado. Tampoco se ha verificado su carga en el teléfono de Daniel, así que la comparación visual completa permanece pendiente. La captura fuente y el HTML de referencia (con espacios finales normalizados) se conservan en `prototipo-stitch/comercio/`.
+
+## Alcance de la maqueta
+
+- Volver al Inicio; seleccionar categorías (Ramen muestra tres productos y las categorías sin ejemplos muestran estado vacío); marcar favorito solo durante la vista.
+- Agregar productos rápidamente al carrito de ejemplo, ver su subtotal y vaciarlo. El mismo carrito ficticio queda en la sesión al volver al Inicio; no incluye domicilio. La pantalla de personalización aún no está adaptada y la selección rápida no define cómo serán las opciones reales.
+- No hay checkout, pedidos, pagos, cupones reales, persistencia de cuenta ni datos reales. Las opciones de compartir y el perfil de la cabecera siguen sin recorrido. Las etiquetas de estado, calificación, distancia, tiempo y horario son ejemplos y no se consultan de una tienda real.
+
+La aceptación de Inicio no aprueba esta pantalla ni las siguientes. Revisar visualmente con Daniel antes de continuar a producto/personalización o implementar componentes nativos.

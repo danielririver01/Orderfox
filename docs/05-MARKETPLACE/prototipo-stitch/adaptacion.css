@@ -42,3 +42,5 @@ body, [class*="font-"]:not(.material-symbols-outlined) { font-family: "Tinos", "
 .scroll-top { position: fixed; z-index: 40; right: 16px; bottom: calc(4rem + env(safe-area-inset-bottom, 0px) + 12px); width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; color: #fff; background: #ad2c00; box-shadow: 0 3px 12px #0003; }
 .scroll-top[hidden] { display: none; }
 .scroll-top:focus-visible { outline: 2px solid #1a1b22; outline-offset: 3px; }
+.demo-cart-clear { padding: 10px 16px; border-radius: 12px; color: #ad2c00; background: #f4f2fd; font-weight: 700; }
+[data-shop] a:focus-visible { outline: 2px solid #ad2c00; outline-offset: 2px; }

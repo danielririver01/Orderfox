@@ -8,7 +8,13 @@ Base separada de la maqueta anterior, creada a partir del paquete de Inicio comp
 - La lupa de la navegación inferior abre una búsqueda local de muestra; Perfil también está en la barra inferior. En la cabecera, un diamante abre una presentación de HOTS, prevista para cupones comprables, sin pagos reales. «Ver más» es la quinta tarjeta de la fila y abre una lista de categorías de muestra.
 - Banner sin Prime ni envío gratuito; importe de domicilio de ejemplo en COP; la dependencia de la distancia se documenta internamente. Se eliminaron la garantía y referencias a Barcelona y euros.
 - El Inicio ofrece una flecha para volver arriba y carga más tarjetas ficticias al desplazarse; repite los ejemplos para simular continuidad; no hay datos reales ni ranking. En navegadores sin detección automática hay un botón para cargar más.
-- La selección de dirección es solo en memoria y no cambia el catálogo. Los demás controles originales no están conectados a recorridos reales. Esta es una pantalla de revisión, no una aplicación completa.
+- La selección de dirección es solo en memoria y no cambia el catálogo. Los demás controles originales no están conectados a recorridos reales. Son pantallas de revisión, no una aplicación completa.
+
+## Pantalla del comercio
+
+`comercio/` adapta el HTML y la captura originales de Ramen House. Se accede desde su tarjeta destacada; volver regresa a Inicio. Conserva la portada, ficha, categorías, productos y barra del carrito. Usa el logo local porque el enlace original del logo aparece roto en la referencia; sustituye la garantía/Prime por un texto neutral y muestra precios ficticios en COP. Las cinco fotos siguen enlazadas a las fuentes originales y no cargan en este entorno. La pantalla aún espera revisión del fundador.
+
+La selección rápida de productos y el carrito son **simulaciones de sesión** compartidas entre Inicio y comercio: empiezan vacíos, la barra muestra el subtotal sin domicilio y permiten vaciarse. No hay personalización, checkout ni pedidos/pagos reales. Las categorías sin productos de ejemplo muestran un estado vacío. Compartir y otros controles no están conectados. `cart-demo.js` contiene solo el carrito ficticio; pruebas de comercio: `node comercio/test-fidelidad.cjs` y `comercio/test-comercio.cjs` con Playwright y el servidor.
 
 ## Archivos y limitaciones
 

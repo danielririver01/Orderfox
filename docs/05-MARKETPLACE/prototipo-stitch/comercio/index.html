@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+
+<html lang="es"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/><meta content="mobile_stack" name="shell-type"/>
+  <link rel="stylesheet" href="stitch.css?v=1"><link rel="stylesheet" href="comercio.css?v=1"><title>Ramen House · Velzia</title></head><body class="bg-surface font-body-md text-on-surface antialiased flex flex-col min-h-screen"><header class="fixed top-0 w-full z-50 pt-safe bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-16 px-margin flex items-center justify-between gap-space-md"><div class="flex items-center gap-space-sm min-w-0"><a href="../" aria-label="Volver al inicio" class="w-11 h-11 flex items-center justify-center rounded-full text-on-surface hover:bg-surface-container transition-colors shrink-0"><span class="material-symbols-outlined text-[24px]">arrow_back</span></a><img alt="Velzia Logo" class="h-8 w-auto object-contain shrink-0" src="../../prototipo-claro/assets/velzia-mark.svg"/><div class="flex flex-col truncate"><span class="font-label-sm text-label-sm text-primary tracking-wider uppercase">Velzia</span><h1 class="font-headline-sm text-headline-sm text-on-surface truncate">Ramen House</h1></div></div><div class="flex items-center gap-space-xs shrink-0"><button aria-label="Compartir comercio" class="w-11 h-11 flex items-center justify-center rounded-full text-on-surface hover:bg-surface-container transition-colors"><span class="material-symbols-outlined text-[22px]">share</span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="flex flex-col relative w-full pt-16 bg-surface min-h-screen"><div class="flex flex-col w-full pb-28">
+<!-- Restaurant Hero Cover -->
+<div class="relative w-full h-64 overflow-hidden bg-surface-container">
+<img alt="Portada de Ramen House" class="w-full h-full object-cover" data-alt="Close up artisanal Japanese ramen bowl with steaming rich broth, marinated soft-boiled ajitsuke egg, roasted tender pork chashu slices, and green scallions in an authentic cozy Tokyo Ramen shop with warm ambient lantern lighting and rustic wood surfaces" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDu1gfPEGAjxgwyaQISsyztzB4XALkliV_Z5xCx91sZmUoPvb0OqocAyUQbUAnevcWLHef82ci83rJelCS_mg0jYmgLHGlBakIsKaMptpkl-zQpmU6QTEP9EhwN9Pr9u56IEpqY5Y1kLE4ofwnyiJYNcufsKg2cZhAIxY_KAdRv8YMg85rqAiUBZBNm-NFy9sheDOd6OFAXVggfwNig0v__Av7S78bZlEp4aninG26J"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-black/40"></div>
+<!-- Quick Meta Overlay Badges -->
+<div class="absolute top-4 left-4 right-4 flex items-center justify-between pointer-events-none">
+<div class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container-lowest/90 backdrop-blur-md shadow-sm pointer-events-auto">
+<span class="w-2 h-2 rounded-full bg-tertiary animate-pulse"></span>
+<span class="font-label-sm text-label-sm text-on-surface">Abierto</span>
+</div>
+<div class="flex items-center gap-1 px-3 py-1.5 rounded-full bg-surface-container-lowest/90 backdrop-blur-md shadow-sm pointer-events-auto">
+<span class="material-symbols-outlined text-primary text-[16px]">schedule</span>
+<span class="font-label-sm text-label-sm text-on-surface">25-35 min</span>
+</div>
+</div>
+<!-- Bottom Image Tag -->
+<div class="absolute bottom-3 left-4 flex items-center gap-1 px-2.5 py-1 rounded-lg bg-inverse-surface/80 backdrop-blur-md text-inverse-on-surface">
+<span class="material-symbols-outlined text-[15px] text-primary-fixed">verified</span>
+<span class="font-label-sm text-label-sm text-inverse-on-surface">Auténtica cocina de Tokio</span>
+</div>
+</div>
+<!-- Store Profile Meta Sheet -->
+<div class="relative -mt-4 mx-4 rounded-xl bg-surface-container-lowest shadow-md p-4 flex flex-col gap-3">
+<div class="flex items-start justify-between gap-2">
+<div class="flex flex-col">
+<h2 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">Ramen House</h2>
+<span class="font-body-sm text-body-sm text-secondary">Restaurante japonés • Comida asiática</span>
+</div>
+<button aria-label="Añadir a favoritos" class="w-10 h-10 rounded-full bg-surface-container-low flex items-center justify-center text-on-surface active:scale-95 transition-transform" id="favBtn" aria-pressed="false">
+<span class="material-symbols-outlined text-[20px] text-primary" id="favIcon">favorite_border</span>
+</button>
+</div>
+<!-- Meta Indicators Row -->
+<div class="flex items-center flex-wrap gap-y-2 gap-x-3 text-secondary pt-1">
+<div class="flex items-center gap-1 px-2 py-0.5 rounded-full bg-surface-container">
+<span class="material-symbols-outlined text-[16px] text-primary" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-md text-label-md text-on-surface">4.9</span>
+<span class="font-body-sm text-body-sm text-secondary">(320+)</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px] text-secondary">near_me</span>
+<span class="font-body-sm text-body-sm">1.2 km</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px] text-secondary">delivery_dining</span>
+<span class="font-body-sm text-body-sm">Envío $4.500</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px] text-secondary">schedule</span>
+<span class="font-body-sm text-body-sm">12:00 - 23:00</span>
+</div>
+</div>
+<!-- Prime Benefit Ribbon -->
+<div class="flex items-center gap-2 p-2.5 rounded-lg bg-surface-container-low">
+<div class="w-7 h-7 rounded-full bg-primary-fixed flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[16px] text-on-primary-fixed">electric_bolt</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface">
+        Conoce el horario y los detalles del comercio.
+      </p>
+</div>
+</div>
+<!-- Category Nav Chips Bar (Sticky) -->
+<div class="sticky top-16 z-30 bg-surface/95 backdrop-blur-md pt-3 pb-2 px-4 mt-2">
+<div id="category-nav" class="flex items-center gap-2 overflow-x-auto no-scrollbar py-1">
+<button class="px-4 py-2 rounded-full bg-primary text-on-primary font-label-md text-label-md shrink-0 shadow-sm active:scale-95 transition-transform flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">local_fire_department</span>
+        Popular
+      </button>
+<button class="px-4 py-2 rounded-full bg-surface-container text-secondary font-label-md text-label-md shrink-0 hover:text-on-surface active:scale-95 transition-transform">
+        Ramen
+      </button>
+<button class="px-4 py-2 rounded-full bg-surface-container text-secondary font-label-md text-label-md shrink-0 hover:text-on-surface active:scale-95 transition-transform">
+        Sushi &amp; Rolls
+      </button>
+<button class="px-4 py-2 rounded-full bg-surface-container text-secondary font-label-md text-label-md shrink-0 hover:text-on-surface active:scale-95 transition-transform">
+        Bebidas
+      </button>
+<button class="px-4 py-2 rounded-full bg-surface-container text-secondary font-label-md text-label-md shrink-0 hover:text-on-surface active:scale-95 transition-transform">
+        Postres
+      </button>
+</div>
+</div>
+<!-- Menu Section: Popular Items -->
+<div id="menu-list" class="flex flex-col px-4 pt-3 gap-3">
+<div class="flex items-center justify-between">
+<h3 class="font-headline-md text-headline-md text-on-surface flex items-center gap-1.5">
+<span>🔥</span> Los Más Populares
+      </h3>
+<span id="menu-count" class="font-label-sm text-label-sm text-secondary">4 opciones</span>
+</div>
+<!-- Dish Card 1 -->
+<div data-product-card="ramen" class="rounded-xl bg-surface-container-lowest p-3 flex items-start justify-between gap-3 shadow-sm hover:shadow-md transition-shadow">
+<div class="flex flex-col justify-between flex-1 min-w-0 pr-1">
+<div>
+<div class="flex items-center gap-1.5">
+<span class="font-label-sm text-label-sm text-primary uppercase tracking-wide">Top 1</span>
+<span class="w-1 h-1 rounded-full bg-secondary-container"></span>
+<h4 class="font-headline-sm text-headline-sm text-on-surface truncate">Shoyu Ramen</h4>
+</div>
+<p class="font-body-sm text-body-sm text-secondary mt-1 line-clamp-2">
+            Caldo de pollo y soja tradicional, chashu de cerdo tierno, huevo ajitsuke marinado, menma y cebollino.
+          </p>
+</div>
+<div class="flex items-center justify-between mt-3">
+<span class="font-price-lg text-price-lg text-on-surface">$12.500</span>
+</div>
+</div>
+<div class="relative w-24 h-24 shrink-0 rounded-lg overflow-hidden bg-surface-container">
+<img alt="Shoyu Ramen" class="w-full h-full object-cover" data-alt="Traditional classic Japanese Shoyu Ramen in ceramic bowl with clear amber soy broth, bamboo shoots, soft pork chashu, and glistening golden seasoned egg top-down studio food photography" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA9keIsfWt3pdNSQQT-71P9CUUIsCONMzjB5ySwQBLk5QLT29DqvX0dMRsSeVIV_lmRTrDgw1rVMPprdIc2YuHbHEurqTDdozcrR5B1Il-uwKX-Edyrv-r4YDMV4ay42PS4f8i7OxEh7msNxPVTLFzKvq8DdfEp1tL5t9btG52D-vs4mQuPZZDP59CrhG3NUsA37OhBhZehXxsL_RPHqLZ1CtBm_aMmQFnAIs6iAUh4"/>
+<button aria-label="Añadir Shoyu Ramen al carrito" class="absolute bottom-1.5 right-1.5 w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center shadow-md active:scale-90 transition-transform" data-add-id="shoyu">
+<span class="material-symbols-outlined text-[18px]">add</span>
+</button>
+</div>
+</div>
+<!-- Dish Card 2 -->
+<div data-product-card="ramen" class="rounded-xl bg-surface-container-lowest p-3 flex items-start justify-between gap-3 shadow-sm hover:shadow-md transition-shadow">
+<div class="flex flex-col justify-between flex-1 min-w-0 pr-1">
+<div>
+<div class="flex items-center gap-1.5">
+<span class="font-label-sm text-label-sm text-tertiary uppercase tracking-wide">Especialidad</span>
+<span class="w-1 h-1 rounded-full bg-secondary-container"></span>
+<h4 class="font-headline-sm text-headline-sm text-on-surface truncate">Tonkotsu Black Garlic</h4>
+</div>
+<p class="font-body-sm text-body-sm text-secondary mt-1 line-clamp-2">
+            Caldo denso de cerdo cocinado 16h, aceite de ajo negro tostado mayu, fideos artesanales y panceta.
+          </p>
+</div>
+<div class="flex items-center justify-between mt-3">
+<span class="font-price-lg text-price-lg text-on-surface">$14.200</span>
+</div>
+</div>
+<div class="relative w-24 h-24 shrink-0 rounded-lg overflow-hidden bg-surface-container">
+<img alt="Tonkotsu Black Garlic" class="w-full h-full object-cover" data-alt="Rich tonkotsu pork broth ramen with aromatic black garlic oil swirl, thick noodles, braised pork belly slices, and toasted sesame seeds in dark stoneware bowl with moody lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAZm1jWOdwhTdw9pgH6NVYMwLglnytQQqG_WXQm3g7STel2_pzfBWP8nwZsPF5kdas4Ve5nteTLYN-JQYFBu3vxNtJOQlV7-UTAmD-fFJ3673c2d7acndAFECZt37O8zlt2GRPh743PaFYjeCz0KbltV8SuMw-b32fC_u9Hk3Xxj61uhc_xc2B7XSm98PtJQDc60Z9X-jY5ISGaEzvM7kQ-38Fpyrn1wOZCgX3iwmFb"/>
+<button aria-label="Añadir Tonkotsu Black Garlic al carrito" class="absolute bottom-1.5 right-1.5 w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center shadow-md active:scale-90 transition-transform" data-add-id="tonkotsu">
+<span class="material-symbols-outlined text-[18px]">add</span>
+</button>
+</div>
+</div>
+<!-- Dish Card 3 -->
+<div data-product-card="ramen" class="rounded-xl bg-surface-container-lowest p-3 flex items-start justify-between gap-3 shadow-sm hover:shadow-md transition-shadow">
+<div class="flex flex-col justify-between flex-1 min-w-0 pr-1">
+<div>
+<div class="flex items-center gap-1.5">
+<span class="font-label-sm text-label-sm text-error uppercase tracking-wide">Picante</span>
+<span class="w-1 h-1 rounded-full bg-secondary-container"></span>
+<h4 class="font-headline-sm text-headline-sm text-on-surface truncate">Miso Spicy Ramen</h4>
+</div>
+<p class="font-body-sm text-body-sm text-secondary mt-1 line-clamp-2">
+            Pasta de miso rojo fermentado, carne picada especiada, aceite de chile artesanal y brotes de soja.
+          </p>
+</div>
+<div class="flex items-center justify-between mt-3">
+<span class="font-price-lg text-price-lg text-on-surface">$13.800</span>
+</div>
+</div>
+<div class="relative w-24 h-24 shrink-0 rounded-lg overflow-hidden bg-surface-container">
+<img alt="Miso Spicy Ramen" class="w-full h-full object-cover" data-alt="Fiery red spicy miso ramen bowl garnished with spicy ground minced pork, chili threads, corn kernels, scallions, and bright red chili oil swirls gourmet restaurant presentation" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCcm6s0cG_HiOehNUSU85SNyeyBLuH0Q3pr3gbWZYvU-NgVdQ-62qAEJ8-bfSOCHzdWQ87D619nuw0okPDcqxVWc-VLIHylHPg2QtFzetn-Nu1m7y7yHVMg30KPOROCqVa4zgoLR6XbP0VKtUUXbMCl47YlsJ8QRiqpxS9z9kMmWoi-4ynbMEPZFiYkRHUe4mnS89YckVUL1c2MX4SLoUTpQ5vqYEQh_LmvVciWFaf2"/>
+<button aria-label="Añadir Miso Spicy Ramen al carrito" class="absolute bottom-1.5 right-1.5 w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center shadow-md active:scale-90 transition-transform" data-add-id="miso">
+<span class="material-symbols-outlined text-[18px]">add</span>
+</button>
+</div>
+</div>
+<!-- Dish Card 4 -->
+<div data-product-card="entrante" class="rounded-xl bg-surface-container-lowest p-3 flex items-start justify-between gap-3 shadow-sm hover:shadow-md transition-shadow">
+<div class="flex flex-col justify-between flex-1 min-w-0 pr-1">
+<div>
+<div class="flex items-center gap-1.5">
+<span class="font-label-sm text-label-sm text-secondary uppercase tracking-wide">Entrante</span>
+<span class="w-1 h-1 rounded-full bg-secondary-container"></span>
+<h4 class="font-headline-sm text-headline-sm text-on-surface truncate">Gyoza Cerdo y Verduras</h4>
+</div>
+<p class="font-body-sm text-body-sm text-secondary mt-1 line-clamp-2">
+            5 empanadillas japonesas a la plancha doradas con salsa ponzu cítrica casera.
+          </p>
+</div>
+<div class="flex items-center justify-between mt-3">
+<span class="font-price-lg text-price-lg text-on-surface">$6.900</span>
+</div>
+</div>
+<div class="relative w-24 h-24 shrink-0 rounded-lg overflow-hidden bg-surface-container">
+<img alt="Gyoza de cerdo y verduras" class="w-full h-full object-cover" data-alt="Crispy pan-fried Japanese pork and vegetable gyozas arranged on a slate plate with dipping citrus ponzu sauce bowl and sliced chives minimalist styling" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDt4cuZW_FEx5q-uFEjJqGbqolt4mLMFZlfh9CT101h6BCKnF7wRncchSYvbrgP5QyhfsEA6kN7qZzHTFLI0MwVvx7brXc6xPhlN1K_ga-nTNpPBGO9tbFAHRmVot1xwVsmhaQXXnjFvVbwdLk0f01b2yjphRNmbcnXPB7svPh2hObr1BYc6mbN-xguGxKriE84FmfAZi7JkrcHdGP7ZuzQjfZl1lWCO4HMxrkZ5ADB"/>
+<button aria-label="Añadir Gyozas al carrito" class="absolute bottom-1.5 right-1.5 w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center shadow-md active:scale-90 transition-transform" data-add-id="gyoza">
+<span class="material-symbols-outlined text-[18px]">add</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Persistent Floating Cart Summary Bar (Wolt / Deliveroo ergonomic standard) -->
+<div class="fixed bottom-4 left-4 right-4 z-40 max-w-[361px] mx-auto">
+<div class="flex items-center justify-between px-4 py-2.5 rounded-full bg-inverse-surface text-inverse-on-surface shadow-2xl backdrop-blur-xl">
+<div class="flex items-center gap-3">
+<div class="relative flex items-center justify-center">
+<div class="w-7 h-7 rounded-full bg-primary text-on-primary font-label-sm text-label-sm flex items-center justify-center font-bold" id="cartBadge">
+            0
+          </div>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-secondary-fixed">Subtotal</span>
+<span class="font-price-md text-price-md text-inverse-on-surface font-extrabold" id="cartTotal">$0</span>
+</div>
+</div>
+<button class="h-10 px-5 rounded-full bg-primary text-on-primary font-label-md text-label-md flex items-center gap-1.5 shadow-md active:scale-95 transition-transform" data-cart-open>
+<span>Ver carrito</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+<dialog id="cart-dialog" aria-labelledby="cart-title"><div class="dialog-top"><h2 id="cart-title">Tu carrito</h2><button type="button" data-cart-close aria-label="Cerrar"><span class="material-symbols-outlined" aria-hidden="true">close</span></button></div><div id="cart-content"></div></dialog>
+<script src="../cart-demo.js?v=1" defer></script><script src="comercio.js?v=1" defer></script></main></body></html>

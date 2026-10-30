@@ -1,0 +1,23 @@
+@font-face { font-family: "Plus Jakarta Sans"; src: url("../../prototipo-claro/assets/plus-jakarta-sans-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "Material Symbols Outlined"; src: url("../../prototipo/assets/material-symbols-outlined.woff2") format("woff2"); font-weight: 100 700; font-style: normal; font-display: block; }
+.material-symbols-outlined { font-family: "Material Symbols Outlined"; font-weight: normal; font-style: normal; font-size: 24px; line-height: 1; letter-spacing: normal; text-transform: none; display: inline-block; white-space: nowrap; word-wrap: normal; direction: ltr; -webkit-font-feature-settings: "liga"; -webkit-font-smoothing: antialiased; }
+html, body { width: 100%; margin: 0; padding: 0; }
+body { overscroll-behavior-y: none; min-height: 100dvh; }
+.pb-safe { padding-bottom: env(safe-area-inset-bottom, 0px); }
+.pt-safe { padding-top: env(safe-area-inset-top, 0px); }
+main > :first-child { margin-top: 0 !important; }
+main > :last-child { margin-bottom: 0 !important; }
+::-webkit-scrollbar { display: none; }
+[data-product-card][hidden] { display: none; }
+#cart-dialog { width: min(92vw, 430px); max-height: 85vh; border: 0; border-radius: 16px; padding: 20px; background: #fbf8ff; color: #1a1b22; box-shadow: 0 12px 40px #0003; }
+#cart-dialog::backdrop { background: #0008; }
+.dialog-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
+.dialog-top h2 { font-size: 20px; font-weight: 700; }
+.dialog-top button { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 999px; }
+.demo-help { margin: 12px 0; color: #5c4038; font-size: 13px; }
+.demo-list { display: grid; gap: 8px; }
+.demo-list li { padding: 12px; border-radius: 12px; background: #f4f2fd; font-size: 14px; }
+.demo-cart-clear { padding: 10px 16px; border-radius: 12px; color: #ad2c00; background: #f4f2fd; font-weight: 700; }
+#menu-empty { margin: 0; color: #5f5e5e; font-size: 14px; }
+#menu-empty[hidden] { display: none; }
+:focus-visible { outline: 2px solid #ad2c00; outline-offset: 2px; }
