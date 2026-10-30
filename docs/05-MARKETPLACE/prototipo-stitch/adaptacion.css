@@ -29,3 +29,9 @@ body, [class*="font-"]:not(.material-symbols-outlined) { font-family: "Tinos", "
 .demo-list { display: grid; gap: 8px; }
 .demo-list li { padding: 12px; border-radius: 12px; background: #f4f2fd; font-size: 14px; }
 @media (max-width: 340px) { header > div.px-margin { padding-left: 12px; padding-right: 12px; } }
+.address-options { display: grid; gap: 8px; }
+.address-option, .address-action { display: flex; flex-direction: column; align-items: flex-start; width: 100%; min-height: 44px; padding: 12px; border-radius: 12px; text-align: left; background: #f4f2fd; }
+.address-option[aria-pressed="true"] { outline: 2px solid #ad2c00; outline-offset: -2px; }
+.address-option span { margin-top: 3px; color: #5c4038; font-size: 12px; }
+.address-action { justify-content: center; color: #ad2c00; font-weight: 700; }
+.address-option:focus-visible, .address-action:focus-visible { outline: 2px solid #ad2c00; outline-offset: 2px; }

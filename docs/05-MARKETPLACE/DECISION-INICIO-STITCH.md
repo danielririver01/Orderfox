@@ -9,8 +9,12 @@ Daniel eligió su diseño de Stitch como dirección visual del Inicio. Se trabaj
 - Quitar la etiqueta «Velzia Prime»; el banner mantiene una oferta de ejemplo comprensible. Retirar las referencias a envío gratis y la garantía de devolución del envío.
 - Usar Riosucio y valores de ejemplo en pesos colombianos, no Barcelona ni euros. Los valores de la maqueta no representan un cálculo real: el domicilio depende, entre otros factores, de la distancia.
 
-La dirección seleccionada para entregar puede ser la referencia para estimar cercanía, disponibilidad, tarifa y tiempo; no equivale necesariamente a la ubicación GPS actual. La maqueta no implementa geolocalización ni cálculos. Especificaciones precisas y validación quedan para desarrollo.
+## Selector de dirección aprobado por Daniel
+
+La flecha del encabezado abrirá un selector de direcciones de entrega: Casa y Trabajo como ejemplos de direcciones guardadas, agregar una dirección y usar la ubicación actual cuando se otorgue permiso. La persona podrá introducir su dirección manualmente sin conceder acceso a la ubicación. Antes de pedir se requerirá confirmar una dirección y un punto de entrega en el mapa; se facilitarán al domiciliario los datos necesarios para llegar. La dirección elegida podrá servir como referencia para mostrar comercios cercanos y estimar disponibilidad, tarifa y tiempo; no es necesariamente la ubicación GPS actual.
+
+En la maqueta, Casa y Trabajo son direcciones ficticias seleccionables solo durante la sesión; cambiar entre ellas no modifica los comercios ni calcula distancias. Agregar una dirección, localizarse, el mapa y la confirmación aún no están implementados. El flujo detallado y su diseño quedan por revisar pantalla por pantalla.
 
 ## Alcance y pendientes
 
-Solo se está ajustando el Inicio. Comercios, tarifas, descuento y tiempos mostrados son ficticios, no una oferta vigente. Los botones de búsqueda y categorías abren ejemplos locales; los demás recorridos no están implementados en esta base. Las fotos originales se enlazan desde Stitch y fallan en el entorno de pruebas; el paquete compartido contiene captura y HTML, pero no las fotografías sueltas. Se requiere obtenerlas y contrastar el resultado y la tipografía con la captura antes de afirmar fidelidad visual. No hay pagos, pedidos ni promociones reales.
+Solo se está ajustando el Inicio. Comercios, tarifas, descuento y tiempos mostrados son ficticios, no una oferta vigente. El selector de dirección, búsqueda y categorías abren ejemplos locales; los demás recorridos no están implementados en esta base. Las fotos originales se enlazan desde Stitch y fallan en el entorno de pruebas; el paquete compartido contiene captura y HTML, pero no las fotografías sueltas. Se requiere obtenerlas y contrastar el resultado y la tipografía con la captura antes de afirmar fidelidad visual. No hay pagos, pedidos ni promociones reales.

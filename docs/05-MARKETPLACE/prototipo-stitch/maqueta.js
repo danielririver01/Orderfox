@@ -4,6 +4,11 @@
   const title = document.querySelector('#dialog-title');
   const content = document.querySelector('#dialog-content');
   const shops = ['Ramen House', 'Green Market Bio', 'Farmacia Central', 'La Artisan Pizzeria', 'Bowl & Greens Co.', 'Gelatería di Roma'];
+  const addresses = [
+    { name: 'Casa', street: 'Calle 10 # 5-20' },
+    { name: 'Trabajo', street: 'Carrera 7 # 8-15' }
+  ];
+  let selectedAddress = 0;
   const categories = ['Restaurantes', 'Súper', 'Tiendas', 'Farmacias', 'Mascotas', 'Panadería', 'Bebidas', 'Cuidado personal'];
 
   function list(items) {
@@ -39,6 +44,47 @@
       content.append(input, help, results);
       dialog.showModal();
       input.focus();
+    } else if (kind === 'direcciones') {
+      title.textContent = 'Dirección de entrega';
+      const help = document.createElement('p');
+      help.className = 'demo-help';
+      help.textContent = 'Direcciones ficticias para probar la maqueta.';
+      const options = document.createElement('div');
+      options.className = 'address-options';
+      addresses.forEach((address, index) => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'address-option';
+        button.setAttribute('aria-pressed', String(index === selectedAddress));
+        const label = document.createElement('strong');
+        label.textContent = address.name;
+        const detail = document.createElement('span');
+        detail.textContent = `${address.street} · Riosucio (ejemplo)`;
+        button.append(label, detail);
+        button.addEventListener('click', () => {
+          selectedAddress = index;
+          document.querySelector('#selected-address').textContent = `Entregar en ${address.name} • ${address.street}`;
+          document.querySelector('[data-open="direcciones"]').setAttribute('aria-label', `Cambiar dirección de entrega: ${address.name}, ${address.street}, ejemplo`);
+          dialog.close();
+        });
+        options.append(button);
+      });
+      const status = document.createElement('p');
+      status.className = 'demo-help';
+      status.setAttribute('role', 'status');
+      for (const [label, message] of [
+        ['Agregar una dirección', 'La captura manual y la confirmación en el mapa aún no están implementadas.'],
+        ['Usar mi ubicación actual', 'La ubicación actual y la confirmación de entrega aún no están implementadas.']
+      ]) {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'address-action';
+        button.textContent = label;
+        button.addEventListener('click', () => { status.textContent = message; });
+        options.append(button);
+      }
+      content.append(help, options, status);
+      dialog.showModal();
     } else {
       title.textContent = 'Categorías';
       const help = document.createElement('p');

@@ -4,10 +4,10 @@ Base separada de la maqueta anterior, creada a partir del paquete de Inicio comp
 
 ## Ajustes solicitados
 
-- Una sola referencia de entrega, «Casa · Riosucio»; no solicita ubicación ni calcula proximidad.
+- Una referencia de entrega seleccionable entre Casa y Trabajo ficticios; agregar dirección y usar ubicación actual son opciones de muestra aún no implementadas. No solicita ubicación ni calcula proximidad.
 - Se retiró el buscador de la pantalla de Inicio; la lupa abre una búsqueda local de muestra. «Ver más» es la quinta tarjeta de la fila y abre una lista de categorías de muestra.
 - Banner sin Prime ni envío gratuito; importe de domicilio de ejemplo en COP, con aviso de que depende de la distancia. Se eliminaron la garantía y referencias a Barcelona y euros.
-- Los demás controles originales no están conectados a recorridos reales. Esta es una pantalla de revisión, no una aplicación completa.
+- La selección de dirección es solo en memoria y no cambia el catálogo. Los demás controles originales no están conectados a recorridos reales. Esta es una pantalla de revisión, no una aplicación completa.
 
 ## Archivos y limitaciones
 
