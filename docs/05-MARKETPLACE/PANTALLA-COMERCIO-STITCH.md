@@ -15,3 +15,7 @@ Las cinco fotografías de la portada y productos conservan sus enlaces originale
 - No hay checkout, pedidos, pagos, cupones reales, persistencia de cuenta ni datos reales. Las opciones de compartir y el perfil de la cabecera siguen sin recorrido. Las etiquetas de estado, calificación, distancia, tiempo y horario son ejemplos y no se consultan de una tienda real.
 
 La aceptación de Inicio no aprueba esta pantalla ni las siguientes. Revisar visualmente con Daniel antes de continuar a producto/personalización o implementar componentes nativos.
+
+## Popular en la aplicación real
+
+Daniel confirmó que quiere que «Popular» se actualice en la aplicación real según los pedidos reales de cada comercio, sin mostrar quién compró cada producto. En la maqueta actual el orden es fijo; la función real aún no está implementada. Quedan por definir el periodo y la frecuencia de actualización, qué pedidos se cuentan y cómo presentar productos cuando un comercio no tenga suficientes datos. Ningún pago por posición ni suscripción debe decidir ese orden.
