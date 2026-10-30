@@ -60,8 +60,32 @@ const url = process.env.VELZIA_URL || 'http://127.0.0.1:4176/';
           dots: banner.querySelector('.absolute.bottom-2\\.5').getBoundingClientRect().top };
       });
       assert.ok(layout.button <= layout.dots, 'Indicadores no solapan el botón de la promoción');
+      for (let i = 0; i < 3; i++) {
+        const before = await page.locator('#popular-feed > div').count();
+        await page.locator('#feed-sentinel').evaluate(el => el.scrollIntoView());
+        await page.waitForFunction(n => document.querySelector('#popular-feed').children.length > n, before);
+      }
+      assert.ok(await page.locator('#popular-feed > div').count() >= 21, 'Al bajar se agregan varias tandas');
+      assert.equal(await page.locator('#feed-more').isVisible(), false);
       assert.deepEqual(errors, []);
-      console.log(`${width}px: direcciones, carrito, búsqueda, categorías y distribución OK`);
+      console.log(`${width}px: direcciones, carrito, búsqueda, categorías y carga progresiva OK`);
     } finally { await browser.close(); }
   }
+  const browser = await chromium.launch({
+    executablePath: process.env.CHROMIUM_PATH,
+    args: ['--no-sandbox', '--single-process', '--no-zygote', '--disable-dev-shm-usage']
+  });
+  try {
+    const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+    await page.addInitScript(() => { delete window.IntersectionObserver; });
+    await page.goto(url, { waitUntil: 'networkidle' });
+    const more = page.getByRole('button', { name: 'Ver más comercios' });
+    assert.equal(await more.isVisible(), true);
+    const before = await page.locator('#popular-feed > div').count();
+    await more.click();
+    assert.equal(await page.locator('#popular-feed > div').count(), before + 6);
+    await more.click();
+    assert.equal(await page.locator('#popular-feed > div').count(), before + 12);
+    console.log('Carga manual alternativa OK');
+  } finally { await browser.close(); }
 })().catch(error => { console.error(error); process.exitCode = 1; });

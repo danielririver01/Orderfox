@@ -13,6 +13,12 @@ Daniel eligió su diseño de Stitch como dirección visual del Inicio. Se trabaj
 
 Daniel pidió cambiar el texto «Perfil» por «HOTS». La pestaña usa provisionalmente un icono de llama; la función de HOTS aún no se ha definido ni implementado. Se añadió un carrito en la cabecera; abre una vista vacía de ejemplo, sin agregar productos ni hacer pedidos. El icono de perfil sigue arriba y tampoco abre un recorrido en esta maqueta.
 
+## Desplazamiento continuo del Inicio
+
+Daniel pidió que, al seguir bajando, aparezca más contenido sin tener que llegar a una última página. En la maqueta se simula con comercios ficticios que se cargan por tandas y se repiten cuando se agotan los ejemplos; no son negocios reales ni un algoritmo de posicionamiento. Si el navegador no permite la detección automática, existe un botón para cargar más.
+
+Para el producto real quedará por diseñar la paginación y la gestión eficiente de memoria, respetando las reglas de descubrimiento justo. Se mostrarán únicamente resultados reales disponibles; si se agotan, habrá que comunicarlo sin inventar ni repetir comercios para aparentar un catálogo infinito.
+
 ## Selector de dirección aprobado por Daniel
 
 La flecha del encabezado abrirá un selector de direcciones de entrega: Casa y Trabajo como ejemplos de direcciones guardadas, agregar una dirección y usar la ubicación actual cuando se otorgue permiso. La persona podrá introducir su dirección manualmente sin conceder acceso a la ubicación. Antes de pedir se requerirá confirmar una dirección y un punto de entrega en el mapa; se facilitarán al domiciliario los datos necesarios para llegar. La dirección elegida podrá servir como referencia para mostrar comercios cercanos y estimar disponibilidad, tarifa y tiempo; no es necesariamente la ubicación GPS actual.
