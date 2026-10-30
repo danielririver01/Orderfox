@@ -8,6 +8,10 @@ Se conservan la estructura de portada, tarjeta del comercio, indicadores, catego
 
 Las cinco fotografías de la portada y productos conservan sus enlaces originales. No se pudieron cargar desde el entorno de prueba y el ZIP proporcionado no contiene las imágenes por separado. Tampoco se ha verificado su carga en el teléfono de Daniel, así que la comparación visual completa permanece pendiente. La captura fuente, el HTML de referencia (con espacios finales normalizados) y la nueva captura `stitch-comercio-ajustado-referencia.png` se conservan en `prototipo-stitch/comercio/`.
 
+## Etiquetas en las tarjetas
+
+Daniel pidió quitar las etiquetas «Top 1», «Especialidad» y «Picante» para no complicar la creación de productos; se retiró también «Entrante», que cumple el mismo papel visual. La maqueta mantiene nombre, descripción, precio y foto, sin esos rótulos. Si es relevante, el comerciante podría indicar que un producto es picante en su descripción; no se ha definido un sistema adicional de etiquetas ni campos obligatorios para la app real. La sección «Popular» sigue la regla acordada más abajo y no depende de una etiqueta introducida por el comerciante.
+
 ## Alcance de la maqueta
 
 - Volver al Inicio; seleccionar categorías (Ramen muestra tres productos y las categorías sin ejemplos muestran estado vacío); marcar favorito solo durante la vista.

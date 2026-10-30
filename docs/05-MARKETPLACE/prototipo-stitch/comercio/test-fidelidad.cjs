@@ -13,5 +13,6 @@ assert.match(adapted, /href="\.\.\/" aria-label="Volver al inicio"/);
 assert.match(adapted, /<h1[^>]*>Merchant Storefront<\/h1>/);
 assert.doesNotMatch(adapted, /Velzia Logo|Auténtica cocina de Tokio|Conoce el horario y los detalles del comercio\.|25-35 min/);
 assert.equal((adapted.match(/data-product-card=/g) || []).length, 4);
+for (const label of ['Top 1', 'Especialidad', 'Picante', 'Entrante']) assert.ok(!adapted.includes(`>${label}</span>`), `Etiqueta no solicitada: ${label}`);
 assert.match(adapted, /id="cart-summary"\s+hidden/, 'La barra comienza oculta antes de ejecutar JavaScript');
 console.log('Referencia Stitch, productos, importes de maqueta y retorno verificados');

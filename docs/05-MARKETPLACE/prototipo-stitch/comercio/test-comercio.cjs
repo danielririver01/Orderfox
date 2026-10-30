@@ -42,6 +42,9 @@ const url = process.env.VELZIA_URL || 'http://127.0.0.1:4176/';
       assert.equal(await page.locator('#menu-empty').isVisible(), true);
       await page.locator('#category-nav').getByRole('button', { name: 'Popular' }).click();
       assert.equal(await page.locator('[data-product-card]:visible').count(), 4);
+      for (const label of ['Top 1', 'Especialidad', 'Picante', 'Entrante'])
+        assert.equal(await page.locator('[data-product-card]').getByText(label, { exact: true }).count(), 0);
+      assert.equal(await page.getByRole('heading', { name: 'Miso Spicy Ramen' }).count(), 1);
       await page.getByRole('button', { name: 'Añadir Shoyu Ramen al carrito' }).click();
       assert.equal(await page.locator('#cart-summary').isVisible(), true);
       assert.equal(await page.locator('#cartBadge').innerText(), '1');
