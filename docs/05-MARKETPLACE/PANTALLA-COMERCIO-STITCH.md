@@ -18,4 +18,11 @@ La aceptación de Inicio no aprueba esta pantalla ni las siguientes. Revisar vis
 
 ## Popular en la aplicación real
 
-Daniel confirmó que quiere que «Popular» se actualice en la aplicación real según los pedidos reales de cada comercio, sin mostrar quién compró cada producto. En la maqueta actual el orden es fijo; la función real aún no está implementada. Quedan por definir el periodo y la frecuencia de actualización, qué pedidos se cuentan y cómo presentar productos cuando un comercio no tenga suficientes datos. Ningún pago por posición ni suscripción debe decidir ese orden.
+Daniel aprobó esta regla para la aplicación real:
+
+- Mostrar los productos más pedidos de **cada comercio** durante los últimos **30 días**.
+- Contar pedidos **completados**, excluyendo los cancelados, y actualizar el orden **una vez al día**.
+- Si un comercio no tiene suficientes pedidos, mostrar su menú normal, sin presentarlo falsamente como popular.
+- No mostrar la identidad de los compradores; ningún pago por posición ni suscripción decide el orden de «Popular».
+
+Quedan por definir el umbral de pedidos suficientes y la métrica exacta para ordenar los productos (por ejemplo, número de pedidos que los incluyen o unidades vendidas). En la maqueta actual el orden es fijo; la función real aún no está implementada.
