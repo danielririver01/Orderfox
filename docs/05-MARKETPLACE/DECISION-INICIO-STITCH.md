@@ -1,6 +1,6 @@
 # Inicio de clientes: referencia Stitch y ajustes
 
-Daniel eligió su diseño de Stitch como dirección visual del Inicio. Se trabaja sobre su HTML y captura originales, no como una reinterpretación. La revisión visual de la maqueta adaptada sigue pendiente; elegir la dirección no implica aprobar toda la aplicación ni las pantallas siguientes.
+Daniel eligió su diseño de Stitch como dirección visual del Inicio. Se trabaja sobre su HTML y captura originales, no como una reinterpretación. El 30 de octubre aprobó el Inicio con un ajuste: añadir una flecha para volver arriba; la flecha se incorporó a la maqueta. Esta aprobación no implica aprobar las pantallas siguientes ni una aplicación real. Las fotografías originales siguen sin cargarse en el entorno de pruebas; la comparación técnica completa de recursos permanece pendiente.
 
 ## Ajustes solicitados para el Inicio
 
@@ -17,7 +17,7 @@ HOTS es la sección prevista para que el cliente **compre cupones de descuento p
 
 ## Desplazamiento continuo del Inicio
 
-Daniel pidió que, al seguir bajando, aparezca más contenido sin tener que llegar a una última página. En la maqueta se simula con comercios ficticios que se cargan por tandas y se repiten cuando se agotan los ejemplos; no son negocios reales ni un algoritmo de posicionamiento. Si el navegador no permite la detección automática, existe un botón para cargar más.
+Daniel pidió que, al seguir bajando, aparezca más contenido sin tener que llegar a una última página y que haya una flecha para volver rápidamente arriba. La flecha aparece después de bajar, respeta la preferencia de movimiento reducido y queda sobre la barra de navegación. En la maqueta se simula con comercios ficticios que se cargan por tandas y se repiten cuando se agotan los ejemplos; no son negocios reales ni un algoritmo de posicionamiento. Si el navegador no permite la detección automática, existe un botón para cargar más.
 
 Para el producto real quedará por diseñar la paginación y la gestión eficiente de memoria, respetando las reglas de descubrimiento justo. Se mostrarán únicamente resultados reales disponibles; si se agotan, habrá que comunicarlo sin inventar ni repetir comercios para aparentar un catálogo infinito.
 

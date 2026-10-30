@@ -13,6 +13,7 @@ assert.match(adapted, /Ver más/);
 assert.match(adapted, /data-open="hots"[^>]*aria-label="HOTS: cupones"[^>]*>[\s\S]*?diamond<\/span>/);
 assert.match(adapted, /data-open="perfil"/);
 assert.match(adapted, /data-open="carrito"[^>]*aria-label="Carrito"/);
+assert.match(adapted, /id="scroll-top"[^>]*aria-label="Volver arriba" hidden/);
 assert.doesNotMatch(adapted, /data-path="hots"/);
 assert.doesNotMatch(adapted, /Valores de ejemplo en COP; el envío depende de la distancia/);
 assert.match(adapted, /\$4\.500/);

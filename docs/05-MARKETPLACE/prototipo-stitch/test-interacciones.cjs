@@ -15,6 +15,8 @@ const url = process.env.VELZIA_URL || 'http://127.0.0.1:4176/';
       await page.goto(url, { waitUntil: 'networkidle' });
       await page.evaluate(() => document.fonts.ready);
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width);
+      const scrollTop = page.locator('#scroll-top');
+      assert.equal(await scrollTop.isVisible(), false, 'Flecha oculta al inicio');
       const addressButton = page.locator('[data-open="direcciones"]');
       await addressButton.click();
       assert.match(await page.locator('#dialog-content').innerText(), /Direcciones ficticias/);
@@ -78,8 +80,24 @@ const url = process.env.VELZIA_URL || 'http://127.0.0.1:4176/';
       }
       assert.ok(await page.locator('#popular-feed > div').count() >= 21, 'Al bajar se agregan varias tandas');
       assert.equal(await page.locator('#feed-more').isVisible(), false);
+      await scrollTop.waitFor({ state: 'visible' });
+      const arrowBox = await scrollTop.boundingBox();
+      const navBox = await nav.boundingBox();
+      assert.ok(arrowBox.y + arrowBox.height <= navBox.y, 'La flecha no tapa la navegación');
+      assert.ok(arrowBox.width >= 44 && arrowBox.height >= 44, 'Área táctil de la flecha');
+      await page.emulateMedia({ reducedMotion: 'reduce' });
+      await scrollTop.click();
+      await page.waitForFunction(() => window.scrollY === 0);
+      await scrollTop.waitFor({ state: 'hidden' });
+      assert.equal(await page.evaluate(() => document.activeElement.tagName), 'MAIN');
+      await page.emulateMedia({ reducedMotion: 'no-preference' });
+      await page.evaluate(() => window.scrollTo(0, 900));
+      await scrollTop.waitFor({ state: 'visible' });
+      await scrollTop.click();
+      await page.waitForFunction(() => window.scrollY === 0);
+      await scrollTop.waitFor({ state: 'hidden' });
       assert.deepEqual(errors, []);
-      console.log(`${width}px: HOTS, perfil, carrito, búsqueda, direcciones y carga progresiva OK`);
+      console.log(`${width}px: HOTS, perfil, carrito, búsqueda, scroll continuo y volver arriba OK`);
     } finally { await browser.close(); }
   }
   const browser = await chromium.launch({
