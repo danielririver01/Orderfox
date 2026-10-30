@@ -21,6 +21,7 @@ const assert = require('node:assert/strict');
   assert.ok(versions[0] && versions.every((version) => version === versions[0]));
   await page.locator('.launch-screen').waitFor({ state: 'hidden' });
   assert.equal(await page.locator('#app').getByText(/bienvenido a tu ciudad|hola, vecino|velzia/i).count(), 0);
+  assert.equal(await page.locator('.review-intro, .stage-heading, .review-caption').count(), 0);
   assert.equal(await page.locator('.market-category').count(), 4);
   assert.equal(await page.locator('#search-form').count(), 0);
   assert.match(await page.locator('.event-banner').innerText(), /Día de la Madre/);
