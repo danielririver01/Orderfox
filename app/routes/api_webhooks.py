@@ -252,7 +252,7 @@ def mercadopago_webhook():
                     logger.warning("Error detectando renovación", exc_info=True)
 
                 # ── Sistema de Fidelización Velzia (Streak) ──
-                from app.models import User, RewardClaim
+                from app.models import RewardClaim
                 from app.services.streak_service import bump_streak, reset_streak
                 from app.services.reward_service import generate_streak_reward
                 u = None

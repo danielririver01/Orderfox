@@ -32,6 +32,9 @@ promedio y etiquetas **privados**.
 **Consola del operador (web)** — aprobación de comercios/repartidores con motivo, casos
 «observados», mesa de ayuda y reclamos con evidencia, tablero del piloto.
 
+El primer inventario de recorridos y estados está en [MAPA-PANTALLAS.md](MAPA-PANTALLAS.md).
+Es un mapa de trabajo, no reemplaza la maqueta ni la aprobación pantalla por pantalla.
+
 ## Entregables
 
 | # | Entregable | Qué contiene |

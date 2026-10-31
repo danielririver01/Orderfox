@@ -1,0 +1,48 @@
+/* Entrada al marketplace y exploración por categoría: propuesta para revisión. */
+.load-placeholder { margin: auto; padding: 28px; text-align: center; color: #f1ebdf; }
+.load-placeholder strong { font-size: 16px; }
+.load-placeholder p { color: #b6ab98; font-size: 12px; line-height: 1.6; }
+.market-title { font-size: 25px; line-height: 1.16; letter-spacing: -.045em; }
+.market-title em { font-family: Georgia, serif; font-weight: 400; color: #edc268; }
+.greeting { margin-top: 21px; font-size: 9px; letter-spacing: .14em; font-weight: 800; color: #d8bc7d; }
+.market-section-head { margin: 25px 0 14px; }
+.market-section-head h2, .result-heading h2, .category-heading h2 { margin: 7px 0 4px; font-size: 18px; line-height: 1.15; letter-spacing: -.035em; }
+.market-section-head p, .category-heading p { margin: 0; color: #b6ab98; font-size: 11px; line-height: 1.4; }
+.market-eyebrow { color: #d8b970; font-size: 9px; font-weight: 800; letter-spacing: .13em; }
+.market-categories { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.market-category { position: relative; display: block; height: 121px; padding: 0; overflow: hidden; border: 1px solid #514430; border-radius: 14px; text-align: left; color: #fffaf0; background: #2c251a; }
+.market-category img, .category-hero > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.category-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(17,14,10,.05), rgba(17,14,10,.42) 40%, rgba(17,14,10,.93)); }
+.category-copy { position: absolute; left: 12px; bottom: 12px; right: 8px; display: flex; flex-direction: column; gap: 2px; }
+.category-number { margin-bottom: 4px; font-size: 8px; font-weight: 800; letter-spacing: .12em; color: #ecd18f; }
+.category-copy strong { font-size: 16px; letter-spacing: -.025em; }
+.category-copy small { font-size: 10px; color: #f2eadc; }
+.category-arrow { position: absolute; right: 9px; top: 9px; width: 25px; height: 25px; display: grid; place-items: center; border-radius: 50%; background: rgba(20,17,12,.7); }
+.category-arrow .icon { font-size: 15px; color: #f5db9d; }
+.discovery-head { margin-top: 30px; }
+.result-heading { display: flex; justify-content: space-between; align-items: end; margin: 26px 0 12px; gap: 10px; }
+.result-heading h2 { overflow-wrap: anywhere; }
+.market-subhead { margin: 23px 0 10px; font-size: 14px; }
+.category-hero { position: relative; height: 142px; margin: 0 18px; overflow: hidden; border-radius: 15px; background: #282118; }
+.category-hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(18,15,11,.93), rgba(18,15,11,.58) 58%, rgba(18,15,11,.12)); }
+.category-hero > div { position: absolute; z-index: 1; left: 17px; bottom: 17px; }
+.category-hero h1 { margin: 7px 0 3px; font-size: 27px; letter-spacing: -.045em; }
+.category-hero p { margin: 0; color: #e5dbca; font-size: 11px; }
+.category-content { padding-top: 3px; }
+.category-heading { margin: 22px 0 12px; }
+.category-filters { display: flex; gap: 7px; overflow-x: auto; padding-bottom: 3px; scrollbar-width: none; }
+.category-filters .chip { flex: none; }
+.product-list { display: grid; gap: 8px; }
+.discover-product { width: 100%; display: flex; align-items: center; gap: 12px; padding: 9px; text-align: left; border: 1px solid #40372b; border-radius: 12px; background: #211d17; color: #f4ede2; }
+.discover-product > img { width: 64px; height: 64px; object-fit: cover; border-radius: 8px; flex: none; }
+.discover-product-copy { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 5px; }
+.discover-product-copy strong { font-size: 12px; line-height: 1.25; }
+.discover-product-copy small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #b6aa96; font-size: 10px; }
+.discover-product-copy b { color: #f3d391; font-size: 12px; }
+.product-arrow { width: 27px; height: 27px; flex: none; display: grid; place-items: center; border-radius: 8px; background: #403421; color: #f1c969; }
+.product-arrow .icon { font-size: 19px; }
+@media (max-width: 360px) {
+  .market-title { font-size: 23px; }
+  .market-category { height: 110px; }
+  .category-copy strong { font-size: 14px; }
+}

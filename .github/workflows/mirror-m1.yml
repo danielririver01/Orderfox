@@ -1,0 +1,18 @@
+name: M1 mirror rehearsal (disabled)
+
+# Bloqueado hasta que se rediseñen y prueben el aislamiento, la autenticación
+# del servidor y el tratamiento de copias de datos reales. No accede a secretos,
+# repositorios, red ni bases de datos; tampoco despliega ni descarga respaldos.
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  disabled:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ensayo deshabilitado
+        run: |
+          echo 'Ensayo deshabilitado por seguridad. Consulte ARRANQUE-M1.md.'
+          exit 1

@@ -104,3 +104,8 @@ tests/security/reports/
 
 #Esquema de la base de datos
 .vercel
+
+# Respaldos espejo: datos reales de producción, jamás versionados
+backups/mirror/
+*.dump
+*.sql.gz

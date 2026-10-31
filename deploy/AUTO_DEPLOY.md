@@ -96,8 +96,11 @@ Repo → **Settings → Secrets and variables → Actions** → New repository s
 - **`git pull` falló**: el servidor tiene cambios locales sin commitear
   (`git -C /var/www/orderfox status` para verlos).
 - **Health check falló**: `sudo journalctl -u orderfox -n 50` para ver el error.
-- **Rollback**: `git revert` + push revierte el código automáticamente. Para la BD,
-  restaurar un backup de `/var/log/orderfox/backups/` o `flask db downgrade` manual.
+- **Recuperación:** no ejecutar `git revert`, downgrade ni restauración a ciegas.
+  Cada uno puede afectar el servicio o perder pedidos y pagos. Para M1, seguir
+  [PLAN-REGRESO-M1.md](../docs/05-MARKETPLACE/PLAN-REGRESO-M1.md): confirmar
+  compatibilidad, proteger escrituras y usar un respaldo recuperable ensayado,
+  con autorización del fundador. El deploy no hace rollback automático.
 
 ## Notas
 
