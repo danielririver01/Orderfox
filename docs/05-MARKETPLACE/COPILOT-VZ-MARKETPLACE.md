@@ -60,7 +60,7 @@ Daniel quiere comenzar por la experiencia del comprador, con identidad propia pe
 
 Daniel compartió [`referencias/copilot-vz-comprador.png`](referencias/copilot-vz-comprador.png) como ejemplo de cómo podría verse el asistente comprador. Presenta tres ideas: una entrada con sugerencias, una recomendación con motivos y una conversación con productos. Es una **referencia para conversar**, no una aprobación de estas pantallas, colores, productos ni distribución para Velzia.
 
-Al estudiar su adaptación, se propone mantener la identidad de Velzia, claridad de productos, comercios y precios en COP, y presentar la información real disponible sin inventarla. La disposición, los pasos del recorrido y su relación con el Inicio aprobado se definirán y revisarán con Daniel. No se ha modificado la maqueta.
+Al estudiar su adaptación, se propone mantener la identidad de Velzia, claridad de productos, comercios y precios en COP, y presentar la información real disponible sin inventarla. A solicitud de Daniel se creó una **propuesta independiente, pendiente de su revisión**, en [`prototipo-copilot-vz/`](prototipo-copilot-vz/README.md), con una [captura de la conversación](prototipo-copilot-vz/propuesta-conversacion.png). Es una simulación con comercios y precios ficticios y fotos de ejemplo de una maqueta anterior; no consulta IA ni catálogo. La disposición, los pasos del recorrido y su relación con el Inicio aprobado se definirán y revisarán con Daniel. No se ha modificado la maqueta de Inicio.
 
 ## Asuntos por acordar, no restricciones impuestas
 

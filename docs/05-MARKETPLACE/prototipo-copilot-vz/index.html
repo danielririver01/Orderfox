@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Copilot VZ · Propuesta de conversación</title>
+  <link rel="stylesheet" href="estilos.css">
+  <script src="maqueta.js" defer></script>
+</head>
+<body>
+  <div class="preview-note">Propuesta visual · información ficticia · sin IA real</div>
+  <div class="app">
+    <header class="topbar">
+      <button class="icon-button back" type="button" aria-label="Volver" data-demo-action="Volver al Inicio"><span class="icon" aria-hidden="true">arrow_back</span></button>
+      <div class="title-block"><h1>Copilot VZ</h1><p>Tu asistente de compras</p></div>
+      <span class="avatar" aria-hidden="true"><span class="icon">auto_awesome</span></span>
+    </header>
+
+    <main class="conversation" id="conversation" aria-label="Conversación de ejemplo">
+      <div class="intro"><span></span><p>CONVERSACIÓN DE EJEMPLO</p><span></span></div>
+      <div class="welcome">
+        <span class="sparkle-icon" aria-hidden="true"><span class="icon">auto_awesome</span></span>
+        <div><h2>Hola, soy Copilot VZ</h2><p>Cuéntame qué buscas y lo encontramos juntos.</p></div>
+      </div>
+
+      <div class="message-row user-row">
+        <div class="user-bubble">Quiero un almuerzo por menos de $25.000</div>
+      </div>
+      <div class="message-row assistant-row">
+        <span class="mini-avatar" aria-hidden="true"><span class="icon">auto_awesome</span></span>
+        <div class="assistant-bubble">¡Claro! Aquí tienes dos ideas para tu almuerzo.</div>
+      </div>
+
+      <section class="results" aria-labelledby="results-title">
+        <div class="results-heading"><div><p class="eyebrow">PARA TI</p><h3 id="results-title">Opciones para explorar</h3></div><span>2 resultados</span></div>
+        <div class="cards">
+          <article class="product-card">
+            <div class="product-image"><img src="../prototipo/assets/bowl.jpg" alt="Plato de pollo, arroz, ensalada y plátano"></div>
+            <div class="product-info">
+              <p class="shop-name"><span class="icon" aria-hidden="true">storefront</span> Casa Sabores</p>
+              <h4>Almuerzo casero</h4>
+              <p class="product-description">Pollo, arroz y acompañantes</p>
+              <div class="card-footer"><strong>$18.900</strong><button type="button" class="product-button" data-demo-action="Ver almuerzo casero" aria-label="Ver almuerzo casero"><span class="icon" aria-hidden="true">arrow_forward</span></button></div>
+            </div>
+          </article>
+          <article class="product-card">
+            <div class="product-image"><img src="../prototipo/assets/burger.jpg" alt="Hamburguesa con papas"></div>
+            <div class="product-info">
+              <p class="shop-name"><span class="icon" aria-hidden="true">storefront</span> La Esquina</p>
+              <h4>Hamburguesa clásica</h4>
+              <p class="product-description">Con papas a la francesa</p>
+              <div class="card-footer"><strong>$21.900</strong><button type="button" class="product-button" data-demo-action="Ver hamburguesa clásica" aria-label="Ver hamburguesa clásica"><span class="icon" aria-hidden="true">arrow_forward</span></button></div>
+            </div>
+          </article>
+        </div>
+        <p class="price-note">Precios de ejemplo por producto. El domicilio se calcula aparte.</p>
+      </section>
+      <div class="follow-up"><span class="icon" aria-hidden="true">auto_awesome</span><p>¿Quieres que busquemos algo diferente?</p></div>
+      <div class="suggestions" aria-label="Sugerencias de ejemplo">
+        <button type="button" data-suggestion="Muéstrame opciones vegetarianas">Opciones vegetarianas</button>
+        <button type="button" data-suggestion="Quiero ver más opciones">Ver más opciones</button>
+      </div>
+      <div id="new-messages" aria-live="polite"></div>
+    </main>
+
+    <form class="composer" id="composer">
+      <label class="sr-only" for="question">Escribe tu mensaje</label>
+      <div class="input-wrap"><input id="question" type="text" maxlength="300" placeholder="Pregúntale a Copilot VZ..." autocomplete="off"><button class="send-button" type="submit" aria-label="Enviar mensaje de ejemplo"><span class="icon" aria-hidden="true">arrow_upward</span></button></div>
+      <p>Copilot VZ te ayuda a encontrar lo que necesitas.</p>
+    </form>
+  </div>
+  <dialog id="demo-dialog" aria-labelledby="dialog-title">
+    <h2 id="dialog-title">Solo una vista de ejemplo</h2>
+    <p>Esta propuesta aún no está conectada a productos, comercios ni pedidos reales.</p>
+    <form method="dialog"><button>Cerrar</button></form>
+  </dialog>
+</body>
+</html>
