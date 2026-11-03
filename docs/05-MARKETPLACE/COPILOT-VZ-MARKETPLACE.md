@@ -1,6 +1,6 @@
 # Copilot VZ — comprar mejor y vender mejor
 
-**Estado:** Daniel aprobó y dio por cerrada la definición de las capacidades de Copilot VZ para compradores descritas aquí. Es una decisión de producto, no una funcionalidad implementada ni una autorización para contratar o generar gasto. Daniel eligió OpenAI y un presupuesto orientativo para la futura integración; esto no la activa. Las propuestas para comerciantes y repartidores, la ejecución y los detalles técnicos siguen pendientes de diseño e implementación. La propuesta anterior marcada como «idea para discusión» fue retirada por Daniel y no es la base de este documento.
+**Estado:** Daniel aprobó y dio por cerrada la definición de las capacidades de Copilot VZ para compradores descritas aquí. Es una decisión de producto, no una funcionalidad implementada ni una autorización para contratar o generar gasto. Daniel eligió DeepSeek para el uso cotidiano y GPT-5.6 Sol de OpenAI para tareas complejas sujetas a pruebas, con un presupuesto orientativo; esto no activa ninguna integración. Las propuestas para comerciantes y repartidores, la ejecución y los detalles técnicos siguen pendientes de diseño e implementación. La propuesta anterior marcada como «idea para discusión» fue retirada por Daniel y no es la base de este documento.
 
 ## La película
 
@@ -48,7 +48,7 @@ Estas capacidades todavía no están implementadas para el marketplace y no se h
 
 **Tareas en Linear:** [VLZ-90: descripciones](https://linear.app/jhoan-rivera/issue/VLZ-90/copilot-vz-comercios-generar-descripciones-de-productos), [VLZ-91: ventas](https://linear.app/jhoan-rivera/issue/VLZ-91/copilot-vz-comercios-analista-de-ventas-del-negocio), [VLZ-92: inventario](https://linear.app/jhoan-rivera/issue/VLZ-92/copilot-vz-comercios-asistencia-de-inventario) y [VLZ-94: pedidos](https://linear.app/jhoan-rivera/issue/VLZ-94/copilot-vz-comercios-asistencia-con-pedidos-y-preguntas-frecuentes).
 
-**Seguridad y alcance común:** Copilot consulta solo la información autorizada de cada actor y negocio mediante el backend. La entrada al marketplace no debe exigir una suscripción web; el presupuesto orientativo de IA se describe abajo y las condiciones específicas de uso aún no se han definido. La elección de OpenAI no implica contratar, activar cobros ni modificar pedidos automáticamente.
+**Seguridad y alcance común:** Copilot consulta solo la información autorizada de cada actor y negocio mediante el backend. La entrada al marketplace no debe exigir una suscripción web; el presupuesto orientativo de IA se describe abajo y las condiciones específicas de uso aún no se han definido. La elección de proveedores no implica contratar, activar cobros ni modificar pedidos automáticamente.
 
 **Punto de partida técnico:** el Copilot del SaaS ya contiene consultas para ventas, catálogo y productos de restaurantes. Por ejemplo, la consulta rápida `top_products` de `app/services/insights/data_quick.py` ordena por ingresos y su ruta rápida usa 30 días: no equivale sin más a «más unidades esta semana». Se debe revisar y adaptar al marketplace, sus períodos y permisos antes de reutilizarlo. `stock_critico` se menciona en el encabezado de `event_engine.py`, pero eso por sí solo no demuestra que exista detección de stock funcional en el marketplace.
 
@@ -85,25 +85,25 @@ Esto debe convivir con decisiones vigentes: descubrimiento justo sin posiciones 
 
 ## Proveedor, modelos y presupuesto — decisión de Daniel
 
-Daniel eligió **OpenAI** y cambió el modelo principal previsto a **GPT-5.6 Terra** para las tareas cotidianas de clientes, comercios y repartidores. Daniel preguntó por **GPT-5.6 Sol** para tareas complejas; se recomienda como opción a evaluar, solo si las pruebas justifican su calidad y costo. Su uso sigue pendiente de confirmación y evaluación; no se habilita por defecto. La elección no activa integración ni facturación.
+Daniel decidió cambiar **GPT-5.6 Terra por DeepSeek** como proveedor para el uso cotidiano de los tres actores y reservar **GPT-5.6 Sol de OpenAI** para tareas complejas, si las pruebas justifican su costo. Son dos proveedores, por lo que habrá que revisar acceso, facturación, privacidad y controles para ambos. No se ha activado ninguna integración o gasto. El modelo específico de DeepSeek aún requiere confirmación de Daniel; se recomienda evaluar **DeepSeek-V4.1 Flash**, identificador de API `deepseek-flash`, para el uso habitual. No se ha probado con las necesidades reales del marketplace. Seguimiento: [VLZ-102](https://linear.app/jhoan-rivera/issue/VLZ-102/copilot-vz-validar-deepseek-gpt-56-sol-y-consumo).
 
-**Antecedente:** se reemplaza la idea anterior de GPT-5 mini, cuya retirada de la API está anunciada para el **11 de diciembre de 2026**; OpenAI recomienda Terra como reemplazo. [Calendario oficial](https://developers.openai.com/api/docs/deprecations). GPT-5.5 era una opción anterior para tareas complejas; Daniel pregunta ahora por Sol en su lugar. [VLZ-102: validar modelos y consumo](https://linear.app/jhoan-rivera/issue/VLZ-102/copilot-vz-validar-gpt-56-terra-posible-sol-y-consumo) mantiene las pruebas pendientes.
+**Precios de referencia de API de texto, consultados el 3 de noviembre de 2026**, por cada millón de tokens:
 
-**Precios de referencia de la API estándar de texto, consultados el 3 de noviembre de 2026:**
-
-| Modelo | Entrada por 1 millón de tokens | Salida por 1 millón de tokens |
+| Modelo | Entrada sin caché | Salida |
 | --- | ---: | ---: |
-| [GPT-5 mini, anterior](https://developers.openai.com/api/docs/models/gpt-5-mini) | US$0,25 | US$2 |
-| [GPT-5.6 Terra](https://developers.openai.com/api/docs/models/gpt-5.6-terra) | US$2 | US$12 |
-| [GPT-5.6 Sol, propuesta](https://developers.openai.com/api/docs/models/gpt-5.6-sol) | US$4 | US$20 |
+| [DeepSeek Flash](https://api-docs.deepseek.com/quick_start/pricing/) — horario económico / pico | US$0,15 / US$0,30 | US$0,60 / US$1,20 |
+| [GPT-5.6 Terra, opción anterior](https://developers.openai.com/api/docs/models/gpt-5.6-terra) | US$2 | US$12 |
+| [GPT-5.6 Sol](https://developers.openai.com/api/docs/models/gpt-5.6-sol) | US$4 | US$20 |
 
-A igualdad de tokens y sin caché, Terra cuesta 8 veces más por entrada y 6 veces más por salida que el mini anterior. Sol cuesta 2 veces más por entrada y aproximadamente 1,67 veces más por salida que Terra. El precio de Sol es **promocional al menos hasta el 21 de noviembre de 2026**; puede cambiar. La entrada en caché, la escritura de caché, los contextos grandes y algunas herramientas tienen tarifas distintas. Verificar disponibilidad real de la cuenta y tarifas antes de activar; impuestos, cambio de moneda y otros servicios pueden afectar el total.
+DeepSeek cobra por franjas UTC: pico de lunes a viernes 01:00–04:00 y 06:00–10:00, excluyendo festivos chinos; los demás horarios son económicos. El precio de Sol es **promocional al menos hasta el 21 de noviembre de 2026** y puede cambiar. Caché, contexto grande, herramientas, impuestos y conversión pueden alterar el gasto; hay cargos aparte por ciertos servicios de búsqueda y lectura. Verificar precios y disponibilidad en las cuentas antes de usar.
 
-**Ejemplo aritmético, no proyección:** 1.000 consultas con 2.000 tokens de entrada sin caché y 500 tokens de salida facturables cada una costarían aproximadamente US$1,50 con mini, US$10 con Terra o US$18 con Sol. No incluye herramientas, impuestos ni otros cargos; la salida total incluye tokens de razonamiento cuando se facturen. Los tamaños reales pueden variar mucho y todavía no se han medido.
+**Ejemplo aritmético, no proyección:** 1.000 consultas con 2.000 tokens de entrada sin caché y 500 tokens de salida facturables cada una costarían aproximadamente US$0,60–1,20 en DeepSeek Flash, US$10 en Terra o US$18 en Sol. Sin herramientas, impuestos ni otros cargos; la salida incluye los tokens de razonamiento facturables. El volumen y la longitud reales todavía no se han medido; no se puede garantizar que alcance el presupuesto.
+
+**Antecedente de modelos:** la propuesta previa de GPT-5 mini fue reemplazada por Terra tras el aviso de retirada de mini; ahora Daniel prefiere DeepSeek como principal. No implica implementar los cambios en el SaaS existente ni habilitar automáticamente Sol.
 
 ### Presupuesto de planificación
 
-Para lanzamiento pequeño Daniel plantea **US$10–20/mes**, aproximadamente **$40.000–$80.000 COP** usando una conversión estimada de US$1 ≈ $4.000 COP, no una tasa garantizada. Distribución orientativa: **50% clientes, 35% comercios y 15% repartidores**; no son cuotas rígidas.
+Para lanzamiento pequeño Daniel plantea **US$10–20/mes en total para ambos proveedores**, aproximadamente **$40.000–$80.000 COP** usando una conversión estimada de US$1 ≈ $4.000 COP, no una tasa garantizada. Distribución orientativa: **50% clientes, 35% comercios y 15% repartidores**; no son cuotas rígidas.
 
 | Etapa | Presupuesto de IA orientativo |
 | --- | --- |
@@ -126,7 +126,7 @@ La configuración efectiva de límites, privacidad, medición y evaluación sigu
 
 ## Punto de partida del repositorio
 
-El panel existente contiene un **Copilot VZ** para comercios: `app/services/insights/llm_service.py` implementa llamadas de chat a DeepSeek y telemetría asociada a restaurantes; `conversation_service.py` contiene operaciones de conversaciones asociadas a usuarios. Esto es evidencia de componentes existentes, **no** de que el asistente del marketplace, sus herramientas de catálogo o sus permisos ya estén construidos. Hay que evaluar qué se puede reutilizar y qué debe desarrollarse; la elección de OpenAI para marketplace no cambia ni migra por sí sola el servicio existente.
+El panel existente contiene un **Copilot VZ** para comercios: `app/services/insights/llm_service.py` implementa llamadas de chat a DeepSeek y telemetría asociada a restaurantes; `conversation_service.py` contiene operaciones de conversaciones asociadas a usuarios. Esto es evidencia de componentes existentes, **no** de que el asistente del marketplace, sus herramientas de catálogo o sus permisos ya estén construidos. Hay que evaluar qué se puede reutilizar y qué debe desarrollarse; la nueva elección de proveedores para marketplace no cambia ni integra por sí sola el servicio existente. La configuración por defecto del SaaS usa `deepseek-v4-flash`; según la documentación de DeepSeek, ese alias es legado y ahora se sirve con V4.1 Flash. Antes de reutilizar, verificar compatibilidad y comportamiento sin asumir que marketplace ya está integrado.
 
 ## Experiencia visual: próxima conversación
 
@@ -154,7 +154,7 @@ Después de aprobar la conversación, Daniel aprobó también la [pantalla de re
 2. **Primera entrega:** qué acciones del comprador y del comercio deben funcionar primero y cuáles solo se muestran en maqueta.
 3. **Propuestas y confirmaciones:** cómo el usuario revisa y autoriza cambios al carrito y la compra; cómo se comunican opciones, importes y disponibilidad.
 4. **Personalización:** qué preferencias o historial se utilizan, con qué controles para el usuario y sin alterar el descubrimiento justo.
-5. **Costos y modelos:** evaluar Terra y la propuesta de Sol, medir consumo y calidad, confirmar la opción para tareas complejas y concretar límites operativos y responsables de aprobar gastos. Las cifras de abajo son planificación, no una tarifa ni activación de gasto.
+5. **Costos y modelos:** validar la propuesta `deepseek-flash` con Daniel, probar calidad y consumo de DeepSeek y Sol, y concretar límites operativos y responsables de aprobar gastos. Las cifras de abajo son planificación, no una tarifa ni activación de gasto.
 6. **Privacidad y seguridad:** datos que se envían al proveedor, tratamiento de conversaciones y datos sensibles, autorización por actor/comercio y mecanismos para evitar respuestas inventadas o acciones no autorizadas.
 7. **Operación y calidad:** cómo se mide utilidad, exactitud, latencia y costo; qué experiencia se ofrece ante errores o falta de información.
 8. **Multicomercio:** diseño de listas, carritos, domicilios y pagos cuando la propuesta involucre más de un establecimiento.
