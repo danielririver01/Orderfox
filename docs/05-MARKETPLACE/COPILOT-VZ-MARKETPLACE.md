@@ -1,14 +1,16 @@
-# Velzia AI — comprar mejor y vender mejor
+# Copilot VZ — comprar mejor y vender mejor
 
 **Estado:** visión de producto expresada por Daniel; experiencia, alcance concreto de primera entrega y decisiones técnicas en conversación. No es una funcionalidad implementada ni una autorización para contratar un proveedor o generar gasto. La propuesta anterior marcada como «idea para discusión» fue retirada por Daniel y no es la base de este documento.
 
 ## La película
 
-Una persona abre Velzia y puede decir lo que necesita, por ejemplo: «Tengo $35.000 y quiero preparar almuerzo para tres». Velzia AI la ayuda a buscar opciones entre los comercios disponibles, entender precios, comparar y organizar una propuesta de compra. El cliente sigue viendo qué productos y comercio eligió y qué va a pagar.
+Una persona abre Velzia y puede decir lo que necesita, por ejemplo: «Tengo $35.000 y quiero preparar almuerzo para tres». Copilot VZ la ayuda a buscar opciones entre los comercios disponibles, entender precios, comparar y organizar una propuesta de compra. El cliente sigue viendo qué productos y comercio eligió y qué va a pagar.
 
 Al otro lado, un comerciante puede pedir ayuda para redactar una descripción, entender sus ventas, consultar información de inventario o conocer el estado de sus pedidos. El asistente usa información autorizada de ese negocio, no información privada de otros comercios.
 
-**Velzia AI es parte de Velzia, no un chatbot decorativo ni una aplicación independiente.** Se plantea para restaurantes, supermercados, tiendas y farmacias, con herramientas y datos adecuados a cada contexto.
+**Nombre acordado:** usar Copilot VZ también en el marketplace, dando continuidad al asistente existente para comercios. Es una misma identidad dentro de Velzia, con capacidades y permisos distintos para compradores y comerciantes; el nombre compartido no implica que la integración ya exista ni que se compartan sus conversaciones.
+
+**Copilot VZ es parte de Velzia, no un chatbot decorativo ni una aplicación independiente.** Se plantea para restaurantes, supermercados, tiendas y farmacias, con herramientas y datos adecuados a cada contexto.
 
 ## Visión indicada por Daniel
 
@@ -36,7 +38,7 @@ El plan de construcción planteado es: **1)** infraestructura común, **2)** asi
 
 ```text
 Experiencia comprador ── herramientas de compra ──┐
-                                                   ├─ Velzia AI / backend ─ servicios autorizados
+                                                   ├─ Copilot VZ / backend ─ servicios autorizados
 Experiencia comercio ── herramientas de gestión ──┘                    └─ catálogo, pedidos, ventas…
 ```
 
@@ -52,7 +54,7 @@ El panel existente contiene un **Copilot VZ** para comercios: `app/services/insi
 
 Daniel quiere comenzar por la experiencia del comprador, con identidad propia pero reconocible dentro de Velzia, **antes de programar el producto**. El Inicio y la pantalla de comercio de Stitch están aprobados; no se cambian de manera unilateral. La pantalla de producto continúa pendiente de revisión.
 
-**Acceso acordado:** Daniel quiere un acceso propio y visible a Velzia AI en Inicio. Su apariencia, ubicación exacta y convivencia con «Buscar» siguen por definir; elegir este acceso no aprueba cambios concretos al Inicio de Stitch. También falta diseñar cómo se muestran resultados y propuestas de carrito y cómo se vuelve a la compra normal. Una maqueta posterior debe etiquetarse como simulación, usar ejemplos y revisarse pantalla por pantalla. La generación de un concepto visual anterior fue interrumpida; no existe un diseño de Velzia AI aprobado.
+**Acceso acordado:** Daniel quiere un acceso propio y visible a Copilot VZ en Inicio. Su apariencia, ubicación exacta y convivencia con «Buscar» siguen por definir; elegir este acceso no aprueba cambios concretos al Inicio de Stitch. También falta diseñar cómo se muestran resultados y propuestas de carrito y cómo se vuelve a la compra normal. Una maqueta posterior debe etiquetarse como simulación, usar ejemplos y revisarse pantalla por pantalla. La generación de un concepto visual anterior fue interrumpida; no existe un diseño de Copilot VZ aprobado.
 
 ## Asuntos por acordar, no restricciones impuestas
 
