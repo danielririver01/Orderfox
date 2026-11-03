@@ -19,16 +19,16 @@ Fuente: [ZIP 4](https://drive.google.com/file/d/1-Y9BeoP4uGJDUG7ieqyGIv4KoxNmI_v
 
 Daniel compartió [confirmar_pedido.zip](https://drive.google.com/file/d/1M4-fEtZR5eQI_Y-paq0HyeLjMfEdRjCW/view). Se retiró la referencia local anterior y el ZIP 6 anterior se movió a la papelera de Drive a petición de Daniel. Se conservan el [HTML nuevo](referencias/confirmar-pedido/codigo-original.html.txt), la [captura nueva](referencias/confirmar-pedido/captura-original.png) y la [guía](referencias/confirmar-pedido/guia-diseno.md); en los textos se normalizaron espacios finales. Es una maqueta, no una implementación ni aprobación visual final.
 
-**Acuerdos de Daniel:** revisión de comercio y productos editables; domicilio con dirección confirmada y costo calculado o recogida en local; Mercado Pago previsto con medios concretos por validar; propina voluntaria a $0 inicialmente y 100% para el repartidor; sin tarifa operativa adicional ni cartera en la propuesta actual; no afirmar confirmación sin respuesta real. El domicilio no se cobra si se recoge.
+**Acuerdos de Daniel:** revisión de comercio y productos editables; domicilio con dirección confirmada y costo calculado o recogida en local; Mercado Pago previsto con medios concretos por validar; **sin propina en la pantalla de confirmación**, por decisión posterior de Daniel, que reemplaza la propuesta anterior de propina voluntaria; sin tarifa operativa adicional ni cartera en la propuesta actual; no afirmar confirmación sin respuesta real. El domicilio no se cobra si se recoge.
 
 **Revisión visual y del HTML exportado:**
 
 - La captura nueva muestra Riosucio, selección de modalidad, productos, Mercado Pago y desglose; no presenta una cartera ni tarifa operativa como cargos visibles. El ejemplo suma $52.000 + $3.500 − $5.000 + $0 = $50.500. Es ficticio: $3.500 no es una tarifa aprobada y es inferior a la base de $4.500 acordada para el piloto; no usarlo como cotización real.
-- La captura y el HTML muestran $0 de propina pero no se encontró un control visible para elegir otro valor ni la indicación de que el 100% va al repartidor. El HTML menciona tarjetas, PSE y efectivo vía Mercado Pago, pero esos medios concretos siguen pendientes de validación: no prometerlos por aparecer en una maqueta.
+- La captura y el HTML muestran una línea de propina de $0. **Daniel pidió retirarla de la pantalla**, no añadir un selector. La propuesta anterior de propina voluntaria deja de aplicarse a esta pantalla. El HTML menciona tarjetas, PSE y efectivo vía Mercado Pago, pero esos medios concretos siguen pendientes de validación: no prometerlos por aparecer en una maqueta.
 - El HTML contiene dos bloques de JavaScript con declaraciones incompatibles de `currentTip`. Al ejecutar ambos bloques en un mismo contexto, el segundo falla con `SyntaxError: Identifier 'currentTip' has already been declared`; allí se define el cambio de modalidad, por lo que no se puede dar por funcionando. Hay código antiguo de tarifa/saldo y una animación que presenta un pedido como confirmado sin confirmación real. No ejecutar ni reutilizar el export como pago real. No se hicieron pruebas de extremo a extremo ni en el dispositivo de Daniel.
 - El estado de recogida que figura en el HTML muestra un código y «Verificado» de ejemplo. No afirmar que un código o pedido está verificado sin comprobarlo. Las referencias «tiempo real», impuestos incluidos y datos de comercio requieren datos y validación reales antes de presentarse como hechos.
 
-El rediseño necesita revisión de Daniel, controles de propina, corrección del ejemplo de domicilio y validación de modalidades, importes y resultados. La cartera puede estudiarse más adelante; no se descartó para siempre.
+El rediseño necesita revisión de Daniel, retiro de la línea de propina, corrección del ejemplo de domicilio y validación de modalidades, importes y resultados. La cartera puede estudiarse más adelante; no se descartó para siempre.
 
 ## Siguiente paso
 

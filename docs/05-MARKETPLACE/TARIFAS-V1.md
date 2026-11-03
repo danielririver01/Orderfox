@@ -38,7 +38,7 @@
 **Otros**
 
 - **Bolsa de incentivos** (misiones/rachas/niveles, VLZ-47): **10% de la comisión** de cada pedido.
-- **Propinas**: habilitadas en el MVP, 100% para el repartidor, línea separada en su pago; no pagan comisión.
+- **Propinas — antecedente sujeto a revisión:** se había previsto habilitarlas en el MVP, 100% para el repartidor. Posteriormente Daniel pidió **retirar la propina de la pantalla de confirmación**, prefiriendo el pago acordado al repartidor. No mostrar ni cobrar propina en ese flujo; queda por aclarar si la decisión también elimina cualquier otra opción de propina en el producto. Esto no modifica el pago ofrecido al repartidor.
 - **Cargo por servicio al cliente**: $0 en la v1 (sin fricción extra; VELZIA gana en comisión+domicilio).
 - **Pedido mínimo de productos**: $10.000 (el comercio puede fijar uno mayor).
 - Categorías reguladas: por fuera del piloto (línea roja legal).
