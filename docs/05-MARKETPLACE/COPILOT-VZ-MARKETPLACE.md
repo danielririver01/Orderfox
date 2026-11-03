@@ -52,7 +52,7 @@ El panel existente contiene un **Copilot VZ** para comercios: `app/services/insi
 
 ## Experiencia visual: próxima conversación
 
-Daniel quiere comenzar por la experiencia del comprador, con identidad propia pero reconocible dentro de Velzia, **antes de programar el producto**. El Inicio y la pantalla de comercio de Stitch están aprobados; no se cambian de manera unilateral. La pantalla de producto de Stitch continúa pendiente de revisión. Daniel aprobó la maqueta de conversación de Copilot VZ; la siguiente propuesta es una pantalla de recomendación, aún pendiente de revisión.
+Daniel quiere comenzar por la experiencia del comprador, con identidad propia pero reconocible dentro de Velzia, **antes de programar el producto**. El Inicio y la pantalla de comercio de Stitch están aprobados; no se cambian de manera unilateral. La pantalla de producto de Stitch continúa pendiente de revisión. Daniel aprobó como maquetas la conversación de Copilot VZ y la pantalla de recomendación.
 
 **Acceso acordado:** Daniel quiere un acceso propio y visible a Copilot VZ en Inicio. Su apariencia, ubicación exacta y convivencia con «Buscar» siguen por definir; elegir este acceso no aprueba cambios concretos al Inicio de Stitch. También falta acordar cómo se presentan las recomendaciones y propuestas de carrito y cómo se vuelve a la compra normal. Las maquetas son simulaciones con ejemplos y se revisan pantalla por pantalla.
 
@@ -66,7 +66,9 @@ Daniel pidió un signo **?** en la cabecera, en lugar de la estrella, para que q
 
 ### Siguiente pantalla: recomendación
 
-Después de aprobar la conversación, Daniel pidió seguir con la siguiente pantalla. Se preparó una [propuesta de recomendación](prototipo-copilot-vz/recomendacion/propuesta-recomendacion.png) en una maqueta aparte: presenta un producto y su comercio, precio en COP y motivos de la sugerencia, con el domicilio indicado aparte. **Pendiente de revisión de Daniel**; no modifica ni enlaza la pantalla aprobada. Los datos y la foto son ejemplos, no hay catálogo ni recomendaciones reales, y «Ver producto» solo muestra un aviso de simulación.
+Después de aprobar la conversación, Daniel aprobó también la [pantalla de recomendación](prototipo-copilot-vz/recomendacion/propuesta-recomendacion.png): le gustó que se muestre la imagen y subrayó la importancia del precio. La imagen actual es del plato de ejemplo y se muestra el nombre del comercio; no es una foto de la fachada o del negocio. Si debe añadirse una imagen específica del comercio y dónde ubicarla queda por aclarar. La pantalla es independiente y no enlaza todavía con la conversación. Los datos y la foto son ejemplos, no hay catálogo ni recomendaciones reales, y «Ver producto» solo muestra un aviso de simulación.
+
+**Acción al seleccionar:** Daniel no quiere que seleccionar un producto no haga nada y simplemente continúe la conversación. Se le propone que desde la conversación se abra la recomendación y, desde allí, agregar un producto sencillo al carrito; si el producto tiene opciones, primero se muestran sus opciones para elegir. Visitar la tienda sería opcional. Esta propuesta y la etiqueta exacta del botón siguen pendientes de su confirmación; todavía no se ha cambiado la maqueta aprobada ni implementado esa acción.
 
 ## Asuntos por acordar, no restricciones impuestas
 
