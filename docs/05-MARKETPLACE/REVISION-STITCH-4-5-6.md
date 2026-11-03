@@ -8,7 +8,7 @@ Fuente: [ZIP 4](https://drive.google.com/file/d/1-Y9BeoP4uGJDUG7ieqyGIv4KoxNmI_v
 
 ## 5 — Confirmar recogida / autorizar a otra persona
 
-**Reemplazado a petición de Daniel:** el antiguo diseño 5 se retiró de las referencias locales del proyecto. El archivo original en Google Drive no se modificó. La referencia nueva viene de [Confirmacion_recogida.zip](https://drive.google.com/file/d/1fapfH4Aow6I8bKw6zrXRWHGDmQOZ9VzH/view), con [HTML](referencias/confirmacion-recogida/codigo-original.html.txt) y [guía](referencias/confirmacion-recogida/guia-diseno.md) archivados.
+**Reemplazado a petición de Daniel:** el antiguo diseño 5 se retiró de las referencias locales del proyecto. A petición posterior de Daniel, el ZIP anterior en Google Drive se movió a la papelera; la nueva versión se conservó. La referencia nueva viene de [Confirmacion_recogida.zip](https://drive.google.com/file/d/1fapfH4Aow6I8bKw6zrXRWHGDmQOZ9VzH/view), con [HTML](referencias/confirmacion-recogida/codigo-original.html.txt) y [guía](referencias/confirmacion-recogida/guia-diseno.md) archivados.
 
 **Decisión de Daniel:** el cliente podrá autorizar a otra persona para recoger su pedido. El comprador comparte un código con ella y el comercio lo verifica al entregar, sin pedir cédula ni teléfono por defecto. El HTML nuevo presenta un código, botón de compartir, WhatsApp opcional y nombre opcional; no incluye campos obligatorios de cédula, teléfono, QR o SMS. La seguridad y los detalles reales de generación y validación del código siguen pendientes de diseño; no hay función implementada.
 
