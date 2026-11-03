@@ -1,0 +1,33 @@
+.recommendation-content{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:20px 22px 22px;scrollbar-width:thin;scrollbar-color:#dfd7d4 transparent}
+.context{display:flex;align-items:center;gap:6px;color:#ad310d;margin-bottom:8px}
+.context .icon{font-size:15px}
+.context p{font-size:9px;letter-spacing:.1em;font-weight:800;margin:0}
+.page-title{font-size:25px;line-height:1.17;letter-spacing:-.055em;margin:0;font-weight:800}
+.page-intro{font-size:11px;color:#81777a;margin:7px 0 15px;line-height:1.5}
+.hero{height:168px;position:relative;border-radius:17px;overflow:hidden;background:#f1e9e5}
+.hero img{width:100%;height:100%;display:block;object-fit:cover}
+.hero-chip{position:absolute;left:11px;bottom:11px;display:flex;align-items:center;gap:4px;border-radius:99px;background:#fff;color:#a63817;font-weight:700;font-size:10px;padding:7px 10px;box-shadow:0 3px 10px #0002}
+.hero-chip .icon{font-size:14px}
+.product-details{padding:15px 0 14px;border-bottom:1px solid #eee8e7}
+.product-heading{display:flex;justify-content:space-between;align-items:end;gap:10px}
+.product-heading>div{min-width:0}
+.product-heading .shop{display:flex;align-items:center;gap:4px;font-size:10px;font-weight:700;color:#a46f5f;margin:0 0 5px}
+.shop .icon{font-size:13px}
+.product-heading h3{font-size:17px;letter-spacing:-.04em;line-height:1.3;margin:0;font-weight:800}
+.product-heading p{font-size:11px;color:#8a8081;margin:4px 0 0}
+.product-heading strong{font-size:17px;letter-spacing:-.045em;white-space:nowrap}
+.delivery-note{font-size:10px;color:#938b8c;margin:10px 0 0;line-height:1.4}
+.reason{margin-top:15px;padding:14px 15px;background:#faf4f1;border-radius:15px}
+.reason-heading{display:flex;align-items:center;gap:9px}
+.reason-icon{display:grid;place-items:center;width:33px;height:33px;border-radius:50%;background:#f6e0d8;color:#ac3514;flex:none}
+.reason-icon .icon{font-size:18px}
+.reason-heading p{font-size:8px;font-weight:800;letter-spacing:.09em;color:#b24d2e;margin:0 0 3px}
+.reason-heading h3{font-size:13px;letter-spacing:-.03em;margin:0}
+.reason ul{list-style:none;display:grid;gap:7px;margin:12px 0 0;padding:0}
+.reason li{display:flex;align-items:flex-start;gap:7px;color:#5d5153;font-size:11px;line-height:1.45}
+.reason li .icon{font-size:16px;color:#ae583c;flex:none}
+.helpful-hint{font-size:10px;line-height:1.5;color:#928688;margin:13px 3px 0}
+.recommendation-footer{flex:none;padding:12px 20px calc(13px + env(safe-area-inset-bottom,0px));border-top:1px solid #f1eded;background:#fff}
+.recommendation-footer button{width:100%;display:flex;align-items:center;justify-content:center;gap:9px;border:0;border-radius:99px;background:#ad310d;color:#fff;font-size:12px;font-weight:800;min-height:46px}
+.recommendation-footer .icon{font-size:18px}
+@media(max-width:340px){.recommendation-content{padding:16px 16px 18px}.page-title{font-size:23px}.hero{height:145px}.product-heading h3{font-size:15px}.product-heading strong{font-size:15px}}

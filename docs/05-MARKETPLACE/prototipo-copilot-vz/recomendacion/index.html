@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Copilot VZ · Propuesta de recomendación</title>
+  <link rel="stylesheet" href="../estilos.css">
+  <link rel="stylesheet" href="recomendacion.css">
+  <script src="recomendacion.js" defer></script>
+</head>
+<body>
+  <div class="preview-note">Propuesta visual · información ficticia · sin IA real</div>
+  <div class="app recommendation-app">
+    <header class="topbar">
+      <button class="icon-button back" id="back-button" type="button" aria-label="Volver a la conversación"><span class="icon" aria-hidden="true">arrow_back</span></button>
+      <div class="title-block"><h1>Copilot VZ</h1><p>Una opción para ti</p></div>
+      <button class="avatar help-button" id="open-help" type="button" aria-label="Ayuda: cómo usar Copilot VZ" aria-haspopup="dialog" aria-controls="help-dialog">?</button>
+    </header>
+    <main class="recommendation-content">
+      <div class="context"><span class="icon" aria-hidden="true">auto_awesome</span><p>UNA IDEA PARA TU ALMUERZO</p></div>
+      <h2 class="page-title">Una opción que<br>puede gustarte</h2>
+      <p class="page-intro">Encontré esta opción según lo que me pediste.</p>
+      <div class="hero"><img src="../../prototipo/assets/bowl.jpg" alt="Plato de pollo con arroz, ensalada y plátano"><span class="hero-chip"><span class="icon" aria-hidden="true">auto_awesome</span> Sugerencia para ti</span></div>
+      <section class="product-details" aria-labelledby="product-name">
+        <div class="product-heading"><div><p class="shop"><span class="icon" aria-hidden="true">storefront</span> Casa Sabores</p><h3 id="product-name">Almuerzo casero</h3><p>Pollo, arroz y acompañantes</p></div><strong>$18.900</strong></div>
+        <p class="delivery-note">Precio del producto · el domicilio se calcula aparte</p>
+      </section>
+      <section class="reason" aria-labelledby="reason-title">
+        <div class="reason-heading"><span class="reason-icon"><span class="icon" aria-hidden="true">auto_awesome</span></span><div><p>TE CUENTO POR QUÉ</p><h3 id="reason-title">¿Por qué esta opción?</h3></div></div>
+        <ul>
+          <li><span class="icon" aria-hidden="true">check_circle</span><span>El precio del producto está dentro de tu presupuesto.</span></li>
+          <li><span class="icon" aria-hidden="true">check_circle</span><span>Es una opción para el almuerzo que buscabas.</span></li>
+        </ul>
+      </section>
+      <p class="helpful-hint">¿No es lo que buscas? Vuelve a la conversación y cuéntame qué prefieres.</p>
+    </main>
+    <footer class="recommendation-footer"><button type="button" id="view-product">Ver producto <span class="icon" aria-hidden="true">arrow_forward</span></button></footer>
+  </div>
+  <dialog class="help-dialog" id="help-dialog" aria-labelledby="help-title" aria-describedby="help-intro">
+    <div class="help-heading"><span class="help-symbol" aria-hidden="true">?</span><div><p class="help-eyebrow">ESTAMOS PARA AYUDARTE</p><h2 id="help-title" tabindex="-1">¿Cómo uso Copilot VZ?</h2></div></div>
+    <p id="help-intro">Soy tu ayudante de compras. Escríbeme lo que necesitas con tus propias palabras.</p>
+    <h3>¿En qué puedo ayudarte?</h3>
+    <ul class="help-list">
+      <li><span class="icon" aria-hidden="true">search</span><span><strong>Buscar productos</strong> según lo que necesites o quieras gastar.</span></li>
+      <li><span class="icon" aria-hidden="true">storefront</span><span><strong>Explorar opciones</strong> y conocer sus precios y comercios.</span></li>
+      <li><span class="icon" aria-hidden="true">shopping_basket</span><span><strong>Organizar tu compra</strong> y resolver dudas sobre cómo comprar.</span></li>
+    </ul>
+    <div class="help-example"><strong>Por ejemplo, puedes escribir:</strong><p>“¿Qué puedo almorzar por menos de $25.000?”</p><p>“¿Cómo hago un pedido?”</p></div>
+    <form method="dialog"><button class="help-close">Entendido</button></form>
+  </dialog>
+  <dialog id="demo-dialog" aria-labelledby="demo-title"><h2 id="demo-title">Solo una vista de ejemplo</h2><p>Esta propuesta todavía no está conectada a productos ni pedidos reales.</p><form method="dialog"><button>Cerrar</button></form></dialog>
+</body>
+</html>
