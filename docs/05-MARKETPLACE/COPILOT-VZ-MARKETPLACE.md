@@ -21,6 +21,16 @@ Al otro lado, un comerciante puede pedir ayuda para redactar una descripción, e
 - Listas de compras.
 - Construcción de propuestas de carrito y ayuda para comprar.
 
+### Tres capacidades del comprador: conversación en curso
+
+Daniel quiere profundizar en estas capacidades, que forman parte de su visión de Copilot VZ. Son funcionalidades futuras, no implementadas; los detalles de experiencia, datos y entrega siguen en discusión.
+
+1. **Recomendaciones inteligentes:** aprender de las compras y preferencias del cliente para sugerir restaurantes, productos y establecimientos relevantes. Por ejemplo, alguien que acostumbra pedir desayunos podría descubrir opciones relacionadas y comercios nuevos. Como orientación a discutir: explicar por qué se sugiere algo, mantener el descubrimiento justo y ofrecer resultados útiles a quien aún no tiene historial, sin fingir personalización. Qué datos se usan y qué controles tendrá el cliente quedan pendientes.
+2. **Búsqueda inteligente:** entender frases como «algo económico para desayunar» sin exigir un nombre exacto y buscar opciones del catálogo real. Se propone mostrar el producto, comercio y precio, y aclarar el costo de domicilio cuando pueda calcularse. Si la intención o el presupuesto son ambiguos, Copilot puede pedir una aclaración útil, sin inventar datos.
+3. **Listas de compra inteligentes:** ante «necesito mercado para una semana», ayudar a organizar una lista por categorías y encontrar productos disponibles. Se propone que el cliente pueda revisarla, modificarla y elegir qué agregar; cómo se presentan cantidades, sustitutos, precios totales y productos de varios comercios queda por diseñar. El carrito actual está previsto para una sola tienda; una lista de varios establecimientos no significa que ya exista checkout multicomercio.
+
+**Alcance abierto:** orden de entrega de las tres capacidades, datos y consentimiento/controles de personalización, experiencia de clientes sin historial, forma de presentar listas y tratamiento de varios comercios. No se ha aprobado proveedor, presupuesto, diseño nuevo ni fecha.
+
 ### Comerciantes
 
 - Generación de descripciones de productos.
@@ -68,7 +78,7 @@ Daniel pidió un signo **?** en la cabecera, en lugar de la estrella, para que q
 
 Después de aprobar la conversación, Daniel aprobó también la [pantalla de recomendación](prototipo-copilot-vz/recomendacion/propuesta-recomendacion.png): le gustó que se muestre la imagen y subrayó la importancia del precio. La imagen actual es del plato de ejemplo y se muestra el nombre del comercio; no es una foto de la fachada o del negocio. Si debe añadirse una imagen específica del comercio y dónde ubicarla queda por aclarar. La pantalla es independiente y no enlaza todavía con la conversación. Los datos y la foto son ejemplos, no hay catálogo ni recomendaciones reales, y «Ver producto» solo muestra un aviso de simulación.
 
-**Acción al seleccionar:** Daniel no quiere que seleccionar un producto no haga nada y simplemente continúe la conversación. Se le propone que desde la conversación se abra la recomendación y, desde allí, agregar un producto sencillo al carrito; si el producto tiene opciones, primero se muestran sus opciones para elegir. Visitar la tienda sería opcional. Esta propuesta y la etiqueta exacta del botón siguen pendientes de su confirmación; todavía no se ha cambiado la maqueta aprobada ni implementado esa acción.
+**Acción al seleccionar — decisión cerrada:** Daniel eligió la opción A y no quiere el recorrido adicional propuesto: seleccionar un producto sencillo desde Copilot VZ debe agregarlo al carrito, sin obligar a visitar el comercio ni pasar por una pantalla adicional. Cuando un producto tenga opciones, se eligen antes de agregarlo, de acuerdo con la decisión previa para productos con opciones. La experiencia cuando ya hay un carrito de otro comercio sigue por definir, pues el diseño actual contempla una tienda por carrito. Las pantallas se mantienen como están; aún no están conectadas ni implementan esta acción.
 
 ## Asuntos por acordar, no restricciones impuestas
 
