@@ -35,7 +35,7 @@ mercadopago==2.3.0
 ordered-set==4.1.0
 packaging==26.0
 pillow==13.0.0
-pyasn1==0.6.4
+pyasn1==0.6.5
 pycparser==3.0
 PyJWT==2.15.1
 psycopg2-binary==2.9.11
