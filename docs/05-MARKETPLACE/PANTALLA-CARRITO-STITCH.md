@@ -4,13 +4,14 @@
 
 ## Referencia recibida
 
-[Captura del carrito](referencias/carrito-stitch.png). Muestra un carrito de Ramen House con productos, opciones de entrega o recogida, instrucciones, cupón, resumen, medio de pago y botón de pedido. Los textos, importes en dólares y datos del ejemplo no son condiciones ni precios reales de Velzia.
+[Captura del carrito](referencias/carrito-stitch.png) y [proyecto de Stitch — recogida en local](https://stitch.withgoogle.com/projects/12169066038699855478?node-id=16587caba9b0492ba111f1b72e9cc6cc). Muestra un carrito de Ramen House con productos, opciones de entrega o recogida, instrucciones, cupón, resumen, medio de pago y botón de pedido. Los textos, importes en dólares y datos del ejemplo no son condiciones ni precios reales de Velzia.
 
-La captura por sí sola no aporta el HTML exportado, las fotografías originales ni especificaciones exactas; para una adaptación fiel conviene obtener el paquete de Stitch y contrastar el resultado con la referencia. No alterar pantallas ya aprobadas unilateralmente.
+El enlace público permitió consultar el contenido textual de la pantalla de recogida y referencias a imágenes: allí aparecen precios de ejemplo en COP, a diferencia de la captura en dólares. No se ha obtenido el HTML exportado ni los archivos de fotografías; para una adaptación fiel se necesita el paquete de Stitch y contrastar el resultado con la referencia. No alterar pantallas ya aprobadas unilateralmente.
 
 ## Acuerdos previos aplicables y puntos por aclarar
 
 - El carrito inicial corresponde a **un comercio por compra**. Los productos sencillos se agregan directamente; los que tienen opciones se configuran antes.
 - Mostrar valores en pesos colombianos como ejemplos, sin presentar la captura en dólares como conversión real. El domicilio debe ser claro para el cliente cuando esté cotizado; $4.500 es una base o ejemplo, no una tarifa fija ni el pago al repartidor.
-- La captura muestra **recogida en local seleccionada** y una tarifa de servicio: no asumir que eso aprueba la recogida como modalidad ni crea un cobro adicional. Aclarar con Daniel antes de cerrar esas decisiones.
+- **Decisión de Daniel:** el cliente podrá elegir entre domicilio y recoger en el local. La pantalla muestra recogida seleccionada a modo de ejemplo; cómo operan disponibilidad, horarios y detalles por comercio queda por diseñar y validar, sin dar por aprobada la pantalla completa.
+- La captura y el enlace muestran una tarifa de servicio: no asumir que crea un cobro adicional aprobado. Su tratamiento queda pendiente de aclaración con Daniel.
 - Cupones, pago y datos mostrados en la captura son ilustrativos; no implican que el flujo, su liquidación o una tarjeta estén implementados. La pantalla de producto con opciones sigue pendiente de revisión.
