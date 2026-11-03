@@ -31,6 +31,9 @@ Documentos de diseño y visión general.
 | [ARCH-02: Diagrama ERD](01-ARCHITECTURE/ARCH-02_Diagrama_ERD.md) | Esquema de base de datos, tablas y relaciones |
 | [ARCH-03: Autenticación](01-ARCHITECTURE/ARCH-03_Autenticacion.md) | Política de autenticación y flujo de creación de usuarios |
 | [ARCH-04: Flujo de Suscripción](01-ARCHITECTURE/ARCH-04_Flujo_de_Suscripcion.md) | Ciclo de vida de suscripciones, trials y facturación |
+| [ARCH-05: Ecosistema Velzia](01-ARCHITECTURE/ARCH-05_Ecosistema_Velzia.md) | Visión cross-app: stack, flujo de datos entre apps y estructura de directorios |
+| [ARCH-06: Auth Flow Técnico](01-ARCHITECTURE/ARCH-06_Auth_Flow_Tecnico.md) | Detalle técnico de JWT, refresh tokens, bridge Flask→Next.js y CSRF |
+| [ARCH-07: Base de Datos Ecosistema](01-ARCHITECTURE/ARCH-07_Base_Datos_Ecosistema.md) | Tablas de Orderfox, tokens AI y tablas Velzia (gastos), más migraciones |
 
 ---
 
@@ -48,6 +51,9 @@ Documentos de implementación y referencia.
 | [GUIDE-06: Env Vars](02-GUIDES/GUIDE-06_Referencia_Env_Vars.md) | Referencia completa de variables de entorno |
 | [GUIDE-07: Copilot VZ](02-GUIDES/GUIDE-07_Copilot_VZ.md) | Analista de negocios IA — arquitectura, flujo, API y componentes |
 | [GUIDE-11: Rediseño Warm-Dark Veylix](02-GUIDES/GUIDE-11_Rediseno_Warm_Dark_Velzia.md) | Handoff del rediseño: paleta exacta, anatomía de Inicio/Pedidos/Caja, pantallas pendientes y trampas conocidas |
+| [GUIDE-12: Quick Start](02-GUIDES/GUIDE-12_Quick_Start.md) | Puesta en marcha rápida del ecosistema (Flask + Scanner IA) |
+| [GUIDE-13: Scanner IA Pipeline](02-GUIDES/GUIDE-13_Scanner_IA_Pipeline.md) | Lado Next.js del pipeline: OCR con Google Vision, estructuración con DeepSeek y componentes UI |
+| [GUIDE-14: Frontend Architecture](02-GUIDES/GUIDE-14_Frontend_Architecture.md) | Arquitectura del frontend: Vanilla JS + Jinja2 en Flask y React 19 en Scanner IA |
 
 ---
 
@@ -73,6 +79,17 @@ Bitácoras y planes de prueba.
 | [CHANGELOG](../CHANGELOG.md) | Historial de versiones del proyecto |
 | [REC-02: Decision Log](04-RECORDS/REC-02_Decision_Log.md) | Registro de decisiones técnicas (ADRs) |
 | [Test Plan: Login](04-RECORDS/Test_Plans/TEST_PLAN_LOGIN.md) | Plan de prueba para recuperación de login |
+
+---
+
+## Documentos de Producto
+
+Fichas y research de producto en la raíz de `docs/`.
+
+| Documento | Descripción |
+|-----------|-------------|
+| [Velzia — Ficha de Producto](Velzia_Producto.md) | Problema que resuelve, propuesta de valor y alcance de la suite SaaS dual |
+| [Buyer Persona — Velzia](Buyer-Persona-Velzia.md) | Perfil de usuario objetivo del producto |
 
 ---
 
