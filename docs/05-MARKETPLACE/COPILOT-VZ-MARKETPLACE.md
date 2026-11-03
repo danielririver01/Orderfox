@@ -35,12 +35,18 @@ Daniel aprobó las capacidades conversadas y dio por cerrada la definición de l
 
 **Seguimiento en Linear:** [VLZ-86: búsqueda](https://linear.app/jhoan-rivera/issue/VLZ-86/copilot-vz-comprador-busqueda-inteligente-en-catalogo-real), [VLZ-89: recomendaciones](https://linear.app/jhoan-rivera/issue/VLZ-89/copilot-vz-comprador-recomendaciones-inteligentes), [VLZ-88: listas](https://linear.app/jhoan-rivera/issue/VLZ-88/copilot-vz-comprador-listas-de-compra-inteligentes) y [VLZ-87: comprobar la ayuda en la vista de Daniel](https://linear.app/jhoan-rivera/issue/VLZ-87/comprobar-boton-de-ayuda-de-copilot-vz-en-la-vista-de-daniel). Están pendientes; aprobar la visión no significa terminar su implementación.
 
-### Comerciantes
+### Comerciantes: visión para conversar con Daniel
 
-- Generación de descripciones de productos.
-- Análisis y resumen de ventas.
-- Información de inventario.
-- Asistencia con pedidos y consultas de gestión.
+Daniel quiere que Copilot VZ ayude a administrar el negocio, no solo a vender. El objetivo para el marketplace incluye estas cuatro capacidades; aún no se ha aprobado su experiencia visual, orden de entrega o implementación:
+
+1. **Generador de productos:** a partir de datos como «Hamburguesa doble con queso, tocineta y salsa de la casa», proponer una descripción comercial clara. Propuesta para revisar: que el comercio vea y pueda corregir el texto antes de usarlo; no inventar ingredientes, características, precios ni afirmaciones del producto. El ejemplo aplica a comida, pero la capacidad debe servir también a otros rubros.
+2. **Analista de ventas:** responder preguntas como «¿Qué productos vendí más esta semana?» con datos autorizados del propio comercio. La respuesta debe distinguir cantidades vendidas de ingresos y aclarar el período y la información disponible, sin inventar cifras ni confundir pedidos con ventas cobradas.
+3. **Asistente de inventario:** detectar existencias bajas y ayudar a identificar patrones de agotamiento usando los registros disponibles. Si no hay cantidades o movimientos confiables, no debe inventarlos. Hay que resolver qué datos se registrarán y cuándo: [`MAPA-DE-BRECHAS.md`](MAPA-DE-BRECHAS.md) había dejado el stock por cantidades fuera del MVP anterior; la capacidad que Daniel plantea requiere revisar esa decisión, no descartarla ni fingir que ya existe.
+4. **Asistente de pedidos:** ayudar con preguntas frecuentes sobre pedidos, horarios, productos y entregas usando información real del establecimiento y permisos adecuados. Está por aclarar si ayuda al comerciante, si también responde consultas de compradores o ambos, y cómo interviene el comercio.
+
+**Seguridad y alcance común:** Copilot consulta solo la información autorizada de cada actor y negocio mediante el backend. La entrada al marketplace no debe exigir una suscripción web; costos y condiciones específicas del uso de IA no se han definido. La propuesta no implica contratar un proveedor, activar cobros ni modificar pedidos automáticamente.
+
+**Punto de partida técnico:** el Copilot del SaaS ya contiene consultas para ventas, catálogo y productos de restaurantes. Por ejemplo, la consulta rápida `top_products` de `app/services/insights/data_quick.py` ordena por ingresos y su ruta rápida usa 30 días: no equivale sin más a «más unidades esta semana». Se debe revisar y adaptar al marketplace, sus períodos y permisos antes de reutilizarlo. `stock_critico` se menciona en el encabezado de `event_engine.py`, pero eso por sí solo no demuestra que exista detección de stock funcional en el marketplace.
 
 ### Primera versión funcional propuesta por Daniel
 
