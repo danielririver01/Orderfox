@@ -62,6 +62,8 @@ Daniel compartió [`referencias/copilot-vz-comprador.png`](referencias/copilot-v
 
 Al estudiar su adaptación, se propone mantener la identidad de Velzia, claridad de productos, comercios y precios en COP, y presentar la información real disponible sin inventarla. A solicitud de Daniel se creó una **propuesta independiente, pendiente de su revisión**, en [`prototipo-copilot-vz/`](prototipo-copilot-vz/README.md), con una [captura de la conversación](prototipo-copilot-vz/propuesta-conversacion.png). Es una simulación con comercios y precios ficticios y fotos de ejemplo de una maqueta anterior; no consulta IA ni catálogo. La disposición, los pasos del recorrido y su relación con el Inicio aprobado se definirán y revisarán con Daniel. No se ha modificado la maqueta de Inicio.
 
+Daniel pidió un signo **?** en la cabecera, en lugar de la estrella, para que quien no conozca Copilot VZ pueda entender cómo usarlo y resolver sus dudas. La maqueta incluye una [ayuda](prototipo-copilot-vz/propuesta-ayuda.png) con explicaciones y ejemplos de preguntas, incluida una sobre cómo hacer un pedido. Responder dudas de compra con información real es una capacidad prevista por diseñar; en esta maqueta no hay respuestas reales.
+
 ## Asuntos por acordar, no restricciones impuestas
 
 1. **Entrada y recorrido:** ubicación exacta y apariencia del acceso visible en Inicio, primera pantalla y relación con la búsqueda existente.

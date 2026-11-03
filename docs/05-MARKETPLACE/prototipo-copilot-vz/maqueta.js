@@ -5,6 +5,12 @@
   const messages = document.querySelector('#new-messages');
   const conversation = document.querySelector('#conversation');
   const dialog = document.querySelector('#demo-dialog');
+  const helpDialog = document.querySelector('#help-dialog');
+
+  document.querySelector('#open-help').addEventListener('click', () => {
+    helpDialog.showModal();
+    document.querySelector('#help-title').focus();
+  });
 
   function showExample(text) {
     const value = text.trim();

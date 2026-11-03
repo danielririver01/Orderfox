@@ -18,8 +18,8 @@ button:focus-visible,input:focus-visible{outline:3px solid #e6805a;outline-offse
 .title-block h1{font-size:16px;line-height:1.3;letter-spacing:-.03em;margin:0;font-weight:800}
 .title-block p{font-size:11px;color:#80777a;margin:3px 0 0}
 .avatar,.sparkle-icon,.mini-avatar{display:grid;place-items:center;flex:none;background:#fbe8e1;color:var(--brand);border-radius:50%}
-.avatar{width:39px;height:39px}
-.avatar .icon{font-size:19px}
+.avatar{width:44px;height:44px}
+.help-button{border:0;font-size:21px;font-weight:800;line-height:1}
 .conversation{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:0 20px 22px;scrollbar-width:thin;scrollbar-color:#dfd7d4 transparent}
 .intro{display:flex;align-items:center;gap:10px;margin:21px 0 18px}
 .intro span{height:1px;background:#efebe9;flex:1}
@@ -74,6 +74,21 @@ dialog::backdrop{background:#20181870}
 dialog h2{font-size:16px;margin:0 0 9px}
 dialog p{font-size:13px;line-height:1.6;color:#62595a}
 dialog button{border:0;border-radius:99px;background:#ad310d;color:white;padding:10px 20px;font-weight:700}
+.help-dialog{width:min(90vw,360px);max-height:90dvh;overflow:auto;padding:23px}
+.help-heading{display:flex;align-items:center;gap:11px;margin-bottom:16px}
+.help-symbol{display:grid;place-items:center;flex:none;width:42px;height:42px;background:#fbe8e1;border-radius:50%;color:#ad310d;font-size:21px;font-weight:800}
+.help-dialog .help-eyebrow{font-size:9px;font-weight:800;letter-spacing:.08em;color:#ad310d;margin:0 0 4px}
+.help-dialog h2{font-size:17px;letter-spacing:-.03em;line-height:1.35;margin:0;outline:none}
+.help-dialog>p{font-size:12px;line-height:1.65;margin:0 0 19px;color:#665b5d}
+.help-dialog h3{font-size:13px;margin:0 0 12px}
+.help-list{display:grid;gap:12px;list-style:none;padding:0;margin:0 0 20px}
+.help-list li{display:flex;align-items:flex-start;gap:9px;font-size:12px;line-height:1.5;color:#62595a}
+.help-list .icon{font-size:19px;color:#ad310d;flex:none}
+.help-list strong{color:#292226}
+.help-example{padding:13px 14px;background:#faf3f0;border-radius:12px;font-size:11px;color:#43383a}
+.help-example strong{font-size:11px}
+.help-dialog .help-example p{font-size:11px;line-height:1.5;color:#766869;margin:6px 0 0}
+.help-dialog .help-close{width:100%;padding:12px;font-size:12px;margin-top:18px}
 @media(max-width:480px){body{padding:0;gap:0;background:#fdfcfc;justify-content:flex-start}
 .preview-note{height:25px;display:grid;place-items:center;width:100%;background:#f5efed;font-size:9px}
 .app{width:100%;height:calc(100dvh - 25px);min-height:0;border-radius:0;box-shadow:none}

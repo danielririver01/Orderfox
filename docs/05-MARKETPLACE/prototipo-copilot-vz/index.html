@@ -13,7 +13,7 @@
     <header class="topbar">
       <button class="icon-button back" type="button" aria-label="Volver" data-demo-action="Volver al Inicio"><span class="icon" aria-hidden="true">arrow_back</span></button>
       <div class="title-block"><h1>Copilot VZ</h1><p>Tu asistente de compras</p></div>
-      <span class="avatar" aria-hidden="true"><span class="icon">auto_awesome</span></span>
+      <button class="avatar help-button" id="open-help" type="button" aria-label="Ayuda: cómo usar Copilot VZ" aria-haspopup="dialog" aria-controls="help-dialog">?</button>
     </header>
 
     <main class="conversation" id="conversation" aria-label="Conversación de ejemplo">
@@ -69,6 +69,18 @@
       <p>Copilot VZ te ayuda a encontrar lo que necesitas.</p>
     </form>
   </div>
+  <dialog class="help-dialog" id="help-dialog" aria-labelledby="help-title" aria-describedby="help-intro">
+    <div class="help-heading"><span class="help-symbol" aria-hidden="true">?</span><div><p class="help-eyebrow">ESTAMOS PARA AYUDARTE</p><h2 id="help-title" tabindex="-1">¿Cómo uso Copilot VZ?</h2></div></div>
+    <p id="help-intro">Soy tu ayudante de compras. Escríbeme lo que necesitas con tus propias palabras.</p>
+    <h3>¿En qué puedo ayudarte?</h3>
+    <ul class="help-list">
+      <li><span class="icon" aria-hidden="true">search</span><span><strong>Buscar productos</strong> según lo que necesites o quieras gastar.</span></li>
+      <li><span class="icon" aria-hidden="true">storefront</span><span><strong>Explorar opciones</strong> y conocer sus precios y comercios.</span></li>
+      <li><span class="icon" aria-hidden="true">shopping_basket</span><span><strong>Organizar tu compra</strong> y resolver dudas sobre cómo comprar.</span></li>
+    </ul>
+    <div class="help-example"><strong>Por ejemplo, puedes escribir:</strong><p>“¿Qué puedo almorzar por menos de $25.000?”</p><p>“¿Cómo hago un pedido?”</p></div>
+    <form method="dialog"><button class="help-close">Entendido</button></form>
+  </dialog>
   <dialog id="demo-dialog" aria-labelledby="dialog-title">
     <h2 id="dialog-title">Solo una vista de ejemplo</h2>
     <p>Esta propuesta aún no está conectada a productos, comercios ni pedidos reales.</p>
