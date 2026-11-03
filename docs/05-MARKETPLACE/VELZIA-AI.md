@@ -1,0 +1,68 @@
+# Velzia AI — comprar mejor y vender mejor
+
+**Estado:** visión de producto expresada por Daniel; experiencia, alcance concreto de primera entrega y decisiones técnicas en conversación. No es una funcionalidad implementada ni una autorización para contratar un proveedor o generar gasto. La propuesta anterior marcada como «idea para discusión» fue retirada por Daniel y no es la base de este documento.
+
+## La película
+
+Una persona abre Velzia y puede decir lo que necesita, por ejemplo: «Tengo $35.000 y quiero preparar almuerzo para tres». Velzia AI la ayuda a buscar opciones entre los comercios disponibles, entender precios, comparar y organizar una propuesta de compra. El cliente sigue viendo qué productos y comercio eligió y qué va a pagar.
+
+Al otro lado, un comerciante puede pedir ayuda para redactar una descripción, entender sus ventas, consultar información de inventario o conocer el estado de sus pedidos. El asistente usa información autorizada de ese negocio, no información privada de otros comercios.
+
+**Velzia AI es parte de Velzia, no un chatbot decorativo ni una aplicación independiente.** Se plantea para restaurantes, supermercados, tiendas y farmacias, con herramientas y datos adecuados a cada contexto.
+
+## Visión indicada por Daniel
+
+### Compradores
+
+- Búsqueda conversacional en lenguaje natural.
+- Recomendaciones personalizadas.
+- Listas de compras.
+- Construcción de propuestas de carrito y ayuda para comprar.
+
+### Comerciantes
+
+- Generación de descripciones de productos.
+- Análisis y resumen de ventas.
+- Información de inventario.
+- Asistencia con pedidos y consultas de gestión.
+
+### Primera versión funcional propuesta por Daniel
+
+El comprador busca en lenguaje natural, la IA consulta el catálogo real, presenta productos con precios y establecimientos y puede preparar una propuesta de carrito. El comerciante puede generar descripciones y consultar un resumen de sus ventas. No se deben inventar disponibilidad, precios ni resultados financieros.
+
+El plan de construcción planteado es: **1)** infraestructura común, **2)** asistente comprador, **3)** asistente comerciante, **4)** personalización y optimización. Para la experiencia visual se empieza por el comprador; la primera versión planteada también incluye funciones para comercios. El orden concreto de entrega y los criterios de aceptación se terminarán de acordar con Daniel.
+
+## Una infraestructura, permisos distintos
+
+```text
+Experiencia comprador ── herramientas de compra ──┐
+                                                   ├─ Velzia AI / backend ─ servicios autorizados
+Experiencia comercio ── herramientas de gestión ──┘                    └─ catálogo, pedidos, ventas…
+```
+
+La IA no tiene acceso libre a la base de datos: utiliza herramientas controladas por el backend y con permisos según el usuario y establecimiento. Los precios, disponibilidad, pedidos y resultados financieros deben proceder de los sistemas autorizados; el modelo no sustituye esas fuentes. La app y el asistente pueden proponer acciones, pero el backend valida las operaciones y sus importes.
+
+Esto debe convivir con decisiones vigentes: descubrimiento justo sin posiciones compradas por suscripción, separación de información entre actores, pago directo al comercio mediante Mercado Pago y domicilio claro para el cliente. **El diseño móvil actual contempla un carrito de una sola tienda.** Comparar comercios sí es parte de la visión; cómo convertir una propuesta de varias tiendas en pedidos, domicilios y pagos separados está por diseñar, no se debe presentar como ya resuelto.
+
+## Punto de partida del repositorio
+
+El panel existente contiene un **Copilot VZ** para comercios: `app/services/insights/llm_service.py` implementa llamadas de chat a DeepSeek y telemetría asociada a restaurantes; `conversation_service.py` contiene operaciones de conversaciones asociadas a usuarios. Esto es evidencia de componentes existentes, **no** de que el asistente del marketplace, sus herramientas de catálogo o sus permisos ya estén construidos. Hay que evaluar qué se puede reutilizar y qué debe desarrollarse; el proveedor de la nueva experiencia aún no está elegido.
+
+## Experiencia visual: próxima conversación
+
+Daniel quiere comenzar por la experiencia del comprador, con identidad propia pero reconocible dentro de Velzia, **antes de programar el producto**. El Inicio y la pantalla de comercio de Stitch están aprobados; no se cambian de manera unilateral. La pantalla de producto continúa pendiente de revisión.
+
+Todavía hay que decidir dónde entra el cliente a Velzia AI, cómo convive con «Buscar», cómo se muestran resultados y propuestas de carrito y cómo se vuelve a la compra normal. Una maqueta posterior debe etiquetarse como simulación, usar ejemplos y revisarse pantalla por pantalla. La generación de un concepto visual anterior fue interrumpida; no existe un diseño de Velzia AI aprobado.
+
+## Asuntos por acordar, no restricciones impuestas
+
+1. **Entrada y recorrido:** ubicación del acceso, primera pantalla y relación con la búsqueda existente.
+2. **Primera entrega:** qué acciones del comprador y del comercio deben funcionar primero y cuáles solo se muestran en maqueta.
+3. **Propuestas y confirmaciones:** cómo el usuario revisa y autoriza cambios al carrito y la compra; cómo se comunican opciones, importes y disponibilidad.
+4. **Personalización:** qué preferencias o historial se utilizan, con qué controles para el usuario y sin alterar el descubrimiento justo.
+5. **Proveedor y costos:** modelo(s), límites, estimación de uso, presupuesto y responsables de aprobar gastos. No se ha fijado un monto ni un proveedor para Marketplace.
+6. **Privacidad y seguridad:** datos que se envían al proveedor, tratamiento de conversaciones y datos sensibles, autorización por actor/comercio y mecanismos para evitar respuestas inventadas o acciones no autorizadas.
+7. **Operación y calidad:** cómo se mide utilidad, exactitud, latencia y costo; qué experiencia se ofrece ante errores o falta de información.
+8. **Multicomercio:** diseño de listas, carritos, domicilios y pagos cuando la propuesta involucre más de un establecimiento.
+
+Estos puntos se discuten y registran con Daniel; no convierten en decisión la propuesta retirada. No se modifica una pantalla aprobada ni se programa la IA real por el solo hecho de crear este documento.
