@@ -1,6 +1,6 @@
 # Copilot VZ — comprar mejor y vender mejor
 
-**Estado:** Daniel aprobó y dio por cerrada la definición de las capacidades de Copilot VZ para compradores descritas aquí. Es una decisión de producto, no una funcionalidad implementada ni una autorización para contratar un proveedor o generar gasto. Las propuestas para comerciantes y repartidores, la ejecución y los detalles técnicos siguen pendientes de diseño e implementación. La propuesta anterior marcada como «idea para discusión» fue retirada por Daniel y no es la base de este documento.
+**Estado:** Daniel aprobó y dio por cerrada la definición de las capacidades de Copilot VZ para compradores descritas aquí. Es una decisión de producto, no una funcionalidad implementada ni una autorización para contratar o generar gasto. Daniel eligió OpenAI y un presupuesto orientativo para la futura integración; esto no la activa. Las propuestas para comerciantes y repartidores, la ejecución y los detalles técnicos siguen pendientes de diseño e implementación. La propuesta anterior marcada como «idea para discusión» fue retirada por Daniel y no es la base de este documento.
 
 ## La película
 
@@ -31,7 +31,7 @@ Daniel aprobó las capacidades conversadas y dio por cerrada la definición de l
 
 **Secuencia de comercios:** Daniel quiere diseñar y desarrollar primero el flujo con **un comercio por compra** y más adelante ampliarlo a múltiples comercios. Esto no significa que el marketplace solo pueda tener un comercio: se pueden descubrir y comparar distintos establecimientos. No se presenta un checkout multicomercio como ya resuelto; la experiencia de domicilio, pagos y pedidos de varios comercios se diseñará después.
 
-**Para la implementación, no decisiones reabiertas:** falta concretar la captura y controles de preferencias, el uso y protección de datos, cantidades y sustitutos de las listas, orden de entrega, proveedor, presupuesto y fechas. Ninguno de esos detalles cambia la aprobación de la visión del comprador.
+**Para la implementación, no decisiones reabiertas:** falta concretar la captura y controles de preferencias, el uso y protección de datos, cantidades y sustitutos de las listas, orden de entrega, límites operativos y fechas. Ninguno de esos detalles cambia la aprobación de la visión del comprador.
 
 **Seguimiento en Linear:** [VLZ-86: búsqueda](https://linear.app/jhoan-rivera/issue/VLZ-86/copilot-vz-comprador-busqueda-inteligente-en-catalogo-real), [VLZ-89: recomendaciones](https://linear.app/jhoan-rivera/issue/VLZ-89/copilot-vz-comprador-recomendaciones-inteligentes), [VLZ-88: listas](https://linear.app/jhoan-rivera/issue/VLZ-88/copilot-vz-comprador-listas-de-compra-inteligentes), [VLZ-99: pantallas y acceso en Inicio](https://linear.app/jhoan-rivera/issue/VLZ-99/copilot-vz-comprador-integrar-pantallas-aprobadas-y-acceso-en-inicio), [VLZ-100: propuesta y selección de carrito](https://linear.app/jhoan-rivera/issue/VLZ-100/copilot-vz-comprador-propuesta-y-seleccion-de-carrito), [VLZ-101: multicomercio futuro](https://linear.app/jhoan-rivera/issue/VLZ-101/copilot-vz-comprador-evolucion-futura-del-flujo-multicomercio) y [VLZ-87: comprobar la ayuda en la vista de Daniel](https://linear.app/jhoan-rivera/issue/VLZ-87/comprobar-boton-de-ayuda-de-copilot-vz-en-la-vista-de-daniel). Están pendientes; aprobar la visión no significa terminar su implementación.
 
@@ -48,7 +48,7 @@ Estas capacidades todavía no están implementadas para el marketplace y no se h
 
 **Tareas en Linear:** [VLZ-90: descripciones](https://linear.app/jhoan-rivera/issue/VLZ-90/copilot-vz-comercios-generar-descripciones-de-productos), [VLZ-91: ventas](https://linear.app/jhoan-rivera/issue/VLZ-91/copilot-vz-comercios-analista-de-ventas-del-negocio), [VLZ-92: inventario](https://linear.app/jhoan-rivera/issue/VLZ-92/copilot-vz-comercios-asistencia-de-inventario) y [VLZ-94: pedidos](https://linear.app/jhoan-rivera/issue/VLZ-94/copilot-vz-comercios-asistencia-con-pedidos-y-preguntas-frecuentes).
 
-**Seguridad y alcance común:** Copilot consulta solo la información autorizada de cada actor y negocio mediante el backend. La entrada al marketplace no debe exigir una suscripción web; costos y condiciones específicas del uso de IA no se han definido. La propuesta no implica contratar un proveedor, activar cobros ni modificar pedidos automáticamente.
+**Seguridad y alcance común:** Copilot consulta solo la información autorizada de cada actor y negocio mediante el backend. La entrada al marketplace no debe exigir una suscripción web; el presupuesto orientativo de IA se describe abajo y las condiciones específicas de uso aún no se han definido. La elección de OpenAI no implica contratar, activar cobros ni modificar pedidos automáticamente.
 
 **Punto de partida técnico:** el Copilot del SaaS ya contiene consultas para ventas, catálogo y productos de restaurantes. Por ejemplo, la consulta rápida `top_products` de `app/services/insights/data_quick.py` ordena por ingresos y su ruta rápida usa 30 días: no equivale sin más a «más unidades esta semana». Se debe revisar y adaptar al marketplace, sus períodos y permisos antes de reutilizarlo. `stock_critico` se menciona en el encabezado de `event_engine.py`, pero eso por sí solo no demuestra que exista detección de stock funcional en el marketplace.
 
@@ -83,9 +83,40 @@ La IA no tiene acceso libre a la base de datos: utiliza herramientas controladas
 
 Esto debe convivir con decisiones vigentes: descubrimiento justo sin posiciones compradas por suscripción, separación de información entre actores, pago directo al comercio mediante Mercado Pago y domicilio claro para el cliente. **El diseño móvil actual contempla un carrito de una sola tienda.** Comparar comercios sí es parte de la visión; cómo convertir una propuesta de varias tiendas en pedidos, domicilios y pagos separados está por diseñar, no se debe presentar como ya resuelto.
 
+## Proveedor, modelos y presupuesto — decisión de Daniel
+
+Daniel eligió **OpenAI** para Copilot VZ del marketplace. Propuso **GPT-5 mini** como modelo principal para tareas cotidianas de clientes, comercios y repartidores, y **GPT-5.5** solo como opción para tareas complejas, como análisis o planificación, si las pruebas justifican su costo. Ninguna elección implica que la integración o facturación ya estén activadas.
+
+**Aviso de disponibilidad, revisado el 3 de noviembre de 2026:** OpenAI marca `gpt-5-mini` como obsoleto y anuncia su retirada de la API el **11 de diciembre de 2026**. Recomienda `gpt-5.6-terra` como reemplazo; no se ha aprobado automáticamente ese cambio. Antes de implementar o lanzar, comparar alternativas disponibles, calidad y costo y acordar el sustituto con Daniel. [Calendario de retirada de OpenAI](https://developers.openai.com/api/docs/deprecations). **Tarea:** [VLZ-102: evaluar reemplazo y consumo](https://linear.app/jhoan-rivera/issue/VLZ-102/copilot-vz-evaluar-reemplazo-de-gpt-5-mini-y-validar-consumo).
+
+Como referencia de la API estándar de texto consultada en esa fecha, por millón de tokens: [GPT-5 mini](https://developers.openai.com/api/docs/models/gpt-5-mini) cuesta US$0,25 de entrada y US$2 de salida; [GPT-5.5](https://developers.openai.com/api/docs/models/gpt-5.5) cuesta US$5 de entrada y US$30 de salida. La entrada en caché, los contextos grandes y algunas herramientas pueden tener otras tarifas. Consultar precios y disponibilidad reales antes de activar; impuestos, cambio de moneda y otros servicios pueden afectar el total. El modelo de mayor capacidad solo se evalúa, no se habilita por defecto.
+
+### Presupuesto de planificación
+
+Para lanzamiento pequeño Daniel plantea **US$10–20/mes**, aproximadamente **$40.000–$80.000 COP** usando una conversión estimada de US$1 ≈ $4.000 COP, no una tasa garantizada. Distribución orientativa: **50% clientes, 35% comercios y 15% repartidores**; no son cuotas rígidas.
+
+| Etapa | Presupuesto de IA orientativo |
+| --- | --- |
+| Desarrollo y pruebas | US$5–10/mes |
+| Lanzamiento pequeño | US$10–20/mes |
+| Más usuarios y actividad | US$30–60/mes |
+| Crecimiento | Según consumo real |
+
+Son previsiones, no tarifas fijas ni garantía de cobertura; el gasto depende del volumen de consultas, texto y contexto procesados, modelos y herramientas. No se ha aprobado cargar créditos ni activar gasto. Responsables, umbrales y aprobación de cambios de presupuesto aún deben concretarse.
+
+### Control del consumo por diseñar
+
+1. Limitar mensajes por usuario según su actividad, sin fijar todavía una cuota concreta.
+2. Enviar solo el contexto necesario y no todo el historial en cada consulta, protegiendo datos privados.
+3. Consultar precios, inventario y pedidos directamente desde el backend autorizado; no usar al modelo como fuente de verdad.
+4. Reservar la IA para donde aporte valor; las operaciones simples no requieren una llamada al modelo.
+5. Medir consumo y gasto por modelo y actor, establecer alertas y controles de gasto. Verificar las capacidades y retrasos reales del proveedor: una alerta o presupuesto informativo no equivale a un corte garantizado. Diseñar además una protección en el backend, con margen para solicitudes en curso, y una experiencia clara cuando se alcance el límite o falle la IA; no afirmar que evita cualquier sobregasto hasta probarlo.
+
+La configuración efectiva de límites, privacidad, medición y evaluación sigue pendiente y no está implementada. La selección de modelos y presupuesto no cambia las decisiones aprobadas sobre las pantallas ni los permisos.
+
 ## Punto de partida del repositorio
 
-El panel existente contiene un **Copilot VZ** para comercios: `app/services/insights/llm_service.py` implementa llamadas de chat a DeepSeek y telemetría asociada a restaurantes; `conversation_service.py` contiene operaciones de conversaciones asociadas a usuarios. Esto es evidencia de componentes existentes, **no** de que el asistente del marketplace, sus herramientas de catálogo o sus permisos ya estén construidos. Hay que evaluar qué se puede reutilizar y qué debe desarrollarse; el proveedor de la nueva experiencia aún no está elegido.
+El panel existente contiene un **Copilot VZ** para comercios: `app/services/insights/llm_service.py` implementa llamadas de chat a DeepSeek y telemetría asociada a restaurantes; `conversation_service.py` contiene operaciones de conversaciones asociadas a usuarios. Esto es evidencia de componentes existentes, **no** de que el asistente del marketplace, sus herramientas de catálogo o sus permisos ya estén construidos. Hay que evaluar qué se puede reutilizar y qué debe desarrollarse; la elección de OpenAI para marketplace no cambia ni migra por sí sola el servicio existente.
 
 ## Experiencia visual: próxima conversación
 
@@ -113,7 +144,7 @@ Después de aprobar la conversación, Daniel aprobó también la [pantalla de re
 2. **Primera entrega:** qué acciones del comprador y del comercio deben funcionar primero y cuáles solo se muestran en maqueta.
 3. **Propuestas y confirmaciones:** cómo el usuario revisa y autoriza cambios al carrito y la compra; cómo se comunican opciones, importes y disponibilidad.
 4. **Personalización:** qué preferencias o historial se utilizan, con qué controles para el usuario y sin alterar el descubrimiento justo.
-5. **Proveedor y costos:** modelo(s), límites, estimación de uso, presupuesto y responsables de aprobar gastos. No se ha fijado un monto ni un proveedor para Marketplace.
+5. **Costos y modelos:** validar el sustituto de GPT-5 mini antes de su retirada, medir consumo y calidad, concretar límites operativos y responsables de aprobar gastos. Las cifras de abajo son planificación, no una tarifa ni activación de gasto.
 6. **Privacidad y seguridad:** datos que se envían al proveedor, tratamiento de conversaciones y datos sensibles, autorización por actor/comercio y mecanismos para evitar respuestas inventadas o acciones no autorizadas.
 7. **Operación y calidad:** cómo se mide utilidad, exactitud, latencia y costo; qué experiencia se ofrece ante errores o falta de información.
 8. **Multicomercio:** diseño de listas, carritos, domicilios y pagos cuando la propuesta involucre más de un establecimiento.
