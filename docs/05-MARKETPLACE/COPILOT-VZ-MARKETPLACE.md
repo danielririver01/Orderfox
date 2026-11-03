@@ -35,14 +35,16 @@ Daniel aprobó las capacidades conversadas y dio por cerrada la definición de l
 
 **Seguimiento en Linear:** [VLZ-86: búsqueda](https://linear.app/jhoan-rivera/issue/VLZ-86/copilot-vz-comprador-busqueda-inteligente-en-catalogo-real), [VLZ-89: recomendaciones](https://linear.app/jhoan-rivera/issue/VLZ-89/copilot-vz-comprador-recomendaciones-inteligentes), [VLZ-88: listas](https://linear.app/jhoan-rivera/issue/VLZ-88/copilot-vz-comprador-listas-de-compra-inteligentes) y [VLZ-87: comprobar la ayuda en la vista de Daniel](https://linear.app/jhoan-rivera/issue/VLZ-87/comprobar-boton-de-ayuda-de-copilot-vz-en-la-vista-de-daniel). Están pendientes; aprobar la visión no significa terminar su implementación.
 
-### Comerciantes: visión para conversar con Daniel
+### Comerciantes: propuestas de Daniel
 
-Daniel quiere que Copilot VZ ayude a administrar el negocio, no solo a vender. El objetivo para el marketplace incluye estas cuatro capacidades; aún no se ha aprobado su experiencia visual, orden de entrega o implementación:
+Daniel quiere que Copilot VZ ayude a administrar el negocio, no solo a vender. Pidió conservar sus cuatro propuestas, sin añadir las opciones adicionales que se le plantearon sobre destinatarios del asistente de pedidos:
 
-1. **Generador de productos:** a partir de datos como «Hamburguesa doble con queso, tocineta y salsa de la casa», proponer una descripción comercial clara. Propuesta para revisar: que el comercio vea y pueda corregir el texto antes de usarlo; no inventar ingredientes, características, precios ni afirmaciones del producto. El ejemplo aplica a comida, pero la capacidad debe servir también a otros rubros.
-2. **Analista de ventas:** responder preguntas como «¿Qué productos vendí más esta semana?» con datos autorizados del propio comercio. La respuesta debe distinguir cantidades vendidas de ingresos y aclarar el período y la información disponible, sin inventar cifras ni confundir pedidos con ventas cobradas.
-3. **Asistente de inventario:** detectar existencias bajas y ayudar a identificar patrones de agotamiento usando los registros disponibles. Si no hay cantidades o movimientos confiables, no debe inventarlos. Hay que resolver qué datos se registrarán y cuándo: [`MAPA-DE-BRECHAS.md`](MAPA-DE-BRECHAS.md) había dejado el stock por cantidades fuera del MVP anterior; la capacidad que Daniel plantea requiere revisar esa decisión, no descartarla ni fingir que ya existe.
-4. **Asistente de pedidos:** ayudar con preguntas frecuentes sobre pedidos, horarios, productos y entregas usando información real del establecimiento y permisos adecuados. Está por aclarar si ayuda al comerciante, si también responde consultas de compradores o ambos, y cómo interviene el comercio.
+1. **Generador de productos:** a partir de una descripción como «Hamburguesa doble con queso, tocineta y salsa de la casa», generar una descripción comercial clara y atractiva.
+2. **Analista de ventas:** analizar los datos reales del negocio para explicar tendencias, productos destacados y cambios en las ventas; por ejemplo, responder «¿Qué productos vendí más esta semana?».
+3. **Asistente de inventario:** detectar productos con existencias bajas y ayudar a identificar patrones de agotamiento, utilizando los registros disponibles.
+4. **Asistente de pedidos:** ayudar a responder preguntas frecuentes sobre pedidos, horarios, productos y entregas, consultando la información real del establecimiento.
+
+Estas capacidades todavía no están implementadas para el marketplace y no se ha aprobado su diseño visual ni su orden de entrega. Como antecedente técnico, [`MAPA-DE-BRECHAS.md`](MAPA-DE-BRECHAS.md) dejaba el stock por cantidades fuera del MVP anterior; se deberá revisar ese antecedente al desarrollar la capacidad solicitada, sin descartarla ni asumir que ya existe.
 
 **Seguridad y alcance común:** Copilot consulta solo la información autorizada de cada actor y negocio mediante el backend. La entrada al marketplace no debe exigir una suscripción web; costos y condiciones específicas del uso de IA no se han definido. La propuesta no implica contratar un proveedor, activar cobros ni modificar pedidos automáticamente.
 
