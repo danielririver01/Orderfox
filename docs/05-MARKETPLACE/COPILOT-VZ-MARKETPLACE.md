@@ -1,6 +1,6 @@
 # Copilot VZ — comprar mejor y vender mejor
 
-**Estado:** Daniel aprobó y dio por cerrada la definición de las capacidades de Copilot VZ para compradores descritas aquí. Es una decisión de producto, no una funcionalidad implementada ni una autorización para contratar un proveedor o generar gasto. El asistente de comerciantes, la ejecución y los detalles técnicos siguen pendientes. La propuesta anterior marcada como «idea para discusión» fue retirada por Daniel y no es la base de este documento.
+**Estado:** Daniel aprobó y dio por cerrada la definición de las capacidades de Copilot VZ para compradores descritas aquí. Es una decisión de producto, no una funcionalidad implementada ni una autorización para contratar un proveedor o generar gasto. Las propuestas para comerciantes y repartidores, la ejecución y los detalles técnicos siguen pendientes de diseño e implementación. La propuesta anterior marcada como «idea para discusión» fue retirada por Daniel y no es la base de este documento.
 
 ## La película
 
@@ -49,6 +49,17 @@ Estas capacidades todavía no están implementadas para el marketplace y no se h
 **Seguridad y alcance común:** Copilot consulta solo la información autorizada de cada actor y negocio mediante el backend. La entrada al marketplace no debe exigir una suscripción web; costos y condiciones específicas del uso de IA no se han definido. La propuesta no implica contratar un proveedor, activar cobros ni modificar pedidos automáticamente.
 
 **Punto de partida técnico:** el Copilot del SaaS ya contiene consultas para ventas, catálogo y productos de restaurantes. Por ejemplo, la consulta rápida `top_products` de `app/services/insights/data_quick.py` ordena por ingresos y su ruta rápida usa 30 días: no equivale sin más a «más unidades esta semana». Se debe revisar y adaptar al marketplace, sus períodos y permisos antes de reutilizarlo. `stock_critico` se menciona en el encabezado de `event_engine.py`, pero eso por sí solo no demuestra que exista detección de stock funcional en el marketplace.
+
+### Repartidores: propuesta de Daniel
+
+Daniel plantea estas capacidades para el repartidor:
+
+1. Recomendar rutas según las entregas asignadas.
+2. Resumir las instrucciones del cliente.
+3. Ayudar a resolver incidencias durante una entrega.
+4. Dar al repartidor un resumen de sus ganancias y actividad.
+
+Es una propuesta de funcionalidades futuras: no existe una experiencia visual aprobada ni una integración implementada para repartidores. Debe respetar las decisiones existentes: cada repartidor ve únicamente sus datos y su dinero, «lo ofrecido es lo pagado», las propinas son 100% suyas y el GPS requiere permiso y se usa durante la entrega. Las recomendaciones, instrucciones y cifras deben partir de información real y autorizada.
 
 ### Primera versión funcional propuesta por Daniel
 
