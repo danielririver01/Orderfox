@@ -1,6 +1,6 @@
 # Copilot VZ — comprar mejor y vender mejor
 
-**Estado:** visión de producto expresada por Daniel; experiencia, alcance concreto de primera entrega y decisiones técnicas en conversación. No es una funcionalidad implementada ni una autorización para contratar un proveedor o generar gasto. La propuesta anterior marcada como «idea para discusión» fue retirada por Daniel y no es la base de este documento.
+**Estado:** Daniel aprobó y dio por cerrada la definición de las capacidades de Copilot VZ para compradores descritas aquí. Es una decisión de producto, no una funcionalidad implementada ni una autorización para contratar un proveedor o generar gasto. El asistente de comerciantes, la ejecución y los detalles técnicos siguen pendientes. La propuesta anterior marcada como «idea para discusión» fue retirada por Daniel y no es la base de este documento.
 
 ## La película
 
@@ -21,15 +21,19 @@ Al otro lado, un comerciante puede pedir ayuda para redactar una descripción, e
 - Listas de compras.
 - Construcción de propuestas de carrito y ayuda para comprar.
 
-### Tres capacidades del comprador: conversación en curso
+### Capacidades del comprador: aprobadas por Daniel
 
-Daniel quiere profundizar en estas capacidades, que forman parte de su visión de Copilot VZ. Son funcionalidades futuras, no implementadas; los detalles de experiencia, datos y entrega siguen en discusión.
+Daniel aprobó las capacidades conversadas y dio por cerrada la definición de la IA del comprador. Son funcionalidades futuras, no implementadas:
 
-1. **Recomendaciones inteligentes:** aprender de las compras y preferencias del cliente para sugerir restaurantes, productos y establecimientos relevantes. Por ejemplo, alguien que acostumbra pedir desayunos podría descubrir opciones relacionadas y comercios nuevos. Como orientación a discutir: explicar por qué se sugiere algo, mantener el descubrimiento justo y ofrecer resultados útiles a quien aún no tiene historial, sin fingir personalización. Qué datos se usan y qué controles tendrá el cliente quedan pendientes.
-2. **Búsqueda inteligente:** entender frases como «algo económico para desayunar» sin exigir un nombre exacto y buscar opciones del catálogo real. Se propone mostrar el producto, comercio y precio, y aclarar el costo de domicilio cuando pueda calcularse. Si la intención o el presupuesto son ambiguos, Copilot puede pedir una aclaración útil, sin inventar datos.
-3. **Listas de compra inteligentes:** ante «necesito mercado para una semana», ayudar a organizar una lista por categorías y encontrar productos disponibles. Se propone que el cliente pueda revisarla, modificarla y elegir qué agregar; cómo se presentan cantidades, sustitutos, precios totales y productos de varios comercios queda por diseñar. El carrito actual está previsto para una sola tienda; una lista de varios establecimientos no significa que ya exista checkout multicomercio.
+1. **Recomendaciones inteligentes:** aprender de compras y preferencias para sugerir productos, restaurantes y establecimientos relevantes, incluyendo negocios nuevos y respetando el descubrimiento justo. Cuando no hay historial, mostrar opciones relevantes sin fingir que se conocen los gustos. El cliente podrá corregir sus preferencias.
+2. **Búsqueda inteligente:** entender frases como «algo económico para desayunar» sin exigir un nombre exacto; consultar el catálogo real y mostrar producto, comercio y precio. Si se necesita conocer el presupuesto, Copilot puede preguntarlo. No inventar precios ni disponibilidad; el costo de domicilio se aclara cuando pueda calcularse.
+3. **Listas de compra inteligentes:** ante «necesito mercado para una semana», ayudar a organizar una lista por categorías y encontrar productos disponibles; el cliente puede revisarla, modificarla y elegir qué agregar.
 
-**Alcance abierto:** orden de entrega de las tres capacidades, datos y consentimiento/controles de personalización, experiencia de clientes sin historial, forma de presentar listas y tratamiento de varios comercios. No se ha aprobado proveedor, presupuesto, diseño nuevo ni fecha.
+**Secuencia de comercios:** Daniel quiere diseñar y desarrollar primero el flujo con **un comercio por compra** y más adelante ampliarlo a múltiples comercios. Esto no significa que el marketplace solo pueda tener un comercio: se pueden descubrir y comparar distintos establecimientos. No se presenta un checkout multicomercio como ya resuelto; la experiencia de domicilio, pagos y pedidos de varios comercios se diseñará después.
+
+**Para la implementación, no decisiones reabiertas:** falta concretar la captura y controles de preferencias, el uso y protección de datos, cantidades y sustitutos de las listas, orden de entrega, proveedor, presupuesto y fechas. Ninguno de esos detalles cambia la aprobación de la visión del comprador.
+
+**Seguimiento en Linear:** [VLZ-86: búsqueda](https://linear.app/jhoan-rivera/issue/VLZ-86/copilot-vz-comprador-busqueda-inteligente-en-catalogo-real), [VLZ-89: recomendaciones](https://linear.app/jhoan-rivera/issue/VLZ-89/copilot-vz-comprador-recomendaciones-inteligentes), [VLZ-88: listas](https://linear.app/jhoan-rivera/issue/VLZ-88/copilot-vz-comprador-listas-de-compra-inteligentes) y [VLZ-87: comprobar la ayuda en la vista de Daniel](https://linear.app/jhoan-rivera/issue/VLZ-87/comprobar-boton-de-ayuda-de-copilot-vz-en-la-vista-de-daniel). Están pendientes; aprobar la visión no significa terminar su implementación.
 
 ### Comerciantes
 
