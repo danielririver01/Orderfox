@@ -85,11 +85,21 @@ Esto debe convivir con decisiones vigentes: descubrimiento justo sin posiciones 
 
 ## Proveedor, modelos y presupuesto — decisión de Daniel
 
-Daniel eligió **OpenAI** para Copilot VZ del marketplace. Propuso **GPT-5 mini** como modelo principal para tareas cotidianas de clientes, comercios y repartidores, y **GPT-5.5** solo como opción para tareas complejas, como análisis o planificación, si las pruebas justifican su costo. Ninguna elección implica que la integración o facturación ya estén activadas.
+Daniel eligió **OpenAI** y cambió el modelo principal previsto a **GPT-5.6 Terra** para las tareas cotidianas de clientes, comercios y repartidores. Daniel preguntó por **GPT-5.6 Sol** para tareas complejas; se recomienda como opción a evaluar, solo si las pruebas justifican su calidad y costo. Su uso sigue pendiente de confirmación y evaluación; no se habilita por defecto. La elección no activa integración ni facturación.
 
-**Aviso de disponibilidad, revisado el 3 de noviembre de 2026:** OpenAI marca `gpt-5-mini` como obsoleto y anuncia su retirada de la API el **11 de diciembre de 2026**. Recomienda `gpt-5.6-terra` como reemplazo; no se ha aprobado automáticamente ese cambio. Antes de implementar o lanzar, comparar alternativas disponibles, calidad y costo y acordar el sustituto con Daniel. [Calendario de retirada de OpenAI](https://developers.openai.com/api/docs/deprecations). **Tarea:** [VLZ-102: evaluar reemplazo y consumo](https://linear.app/jhoan-rivera/issue/VLZ-102/copilot-vz-evaluar-reemplazo-de-gpt-5-mini-y-validar-consumo).
+**Antecedente:** se reemplaza la idea anterior de GPT-5 mini, cuya retirada de la API está anunciada para el **11 de diciembre de 2026**; OpenAI recomienda Terra como reemplazo. [Calendario oficial](https://developers.openai.com/api/docs/deprecations). GPT-5.5 era una opción anterior para tareas complejas; Daniel pregunta ahora por Sol en su lugar. [VLZ-102: validar modelos y consumo](https://linear.app/jhoan-rivera/issue/VLZ-102/copilot-vz-validar-gpt-56-terra-posible-sol-y-consumo) mantiene las pruebas pendientes.
 
-Como referencia de la API estándar de texto consultada en esa fecha, por millón de tokens: [GPT-5 mini](https://developers.openai.com/api/docs/models/gpt-5-mini) cuesta US$0,25 de entrada y US$2 de salida; [GPT-5.5](https://developers.openai.com/api/docs/models/gpt-5.5) cuesta US$5 de entrada y US$30 de salida. La entrada en caché, los contextos grandes y algunas herramientas pueden tener otras tarifas. Consultar precios y disponibilidad reales antes de activar; impuestos, cambio de moneda y otros servicios pueden afectar el total. El modelo de mayor capacidad solo se evalúa, no se habilita por defecto.
+**Precios de referencia de la API estándar de texto, consultados el 3 de noviembre de 2026:**
+
+| Modelo | Entrada por 1 millón de tokens | Salida por 1 millón de tokens |
+| --- | ---: | ---: |
+| [GPT-5 mini, anterior](https://developers.openai.com/api/docs/models/gpt-5-mini) | US$0,25 | US$2 |
+| [GPT-5.6 Terra](https://developers.openai.com/api/docs/models/gpt-5.6-terra) | US$2 | US$12 |
+| [GPT-5.6 Sol, propuesta](https://developers.openai.com/api/docs/models/gpt-5.6-sol) | US$4 | US$20 |
+
+A igualdad de tokens y sin caché, Terra cuesta 8 veces más por entrada y 6 veces más por salida que el mini anterior. Sol cuesta 2 veces más por entrada y aproximadamente 1,67 veces más por salida que Terra. El precio de Sol es **promocional al menos hasta el 21 de noviembre de 2026**; puede cambiar. La entrada en caché, la escritura de caché, los contextos grandes y algunas herramientas tienen tarifas distintas. Verificar disponibilidad real de la cuenta y tarifas antes de activar; impuestos, cambio de moneda y otros servicios pueden afectar el total.
+
+**Ejemplo aritmético, no proyección:** 1.000 consultas con 2.000 tokens de entrada sin caché y 500 tokens de salida facturables cada una costarían aproximadamente US$1,50 con mini, US$10 con Terra o US$18 con Sol. No incluye herramientas, impuestos ni otros cargos; la salida total incluye tokens de razonamiento cuando se facturen. Los tamaños reales pueden variar mucho y todavía no se han medido.
 
 ### Presupuesto de planificación
 
@@ -144,7 +154,7 @@ Después de aprobar la conversación, Daniel aprobó también la [pantalla de re
 2. **Primera entrega:** qué acciones del comprador y del comercio deben funcionar primero y cuáles solo se muestran en maqueta.
 3. **Propuestas y confirmaciones:** cómo el usuario revisa y autoriza cambios al carrito y la compra; cómo se comunican opciones, importes y disponibilidad.
 4. **Personalización:** qué preferencias o historial se utilizan, con qué controles para el usuario y sin alterar el descubrimiento justo.
-5. **Costos y modelos:** validar el sustituto de GPT-5 mini antes de su retirada, medir consumo y calidad, concretar límites operativos y responsables de aprobar gastos. Las cifras de abajo son planificación, no una tarifa ni activación de gasto.
+5. **Costos y modelos:** evaluar Terra y la propuesta de Sol, medir consumo y calidad, confirmar la opción para tareas complejas y concretar límites operativos y responsables de aprobar gastos. Las cifras de abajo son planificación, no una tarifa ni activación de gasto.
 6. **Privacidad y seguridad:** datos que se envían al proveedor, tratamiento de conversaciones y datos sensibles, autorización por actor/comercio y mecanismos para evitar respuestas inventadas o acciones no autorizadas.
 7. **Operación y calidad:** cómo se mide utilidad, exactitud, latencia y costo; qué experiencia se ofrece ante errores o falta de información.
 8. **Multicomercio:** diseño de listas, carritos, domicilios y pagos cuando la propuesta involucre más de un establecimiento.
