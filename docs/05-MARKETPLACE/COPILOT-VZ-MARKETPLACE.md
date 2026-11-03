@@ -101,6 +101,23 @@ DeepSeek cobra por franjas UTC: pico de lunes a viernes 01:00–04:00 y 06:00–
 
 **Antecedente de modelos:** la propuesta previa de GPT-5 mini fue reemplazada por Terra tras el aviso de retirada de mini; ahora Daniel prefiere DeepSeek como principal. No implica implementar los cambios en el SaaS existente ni habilitar automáticamente Sol.
 
+### Candidatos adicionales para tareas complejas — propuesta, no decisión
+
+El 3 de noviembre de 2026 Daniel propuso comparar Argon, Claude Opus 5.5, «Fabiole», Astra y Sol. «Fabiole» podría referirse a Claude Fable 5.1, pero falta confirmar. **No se ha elegido ni activado ninguno de estos candidatos nuevos.** GPT-5.6 Sol sigue como opción previamente planteada, y DeepSeek continúa como proveedor cotidiano; su modelo concreto sigue por confirmar.
+
+Precios estándar de texto de referencia por millón de tokens de entrada sin caché / salida, consultados ese día:
+
+| Candidato | Proveedor | USD entrada / salida | Fuente |
+| --- | --- | --- | --- |
+| Gemini 4 Argon | Google | 2 / 10 hasta el 30 de noviembre; 4 / 20 desde el 1 de diciembre de 2026 | [Google](https://ai.google.dev/gemini-api/docs/pricing) |
+| Claude Opus 5.5 | Anthropic | 4 / 20 | [Anthropic](https://docs.anthropic.com/en/docs/about-claude/pricing) |
+| Claude Fable 5.1, posible «Fabiole» | Anthropic | 10 / 50 | [Anthropic](https://platform.claude.com/docs/en/models/fable-5-1/overview) |
+| GPT-6 Astra | OpenAI | 10 / 50 | [OpenAI](https://developers.openai.com/api/docs/models/gpt-6-astra) |
+| GPT-6.1 Sol | OpenAI | 2 / 10 | [OpenAI](https://developers.openai.com/api/docs/models/gpt-6.1-sol) |
+| GPT-5.6 Sol, opción previa | OpenAI | 4 / 20; promocional al menos hasta el 21 de noviembre | [OpenAI](https://developers.openai.com/api/docs/models/gpt-5.6-sol) |
+
+Los precios pueden cambiar; tokens de razonamiento, herramientas, caché, modalidades y contextos largos afectan el costo real. La disponibilidad concreta de cada cuenta no ha sido probada. **Recomendación a discutir:** evaluar primero GPT-6.1 Sol y contrastarlo con otro candidato en tareas reales anonimizadas, precisión, permisos, latencia y costo total; no implica afirmar que sea mejor ni sustituir sin aprobación la opción previamente conversada. No usar todos los modelos simultáneamente ni contratar servicios por incluirlos en la comparación. El backend mantiene los cálculos y datos autorizados como fuente de verdad. Seguimiento: [VLZ-102](https://linear.app/jhoan-rivera/issue/VLZ-102/copilot-vz-validar-deepseek-gpt-56-sol-y-consumo).
+
 ### Presupuesto de planificación
 
 Para lanzamiento pequeño Daniel plantea **US$10–20/mes en total para ambos proveedores**, aproximadamente **$40.000–$80.000 COP** usando una conversión estimada de US$1 ≈ $4.000 COP, no una tasa garantizada. Distribución orientativa: **50% clientes, 35% comercios y 15% repartidores**; no son cuotas rígidas.
