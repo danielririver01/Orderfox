@@ -52,11 +52,11 @@ El panel existente contiene un **Copilot VZ** para comercios: `app/services/insi
 
 Daniel quiere comenzar por la experiencia del comprador, con identidad propia pero reconocible dentro de Velzia, **antes de programar el producto**. El Inicio y la pantalla de comercio de Stitch están aprobados; no se cambian de manera unilateral. La pantalla de producto continúa pendiente de revisión.
 
-Todavía hay que decidir dónde entra el cliente a Velzia AI, cómo convive con «Buscar», cómo se muestran resultados y propuestas de carrito y cómo se vuelve a la compra normal. Una maqueta posterior debe etiquetarse como simulación, usar ejemplos y revisarse pantalla por pantalla. La generación de un concepto visual anterior fue interrumpida; no existe un diseño de Velzia AI aprobado.
+**Acceso acordado:** Daniel quiere un acceso propio y visible a Velzia AI en Inicio. Su apariencia, ubicación exacta y convivencia con «Buscar» siguen por definir; elegir este acceso no aprueba cambios concretos al Inicio de Stitch. También falta diseñar cómo se muestran resultados y propuestas de carrito y cómo se vuelve a la compra normal. Una maqueta posterior debe etiquetarse como simulación, usar ejemplos y revisarse pantalla por pantalla. La generación de un concepto visual anterior fue interrumpida; no existe un diseño de Velzia AI aprobado.
 
 ## Asuntos por acordar, no restricciones impuestas
 
-1. **Entrada y recorrido:** ubicación del acceso, primera pantalla y relación con la búsqueda existente.
+1. **Entrada y recorrido:** ubicación exacta y apariencia del acceso visible en Inicio, primera pantalla y relación con la búsqueda existente.
 2. **Primera entrega:** qué acciones del comprador y del comercio deben funcionar primero y cuáles solo se muestran en maqueta.
 3. **Propuestas y confirmaciones:** cómo el usuario revisa y autoriza cambios al carrito y la compra; cómo se comunican opciones, importes y disponibilidad.
 4. **Personalización:** qué preferencias o historial se utilizan, con qué controles para el usuario y sin alterar el descubrimiento justo.
