@@ -6,7 +6,9 @@
 
 [Captura del carrito](referencias/carrito-stitch.png) y [proyecto de Stitch — recogida en local](https://stitch.withgoogle.com/projects/12169066038699855478?node-id=16587caba9b0492ba111f1b72e9cc6cc). Muestra un carrito de Ramen House con productos, opciones de entrega o recogida, instrucciones, cupón, resumen, medio de pago y botón de pedido. Los textos, importes en dólares y datos del ejemplo no son condiciones ni precios reales de Velzia.
 
-El enlace público permitió consultar el contenido textual de la pantalla de recogida y referencias a imágenes: allí aparecen precios de ejemplo en COP, a diferencia de la captura en dólares. No se ha obtenido el HTML exportado ni los archivos de fotografías; para una adaptación fiel se necesita el paquete de Stitch y contrastar el resultado con la referencia. No alterar pantallas ya aprobadas unilateralmente.
+Daniel indicó el archivo de Drive [carrito de compras.zip](https://drive.google.com/file/d/1To2AxwYZspcmwWWZwNsOL0M-1MMMFO5-/view). Se extrajeron el [HTML original](prototipo-stitch/carrito/stitch-original.html.txt), la [captura del ZIP](prototipo-stitch/carrito/stitch-referencia.png) y la [guía de diseño](prototipo-stitch/carrito/stitch-design.md). Corresponde al carrito con recogida seleccionada y precios de ejemplo en COP. La captura del ZIP muestra la parte superior de la pantalla; la captura compartida por Daniel permite consultar además la parte inferior.
+
+El ZIP no incluye las dos fotografías de productos por separado: el HTML las enlaza a Google y su descarga falló en este entorno. No se ha comprobado su carga en el dispositivo de Daniel. Todavía no hay adaptación navegable ni comparación visual completa, ni una pantalla separada de domicilio en este paquete. No alterar pantallas ya aprobadas unilateralmente.
 
 ## Acuerdos previos aplicables y puntos por aclarar
 
