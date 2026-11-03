@@ -13,7 +13,8 @@ const baseURL = process.env.BASE_URL || 'http://127.0.0.1:4173/';
       headless: true,
     });
     const height = width === 320 ? 700 : 844;
-    const page = await browser.newPage({ viewport: { width, height } });
+    const isMobile = width < 500;
+    const page = await browser.newPage({ viewport: { width, height }, isMobile, hasTouch: isMobile });
     const errors = [];
     page.on('pageerror', (error) => errors.push(error.message));
     page.on('response', (response) => {
@@ -31,7 +32,8 @@ const baseURL = process.env.BASE_URL || 'http://127.0.0.1:4173/';
       await page.screenshot({ path: process.env.CAPTURE_PATH });
     }
     const helpButton = page.getByRole('button', { name: 'Ayuda: cómo usar Copilot VZ' });
-    await helpButton.click();
+    if (isMobile) await helpButton.tap();
+    else await helpButton.click();
     assert.equal(await page.locator('#help-dialog').evaluate((dialog) => dialog.open), true);
     assert.equal(await page.locator('#help-title').evaluate((title) => document.activeElement === title), true);
     assert.match(await page.locator('#help-dialog').innerText(), /¿Cómo hago un pedido\?/);
