@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_stack" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { colors: { "on-primary-fixed": "#3b0900", "on-error-container": "#93000a", "primary-container": "#d83900", "inverse-surface": "#2f3038", "on-primary-container": "#fffbff", "background": "#fbf8ff", "secondary-container": "#e2dfde", "on-primary": "#ffffff", "on-secondary-fixed": "#1c1b1b", "primary": "#ad2c00", "error-container": "#ffdad6", "on-error": "#ffffff", "surface-container": "#eeedf7", "surface-bright": "#fbf8ff", "error": "#ba1a1a", "inverse-on-surface": "#f1effa", "surface-container-highest": "#e3e1ec", "on-tertiary": "#ffffff", "surface": "#fbf8ff", "on-secondary-fixed-variant": "#474746", "on-tertiary-container": "#f7fff2", "surface-container-low": "#f4f2fd", "surface-container-lowest": "#ffffff", "on-background": "#1a1b22", "on-surface": "#1a1b22", "tertiary": "#006b2c", "primary-fixed-dim": "#ffb5a0", "surface-variant": "#e3e1ec", "on-secondary-container": "#636262", "inverse-primary": "#ffb5a0", "primary-fixed": "#ffdbd1", "surface-container-high": "#e8e7f1", "secondary": "#5f5e5e", "surface-dim": "#dad9e3", "outline-variant": "#e5beb3", "secondary-fixed": "#e5e2e1", "on-tertiary-fixed-variant": "#005320", "on-surface-variant": "#5c4038", "on-secondary": "#ffffff", "outline": "#916f67", "surface-tint": "#b12d00", "tertiary-fixed": "#7ffc97", "tertiary-fixed-dim": "#62df7d", "on-tertiary-fixed": "#002109", "tertiary-container": "#00873a", "secondary-fixed-dim": "#c8c6c5", "on-primary-fixed-variant": "#872000" }, borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, spacing: { "margin": "1rem", "space-md": "0.75rem", "gutter": "1rem", "space-xl": "1.5rem", "space-xs": "0.25rem", "space-sm": "0.5rem", "space-lg": "1rem" }, fontFamily: { "body-lg": ["Plus Jakarta Sans"], "body-md": ["Plus Jakarta Sans"], "price-lg": ["Plus Jakarta Sans"], "headline-md": ["Plus Jakarta Sans"], "price-md": ["Plus Jakarta Sans"], "label-lg": ["Plus Jakarta Sans"], "headline-lg": ["Plus Jakarta Sans"], "body-sm": ["Plus Jakarta Sans"], "label-md": ["Plus Jakarta Sans"], "headline-xl": ["Plus Jakarta Sans"], "headline-sm": ["Plus Jakarta Sans"], "label-sm": ["Plus Jakarta Sans"] }, fontSize: { "body-lg": ["16px", { lineHeight: "24px", letterSpacing: "0em", fontWeight: "400" }], "body-md": ["14px", { lineHeight: "20px", letterSpacing: "0em", fontWeight: "400" }], "price-lg": ["18px", { lineHeight: "24px", letterSpacing: "-0.01em", fontWeight: "800" }], "headline-md": ["20px", { lineHeight: "28px", letterSpacing: "-0.01em", fontWeight: "700" }], "price-md": ["15px", { lineHeight: "20px", letterSpacing: "0em", fontWeight: "700" }], "label-lg": ["15px", { lineHeight: "20px", letterSpacing: "0.005em", fontWeight: "700" }], "headline-lg": ["24px", { lineHeight: "32px", letterSpacing: "-0.015em", fontWeight: "700" }], "body-sm": ["12px", { lineHeight: "16px", letterSpacing: "0.01em", fontWeight: "400" }], "label-md": ["13px", { lineHeight: "18px", letterSpacing: "0.01em", fontWeight: "600" }], "headline-xl": ["32px", { lineHeight: "40px", letterSpacing: "-0.02em", fontWeight: "800" }], "headline-sm": ["18px", { lineHeight: "24px", letterSpacing: "-0.005em", fontWeight: "600" }], "label-sm": ["11px", { lineHeight: "14px", letterSpacing: "0.02em", fontWeight: "600" }] } } } }</script><style>@layer base{html,body{width:100%;margin:0;padding:0;}body{overscroll-behavior-y:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface font-body-md text-on-surface antialiased flex flex-col min-h-screen"><header class="fixed top-0 w-full z-50 pt-safe bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-16 px-margin flex items-center justify-between gap-space-md"><div class="flex items-center gap-space-sm min-w-0"><button aria-label="Go back" class="w-11 h-11 flex items-center justify-center rounded-full text-on-surface hover:bg-surface-container transition-colors shrink-0" onclick="history.back()"><span class="material-symbols-outlined text-[24px]">arrow_back</span></button><div class="flex flex-col truncate"><h1 class="font-headline-sm text-headline-sm text-on-surface truncate">Merchant Storefront</h1></div></div><div class="flex items-center gap-space-xs shrink-0"><button aria-label="Share or options" class="w-11 h-11 flex items-center justify-center rounded-full text-on-surface hover:bg-surface-container transition-colors"><span class="material-symbols-outlined text-[22px]">share</span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="flex flex-col relative w-full pt-16 bg-surface min-h-screen"><div class="flex flex-col w-full pb-32">
+<!-- Top Bar Context / Header -->
+<div class="px-margin pt-space-md pb-space-sm flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[20px] text-primary" style='font-variation-settings: "FILL" 1;'>ramen_dining</span>
+</div>
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm text-on-surface leading-tight">Tu Carrito</span>
+<div class="flex items-center gap-1.5 text-on-surface-variant">
+<span class="font-label-sm text-label-sm">Ramen House</span>
+<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Comida japonesa</span>
+</div>
+</div>
+</div>
+<button aria-label="Vaciar carrito" class="h-10 px-space-sm rounded-full bg-surface-container hover:bg-surface-container-highest transition-colors flex items-center gap-1 text-on-surface-variant" id="clear-cart-btn">
+<span class="material-symbols-outlined text-[18px]">delete_sweep</span>
+<span class="font-label-sm text-label-sm">Vaciar</span>
+</button>
+</div>
+<!-- Delivery Method Switch & Destination Card -->
+<div class="px-margin mt-space-sm">
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col gap-space-md">
+<!-- Fulfillment Toggle -->
+<div class="bg-surface-container-low p-1 rounded-full flex relative"><button class="flex-1 py-2 rounded-full font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-all flex items-center justify-center gap-1.5" id="mode-delivery"><span class="material-symbols-outlined text-[18px]">moped</span><span class="">Entrega estándar</span></button><button class="flex-1 py-2 rounded-full font-label-md text-label-md text-on-primary bg-primary shadow-sm transition-all flex items-center justify-center gap-1.5" id="mode-pickup"><span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">storefront</span><span class="">Recoger en local</span></button></div>
+<!-- ETA & Address Row -->
+<div class="flex flex-col gap-3"><div class="flex items-start justify-between gap-space-sm"><div class="flex items-start gap-space-sm"><div class="w-10 h-10 rounded-xl bg-primary-fixed/40 flex items-center justify-center text-primary shrink-0"><span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">timer</span></div><div class="flex flex-col"><div class="flex items-center gap-1.5"><span class="font-headline-sm text-headline-sm text-on-surface">Listo en 15–20 min</span><span class="px-1.5 py-0.5 rounded-full bg-tertiary-container/15 text-tertiary font-label-sm text-label-sm font-bold">Preparación rápida</span></div><p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Ramen House • Calle del Pez 14, Malasaña</p><p class="font-label-sm text-label-sm text-primary font-semibold mt-0.5 flex items-center gap-1"><span class="material-symbols-outlined text-[15px]">directions_walk</span><span class="">A 650 m de ti (8 min a pie)</span></p></div></div><button class="h-9 px-3 rounded-full bg-surface-container-low text-primary font-label-sm text-label-sm hover:bg-surface-container transition-colors shrink-0 flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">map</span><span class="">Abrir Maps</span></button></div><div class="bg-surface-container-low rounded-xl p-3 flex items-center justify-between gap-2"><div class="flex items-center gap-2"><span class="material-symbols-outlined text-[20px] text-primary shrink-0">storefront</span><span class="font-body-sm text-body-sm text-on-surface-variant">Acércate al mostrador principal y muestra tu número de pedido.</span></div></div></div>
+</div>
+</div>
+<!-- Cart Items List -->
+<div class="px-margin mt-space-md flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<span class="font-label-lg text-label-lg text-on-surface">Artículos (2)</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Ramen House Centro</span>
+</div>
+<!-- Item 1: Shoyu Ramen -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col gap-space-sm" id="cart-item-1">
+<div class="flex items-start gap-space-md">
+<div class="w-20 h-20 rounded-xl overflow-hidden bg-surface-container shrink-0">
+<img class="w-full h-full object-cover" data-alt="Close up artisanal authentic Japanese Shoyu Ramen in deep ceramic bowl with tender pork chashu, soft boiled seasoned ajitsuke egg, nori sheet, scallions and glossy hot chili oil droplets, warm steam rising, high restaurant lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDBGwLBBls_RK5Re5mMwdL1Zbfc-jZk-k0poEkYacbMzkBsIGeZdOkIULj4--nY3J-_S6MtXA_MI_rplSCBvVKNqwS8A9FXMJyRqcuCbbOV1FZvJPJr0UCQtyAueuFGhTfiishh8j7KQTezIfScH-4kR1jCAKcEVvVUXNwkmTuyLThNY8_AIvorPY6DovPMBRaPpkMEdeZ59kAIo_XAV2yT8Icb5bX2wMThfe9rHk2q"/>
+</div>
+<div class="flex flex-col flex-1 min-w-0">
+<div class="flex items-start justify-between gap-1">
+<h3 class="font-headline-sm text-headline-sm text-on-surface truncate">Shoyu Ramen</h3>
+<span class="font-price-md text-price-md text-on-surface shrink-0">$58.000 COP</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2 mt-1">Tamaño regular, Huevo Ajitsuke (+$6.000), Aceite picante (+$3.200), Picante suave</p>
+<div class="flex items-center gap-3 mt-2">
+<button class="text-primary font-label-sm text-label-sm flex items-center gap-1 hover:underline">
+<span class="material-symbols-outlined text-[15px]">edit</span>
+<span class="">Modificar extras</span>
+</button>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between pt-1">
+<button aria-label="Eliminar Shoyu Ramen" class="text-on-surface-variant hover:text-error transition-colors p-1 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]">delete_outline</span>
+</button>
+<!-- Stepper Pill -->
+<div class="flex items-center bg-surface-container-low rounded-full p-1 gap-3"><button class="flex-1 py-2 rounded-full font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-all flex items-center justify-center gap-1.5" id="mode-delivery"><span class="material-symbols-outlined text-[18px]">moped</span><span class="">Entrega estándar</span></button><button class="flex-1 py-2 rounded-full font-label-md text-label-md text-on-primary bg-primary shadow-sm transition-all flex items-center justify-center gap-1.5" id="mode-pickup"><span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">storefront</span><span class="">Recoger en local</span></button></div>
+</div>
+</div>
+<!-- Item 2: Tonkotsu Black Ramen -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col gap-space-sm" id="cart-item-2">
+<div class="flex items-start gap-space-md">
+<div class="w-20 h-20 rounded-xl overflow-hidden bg-surface-container shrink-0">
+<img class="w-full h-full object-cover" data-alt="Tonkotsu black garlic ramen with rich opaque savory bone broth, charred garlic oil swirls, bamboo shoots, roasted pork, served in modern black bowl, gourmet food photography" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBbIFaT2pdoyYVEQRPEtmxWvYNJ-gXpS0nwrgi-rc3NRRU8QOu5VrBrYD5eBg_QyWJwKNWGxasCrAH0AUbX8t4dy55somjhh7gY5N1xwfrA4Epej076k8B5h7m_HKRmy5FZtiJDTsrjE4En_Vk9LFQIK-5NMOwut5iKYA6-NXNXkBz9EiH67UK4tLLLd0QSSyX0cfl59OkFL6sc6ABCDoCUXxVi12uv-iJ2cACYXJQ1"/>
+</div>
+<div class="flex flex-col flex-1 min-w-0">
+<div class="flex items-start justify-between gap-1">
+<h3 class="font-headline-sm text-headline-sm text-on-surface truncate">Tonkotsu Black Ramen</h3>
+<span class="font-price-md text-price-md text-on-surface shrink-0">$47.000 COP</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2 mt-1">
+            Especialidad caldo 16h, ajo negro artesanal caramelizado
+          </p>
+<div class="flex items-center gap-3 mt-2">
+<button class="text-primary font-label-sm text-label-sm flex items-center gap-1 hover:underline">
+<span class="material-symbols-outlined text-[15px]">edit</span>
+<span class="">Modificar extras</span>
+</button>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between pt-1">
+<button aria-label="Eliminar Tonkotsu Black Ramen" class="text-on-surface-variant hover:text-error transition-colors p-1 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]">delete_outline</span>
+</button>
+<!-- Stepper Pill -->
+<div class="flex items-center bg-surface-container-low rounded-full p-1 gap-3"><button class="flex-1 py-2 rounded-full font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-all flex items-center justify-center gap-1.5" id="mode-delivery"><span class="material-symbols-outlined text-[18px]">moped</span><span class="">Entrega estándar</span></button><button class="flex-1 py-2 rounded-full font-label-md text-label-md text-on-primary bg-primary shadow-sm transition-all flex items-center justify-center gap-1.5" id="mode-pickup"><span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">storefront</span><span class="">Recoger en local</span></button></div>
+</div>
+</div>
+<!-- Add More Items CTA Button -->
+<button class="w-full py-3.5 px-space-md rounded-xl bg-surface-container-low hover:bg-surface-container text-primary font-label-md text-label-md flex items-center justify-center gap-2 transition-colors">
+<span class="material-symbols-outlined text-[20px]">add_circle</span>
+<span class="">Agregar más platos de Ramen House</span>
+</button>
+</div>
+<!-- Cutlery & Kitchen Notes Section -->
+<div class="px-margin mt-space-md">
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col gap-space-md">
+<!-- Eco Utensils Switch -->
+<div class="flex items-center justify-between gap-space-sm">
+<div class="flex items-start gap-space-sm">
+<div class="w-9 h-9 rounded-full bg-tertiary-fixed/30 flex items-center justify-center text-tertiary shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[20px]">eco</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface">¿Incluir cubiertos y palillos desechables?</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Ayúdanos a reducir plásticos de un solo uso.</span>
+</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer shrink-0">
+<input checked="" class="sr-only peer" id="cutlery-toggle" type="checkbox"/>
+<div class="w-11 h-6 bg-surface-container rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-tertiary"></div>
+</label>
+</div>
+<!-- Cooking / Courier Notes -->
+<div class="flex flex-col gap-1.5 pt-space-xs">
+<div class="flex items-center justify-between">
+<label class="font-label-md text-label-md text-on-surface flex items-center gap-1.5" for="order-notes">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant">mode_comment</span>
+<span class="">Instrucciones para cocina o reparto</span>
+</label>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Opcional</span>
+</div>
+<div class="relative">
+<input class="w-full bg-surface-container-low text-on-surface placeholder:text-on-secondary-container rounded-xl px-3.5 py-3 font-body-sm text-body-sm outline-none focus:ring-0 focus:bg-surface-container transition-colors" id="order-notes" placeholder="Ej. Timbre roto, salsa aparte, dejar en la puerta..." type="text"/>
+</div>
+</div>
+</div>
+</div>
+<!-- Promo Code Section -->
+<div class="px-margin mt-space-md">
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col gap-space-sm">
+<div class="flex items-center gap-space-sm">
+<div class="relative flex-1">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-[18px] text-on-surface-variant">confirmation_number</span>
+<input class="w-full bg-surface-container-low text-on-surface placeholder:text-on-secondary-container rounded-xl pl-9 pr-3 py-3 font-label-md text-label-md uppercase tracking-wider outline-none" id="coupon-input" placeholder="Código de descuento" type="text" value="VELZIAWELCOME"/>
+</div>
+<button class="h-11 px-5 rounded-xl bg-primary text-on-primary font-label-md text-label-md shadow-xs active:scale-95 transition-transform flex items-center justify-center shrink-0" id="apply-coupon-btn">
+          Aplicar
+        </button>
+</div>
+<!-- Applied Promo Tag Banner -->
+<div class="flex items-center justify-between bg-primary-fixed/40 px-3 py-2 rounded-lg">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-primary" style='font-variation-settings: "FILL" 1;'>check_circle</span>
+<span class="font-label-sm text-label-sm text-on-primary-fixed">Cupón aplicado: <strong>VELZIAWELCOME</strong></span>
+</div>
+<span class="font-label-sm text-label-sm text-primary font-bold">-$12.000 COP</span>
+</div>
+</div>
+</div>
+<!-- Detailed Cost Breakdown -->
+<div class="px-margin mt-space-md">
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col gap-space-sm">
+<span class="font-label-lg text-label-lg text-on-surface mb-1">Resumen de la orden</span>
+<div class="flex items-center justify-between text-on-surface-variant font-body-md text-body-md">
+<span class="">Subtotal artículos (2)</span>
+<span class="font-price-md text-price-md text-on-surface">$105.000 COP</span>
+</div>
+<div class="flex items-center justify-between text-on-surface-variant font-body-md text-body-md">
+<div class="flex items-center gap-1.5">
+</div>
+<div class="flex items-center gap-2">
+</div>
+</div>
+<div class="flex items-center justify-between text-on-surface-variant font-body-md text-body-md">
+<div class="flex items-center gap-1">
+<span class="">Tarifa de servicio Velzia</span>
+<span class="material-symbols-outlined text-[15px] text-on-surface-variant">info</span>
+</div>
+<span class="font-price-md text-price-md text-on-surface">$3.200 COP</span>
+</div>
+<div class="flex items-center justify-between text-primary font-body-md text-body-md">
+<div class="flex items-center gap-1">
+<span class="">Descuento promocional</span>
+<span class="font-label-sm text-label-sm bg-primary/10 px-1.5 py-0.5 rounded text-primary">Promo</span>
+</div>
+<span class="font-price-md text-price-md text-primary font-bold">-$12.000 COP</span>
+</div>
+<!-- Divider by spacing -->
+<div class="h-[1px] bg-surface-container my-1"></div>
+<div class="flex items-baseline justify-between pt-1">
+<div class="flex flex-col">
+<span class="font-headline-md text-headline-md text-on-surface font-extrabold">Total a pagar</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">IVA e impuestos incluidos</span>
+</div>
+<span class="font-headline-xl text-headline-xl text-on-surface font-black">$96.200 COP</span>
+</div>
+</div>
+</div>
+<!-- Sticky Bottom Checkout Bar -->
+<div class="fixed bottom-0 left-0 right-0 z-40 bg-surface-container-lowest/95 backdrop-blur-md pb-safe px-margin pt-space-sm shadow-[0_-4px_24px_rgba(0,0,0,0.08)]">
+<!-- Payment Selector Quick Row -->
+<div class="flex items-center justify-between py-1.5 px-1 mb-2">
+<div class="flex items-center gap-2.5">
+<div class="w-7 h-5 bg-inverse-surface rounded flex items-center justify-center text-inverse-on-surface text-[10px] font-bold tracking-tighter">
+          MC
+        </div>
+<span class="font-label-md text-label-md text-on-surface">Mastercard •••• 4281</span>
+</div>
+<button class="font-label-sm text-label-sm text-primary font-semibold hover:underline">
+        Cambiar
+      </button>
+</div>
+<!-- Main Velzia Brand CTA Button -->
+<button class="w-full h-14 rounded-full bg-primary hover:bg-primary-container text-on-primary px-space-lg flex items-center justify-between active:scale-[0.98] transition-all shadow-md" id="checkout-action-btn"><div class="flex items-center gap-2"><div class="w-7 h-7 rounded-full bg-on-primary/20 flex items-center justify-center"><span class="material-symbols-outlined text-[18px]">storefront</span></div><span class="font-headline-sm text-headline-sm tracking-tight">Pedir para recoger</span></div><div class="flex items-center gap-2"><span class="font-headline-sm text-headline-sm font-extrabold">$96.200 COP</span><span class="material-symbols-outlined text-[20px]">arrow_forward</span></div></button>
+</div>
+</div>
+<script>
+  (function() {
+    const deliveryBtn = document.getElementById('mode-delivery');
+    const pickupBtn = document.getElementById('mode-pickup');
+
+    if (deliveryBtn && pickupBtn) {
+      deliveryBtn.addEventListener('click', () => {
+        deliveryBtn.className = 'flex-1 py-2 rounded-full font-label-md text-label-md text-on-primary bg-primary shadow-sm transition-all flex items-center justify-center gap-1.5';
+        pickupBtn.className = 'flex-1 py-2 rounded-full font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-all flex items-center justify-center gap-1.5';
+      });
+
+      pickupBtn.addEventListener('click', () => {
+        pickupBtn.className = 'flex-1 py-2 rounded-full font-label-md text-label-md text-on-primary bg-primary shadow-sm transition-all flex items-center justify-center gap-1.5';
+        deliveryBtn.className = 'flex-1 py-2 rounded-full font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-all flex items-center justify-center gap-1.5';
+      });
+    }
+
+    const clearCartBtn = document.getElementById('clear-cart-btn');
+    if (clearCartBtn) {
+      clearCartBtn.addEventListener('click', () => {
+        if (confirm('¿Deseas vaciar tu carrito de Ramen House?')) {
+          const item1 = document.getElementById('cart-item-1');
+          const item2 = document.getElementById('cart-item-2');
+          if (item1) item1.remove();
+          if (item2) item2.remove();
+        }
+      });
+    }
+  })();
+</script></main>
+</body></html>
