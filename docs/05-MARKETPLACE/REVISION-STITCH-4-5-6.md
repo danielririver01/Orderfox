@@ -1,6 +1,6 @@
 # Revisión de diseños Stitch 4, 5 y 6
 
-**Estado:** referencias compartidas por Daniel para revisión. No constituyen aprobación de pantallas, condiciones comerciales ni implementación. Se conservan HTML, captura y guía originales de cada ZIP en `referencias/disenos-stitch-4-5-6/`; se normalizó únicamente el espacio al final de líneas en las guías y en el HTML del ZIP 6. No se modificaron las pantallas existentes.
+**Estado:** referencias compartidas por Daniel para revisión. No constituyen aprobación de pantallas, condiciones comerciales ni implementación. Se conservan referencias de los ZIP 4 y 6 en `referencias/disenos-stitch-4-5-6/`. El diseño 5 fue reemplazado por la nueva confirmación de recogida a petición de Daniel. Los recursos de texto archivados tienen normalizado únicamente el espacio al final de líneas. No se modificaron las pantallas existentes.
 
 ## 4 — Carrito para recoger
 
@@ -8,7 +8,12 @@ Fuente: [ZIP 4](https://drive.google.com/file/d/1-Y9BeoP4uGJDUG7ieqyGIv4KoxNmI_v
 
 ## 5 — Confirmar recogida / autorizar a otra persona
 
-Fuente: [ZIP 5](https://drive.google.com/file/d/1oy8HfZu4y67pHOV7ojotD_J1OYiCBoTT/view). La captura muestra un panel para autorizar a otra persona y se corta después del comienzo del formulario: no permite evaluar visualmente los campos inferiores. En el HTML aparecen nombre, tipo y número de documento, teléfono, opción de guardar, documento original, QR y mensaje de PIN por SMS. **Decisión de Daniel:** el cliente podrá autorizar a otra persona para recoger su pedido. El comprador compartirá un código de recogida con esa persona y el comercio lo verificará al entregar. La dirección acordada es simplificarlo sin pedir cédula ni teléfono por defecto; no exigir QR o SMS solo porque aparecen en Stitch. La seguridad y los detalles de generación, entrega y validación del código siguen pendientes de diseño. Esta decisión no aprueba el formulario completo ni implica que la función esté implementada. El texto contiene datos ficticios de Bogotá, no reglas ni pedidos reales.
+**Reemplazado a petición de Daniel:** el antiguo diseño 5 se retiró de las referencias locales del proyecto. El archivo original en Google Drive no se modificó. La referencia nueva viene de [Confirmacion_recogida.zip](https://drive.google.com/file/d/1fapfH4Aow6I8bKw6zrXRWHGDmQOZ9VzH/view), con [HTML](referencias/confirmacion-recogida/codigo-original.html.txt) y [guía](referencias/confirmacion-recogida/guia-diseno.md) archivados.
+
+**Decisión de Daniel:** el cliente podrá autorizar a otra persona para recoger su pedido. El comprador comparte un código con ella y el comercio lo verifica al entregar, sin pedir cédula ni teléfono por defecto. El HTML nuevo presenta un código, botón de compartir, WhatsApp opcional y nombre opcional; no incluye campos obligatorios de cédula, teléfono, QR o SMS. La seguridad y los detalles reales de generación y validación del código siguen pendientes de diseño; no hay función implementada.
+
+**Limitación de revisión:** la captura incluida en este ZIP es idéntica byte a byte a la del diseño 5 anterior y muestra el formulario antiguo, no el HTML nuevo. No sirve para aprobar visualmente la nueva versión. Se revisó el contenido del HTML, no se verificó su apariencia ni las acciones de compartir en el teléfono. El HTML muestra un código `VZ-4892` y también un PIN `4892`; conviene aclarar para evitar que parezcan dos claves distintas. Muestra números de pedido distintos (`VZ-8492` y `VZ-8942`) y ubicación de ejemplo en Bogotá; no son datos reales. El botón de copiar afirma éxito sin comprobar el resultado: corregir ese comportamiento al implementar, sin cambiar la referencia original.
+
 
 ## 6 — Confirmar pedido y pago a domicilio
 
@@ -24,4 +29,4 @@ Fuente: [ZIP 6](https://drive.google.com/file/d/1DSJ8Pvozl6SyMSbuMJGXpLQcayMcmjF
 
 ## Siguiente paso
 
-Revisar con Daniel las propuestas pantalla por pantalla. El diseño completo del mapa/dirección y el estado del carrito para domicilio no aparecen como pantallas separadas en estos tres ZIP. Las fotos individuales enlazadas en el HTML no vienen dentro de los ZIP; no se sustituyeron. La captura 5 está parcialmente tapada y la 6 recortada, por lo que la información inferior se identificó en el HTML, no mediante una comparación visual completa.
+Revisar con Daniel las propuestas pantalla por pantalla. El diseño completo del mapa/dirección y el estado del carrito para domicilio no aparecen como pantallas separadas en estos tres ZIP. Las fotos individuales enlazadas en el HTML no vienen dentro de los ZIP; no se sustituyeron. La captura del nuevo ZIP 5 corresponde a la versión antigua y la 6 está recortada; la información adicional se identificó en el HTML, no mediante una comparación visual completa.
