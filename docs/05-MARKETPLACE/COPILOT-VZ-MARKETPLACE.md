@@ -33,7 +33,7 @@ Daniel aprobó las capacidades conversadas y dio por cerrada la definición de l
 
 **Para la implementación, no decisiones reabiertas:** falta concretar la captura y controles de preferencias, el uso y protección de datos, cantidades y sustitutos de las listas, orden de entrega, proveedor, presupuesto y fechas. Ninguno de esos detalles cambia la aprobación de la visión del comprador.
 
-**Seguimiento en Linear:** [VLZ-86: búsqueda](https://linear.app/jhoan-rivera/issue/VLZ-86/copilot-vz-comprador-busqueda-inteligente-en-catalogo-real), [VLZ-89: recomendaciones](https://linear.app/jhoan-rivera/issue/VLZ-89/copilot-vz-comprador-recomendaciones-inteligentes), [VLZ-88: listas](https://linear.app/jhoan-rivera/issue/VLZ-88/copilot-vz-comprador-listas-de-compra-inteligentes) y [VLZ-87: comprobar la ayuda en la vista de Daniel](https://linear.app/jhoan-rivera/issue/VLZ-87/comprobar-boton-de-ayuda-de-copilot-vz-en-la-vista-de-daniel). Están pendientes; aprobar la visión no significa terminar su implementación.
+**Seguimiento en Linear:** [VLZ-86: búsqueda](https://linear.app/jhoan-rivera/issue/VLZ-86/copilot-vz-comprador-busqueda-inteligente-en-catalogo-real), [VLZ-89: recomendaciones](https://linear.app/jhoan-rivera/issue/VLZ-89/copilot-vz-comprador-recomendaciones-inteligentes), [VLZ-88: listas](https://linear.app/jhoan-rivera/issue/VLZ-88/copilot-vz-comprador-listas-de-compra-inteligentes), [VLZ-99: pantallas y acceso en Inicio](https://linear.app/jhoan-rivera/issue/VLZ-99/copilot-vz-comprador-integrar-pantallas-aprobadas-y-acceso-en-inicio), [VLZ-100: propuesta y selección de carrito](https://linear.app/jhoan-rivera/issue/VLZ-100/copilot-vz-comprador-propuesta-y-seleccion-de-carrito), [VLZ-101: multicomercio futuro](https://linear.app/jhoan-rivera/issue/VLZ-101/copilot-vz-comprador-evolucion-futura-del-flujo-multicomercio) y [VLZ-87: comprobar la ayuda en la vista de Daniel](https://linear.app/jhoan-rivera/issue/VLZ-87/comprobar-boton-de-ayuda-de-copilot-vz-en-la-vista-de-daniel). Están pendientes; aprobar la visión no significa terminar su implementación.
 
 ### Comerciantes: propuestas de Daniel
 
@@ -45,6 +45,8 @@ Daniel quiere que Copilot VZ ayude a administrar el negocio, no solo a vender. P
 4. **Asistente de pedidos:** ayudar a responder preguntas frecuentes sobre pedidos, horarios, productos y entregas, consultando la información real del establecimiento.
 
 Estas capacidades todavía no están implementadas para el marketplace y no se ha aprobado su diseño visual ni su orden de entrega. Como antecedente técnico, [`MAPA-DE-BRECHAS.md`](MAPA-DE-BRECHAS.md) dejaba el stock por cantidades fuera del MVP anterior; se deberá revisar ese antecedente al desarrollar la capacidad solicitada, sin descartarla ni asumir que ya existe.
+
+**Tareas en Linear:** [VLZ-90: descripciones](https://linear.app/jhoan-rivera/issue/VLZ-90/copilot-vz-comercios-generar-descripciones-de-productos), [VLZ-91: ventas](https://linear.app/jhoan-rivera/issue/VLZ-91/copilot-vz-comercios-analista-de-ventas-del-negocio), [VLZ-92: inventario](https://linear.app/jhoan-rivera/issue/VLZ-92/copilot-vz-comercios-asistencia-de-inventario) y [VLZ-94: pedidos](https://linear.app/jhoan-rivera/issue/VLZ-94/copilot-vz-comercios-asistencia-con-pedidos-y-preguntas-frecuentes).
 
 **Seguridad y alcance común:** Copilot consulta solo la información autorizada de cada actor y negocio mediante el backend. La entrada al marketplace no debe exigir una suscripción web; costos y condiciones específicas del uso de IA no se han definido. La propuesta no implica contratar un proveedor, activar cobros ni modificar pedidos automáticamente.
 
@@ -61,6 +63,8 @@ Daniel plantea estas capacidades para el repartidor:
 
 Es una propuesta de funcionalidades futuras: no existe una experiencia visual aprobada ni una integración implementada para repartidores. Debe respetar las decisiones existentes: cada repartidor ve únicamente sus datos y su dinero, «lo ofrecido es lo pagado», las propinas son 100% suyas y el GPS requiere permiso y se usa durante la entrega. Las recomendaciones, instrucciones y cifras deben partir de información real y autorizada.
 
+**Tareas en Linear:** [VLZ-95: rutas](https://linear.app/jhoan-rivera/issue/VLZ-95/copilot-vz-repartidores-recomendar-rutas-para-entregas-asignadas), [VLZ-96: instrucciones](https://linear.app/jhoan-rivera/issue/VLZ-96/copilot-vz-repartidores-resumir-instrucciones-del-cliente), [VLZ-98: incidencias](https://linear.app/jhoan-rivera/issue/VLZ-98/copilot-vz-repartidores-asistencia-con-incidencias-durante-la-entrega) y [VLZ-97: ganancias y actividad](https://linear.app/jhoan-rivera/issue/VLZ-97/copilot-vz-repartidores-resumen-de-ganancias-y-actividad).
+
 ### Primera versión funcional propuesta por Daniel
 
 El comprador busca en lenguaje natural, la IA consulta el catálogo real, presenta productos con precios y establecimientos y puede preparar una propuesta de carrito. El comerciante puede generar descripciones y consultar un resumen de sus ventas. No se deben inventar disponibilidad, precios ni resultados financieros.
@@ -75,7 +79,7 @@ Experiencia comprador ── herramientas de compra ──┐
 Experiencia comercio ── herramientas de gestión ──┘                    └─ catálogo, pedidos, ventas…
 ```
 
-La IA no tiene acceso libre a la base de datos: utiliza herramientas controladas por el backend y con permisos según el usuario y establecimiento. Los precios, disponibilidad, pedidos y resultados financieros deben proceder de los sistemas autorizados; el modelo no sustituye esas fuentes. La app y el asistente pueden proponer acciones, pero el backend valida las operaciones y sus importes.
+La IA no tiene acceso libre a la base de datos: utiliza herramientas controladas por el backend y con permisos según el usuario y establecimiento. Los precios, disponibilidad, pedidos y resultados financieros deben proceder de los sistemas autorizados; el modelo no sustituye esas fuentes. La app y el asistente pueden proponer acciones, pero el backend valida las operaciones y sus importes. **Tarea de infraestructura común:** [VLZ-93](https://linear.app/jhoan-rivera/issue/VLZ-93/copilot-vz-infraestructura-comun-y-permisos-por-actor).
 
 Esto debe convivir con decisiones vigentes: descubrimiento justo sin posiciones compradas por suscripción, separación de información entre actores, pago directo al comercio mediante Mercado Pago y domicilio claro para el cliente. **El diseño móvil actual contempla un carrito de una sola tienda.** Comparar comercios sí es parte de la visión; cómo convertir una propuesta de varias tiendas en pedidos, domicilios y pagos separados está por diseñar, no se debe presentar como ya resuelto.
 
