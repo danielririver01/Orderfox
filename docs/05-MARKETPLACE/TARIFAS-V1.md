@@ -74,7 +74,25 @@ Con los mismos supuestos anteriores de $45.000 en productos, comisión media 11,
 
 Son supuestos, no mediciones ni una garantía de pérdida para cada pedido. Falta presupuestar recompensas del cliente, impuestos, costos de pago, soporte, distancias, cancelaciones y la fuente para financiar el déficit; no se debe repetir la conclusión anterior de que el piloto se paga solo. Con esos supuestos es necesario revisar la sostenibilidad sin modificar unilateralmente la decisión de domicilio gratis ni el pago ofrecido.
 
-## 5. Reglas de uso
+## 5. Escenarios de pedidos y distancias
+
+Daniel pidió probar varios escenarios para evaluar si el domicilio gratis puede generar ganancias. Son **simulaciones, no mediciones ni reglas nuevas**. Se supone: 200 pedidos con infraestructura total $328.000 (asignación ilustrativa de $1.640 por pedido); domicilio al cliente $0; comisión de 12% en comida y 10% en supermercado; pago de $5.000 para una ruta de hasta 2 km y $6.400 para 3,2 km en zona promesa; bolsa del repartidor del 10% de la comisión. El resultado es comisión menos repartidor, bolsa e infraestructura asignada. **No incluye** soporte, devoluciones, impuestos, costos de pago que correspondan a Velzia, recompensas del cliente ni otros costos. La bolsa es del repartidor y no representa los premios del cliente; estos últimos siguen pendientes de definición. No atribuir el costo de Mercado Pago a un actor hasta verificarlo. Los costos reales pueden variar.
+
+| Categoría | Compra de productos | Ruta | Comisión | Pago repartidor | Bolsa | Infraestructura asignada | Resultado antes de otros costos |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Comida | $30.000 | hasta 2 km | $3.600 | $5.000 | $360 | $1.640 | **−$3.400** |
+| Comida | $45.000 | hasta 2 km | $5.400 | $5.000 | $540 | $1.640 | **−$1.780** |
+| Comida | $70.000 | hasta 2 km | $8.400 | $5.000 | $840 | $1.640 | $920 |
+| Comida | $100.000 | hasta 2 km | $12.000 | $5.000 | $1.200 | $1.640 | $4.160 |
+| Comida | $45.000 | 3,2 km | $5.400 | $6.400 | $540 | $1.640 | **−$3.180** |
+| Comida | $70.000 | 3,2 km | $8.400 | $6.400 | $840 | $1.640 | **−$480** |
+| Supermercado | $45.000 | hasta 2 km | $4.500 | $5.000 | $450 | $1.640 | **−$2.590** |
+| Supermercado | $70.000 | hasta 2 km | $7.000 | $5.000 | $700 | $1.640 | **−$340** |
+| Supermercado | $100.000 | hasta 2 km | $10.000 | $5.000 | $1.000 | $1.640 | $2.360 |
+
+En estas hipótesis, 100 pedidos de comida de $30.000 y 100 de $100.000 (todos hasta 2 km) suman **$76.000** después de esos conceptos y antes de otros costos; 100 de $45.000 y 100 de $70.000 suman **−$86.000**. No son una previsión de mezcla real. El umbral matemático orientativo por pedido, bajo estos mismos supuestos y antes de los costos omitidos, es cerca de $61.482 en comida hasta 2 km, $74.445 en comida a 3,2 km y $73.778 en supermercado hasta 2 km. **No son mínimos de pedido propuestos ni garantizan ganancia**: un resultado positivo puede desaparecer al sumar los costos faltantes. Mantener el domicilio gratis en todos los pedidos y el pago ofrecido al repartidor; cualquier cambio a otras reglas comerciales requiere aprobación de Daniel.
+
+## 6. Reglas de uso
 
 - Estas tarifas viven en datos (`commission_rules` versionadas + tarifas de zona), nunca en código:
   cambiarlas mañana no exige publicar la app, y cada pedido conserva la suya.
