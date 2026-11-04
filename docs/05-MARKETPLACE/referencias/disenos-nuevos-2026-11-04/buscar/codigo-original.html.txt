@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+
+<html lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>Explorar | Velzia Riosucio</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {},
+          borderRadius: {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          spacing: {},
+          fontFamily: {
+            "headline": ["Plus Jakarta Sans", "sans-serif"],
+            "display": ["Plus Jakarta Sans", "sans-serif"],
+            "body": ["Plus Jakarta Sans", "sans-serif"],
+            "label": ["Plus Jakarta Sans", "sans-serif"]
+          },
+          fontSize: {}
+        },
+      },
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #fbf8ff;
+      color: #171717;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      display: inline-block;
+      vertical-align: middle;
+      line-height: 1;
+    }
+    .material-symbols-outlined.fill-icon {
+      font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .hide-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .hide-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<meta content="mobile_tab" name="shell-type"/><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-[#fbf8ff] text-[#171717] min-h-screen flex flex-col justify-between antialiased selection:bg-orange-100 selection:text-orange-900">
+<!-- WRAPPER: Mobile Container -->
+<div class="w-full max-w-[420px] mx-auto min-h-screen bg-[#fbf8ff] flex flex-col relative pb-24 shadow-sm">
+<!-- 1. TOP APP BAR (Shared Component Anchor) -->
+<header class="sticky top-0 z-40 w-full flex items-center justify-between px-4 h-14 bg-white/95 backdrop-blur-md border-b border-[#e4e4e7] transition-all">
+<!-- Address selector -->
+<button aria-label="Cambiar dirección" class="flex items-center gap-1.5 text-left active:scale-95 transition-transform duration-150 group">
+<span class="material-symbols-outlined text-[#71717a] text-[20px] shrink-0" data-icon="location_on">location_on</span>
+<div class="flex items-center gap-1">
+<span class="font-headline text-sm font-bold tracking-tight text-[#171717] max-w-[180px] truncate">Cra. 15 #18-20, Riosucio</span>
+<span class="material-symbols-outlined text-[#71717a] text-[18px] group-hover:text-[#171717] transition-colors" data-icon="keyboard_arrow_down">keyboard_arrow_down</span>
+</div>
+</button>
+<!-- Trailing utility actions -->
+<div class="flex items-center gap-2">
+<!-- HOTS Diamond button -->
+<button aria-label="Ofertas y novedades de Riosucio" class="w-9 h-9 rounded-full border border-[#e4e4e7] flex items-center justify-center text-[#171717] hover:bg-zinc-50 active:scale-95 transition-transform duration-150">
+<span class="material-symbols-outlined text-[19px]" data-icon="diamond">diamond</span>
+</button>
+<!-- Shopping cart with ACCENT 1: Cart Badge (#f2460d) -->
+<button aria-label="Carrito de compras" class="w-9 h-9 rounded-full border border-[#e4e4e7] flex items-center justify-center text-[#171717] relative hover:bg-zinc-50 active:scale-95 transition-transform duration-150">
+<span class="material-symbols-outlined text-[20px]" data-icon="shopping_bag">shopping_bag</span>
+<!-- Orange Accent Usage #1: Cart count badge -->
+<span class="absolute -top-1 -right-1 bg-[#f2460d] text-white text-[11px] font-bold w-4 h-4 rounded-full flex items-center justify-center leading-none shadow-sm">2</span>
+</button>
+</div>
+</header>
+<!-- MAIN DISCOVERY CANVAS -->
+<main class="flex-1 px-4 pt-4 pb-6 space-y-5"><div class="flex flex-col w-full space-y-4">
+<!-- SEARCH BAR ACTIVE HEADER -->
+<section class="flex items-center gap-2">
+<div class="flex-1 flex items-center bg-white rounded-full px-3.5 py-2 shadow-sm">
+<span class="material-symbols-outlined text-zinc-400 text-[20px] shrink-0">search</span>
+<input aria-label="Buscar en Velzia Riosucio" class="flex-1 bg-transparent px-2.5 text-sm text-zinc-900 font-headline font-semibold border-none focus:outline-none focus:ring-0 p-0" id="search-input" type="text" value="Cargador tipo C"/>
+<button aria-label="Borrar texto de búsqueda" class="w-6 h-6 rounded-full bg-zinc-100 flex items-center justify-center text-zinc-500 hover:text-zinc-900 active:scale-90 transition-transform" id="clear-search-btn">
+<span class="material-symbols-outlined text-[16px]">close</span>
+</button>
+</div>
+<!-- Advanced Filter Trigger Button with badge -->
+<button aria-label="Filtros avanzados (2 activos)" class="relative w-10 h-10 rounded-full bg-white shadow-sm flex items-center justify-center text-zinc-800 active:scale-95 transition-transform shrink-0" id="filters-modal-btn">
+<span class="material-symbols-outlined text-[20px]">tune</span>
+<span class="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-[#f2460d] text-white text-[10px] font-bold flex items-center justify-center shadow-sm">2</span>
+</button>
+</section>
+<!-- QUICK FILTER CHIPS (Horizontal Scrollable) -->
+<section aria-label="Filtros rápidos" class="overflow-x-auto hide-scrollbar -mx-4 px-4 flex items-center gap-2">
+<button class="shrink-0 h-9 px-3.5 rounded-full bg-zinc-900 text-white text-xs font-semibold flex items-center gap-1.5 shadow-sm active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-[16px]">tune</span>
+<span>Filtros (2)</span>
+</button>
+<button class="shrink-0 h-9 px-3.5 rounded-full bg-zinc-900 text-white text-xs font-semibold flex items-center gap-1 shadow-sm active:scale-95 transition-transform"><span>Entrega 35–55 min</span>
+<span class="material-symbols-outlined text-[14px]">check</span></button>
+<button class="shrink-0 h-9 px-3.5 rounded-full bg-zinc-100 hover:bg-zinc-200 text-zinc-600 text-xs font-semibold transition-colors active:scale-95">
+      Envío gratis
+    </button>
+<button class="shrink-0 h-9 px-3.5 rounded-full bg-zinc-100 hover:bg-zinc-200 text-zinc-600 text-xs font-semibold transition-colors active:scale-95">
+      Tiendas oficiales
+    </button>
+<button class="shrink-0 h-9 px-3.5 rounded-full bg-zinc-100 hover:bg-zinc-200 text-zinc-600 text-xs font-semibold transition-colors active:scale-95">
+      Menor precio
+    </button>
+<button class="shrink-0 h-9 px-3.5 rounded-full bg-zinc-100 hover:bg-zinc-200 text-zinc-600 text-xs font-semibold transition-colors active:scale-95">
+      En casco urbano
+    </button>
+</section>
+<!-- RESULT TABS -->
+<section aria-label="Segmentación de resultados" class="flex items-center gap-2 pt-1" role="tablist">
+<button aria-selected="true" class="flex-1 py-2 px-3 rounded-full text-center text-xs font-bold bg-zinc-900 text-white transition-all shadow-sm" role="tab">
+      Productos (18)
+    </button>
+<button aria-selected="false" class="flex-1 py-2 px-3 rounded-full text-center text-xs font-semibold bg-white text-zinc-600 hover:text-zinc-900 shadow-sm transition-all" role="tab">
+      Tiendas (4)
+    </button>
+<button aria-selected="false" class="flex-1 py-2 px-3 rounded-full text-center text-xs font-semibold bg-white text-zinc-600 hover:text-zinc-900 shadow-sm transition-all" role="tab">
+      Marcas (2)
+    </button>
+</section>
+<!-- RESULTS COUNT & SORTING SELECTOR -->
+<div class="flex items-center justify-between pt-1">
+<p class="text-xs font-medium text-zinc-500 font-headline">
+<span class="font-bold text-zinc-900">18 productos</span> en Riosucio
+    </p>
+<button class="flex items-center gap-1 text-xs font-semibold text-zinc-800 bg-white px-2.5 py-1.5 rounded-full shadow-sm active:scale-95 transition-transform">
+<span>Relevancia</span>
+<span class="material-symbols-outlined text-[16px] text-zinc-500">keyboard_arrow_down</span>
+</button>
+</div>
+<!-- PRODUCTS GRID -->
+<div class="grid grid-cols-2 gap-3">
+<!-- Product 1 -->
+<article class="bg-white rounded-2xl p-3 flex flex-col justify-between shadow-sm relative group">
+<div>
+<div class="relative w-full aspect-square rounded-xl overflow-hidden bg-zinc-100 mb-2.5">
+<img alt="Kit Cable Tipo C Carga Rápida 65W" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Modern USB Type C fast charging cable set 65W braided white and orange accents against a warm wooden tabletop with soft natural lighting in a clean product studio photograph." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBhgyoNpzZlpUhjW5127YNnZ_SDQZtDwqIc7s7BUrCU8Ppbfl8fvM7EnNH0YzOecbpR_QEzAgfStAHPZqIPOYoKxGsskxcATyqEF6mudQKHAS-LY90rxZiYP0Pt-EguwecRZyqJsqv4eNm7bfJ_VCueSH3jCv8yfZoYGyqp8o9gpHIdc9-v-s6VCX_erEmCGbb943mCAMuxH_SKxTIEg9kiCSkB_Vv9rOwNvs_i-ymF"/>
+<span class="absolute top-2 left-2 bg-zinc-900/90 backdrop-blur-sm text-white text-[10px] font-bold px-2 py-0.5 rounded-full">
+            65W Turbo
+          </span>
+<button aria-label="Guardar en favoritos" class="absolute top-2 right-2 w-7 h-7 rounded-full bg-white/90 backdrop-blur-sm flex items-center justify-center text-zinc-600 hover:text-[#f2460d] active:scale-90 transition-transform">
+<span class="material-symbols-outlined text-[17px]">favorite</span>
+</button>
+</div>
+<p class="text-[11px] font-semibold text-zinc-400 uppercase tracking-wider truncate mb-0.5">TecnoMundo Caldas</p>
+<h3 class="font-headline text-xs font-bold text-zinc-900 line-clamp-2 leading-tight mb-1.5">
+          Kit Cable Tipo C Carga Rápida 65W
+        </h3>
+<p class="text-[11px] text-zinc-500 mb-2">
+          4,9 ★ · <span class="text-zinc-600 font-medium">30 min</span>
+</p>
+</div>
+<div class="flex items-center justify-between mt-1 pt-1.5">
+<span class="font-headline text-sm font-extrabold text-zinc-900">$ 22.000</span>
+<button aria-label="Agregar Kit Cable Tipo C al pedido" class="w-8 h-8 rounded-full bg-[#f2460d] text-white flex items-center justify-center hover:opacity-95 active:scale-90 transition-transform shadow-sm">
+<span class="material-symbols-outlined text-[20px] font-bold">add</span>
+</button>
+</div>
+</article>
+<!-- Product 2 -->
+<article class="bg-white rounded-2xl p-3 flex flex-col justify-between shadow-sm relative group">
+<div>
+<div class="relative w-full aspect-square rounded-xl overflow-hidden bg-zinc-100 mb-2.5">
+<img alt="Adaptador Cubo 20W USB-C Original" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Original white 20W USB-C wall charger power adapter block clean studio product photography on minimalist clean backdrop with soft shadows." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB7uFjIJ9to4Pt7hgxAGIJTqnj0cFGi74_Rnv1IIv5-HUJZOKp-V3CfmrskDN-WqF-cmHxWP6DQHwI5zIq2Ri_CoMbHN7LzYP9ISMRuW5ydZAi5OgITUmfbZ_K759Fbucd47q_dDcCFcUOZQPh0SsP2KasgLmXFRqLwozbQGEoBaXUa2d4j3N2mJpE6mTQBEXBJyKvmjd7vb8j-1OV6I_2w5fmXhhuxvdTIcnkUPfep"/>
+<span class="absolute top-2 left-2 bg-emerald-700/90 backdrop-blur-sm text-white text-[10px] font-bold px-2 py-0.5 rounded-full flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[11px]">verified</span> Oficial
+          </span>
+<button aria-label="Guardar en favoritos" class="absolute top-2 right-2 w-7 h-7 rounded-full bg-white/90 backdrop-blur-sm flex items-center justify-center text-zinc-600 hover:text-[#f2460d] active:scale-90 transition-transform">
+<span class="material-symbols-outlined text-[17px]">favorite</span>
+</button>
+</div>
+<p class="text-[11px] font-semibold text-zinc-400 uppercase tracking-wider truncate mb-0.5">Xiaomi Store</p>
+<h3 class="font-headline text-xs font-bold text-zinc-900 line-clamp-2 leading-tight mb-1.5">
+          Adaptador Cubo 20W USB-C Original
+        </h3>
+<p class="text-[11px] text-zinc-500 mb-2">4,8 ★ · <span class="text-zinc-600 font-medium">35–50 min</span></p>
+</div>
+<div class="flex items-center justify-between mt-1 pt-1.5">
+<span class="font-headline text-sm font-extrabold text-zinc-900">$ 45.000</span>
+<button aria-label="Agregar Adaptador Cubo al pedido" class="w-8 h-8 rounded-full bg-[#f2460d] text-white flex items-center justify-center hover:opacity-95 active:scale-90 transition-transform shadow-sm">
+<span class="material-symbols-outlined text-[20px] font-bold">add</span>
+</button>
+</div>
+</article>
+</div>
+<!-- EMBEDDED LOCAL MERCHANT CARD -->
+<section class="bg-white rounded-2xl p-3.5 shadow-sm space-y-3">
+<div class="flex items-start justify-between">
+<div class="flex gap-3">
+<div class="w-12 h-12 rounded-xl overflow-hidden bg-zinc-100 shrink-0">
+<img alt="Fachada TecnoMundo Caldas" class="w-full h-full object-cover" data-alt="Interior storefront of an organized local electronics and phone repair boutique in Riosucio Caldas with clean glass display cases glowing warm light." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD_J0jNT-XYyU5cPLHE3oPeYPpQaNQQae9akU4AHlAUHH2iFyDqKGnpzDFY0r0htTZsRekF6X61c4utSzujy5MXqQfWiGgTY90xgNB2nXc-jBeEoz1UUgq-Og-mYue9-yxgCJNoNmeq_tSfz527Eh4xWYcGYzCshR-2G0GSceo0m_vITItOHMWyDrd5DvPIPr_09kmHwFPfvleDZtdOOQqxRid7S-66Tgo8_tMVrt0C"/>
+</div>
+<div>
+<div class="flex items-center gap-1.5">
+<h3 class="font-headline text-sm font-bold text-zinc-900">TecnoMundo Caldas</h3>
+<span class="material-symbols-outlined text-blue-600 text-[16px]">verified</span>
+</div>
+<p class="text-xs text-zinc-500 line-clamp-1 mt-0.5">
+            Cra. 7 con Cll. 10 · A 4 cuadras del Parque Principal
+          </p>
+<div class="flex items-center gap-2 mt-1 text-xs text-zinc-500"><span class="font-semibold text-zinc-800 flex items-center gap-0.5">
+<span class="material-symbols-outlined text-amber-500 text-[14px]">star</span> 4,9
+</span>
+<span>·</span>
+<span>(180+)</span>
+<span>·</span>
+<span class="text-emerald-700 font-semibold">Abierto</span>
+<span>·</span>
+<span>35–55 min (según tráfico)</span></div>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between pt-1">
+<span class="text-[11px] text-zinc-500 bg-zinc-100 px-2.5 py-1 rounded-full">
+        Envío $ 3.000 casco urbano
+      </span>
+<button class="h-8 px-3 rounded-full bg-zinc-900 hover:bg-zinc-800 text-white text-xs font-semibold flex items-center gap-1 active:scale-95 transition-transform">
+<span>Ver tienda</span>
+<span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</button>
+</div>
+</section>
+<!-- PRODUCTS GRID CONTINUATION -->
+<div class="grid grid-cols-2 gap-3">
+<!-- Product 3 -->
+<article class="bg-white rounded-2xl p-3 flex flex-col justify-between shadow-sm relative group">
+<div>
+<div class="relative w-full aspect-square rounded-xl overflow-hidden bg-zinc-100 mb-2.5">
+<img alt="Cable Trenzado Uso Rudo 2 Metros" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Durable dark braided heavy duty USB-C charging cable 2 meters coiled neatly on minimalist slate gray surface with warm sidelighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBUkDXm9P5aiIIHItP1Dv4OHTnlKjy5VQCJq2VF5gPmAIOEEd_vuDGVwtSroIlADgURGqdSL3pRnmO0NH4ngFkEmlxovMDg5UtrtAyviJHR_likQVvhXmlaZuUmdwkbX-N65oKaHY1QbLPHrCy6ZMXXWXMqoZsBJn3E20ZvOd3rKpLKB4xn89IJSGHkzrqjLAwx6_lQwkuDn9OnCOx3NydFepckspjIAJs6kr9l1lI-"/>
+<span class="absolute top-2 left-2 bg-zinc-900/90 backdrop-blur-sm text-white text-[10px] font-bold px-2 py-0.5 rounded-full">
+            2 Metros
+          </span>
+<button aria-label="Guardar en favoritos" class="absolute top-2 right-2 w-7 h-7 rounded-full bg-white/90 backdrop-blur-sm flex items-center justify-center text-zinc-600 hover:text-[#f2460d] active:scale-90 transition-transform">
+<span class="material-symbols-outlined text-[17px]">favorite</span>
+</button>
+</div>
+<p class="text-[11px] font-semibold text-zinc-400 uppercase tracking-wider truncate mb-0.5">TecnoMundo Caldas</p>
+<h3 class="font-headline text-xs font-bold text-zinc-900 line-clamp-2 leading-tight mb-1.5">
+          Cable Trenzado Uso Rudo 2 Metros
+        </h3>
+<p class="text-[11px] text-zinc-500 mb-2">
+          Entrega hoy · <span class="text-zinc-600 font-medium">25 min</span>
+</p>
+</div>
+<div class="flex items-center justify-between mt-1 pt-1.5">
+<span class="font-headline text-sm font-extrabold text-zinc-900">$ 18.500</span>
+<button aria-label="Agregar Cable Trenzado al pedido" class="w-8 h-8 rounded-full bg-[#f2460d] text-white flex items-center justify-center hover:opacity-95 active:scale-90 transition-transform shadow-sm">
+<span class="material-symbols-outlined text-[20px] font-bold">add</span>
+</button>
+</div>
+</article>
+<!-- Product 4 -->
+<article class="bg-white rounded-2xl p-3 flex flex-col justify-between shadow-sm relative group">
+<div>
+<div class="relative w-full aspect-square rounded-xl overflow-hidden bg-zinc-100 mb-2.5">
+<img alt="Power Bank Batería Portátil 10000mAh" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Slim matte black 10000mAh portable power bank with dual USB-C ports on polished desk surface, subtle warm lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCi9tyHXd_Molg4V1SPKPp6xmgRmAcIGqZxvHYPwXwIxs_IEB7gBx2HnfneseG3CRuq7w9BJZMvwolWLApJ075vrvhxGPo7-KwStfCN30Vg-4-DAyd3ZEe99ir1opVcvjNVJRcSwUAsCE_6CvOkgSfpeRqfwks-M1AEn6iAGNh7wWrZy0F3hlai91Dg5KEy61agSwHBYdtP6xW2Hph5l93KVQ1RaS3P3XryUcRdKRl4"/>
+<button aria-label="Guardar en favoritos" class="absolute top-2 right-2 w-7 h-7 rounded-full bg-white/90 backdrop-blur-sm flex items-center justify-center text-zinc-600 hover:text-[#f2460d] active:scale-90 transition-transform">
+<span class="material-symbols-outlined text-[17px]">favorite</span>
+</button>
+</div>
+<p class="text-[11px] font-semibold text-zinc-400 uppercase tracking-wider truncate mb-0.5">TecnoMundo Caldas</p>
+<h3 class="font-headline text-xs font-bold text-zinc-900 line-clamp-2 leading-tight mb-1.5">
+          Power Bank Portátil 10000mAh
+        </h3>
+<p class="text-[11px] text-zinc-500 mb-2">
+          4,8 ★ · <span class="text-zinc-600 font-medium">35 min</span>
+</p>
+</div>
+<div class="flex items-center justify-between mt-1 pt-1.5">
+<span class="font-headline text-sm font-extrabold text-zinc-900">$ 58.000</span>
+<button aria-label="Agregar Power Bank al pedido" class="w-8 h-8 rounded-full bg-[#f2460d] text-white flex items-center justify-center hover:opacity-95 active:scale-90 transition-transform shadow-sm">
+<span class="material-symbols-outlined text-[20px] font-bold">add</span>
+</button>
+</div>
+</article>
+</div>
+<!-- MULTIVERTICAL DISCOVERY SECTION: "Otros clientes también buscaron en Riosucio" -->
+<section class="bg-white rounded-2xl p-4 shadow-sm space-y-3 mt-1">
+<div class="flex items-center justify-between">
+<h2 class="font-headline text-sm font-bold text-zinc-900">
+        Otros también buscaron en Riosucio
+      </h2>
+<span class="material-symbols-outlined text-zinc-400 text-[18px]">trending_up</span>
+</div>
+<div class="flex flex-wrap gap-2">
+<button class="px-3 py-1.5 rounded-full bg-zinc-100 hover:bg-zinc-200 text-xs font-semibold text-zinc-700 active:scale-95 transition-transform flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[15px] text-zinc-500">headphones</span>
+        Audífonos Bluetooth
+      </button>
+<button class="px-3 py-1.5 rounded-full bg-zinc-100 hover:bg-zinc-200 text-xs font-semibold text-zinc-700 active:scale-95 transition-transform flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[15px] text-zinc-500">phonelink_setup</span>
+        Vidrio templado
+      </button>
+<button class="px-3 py-1.5 rounded-full bg-zinc-100 hover:bg-zinc-200 text-xs font-semibold text-zinc-700 active:scale-95 transition-transform flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[15px] text-zinc-500">pets</span>
+        Concentrado Dog Chow
+      </button>
+<button class="px-3 py-1.5 rounded-full bg-zinc-100 hover:bg-zinc-200 text-xs font-semibold text-zinc-700 active:scale-95 transition-transform flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[15px] text-zinc-500">egg</span>
+        Canasta de huevos
+      </button>
+<button class="px-3 py-1.5 rounded-full bg-zinc-100 hover:bg-zinc-200 text-xs font-semibold text-zinc-700 active:scale-95 transition-transform flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[15px] text-zinc-500">bakery_dining</span>
+        Arepas de choclo
+      </button>
+</div>
+</section>
+<!-- LOCAL MICRO-INTERACTION SCRIPT -->
+<script>
+    (function() {
+      const searchInput = document.getElementById('search-input');
+      const clearBtn = document.getElementById('clear-search-btn');
+
+      if (clearBtn && searchInput) {
+        clearBtn.addEventListener('click', () => {
+          searchInput.value = '';
+          searchInput.focus();
+        });
+      }
+
+      // Add feedback to add buttons
+      const addBtns = document.querySelectorAll('button[aria-label^="Agregar"]');
+      addBtns.forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const icon = btn.querySelector('.material-symbols-outlined');
+          if (icon) {
+            const originalText = icon.textContent;
+            icon.textContent = 'check';
+            btn.classList.add('bg-emerald-600');
+            btn.classList.remove('bg-[#f2460d]');
+            setTimeout(() => {
+              icon.textContent = originalText;
+              btn.classList.remove('bg-emerald-600');
+              btn.classList.add('bg-[#f2460d]');
+            }, 900);
+          }
+        });
+      });
+    })();
+  </script>
+</div></main>
+<!-- 8. BOTTOM NAVIGATION BAR (Shared Component Anchor) -->
+<!-- Prohibited border lines resolved via subtle elevation; active item: Explorar -->
+<nav aria-label="Navegación principal" class="fixed bottom-0 left-0 right-0 max-w-[420px] mx-auto z-50 flex items-center justify-around h-16 px-2 bg-white shadow-[0_-2px_8px_rgba(23,23,23,0.04)]">
+<!-- Tab 1: Inicio -->
+<a class="flex flex-col items-center justify-center text-[#71717a] font-normal hover:text-[#171717] transition-colors active:scale-95 duration-150 flex-1" href="#">
+<span class="material-symbols-outlined text-[22px]" data-icon="home">home</span>
+<span class="font-headline text-xs font-semibold mt-0.5">Inicio</span>
+</a>
+<!-- Tab 2: Explorar (ACTIVE STATE: ink text + orange dot #f2460d) -->
+<!-- Orange Accent Usage #2: Active navigation indicator dot -->
+<a class="flex flex-col items-center justify-center text-[#171717] font-bold active:scale-95 transition-transform duration-150 flex-1 relative after:content-[''] after:w-1 after:h-1 after:bg-[#f2460d] after:rounded-full after:mt-1" href="#">
+<span class="material-symbols-outlined text-[22px] fill-icon text-[#171717]" data-icon="explore">explore</span>
+<span class="font-headline text-xs font-semibold mt-0.5">Explorar</span>
+</a>
+<!-- Tab 3: Pedidos -->
+<a class="flex flex-col items-center justify-center text-[#71717a] font-normal hover:text-[#171717] transition-colors active:scale-95 duration-150 flex-1" href="#">
+<span class="material-symbols-outlined text-[22px]" data-icon="receipt_long">receipt_long</span>
+<span class="font-headline text-xs font-semibold mt-0.5">Pedidos</span>
+</a>
+<!-- Tab 4: Buscar -->
+<a class="flex flex-col items-center justify-center text-[#71717a] font-normal hover:text-[#171717] transition-colors active:scale-95 duration-150 flex-1" href="#">
+<span class="material-symbols-outlined text-[22px]" data-icon="search">search</span>
+<span class="font-headline text-xs font-semibold mt-0.5">Buscar</span>
+</a>
+<!-- Tab 5: Perfil -->
+<a class="flex flex-col items-center justify-center text-[#71717a] font-normal hover:text-[#171717] transition-colors active:scale-95 duration-150 flex-1" href="#">
+<span class="material-symbols-outlined text-[22px]" data-icon="person">person</span>
+<span class="font-headline text-xs font-semibold mt-0.5">Perfil</span>
+</a>
+</nav>
+</div>
+</body></html>

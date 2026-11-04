@@ -5,6 +5,31 @@ planear el prototipo y detectar huecos antes de dibujar. Las pantallas reales de
 apps y la consola no se programan hasta que Daniel apruebe su maqueta pantalla por
 pantalla. Los nombres y números de ejemplo no son datos de personas reales.
 
+## Nueva serie de diseños del cliente — revisión inicial
+
+Daniel decidió reiniciar la dirección visual y compartió diez ZIP el 4 de noviembre. Las capturas y los HTML (solo espacios finales normalizados) se conservan en `referencias/disenos-nuevos-2026-11-04/`; los diez ZIP comparten una guía idéntica, guardada una sola vez. Se revisaron las capturas y el contenido, no se probaron interacciones ni datos reales. Las imágenes y nombres son de ejemplo. El código exportado no equivale a implementación móvil. La serie está pendiente de revisión y aprobación pantalla por pantalla; [VLZ-103](https://linear.app/jhoan-rivera/issue/VLZ-103/cliente-revisar-y-programar-la-nueva-serie-de-disenos-de-velzia) recoge el trabajo futuro. No se debe asumir que todo texto de ejemplo constituye una regla aprobada.
+
+| ZIP | Contenido observado | Archivo local |
+|---|---|---|
+| [Inicio multicategoría](https://drive.google.com/file/d/18b3MAEL3ISAOlApXJWzNBG5PMvrUdD_c/view) | Inicio con categorías, volver a pedir y productos de distintos rubros. | `inicio/` |
+| [Explorar multicategoría](https://drive.google.com/file/d/1qzJWVT0SOFN2apF1xwVR6NW9XbmQxUvr/view) | Categorías, destacados y comercios. | `explorar/` |
+| [Resultados de búsqueda](https://drive.google.com/file/d/1XPpMJ5eQ-C7i7vrzblpS_ecZAzIXkq5j/view) | Resultados por productos, tiendas y marcas. | `buscar/` |
+| [perfil.zip](https://drive.google.com/file/d/103U7yDuzVOk0vPyr9yfyWpn4b6ytKMep/view) | Contiene **Ayuda y soporte**, no la pantalla de perfil. | `perfil/` |
+| [Chat de soporte](https://drive.google.com/file/d/16wyPOmn8Cl67fvt2r5PRz0sRwMPLCNGE/view) | Conversación de ejemplo sobre un artículo faltante. | `soporte/` |
+| [Método de pago](https://drive.google.com/file/d/1Cfuw2nGBus5rrsV1J_YfeNnV2IOclo7Q/view) | Opciones de pago y desglose de ejemplo. | `pagos/` |
+| [Seguimiento en vivo](https://drive.google.com/file/d/14O4tnxK5ZWrWRKtce4lN3iF18MIW86_b/view) | Mapa, estados, ejemplo de anonimato y asistencia crítica. | `seguimiento/` |
+| [Pedido entregado y calificación](https://drive.google.com/file/d/19b95jfI1ROZmll9v2eLOBezBlDROQYBI/view) | Entrega, reseña al comercio y reporte de problemas. | `calificacion/` |
+| [Recompensas y descuentos](https://drive.google.com/file/d/1KfqALE2uTkKUfJHIHNU-5n_VeUGKWsUm/view) | Puntos, rachas y premios propuestos. | `recompensas/` |
+| [Historial de pedidos](https://drive.google.com/file/d/1snWd_XMwSaoHjIC9D1FV5TDzXr9PcUNt/view) | Pedido en curso e historial. | `historial/` |
+
+**Cuestiones para conversar, no decisiones nuevas:**
+
+- El diseño de seguimiento bloquea la «asistencia crítica / botón de pánico» hasta cuatro horas y limita su uso; no se debe implementar esa condición como regla de seguridad sin discutirla. La anonimización y la restricción de contacto con repartidor también necesitan definición; el HTML contiene contenido no necesariamente visible en la captura.
+- En método de pago $68.700 + $3.000 = $71.700, pero el total central dice $74.700 y el cambio de $25.300 para $100.000 sigue ese otro total. No usar datos ficticios. Efectivo, Nequi/Daviplata/llave y datáfono requieren decisiones e integración; una imagen de comprobante no demuestra pago. El saldo Velzia mencionado en soporte no implica aprobación de cartera.
+- Varias capturas muestran envío gratis, tarifas de ejemplo por debajo de la base de $4.500, garantías, tiempos, identidad verificada, saldos o reembolsos como hechos; ninguno se considera oferta ni capacidad real por aparecer en la imagen. Puntos, niveles, rachas y su financiación están pendientes de decisión; distinguir las reglas ya acordadas de cupones Velzia.
+- Aparece un botón fijo «Confirmar pedido» en seguimiento, soporte y entrega ya completada; revisar su pertinencia. La captura de calificación muestra solo reseña al comercio; sigue vigente el acuerdo de doble calificación separada tras entrega verificada, con calificación del repartidor privada y sin afectar su pago.
+- Las referencias visuales anteriores no deben asumirse vigentes frente al reinicio. No se han borrado; precisar con Daniel cuáles reemplazar y si el alcance incluye sus ZIP de Drive, en especial las pantallas que no tengan sustituto nuevo. Los acuerdos de negocio no cambian automáticamente por el reinicio visual.
+
 ## Cómo leerlo
 
 Cada código identifica una **pantalla o estado de diseño**, no una URL ni una promesa
