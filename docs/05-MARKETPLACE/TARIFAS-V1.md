@@ -1,9 +1,10 @@
 # Tarifas del piloto — decisión actual y antecedentes (VLZ-37)
 
-> **Actualización del 4 de noviembre de 2026:** Daniel decidió que **todos los domicilios son gratis para el cliente y Velzia asume el costo completo del repartidor**. Esto sustituye el cobro de domicilio al cliente aprobado el 28 de octubre, incluidas sus fórmulas para zona de promesa y cobertura extendida. El repartidor sigue recibiendo lo ofrecido, sin descuentos. Las demás condiciones de cobertura y de compra no cambian automáticamente por esta decisión. La implementación y su viabilidad financiera y operativa están pendientes.
+> **Decisión posterior del 4 de noviembre de 2026:** Daniel sustituyó el domicilio gratis universal durante el lanzamiento de tres meses: el cliente paga una parte, Velzia puede subsidiar promociones puntuales y la gratuidad se reserva para pedidos que puedan sostenerla. El comercio no paga un cargo adicional obligatorio por el domicilio: cualquier aporte sale de la comisión de Velzia. El repartidor recibe íntegro lo ofrecido. El importe ordinario al cliente, sus fórmulas y las condiciones de promociones siguen por definir; no se reactivan automáticamente las tarifas históricas. Cobertura, mínimo y comisiones no cambian por defecto. Implementación y liquidación pendientes.
 
-> Todos los montos en COP. **Aprobadas por el fundador el 2026-10-28** (paquete v1 tal como se
-> propuso). Estas tarifas son la **versión 1** de las `commission_rules`: al confirmarse cada
+> Todos los montos en COP. El paquete del 2026-10-28 queda sujeto a las decisiones posteriores;
+> la comisión v1 documentada continúa mientras no se confirme otra. Las `commission_rules` se
+> versionarán: al confirmarse cada
 > pedido, la regla aplicada queda congelada en el pedido y no cambia después.
 >
 > **Acceso al marketplace:** entrar **no cobra mensualidad**. La comisión por venta es el costo
@@ -22,7 +23,7 @@
 | Ropa, tiendas y demás | **12%** |
 | Comercio negociado | Solo con aprobación del operador y registro del motivo |
 
-**Domicilio al cliente: $0 en todos los pedidos.** Velzia asume el costo completo del repartidor. No es una promoción condicionada ni un cargo recuperado como domicilio en el total del cliente. Esto no modifica automáticamente otras políticas o condiciones existentes.
+**Domicilio al cliente durante el lanzamiento:** paga una parte por definir, mostrada antes de confirmar. Velzia puede asumir una parte con cargo a su comisión en promociones puntuales; la gratuidad es excepcional y depende de viabilidad. Sin cobro adicional obligatorio al comercio, y sin reducir lo ofrecido al repartidor. Ni el subsidio ni el aporte del cliente son un valor fijo aprobado.
 
 **Antecedente, ya sustituido:** el cliente pagaba $4.500 por los primeros 2 km más $800 por km adicional iniciado; en cobertura extendida se agregaba 40% con mínimo $7.000. Estas cifras no deben presentarse ni cobrarse como tarifa vigente al cliente.
 
@@ -44,9 +45,17 @@
 
 ## 2. Pago y financiación del domicilio
 
-El cliente paga **$0 de domicilio**. Velzia paga íntegramente al repartidor el importe ofrecido para la ruta: el repartidor no financia el domicilio ni recibe descuentos. La comisión al comercio y el pago mediante Mercado Pago Connect siguen siendo la dirección documentada, pero no se presupone que la comisión cubra siempre ese costo. La liquidación, el momento del pago, el manejo de fondos y el mecanismo de financiación de Velzia deben verificarse con Mercado Pago y validarse antes de implementación; no se asume custodia ni que exista integración real. La referencia de Daniel a «12% al cobro al domiciliario» queda por aclarar; no cambiar ni reinterpretar la comisión de comercio sin confirmación.
+El cliente paga una parte del domicilio y el comercio no paga un cargo adicional obligatorio; cualquier subsidio de Velzia proviene de la comisión y queda sujeto a la viabilidad de la promoción. El importe ordinario y la fórmula exacta del cliente aún no están definidos. Velzia debe garantizar al repartidor el importe íntegro ofrecido: el repartidor no financia el domicilio ni recibe descuentos. La liquidación, el momento del pago, el manejo de fondos y el mecanismo de financiación deben verificarse con Mercado Pago Connect antes de implementar; no se asume custodia ni integración real. El 15% aparece en un ejemplo de Daniel, no se ha confirmado como sustitución del 12% de comida/tiendas y 10% de supermercado; aclarar también su referencia anterior al «12% al cobro al domiciliario».
 
-## 3. Simulaciones actualizadas — antes de otros costos
+## 3. Simulación ilustrativa del costo compartido — antes de otros costos
+
+Pedido de comida $30.000 y ruta de hasta 2 km: el repartidor recibe **$5.000**. Ejemplo de una promoción puntual, no tarifa aprobada: $4.000 aporta el cliente y $1.000 aporta Velzia desde su comisión; el comercio no paga otra tarifa. Con comisión documentada de 12% ($3.600) y reserva de incentivos del repartidor del 10% de la comisión ($360), a Velzia le quedan **$2.240 antes de infraestructura y otros costos**. Con el 15% citado como ejemplo ($4.500), reserva $450 y quedan **$3.050** antes de esos costos; 15% no está aprobado como comisión nueva. La suma $4.000 + $1.000 financia el reparto completo y no debe restarse otra vez el pago completo al calcular el remanente.
+
+Si se añade la asignación ilustrativa de infraestructura de $1.640 por pedido del piloto de 200 pedidos en 90 días, quedarían $600 con 12% o $1.410 con 15%, antes de recompensas del cliente, costos de pago, soporte, impuestos y otros costos: no es utilidad final ni garantía de cero pérdidas. Sin promoción ni subsidio, podría ilustrarse un cliente que cubra los $5.000 completos, pero la tarifa ordinaria aún requiere decisión. El ejemplo de Daniel de repartidor $3.500 no reemplaza el pago base documentado de $5.000.
+
+## 4. Antecedentes: simulaciones de domicilio gratis universal
+
+**Histórico:** estas simulaciones fueron realizadas antes de la decisión de cobrar una parte al cliente; no describen las reglas actuales.
 
 Ejemplos orientativos con las comisiones y pagos de la tabla anterior y la bolsa de incentivos del repartidor del 10% de la comisión. No incluyen impuestos, tarifas de Mercado Pago, recompensas del cliente, cancelaciones ni otros costos. No establecen que el servicio ya esté disponible ni garantizan rentabilidad.
 
@@ -57,9 +66,9 @@ Ejemplos orientativos con las comisiones y pagos de la tabla anterior y la bolsa
 | Supermercado, 1 km | $20.000 | $2.000 | $0 | $5.000 | $200 | **−$3.200** |
 | Comida, extendida 6 km | $60.000 | $7.200 | $0 | $10.100 | $720 | **−$3.620** |
 
-Las estimaciones anteriores que incluían un pago de domicilio del cliente son históricas y ya no sirven para proyectar ingresos.
+Estos ejemplos suponían domicilio gratis universal; no deben usarse como proyección actual de ingresos sin recalcular el cobro y cualquier subsidio aplicable.
 
-## 4. Proyección orientativa del piloto (200 pedidos)
+## 5. Antecedente: proyección con domicilio gratis (200 pedidos)
 
 Con los mismos supuestos anteriores de $45.000 en productos, comisión media 11,5% y pago medio $5.600 al repartidor, pero **sin cobro de domicilio al cliente**:
 
@@ -72,9 +81,9 @@ Con los mismos supuestos anteriores de $45.000 en productos, comisión media 11,
 | Infraestructura de referencia del piloto | — | −$328.000 |
 | **Resultado antes de soporte y demás costos** | — | **−$516.500** |
 
-Son supuestos, no mediciones ni una garantía de pérdida para cada pedido. Falta presupuestar recompensas del cliente, impuestos, costos de pago, soporte, distancias, cancelaciones y la fuente para financiar el déficit; no se debe repetir la conclusión anterior de que el piloto se paga solo. Con esos supuestos es necesario revisar la sostenibilidad sin modificar unilateralmente la decisión de domicilio gratis ni el pago ofrecido.
+Son supuestos, no mediciones ni una garantía de pérdida para cada pedido. Falta presupuestar recompensas del cliente, impuestos, costos de pago, soporte, distancias, cancelaciones y la fuente para financiar el déficit; no se debe repetir la conclusión anterior de que el piloto se paga solo. La decisión posterior sustituye la gratuidad universal durante el lanzamiento; el pago ofrecido al repartidor permanece íntegro.
 
-## 5. Escenarios de pedidos y distancias
+## 6. Antecedente: escenarios con domicilio gratis universal
 
 Daniel pidió probar varios escenarios para evaluar si el domicilio gratis puede generar ganancias. Son **simulaciones, no mediciones ni reglas nuevas**. Se supone: 200 pedidos con infraestructura total $328.000 (asignación ilustrativa de $1.640 por pedido); domicilio al cliente $0; comisión de 12% en comida y 10% en supermercado; pago de $5.000 para una ruta de hasta 2 km y $6.400 para 3,2 km en zona promesa; bolsa del repartidor del 10% de la comisión. El resultado es comisión menos repartidor, bolsa e infraestructura asignada. **No incluye** soporte, devoluciones, impuestos, costos de pago que correspondan a Velzia, recompensas del cliente ni otros costos. La bolsa es del repartidor y no representa los premios del cliente; estos últimos siguen pendientes de definición. No atribuir el costo de Mercado Pago a un actor hasta verificarlo. Los costos reales pueden variar.
 
@@ -90,9 +99,9 @@ Daniel pidió probar varios escenarios para evaluar si el domicilio gratis puede
 | Supermercado | $70.000 | hasta 2 km | $7.000 | $5.000 | $700 | $1.640 | **−$340** |
 | Supermercado | $100.000 | hasta 2 km | $10.000 | $5.000 | $1.000 | $1.640 | $2.360 |
 
-En estas hipótesis, 100 pedidos de comida de $30.000 y 100 de $100.000 (todos hasta 2 km) suman **$76.000** después de esos conceptos y antes de otros costos; 100 de $45.000 y 100 de $70.000 suman **−$86.000**. No son una previsión de mezcla real. El umbral matemático orientativo por pedido, bajo estos mismos supuestos y antes de los costos omitidos, es cerca de $61.482 en comida hasta 2 km, $74.445 en comida a 3,2 km y $73.778 en supermercado hasta 2 km. **No son mínimos de pedido propuestos ni garantizan ganancia**: un resultado positivo puede desaparecer al sumar los costos faltantes. Mantener el domicilio gratis en todos los pedidos y el pago ofrecido al repartidor; cualquier cambio a otras reglas comerciales requiere aprobación de Daniel.
+En estas hipótesis, 100 pedidos de comida de $30.000 y 100 de $100.000 (todos hasta 2 km) suman **$76.000** después de esos conceptos y antes de otros costos; 100 de $45.000 y 100 de $70.000 suman **−$86.000**. No son una previsión de mezcla real. El umbral matemático orientativo por pedido, bajo estos mismos supuestos y antes de los costos omitidos, es cerca de $61.482 en comida hasta 2 km, $74.445 en comida a 3,2 km y $73.778 en supermercado hasta 2 km. **No son mínimos de pedido propuestos ni garantizan ganancia**: un resultado positivo puede desaparecer al sumar los costos faltantes. La gratuidad universal ya fue sustituida durante el lanzamiento; mantener íntegro el pago ofrecido al repartidor y no cambiar otras reglas comerciales sin aprobación de Daniel.
 
-## 6. Reglas de uso
+## 7. Reglas de uso
 
 - Estas tarifas viven en datos (`commission_rules` versionadas + tarifas de zona), nunca en código:
   cambiarlas mañana no exige publicar la app, y cada pedido conserva la suya.

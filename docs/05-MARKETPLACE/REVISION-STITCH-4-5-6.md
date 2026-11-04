@@ -1,6 +1,6 @@
 # Revisión de diseños Stitch 4, 5 y 6
 
-> **Actualización del 4 de noviembre de 2026:** Daniel decidió domicilio gratis para el cliente en todos los pedidos y que Velzia asuma el pago completo al repartidor. Cualquier tarifa de domicilio al cliente, ejemplo de cobro o cálculo de fondo logístico presente más abajo es antecedente, no regla vigente. Ver `TARIFAS-V1.md`; financiación, liquidación y viabilidad están pendientes.
+> **Actualización posterior del 4 de noviembre de 2026:** Daniel reemplazó el domicilio gratis universal durante los tres meses de lanzamiento: el cliente aporta una parte; las promociones pueden financiarse desde la comisión sin cargo adicional obligatorio al comercio. El repartidor recibe íntegro lo ofrecido. Los importes al cliente, promociones, financiación y liquidación aún requieren definición; no reactivar automáticamente tarifas históricas. Ver `TARIFAS-V1.md`.
 
 **Estado:** referencias compartidas por Daniel para revisión. No constituyen aprobación de pantallas, condiciones comerciales ni implementación. Se conserva la referencia del ZIP 4 en `referencias/disenos-stitch-4-5-6/`. Los diseños 5 y 6 fueron reemplazados por las nuevas confirmaciones de recogida y de pedido a petición de Daniel. Los recursos de texto archivados tienen normalizado únicamente el espacio al final de líneas. No se modificaron las pantallas existentes.
 
