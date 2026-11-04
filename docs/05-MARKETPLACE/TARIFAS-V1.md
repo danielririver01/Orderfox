@@ -14,7 +14,7 @@
 
 ## 1. Las tarifas
 
-**Comisión VELZIA** (la paga el comercio sobre el valor de los productos; invisible para cliente y repartidor)
+**Comisión VELZIA** (la paga el comercio sobre el valor de los productos; invisible para cliente y repartidor). Daniel confirmó que para comenzar prefiere el **12%**, no el 15%, para comida y tiendas. No decidió cambiar el 10% documentado para supermercado.
 
 | Categoría | Comisión v1 |
 |---|---|
@@ -45,13 +45,13 @@
 
 ## 2. Pago y financiación del domicilio
 
-El cliente paga una parte del domicilio y el comercio no paga un cargo adicional obligatorio; cualquier subsidio de Velzia proviene de la comisión y queda sujeto a la viabilidad de la promoción. El importe ordinario y la fórmula exacta del cliente aún no están definidos. Velzia debe garantizar al repartidor el importe íntegro ofrecido: el repartidor no financia el domicilio ni recibe descuentos. La liquidación, el momento del pago, el manejo de fondos y el mecanismo de financiación deben verificarse con Mercado Pago Connect antes de implementar; no se asume custodia ni integración real. El 15% aparece en un ejemplo de Daniel, no se ha confirmado como sustitución del 12% de comida/tiendas y 10% de supermercado; aclarar también su referencia anterior al «12% al cobro al domiciliario».
+El cliente paga una parte del domicilio y el comercio no paga un cargo adicional obligatorio; cualquier subsidio de Velzia proviene de la comisión y queda sujeto a la viabilidad de la promoción. El importe ordinario y la fórmula exacta del cliente aún no están definidos. Velzia debe garantizar al repartidor el importe íntegro ofrecido: el repartidor no financia el domicilio ni recibe descuentos. La liquidación, el momento del pago, el manejo de fondos y el mecanismo de financiación deben verificarse con Mercado Pago Connect antes de implementar; no se asume custodia ni integración real. Daniel confirmó 12% en comida/tiendas para el lanzamiento, rechazando aumentar al 15%; sigue documentado 10% en supermercado. Su referencia anterior al «12% al cobro al domiciliario» queda por aclarar sin descontar al repartidor.
 
 ## 3. Simulación ilustrativa del costo compartido — antes de otros costos
 
-Pedido de comida $30.000 y ruta de hasta 2 km: el repartidor recibe **$5.000**. Ejemplo de una promoción puntual, no tarifa aprobada: $4.000 aporta el cliente y $1.000 aporta Velzia desde su comisión; el comercio no paga otra tarifa. Con comisión documentada de 12% ($3.600) y reserva de incentivos del repartidor del 10% de la comisión ($360), a Velzia le quedan **$2.240 antes de infraestructura y otros costos**. Con el 15% citado como ejemplo ($4.500), reserva $450 y quedan **$3.050** antes de esos costos; 15% no está aprobado como comisión nueva. La suma $4.000 + $1.000 financia el reparto completo y no debe restarse otra vez el pago completo al calcular el remanente.
+Pedido de comida $30.000 y ruta de hasta 2 km: el repartidor recibe **$5.000**. Ejemplo de una promoción puntual, no tarifa aprobada: $4.000 aporta el cliente y $1.000 aporta Velzia desde su comisión; el comercio no paga otra tarifa. Con comisión documentada de 12% ($3.600) y reserva de incentivos del repartidor del 10% de la comisión ($360), a Velzia le quedan **$2.240 antes de infraestructura y otros costos**. La suma $4.000 + $1.000 financia el reparto completo y no debe restarse otra vez el pago completo al calcular el remanente.
 
-Si se añade la asignación ilustrativa de infraestructura de $1.640 por pedido del piloto de 200 pedidos en 90 días, quedarían $600 con 12% o $1.410 con 15%, antes de recompensas del cliente, costos de pago, soporte, impuestos y otros costos: no es utilidad final ni garantía de cero pérdidas. Sin promoción ni subsidio, podría ilustrarse un cliente que cubra los $5.000 completos, pero la tarifa ordinaria aún requiere decisión. El ejemplo de Daniel de repartidor $3.500 no reemplaza el pago base documentado de $5.000.
+Si se añade la asignación ilustrativa de infraestructura de $1.640 por pedido del piloto de 200 pedidos en 90 días, quedarían $600 con 12%, antes de recompensas del cliente, costos de pago, soporte, impuestos y otros costos: no es utilidad final ni garantía de cero pérdidas. Sin promoción ni subsidio, podría ilustrarse un cliente que cubra los $5.000 completos, pero la tarifa ordinaria aún requiere decisión. El ejemplo de Daniel de repartidor $3.500 no reemplaza el pago base documentado de $5.000.
 
 ## 4. Antecedentes: simulaciones de domicilio gratis universal
 
