@@ -1,0 +1,40 @@
+/* Requiere Playwright, Chromium y la carpeta 05-MARKETPLACE servida en BASE_URL. */
+const assert = require('node:assert/strict');
+const { chromium } = require('playwright');
+const bundledChromium = require('@sparticuz/chromium').default;
+const baseURL = process.env.BASE_URL || 'http://127.0.0.1:4173/';
+
+(async () => {
+  for (const width of [320, 390, 768]) {
+    const browser = await chromium.launch({
+      executablePath: await bundledChromium.executablePath(),
+      args: bundledChromium.args,
+      headless: true,
+    });
+    const page = await browser.newPage({ viewport: { width, height: 844 } });
+    const errors = [];
+    page.on('pageerror', error => errors.push(error.message));
+    page.on('response', response => {
+      if (response.status() >= 400) errors.push(`${response.status()} ${response.url()}`);
+    });
+    await page.goto(new URL('prototipo-stitch/busqueda/', baseURL).href, { waitUntil: 'networkidle' });
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+    assert.equal(await page.locator('.result-card:visible').count(), 3);
+    await page.locator('#search-input').fill('ramen');
+    assert.equal(await page.locator('.result-card:visible').count(), 2);
+    await page.getByRole('button', { name: 'Productos', exact: true }).click();
+    assert.equal(await page.locator('.result-card:visible').count(), 1);
+    await page.getByRole('link', { name: 'Pedir ayuda a Copilot VZ para buscar' }).click();
+    assert.match(page.url(), /prototipo-copilot-vz\/\?origen=busqueda$/);
+    assert.equal(await page.title(), 'Copilot VZ · Propuesta de conversación');
+    await page.locator('#question').fill('Busco un producto');
+    await page.locator('#composer').evaluate(form => form.requestSubmit());
+    assert.match(await page.locator('.new-assistant').last().textContent(), /maqueta/);
+    await page.getByRole('button', { name: 'Volver a Buscar' }).click();
+    assert.match(page.url(), /prototipo-stitch\/busqueda\/$/);
+    assert.equal(await page.locator('.sparkle').textContent(), 'star');
+    assert.deepEqual(errors, []);
+    console.log(`OK ${width}px: búsqueda, acceso a Copilot y regreso`);
+    await browser.close();
+  }
+})().catch(error => { console.error(error); process.exitCode = 1; });
