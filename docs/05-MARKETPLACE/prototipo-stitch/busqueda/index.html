@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fbf8ff">
+  <title>Buscar · Velzia</title>
+  <link rel="stylesheet" href="busqueda.css">
+  <script src="busqueda.js" defer></script>
+</head>
+<body>
+  <div class="preview-note">Maqueta para revisión · comercios y productos de ejemplo</div>
+  <div class="app">
+    <header class="topbar">
+      <a class="icon-button back" href="../" aria-label="Volver al inicio"><span class="icon" aria-hidden="true">arrow_back</span></a>
+      <span class="topbar-label">VELZIA</span>
+      <button class="icon-button cart unavailable" type="button" data-label="Carrito" aria-label="Carrito: recorrido pendiente"><span class="icon" aria-hidden="true">shopping_cart</span></button>
+    </header>
+    <main>
+      <section class="intro" aria-labelledby="page-title">
+        <p class="eyebrow">ENCUENTRA LO QUE BUSCAS</p>
+        <h1 id="page-title">Buscar</h1>
+        <p class="intro-copy">Comercios y productos, en un solo lugar.</p>
+        <form class="search-box" role="search" id="search-form">
+          <span class="icon search-icon" aria-hidden="true">search</span>
+          <label class="sr-only" for="search-input">Buscar comercios o productos</label>
+          <input id="search-input" name="q" type="search" placeholder="Busca comercios o productos" autocomplete="off">
+          <button id="clear-search" class="clear" type="button" aria-label="Borrar búsqueda" hidden><span class="icon" aria-hidden="true">close</span></button>
+        </form>
+      </section>
+
+      <section class="suggestions" aria-labelledby="suggestion-title">
+        <div class="section-heading"><h2 id="suggestion-title">Prueba buscando</h2><span>Ejemplos</span></div>
+        <div class="chips" aria-label="Búsquedas de ejemplo">
+          <button class="suggestion-chip" type="button" data-query="Ramen"><span class="icon" aria-hidden="true">ramen_dining</span> Ramen</button>
+          <button class="suggestion-chip" type="button" data-query="Pizza"><span class="icon" aria-hidden="true">local_pizza</span> Pizza</button>
+          <button class="suggestion-chip" type="button" data-query="Shoyu"><span class="icon" aria-hidden="true">search</span> Shoyu</button>
+        </div>
+      </section>
+
+      <section class="discovery" aria-labelledby="results-title">
+        <div class="section-heading result-heading"><div><p class="eyebrow small">EXPLORA A TU MANERA</p><h2 id="results-title">Para descubrir</h2></div><span class="sparkle icon" aria-hidden="true">star</span></div>
+        <div class="filters" aria-label="Tipo de resultado">
+          <button type="button" class="filter active" data-filter="todos" aria-pressed="true">Todos</button>
+          <button type="button" class="filter" data-filter="comercio" aria-pressed="false">Comercios</button>
+          <button type="button" class="filter" data-filter="producto" aria-pressed="false">Productos</button>
+        </div>
+        <p class="results-count" id="results-count" aria-live="polite"></p>
+        <div class="results" id="results">
+          <article class="result-card" data-type="comercio" data-search="ramen house japonés japonesa restaurante ramen">
+            <img src="assets/ramen-house.jpg" alt="Plato de ramen, imagen del comercio de ejemplo Ramen House" class="result-image">
+            <div class="result-info"><span class="result-kind"><span class="kind-dot"></span> COMERCIO</span><h3>Ramen House</h3><p>Comida japonesa · Ramen</p><a href="../comercio/" class="result-link">Ver comercio <span class="icon" aria-hidden="true">arrow_forward</span></a></div>
+          </article>
+          <article class="result-card" data-type="producto" data-search="shoyu ramen house japonés japonesa producto ramen">
+            <img src="assets/shoyu-ramen.jpg" alt="Shoyu ramen, producto de ejemplo" class="result-image">
+            <div class="result-info"><span class="result-kind product-kind"><span class="kind-dot"></span> PRODUCTO</span><h3>Shoyu Ramen</h3><p>De Ramen House</p><a href="../producto/" class="result-link">Ver producto <span class="icon" aria-hidden="true">arrow_forward</span></a></div>
+          </article>
+          <article class="result-card" data-type="comercio" data-search="la artisan pizzeria pizzería pizza restaurante">
+            <img src="assets/pizzeria.jpg" alt="Pizza, imagen de comercio de ejemplo" class="result-image">
+            <div class="result-info"><span class="result-kind"><span class="kind-dot"></span> COMERCIO</span><h3>La Artisan Pizzeria</h3><p>Pizzas · Cocina italiana</p><span class="sample-link">Vista de ejemplo</span></div>
+          </article>
+        </div>
+        <div id="empty-state" class="empty" hidden><span class="empty-icon icon" aria-hidden="true">search_off</span><h3>No encontramos resultados</h3><p>Prueba con otra palabra o cambia el tipo de resultado.</p><button type="button" id="reset-search">Ver todos los ejemplos</button></div>
+      </section>
+    </main>
+    <nav class="bottom-nav" aria-label="Navegación principal">
+      <a href="../" class="nav-item"><span class="icon" aria-hidden="true">storefront</span><span>Inicio</span></a>
+      <button type="button" class="nav-item unavailable" data-label="Explorar"><span class="icon" aria-hidden="true">explore</span><span>Explorar</span></button>
+      <a href="./" class="nav-item selected" aria-current="page"><span class="icon" aria-hidden="true">search</span><span>Buscar</span></a>
+      <button type="button" class="nav-item unavailable" data-label="Pedidos"><span class="icon" aria-hidden="true">receipt_long</span><span>Pedidos</span></button>
+      <button type="button" class="nav-item unavailable" data-label="Perfil"><span class="icon" aria-hidden="true">person_outline</span><span>Perfil</span></button>
+    </nav>
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  </div>
+</body>
+</html>
