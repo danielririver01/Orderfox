@@ -5,7 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#fbf8ff">
   <title>Buscar · Velzia</title>
-  <link rel="stylesheet" href="busqueda.css">
+  <link rel="stylesheet" href="busqueda.css?v=copilot-20261104-2">
+  <style>
+    /* Mantener el acceso flotante aunque el navegador conserve una hoja antigua. */
+    .copilot-button{position:fixed;z-index:6;right:max(10px,calc((100vw - 540px)/2 + 10px));top:50%;transform:translateY(-50%);width:56px;height:56px;display:grid;place-items:center;border-radius:50%;background:#ec790c;box-shadow:0 5px 16px #a7511c55}
+    .copilot-button svg{width:32px;height:32px;fill:#fff}
+  </style>
   <script src="busqueda.js" defer></script>
 </head>
 <body>
@@ -64,7 +69,7 @@
       </section>
     </main>
     <a href="../../prototipo-copilot-vz/?origen=busqueda" class="copilot-button" aria-label="Pedir ayuda a Copilot VZ para buscar" title="Copilot VZ">
-      <svg viewBox="0 0 36 36" aria-hidden="true" focusable="false">
+      <svg viewBox="0 0 36 36" width="32" height="32" fill="white" aria-hidden="true" focusable="false">
         <path d="M9 2.5 10.6 5.8 14.2 6.3 11.6 8.8 12.2 12.4 9 10.7 5.8 12.4 6.4 8.8 3.8 6.3 7.4 5.8Z"/>
         <path d="M27 2.5 28.6 5.8 32.2 6.3 29.6 8.8 30.2 12.4 27 10.7 23.8 12.4 24.4 8.8 21.8 6.3 25.4 5.8Z"/>
         <path d="M9 21 10.6 24.3 14.2 24.8 11.6 27.3 12.2 30.9 9 29.2 5.8 30.9 6.4 27.3 3.8 24.8 7.4 24.3Z"/>
