@@ -82,6 +82,8 @@ erDiagram
 Índice único parcial `(customer_id, idempotency_key) WHERE channel='marketplace'`: reintentar el checkout
 no duplica el pedido (la columna `idempotency_key` ya existe).
 
+**Cotización guardada por pedido (decisión de Daniel, pendiente de diseñar e implementar):** conservar la distancia estimada de la ruta por carretera comercio → dirección confirmada, sin sustituirla por los kilómetros redondeados para cobro; guardar la tarifa/regla aplicada y el domicilio mostrado al cliente (incluido $0 cuando corresponda). Registrar datos suficientes para reproducir la cotización, por ejemplo distancia en metros y versión de la regla; el esquema físico y la retención se definen en desarrollo. No implica guardar trayectoria GPS del repartidor. Al confirmar, congelar la cotización aceptada y no sobrescribirla por cambios posteriores de tarifas o rutas; si cambia la dirección antes de confirmar, recalcular y mostrar el nuevo total. El pago ofrecido al repartidor conserva su tratamiento propio y se paga completo. Ni columnas ni integración de mapas quedan implementadas por esta nota.
+
 ## Tablas nuevas (por dominio)
 
 **Cliente y cobertura**
