@@ -1,6 +1,6 @@
 # Etapa D · Diseño UX/UI (la maqueta) — antes de programar pantallas
 
-> **Decisión actual:** domicilio gratis desde $40.000 en productos, inclusive; Velzia cubre el 100% del pago ofrecido al repartidor. Por debajo, el cliente paga el domicilio completo. Sin cargo adicional obligatorio al comercio; el repartidor recibe íntegro lo ofrecido. Por debajo del umbral en zona de promesa se aprobaron $5.000 hasta 2 km y $700 por km adicional iniciado; tarifa extendida y liquidación requieren definición. No reactivar tarifas históricas. Ver `TARIFAS-V1.md`.
+> **Decisión actual:** domicilio gratis desde $40.000 en productos, inclusive; Velzia cubre el 100% del pago ofrecido al repartidor. Por debajo, el cliente paga el domicilio completo. Sin cargo adicional obligatorio al comercio; el repartidor recibe íntegro lo ofrecido. Por debajo del umbral: zona de promesa $5.000 hasta 2 km + $700 por km adicional iniciado; cobertura extendida $6.500 hasta 2 km + $900 por km adicional iniciado. Mapa e integración y liquidación requieren validación. No reactivar tarifas históricas. Ver `TARIFAS-V1.md`.
 
 > **Decisión del fundador (2026-10-28):** ninguna pantalla del marketplace se programa sin
 > maqueta aprobada. El planteamiento de negocio/técnica ya cerró (Fase 0); esta etapa es el
