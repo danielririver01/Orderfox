@@ -1,6 +1,6 @@
 # Carrito de compras: referencia de Stitch
 
-> **Decisión actual:** domicilio gratis desde $40.000 en productos, inclusive; Velzia cubre el 100% del pago ofrecido al repartidor. Por debajo, cliente y Velzia comparten el costo. Sin cargo adicional obligatorio al comercio; el repartidor recibe íntegro lo ofrecido. La tarifa inferior al umbral y la liquidación requieren definición; no reactivar automáticamente tarifas históricas. Ver `TARIFAS-V1.md`.
+> **Decisión actual:** domicilio gratis desde $40.000 en productos, inclusive; Velzia cubre el 100% del pago ofrecido al repartidor. Por debajo, el cliente paga el domicilio completo. Sin cargo adicional obligatorio al comercio; el repartidor recibe íntegro lo ofrecido. La tarifa inferior al umbral y la liquidación requieren definición; no reactivar automáticamente tarifas históricas. Ver `TARIFAS-V1.md`.
 
 **Estado:** Daniel compartió la captura como referencia para continuar con la pantalla del carrito. El diseño, sus adaptaciones y su funcionamiento **aún no están aprobados**. No hay una nueva pantalla implementada ni compra real.
 

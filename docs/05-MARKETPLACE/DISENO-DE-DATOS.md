@@ -1,6 +1,6 @@
 # Diseño de datos — Marketplace PostgreSQL + PostGIS (VLZ-43)
 
-> **Decisión actual:** domicilio gratis desde $40.000 en productos, inclusive; Velzia cubre el 100% del pago ofrecido al repartidor. Por debajo, cliente y Velzia comparten el costo. Sin cargo adicional obligatorio al comercio; el repartidor recibe íntegro lo ofrecido. La tarifa inferior al umbral y la liquidación requieren definición; no reactivar automáticamente tarifas históricas. Ver `TARIFAS-V1.md`.
+> **Decisión actual:** domicilio gratis desde $40.000 en productos, inclusive; Velzia cubre el 100% del pago ofrecido al repartidor. Por debajo, el cliente paga el domicilio completo. Sin cargo adicional obligatorio al comercio; el repartidor recibe íntegro lo ofrecido. La tarifa inferior al umbral y la liquidación requieren definición; no reactivar automáticamente tarifas históricas. Ver `TARIFAS-V1.md`.
 
 > **Tarea:** VLZ-43 (Fase 0 · Descubrimiento) · **Fecha:** 2026-10-28
 > **Insumos:** [AUDITORIA-BACKEND.md](AUDITORIA-BACKEND.md) (VLZ-39), [MAPA-DE-BRECHAS.md](MAPA-DE-BRECHAS.md)
