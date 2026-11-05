@@ -1,0 +1,357 @@
+<!DOCTYPE html><html class="light" lang="es"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport">
+<title>Tu Carrito | Velzia Marketplace Riosucio</title>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              accent: '#f2460d',
+              ink: '#171717',
+              muted: '#71717a',
+              canvas: '#fbf8ff',
+              border: '#e4e4e7',
+              surface: '#ffffff',
+              neutralchip: '#f4f4f5'
+            }
+          },
+          borderRadius: {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "2xl": "1rem",
+            "3xl": "1.5rem",
+            "full": "9999px"
+          },
+          fontFamily: {
+            headline: ["Plus Jakarta Sans", "sans-serif"],
+            display: ["Plus Jakarta Sans", "sans-serif"],
+            body: ["Plus Jakarta Sans", "sans-serif"],
+            label: ["Plus Jakarta Sans", "sans-serif"]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #fbf8ff;
+      color: #171717;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      display: inline-block;
+      vertical-align: middle;
+      line-height: 1;
+    }
+    .fill-icon {
+      font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<meta content="mobile_tab" name="shell-type"><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-[#fbf8ff] text-[#171717] min-h-screen pb-36 antialiased selection:bg-orange-100 selection:text-orange-900">
+<!-- TOP BAR INSTITUCIONAL (Shared Component Specification) -->
+<header class="sticky top-0 z-40 w-full flex items-center justify-between px-4 h-14 bg-white border-b border-zinc-200">
+<div class="flex items-center gap-1.5 cursor-pointer active:scale-95 transition-transform duration-150">
+<span class="material-symbols-outlined text-zinc-900 text-[20px]" data-icon="location_on">location_on</span>
+<span class="font-headline text-sm font-bold tracking-tight text-zinc-900 truncate max-w-[200px]">Cra. 15 #18-20, Riosucio</span>
+<span class="material-symbols-outlined text-zinc-500 text-[18px]" data-icon="expand_more">expand_more</span>
+</div>
+<div class="flex items-center gap-3">
+<!-- HOTS Entry -->
+<button aria-label="Beneficios HOTS" class="w-8 h-8 rounded-full flex items-center justify-center text-zinc-700 hover:text-zinc-900 transition-colors" type="button">
+<span class="material-symbols-outlined text-[20px]" data-icon="diamond">diamond</span>
+</button>
+<!-- Cart Icon with Accent Badge [ACENTO #1/5] -->
+<div class="relative flex items-center justify-center w-8 h-8">
+<span class="material-symbols-outlined text-zinc-900 text-[22px]" data-icon="shopping_bag">shopping_bag</span>
+<!-- Badge naranja controlado: Máximo 5 apariciones en pantalla -->
+<span class="absolute -top-1 -right-1 bg-[#f2460d] text-white text-[11px] font-extrabold w-4 h-4 rounded-full flex items-center justify-center leading-none">
+          3
+        </span>
+</div>
+</div>
+</header>
+<!-- MAIN CANVAS CONTAINER -->
+<main class="max-w-md mx-auto px-4 pt-3 pb-8"><div class="flex flex-col w-full pb-16 space-y-4">
+<!-- Estado de Entrega Exitosa -->
+<section class="bg-white rounded-2xl p-5 shadow-sm text-center relative overflow-hidden">
+<div class="absolute -top-10 -right-10 w-28 h-28 bg-emerald-50 rounded-full blur-xl pointer-events-none"></div>
+<div class="absolute -bottom-8 -left-8 w-24 h-24 bg-orange-50 rounded-full blur-lg pointer-events-none"></div>
+<div class="relative z-10 flex flex-col items-center">
+<div class="w-14 h-14 rounded-full bg-emerald-500 text-white flex items-center justify-center shadow-md mb-3 transform hover:scale-105 transition-transform duration-200">
+<span class="material-symbols-outlined text-3xl font-bold" style="font-variation-settings: &quot;FILL&quot; 1;">check</span>
+</div>
+<div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-orange-50 text-[#f2460d] text-xs font-bold tracking-tight mb-2">
+<span class="material-symbols-outlined text-[16px]">restaurant</span>
+<span class="">Asadero &amp; Fogón Riosuceño</span>
+</div>
+<h1 class="font-headline text-2xl font-extrabold text-[#171717] tracking-tight leading-tight">
+        ¡Pedido entregado con éxito!
+      </h1>
+<p class="font-body text-xs text-[#71717a] mt-1 font-medium">
+        Entregado a la 1:18 pm en Cra. 15 #18-20 · Pedido <span class="font-semibold text-zinc-800">#VZ-8492</span>
+</p>
+<div class="mt-3 inline-flex items-center gap-2 px-3 py-1 bg-emerald-50 text-emerald-800 rounded-full text-[11px] font-semibold">
+<span class="material-symbols-outlined text-xs text-emerald-600">verified</span>
+<span class="">Envío $0 (Asumido por Velzia)</span>
+</div>
+</div>
+</section>
+<!-- Tarjeta 1: Calificación del Comercio / Calidad de los Productos -->
+<section class="bg-white rounded-2xl p-5 shadow-sm space-y-4">
+<div class="flex items-center justify-between">
+<div>
+<h2 class="font-headline text-lg font-bold text-[#171717]">¿Cómo estuvo tu comida?</h2>
+<p class="text-xs text-[#71717a] mt-0.5">Tu opinión ayuda al fogón a mantener su sazón</p>
+</div>
+<span class="material-symbols-outlined text-zinc-400 text-xl">lunch_dining</span>
+</div>
+<!-- Rating 5 estrellas interactivas -->
+<div class="flex items-center justify-center gap-2 py-1" id="food-rating-stars">
+<button aria-label="1 estrella" class="star-btn p-1.5 text-[#f2460d] transition-transform active:scale-90" data-star="1" type="button">
+<span class="material-symbols-outlined text-3xl fill-icon">star</span>
+</button>
+<button aria-label="2 estrellas" class="star-btn p-1.5 text-[#f2460d] transition-transform active:scale-90" data-star="2" type="button">
+<span class="material-symbols-outlined text-3xl fill-icon">star</span>
+</button>
+<button aria-label="3 estrellas" class="star-btn p-1.5 text-[#f2460d] transition-transform active:scale-90" data-star="3" type="button">
+<span class="material-symbols-outlined text-3xl fill-icon">star</span>
+</button>
+<button aria-label="4 estrellas" class="star-btn p-1.5 text-[#f2460d] transition-transform active:scale-90" data-star="4" type="button">
+<span class="material-symbols-outlined text-3xl fill-icon">star</span>
+</button>
+<button aria-label="5 estrellas" class="star-btn p-1.5 text-[#f2460d] transition-transform active:scale-90" data-star="5" type="button">
+<span class="material-symbols-outlined text-3xl fill-icon">star</span>
+</button>
+</div>
+<!-- Chips de Valoración Rápida Riosucio -->
+<div class="space-y-1.5">
+<p class="text-[11px] font-bold uppercase tracking-wider text-[#71717a]">Destacados del pedido</p>
+<div class="flex flex-wrap gap-1.5" id="food-chips-container">
+<button class="tag-chip px-3 py-1.5 rounded-full text-xs font-semibold bg-zinc-100 text-zinc-800 transition-colors active:scale-95" type="button">
+          Sabor auténtico 🔥
+        </button>
+<button class="tag-chip px-3 py-1.5 rounded-full text-xs font-semibold bg-zinc-100 text-zinc-800 transition-colors active:scale-95" type="button">
+          Porción generosa
+        </button>
+<button class="tag-chip px-3 py-1.5 rounded-full text-xs font-semibold bg-zinc-100 text-zinc-800 transition-colors active:scale-95" type="button">
+          Temperatura perfecta
+        </button>
+<button class="tag-chip px-3 py-1.5 rounded-full text-xs font-semibold bg-zinc-100 text-zinc-800 transition-colors active:scale-95" type="button">
+          Empaque impecable
+        </button>
+<button class="tag-chip px-3 py-1.5 rounded-full text-xs font-semibold bg-zinc-100 text-zinc-800 transition-colors active:scale-95" type="button">
+          Arepa calientita
+        </button>
+</div>
+</div>
+<!-- Campo de comentario opcional -->
+<div>
+<label class="sr-only" for="food-feedback">Comentario opcional para el restaurante</label>
+<textarea class="w-full bg-[#f4f4f5] rounded-xl p-3 text-xs text-zinc-900 placeholder:text-zinc-500 focus:outline-none focus:bg-zinc-100 resize-none font-medium" id="food-feedback" placeholder="Deja un comentario para Asadero &amp; Fogón... (opcional)" rows="2"></textarea>
+</div>
+</section>
+<!-- Tarjeta 2: Calificación de la Entrega (Repartidor Anónimo) -->
+
+<!-- Tarjeta 3: Acciones Rápidas Post-Venta -->
+<section class="bg-white rounded-2xl p-4 shadow-sm space-y-3">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<button aria-label="Guardar en favoritos" class="w-9 h-9 rounded-full bg-zinc-100 flex items-center justify-center text-zinc-700 active:scale-95 transition-transform" id="favorite-btn" type="button">
+<span class="material-symbols-outlined text-[18px]">favorite</span>
+</button>
+<div>
+<p class="font-headline text-xs font-bold text-zinc-900 leading-none">Guardar en Favoritos</p>
+<p class="text-[11px] text-zinc-500 font-medium mt-0.5">Para volver a pedir con 1 solo toque</p>
+</div>
+</div>
+<button class="px-3 py-1.5 rounded-full bg-zinc-100 text-zinc-800 text-xs font-bold active:scale-95 transition-colors" type="button">
+        Guardar
+      </button>
+</div>
+<div class="flex items-center justify-between pt-1">
+<div class="flex items-center gap-2">
+<div class="w-9 h-9 rounded-full bg-zinc-100 flex items-center justify-center text-zinc-700">
+<span class="material-symbols-outlined text-[18px]">receipt</span>
+</div>
+<div>
+<p class="font-headline text-xs font-bold text-zinc-900 leading-none">Comprobante digital</p>
+<p class="text-[11px] text-zinc-500 font-medium mt-0.5">Total $ 68.700 · Domicilio GRATIS</p>
+</div>
+</div>
+<button class="px-3 py-1.5 rounded-full bg-zinc-100 text-zinc-800 text-xs font-bold active:scale-95 transition-colors flex items-center gap-1" type="button">
+<span class="material-symbols-outlined text-xs">download</span>
+<span class="">PDF</span>
+</button>
+</div>
+<div class="pt-2 text-center">
+<button class="text-xs font-semibold text-zinc-500 hover:text-zinc-800 underline active:opacity-75 transition-opacity" type="button">
+        ¿Tuviste algún problema? Reportar novedad o ítem faltante
+      </button>
+</div>
+</section>
+<!-- Botones de Acción de Finalización -->
+<section class="space-y-2 pt-1 pb-4">
+<button class="w-full h-12 bg-[#f2460d] text-white rounded-full font-bold text-sm tracking-tight flex items-center justify-center gap-2 active:scale-95 transition-transform shadow-md" id="submit-review-btn" type="button">
+<span class="">Enviar calificación y finalizar</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+<button class="w-full py-2.5 text-center text-xs font-bold text-zinc-500 hover:text-zinc-800 active:opacity-75 transition-opacity" type="button">
+      Omitir por ahora
+    </button>
+</section>
+</div>
+<script>
+  (function () {
+    // Manejo de estrellas de calificación
+    const starButtons = document.querySelectorAll('#food-rating-stars .star-btn');
+    starButtons.forEach((btn) => {
+      btn.addEventListener('click', function () {
+        const rating = parseInt(this.getAttribute('data-star'), 10);
+        starButtons.forEach((sBtn) => {
+          const sVal = parseInt(sBtn.getAttribute('data-star'), 10);
+          const icon = sBtn.querySelector('.material-symbols-outlined');
+          if (sVal <= rating) {
+            sBtn.classList.remove('text-zinc-300');
+            sBtn.classList.add('text-[#f2460d]');
+            icon.classList.add('fill-icon');
+          } else {
+            sBtn.classList.remove('text-[#f2460d]');
+            sBtn.classList.add('text-zinc-300');
+            icon.classList.remove('fill-icon');
+          }
+        });
+      });
+    });
+
+    // Toggle de chips de comida y entrega
+    const toggleChips = document.querySelectorAll('.tag-chip');
+    toggleChips.forEach((chip) => {
+      chip.addEventListener('click', function () {
+        const isSelected = this.classList.contains('bg-zinc-900');
+        if (isSelected) {
+          this.classList.remove('bg-zinc-900', 'text-white');
+          this.classList.add('bg-zinc-100', 'text-zinc-800');
+        } else {
+          this.classList.remove('bg-zinc-100', 'text-zinc-800');
+          this.classList.add('bg-zinc-900', 'text-white');
+        }
+      });
+    });
+
+    // Toggle de selector de propinas
+    const tipChips = document.querySelectorAll('.tip-chip');
+    tipChips.forEach((chip) => {
+      chip.addEventListener('click', function () {
+        tipChips.forEach((c) => {
+          c.classList.remove('bg-orange-100', 'text-[#f2460d]');
+          c.classList.add('bg-zinc-100', 'text-zinc-800');
+        });
+        this.classList.remove('bg-zinc-100', 'text-zinc-800');
+        this.classList.add('bg-orange-100', 'text-[#f2460d]');
+      });
+    });
+
+    // Toggle de botón de favoritos
+    const favBtn = document.getElementById('favorite-btn');
+    if (favBtn) {
+      favBtn.addEventListener('click', function () {
+        const icon = this.querySelector('.material-symbols-outlined');
+        if (icon.classList.contains('fill-icon')) {
+          icon.classList.remove('fill-icon', 'text-red-500');
+          this.classList.remove('bg-red-50');
+        } else {
+          icon.classList.add('fill-icon', 'text-red-500');
+          this.classList.add('bg-red-50');
+        }
+      });
+    }
+
+    // Toggle calificación de repartidor
+    const deliveryBtns = document.querySelectorAll('.delivery-btn');
+    deliveryBtns.forEach((btn) => {
+      btn.addEventListener('click', function () {
+        deliveryBtns.forEach((b) => {
+          b.classList.remove('bg-emerald-50', 'text-emerald-800', 'bg-zinc-900', 'text-white');
+          b.classList.add('bg-zinc-100', 'text-zinc-700');
+        });
+        if (this.getAttribute('data-val') === 'good') {
+          this.classList.remove('bg-zinc-100', 'text-zinc-700');
+          this.classList.add('bg-emerald-50', 'text-emerald-800');
+        } else {
+          this.classList.remove('bg-zinc-100', 'text-zinc-700');
+          this.classList.add('bg-zinc-900', 'text-white');
+        }
+      });
+    });
+  })();
+</script></main>
+<!-- STICKY BOTTOM CHECKOUT SUMMARY (Level 3 Elevation) -->
+<div class="fixed bottom-16 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-[#e4e4e7] px-4 py-2.5 shadow-[0_-8px_24px_rgba(23,23,23,0.08)]">
+<div class="max-w-md mx-auto flex items-center justify-between gap-4">
+<div>
+<p class="text-[11px] font-semibold uppercase tracking-wider text-[#71717a]">Total a pagar</p>
+<p class="text-lg font-extrabold text-[#171717] tabular-nums leading-tight">$ 68.700</p>
+</div>
+<!-- CTA Principal de Confirmación [ACENTO #5/5 - LÍMITE ESTRICTO CUMPLIDO] -->
+<button class="flex-1 max-w-[220px] h-12 bg-[#f2460d] text-white rounded-full font-bold text-sm tracking-tight flex items-center justify-center gap-1.5 active:scale-98 transition-transform shadow-md" type="button">
+<span class="">Confirmar pedido</span>
+<span class="material-symbols-outlined text-[18px]" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- BOTTOM NAVIGATION BAR (Shared Component Specification) -->
+<nav class="fixed bottom-0 w-full z-50 flex items-center justify-around h-16 px-2 bg-white border-t border-zinc-200 pb-safe shadow-[0_-2px_8px_rgba(23,23,23,0.04)]">
+<!-- Inicio -->
+<a class="flex flex-col items-center justify-center text-zinc-500 hover:text-zinc-900 font-normal transition-colors active:scale-95 duration-150" href="#">
+<span class="material-symbols-outlined text-[22px]" data-icon="home">home</span>
+<span class="font-headline text-xs font-semibold mt-0.5">Inicio</span>
+</a>
+<!-- Explorar -->
+<a class="flex flex-col items-center justify-center text-zinc-500 hover:text-zinc-900 font-normal transition-colors active:scale-95 duration-150" href="#">
+<span class="material-symbols-outlined text-[22px]" data-icon="explore">explore</span>
+<span class="font-headline text-xs font-semibold mt-0.5">Explorar</span>
+</a>
+<!-- Pedidos (ACTIVO: Proceso de compra actual en marcha) -->
+<a class="flex flex-col items-center justify-center text-zinc-900 font-bold relative after:content-[''] after:w-1 after:h-1 after:bg-orange-600 after:rounded-full after:mt-1 active:scale-95 duration-150" href="#">
+<span class="material-symbols-outlined text-[22px] fill-icon" data-icon="receipt_long">receipt_long</span>
+<span class="font-headline text-xs font-semibold">Pedidos</span>
+</a>
+<!-- Buscar -->
+<a class="flex flex-col items-center justify-center text-zinc-500 hover:text-zinc-900 font-normal transition-colors active:scale-95 duration-150" href="#">
+<span class="material-symbols-outlined text-[22px]" data-icon="search">search</span>
+<span class="font-headline text-xs font-semibold mt-0.5">Buscar</span>
+</a>
+<!-- Perfil -->
+<a class="flex flex-col items-center justify-center text-zinc-500 hover:text-zinc-900 font-normal transition-colors active:scale-95 duration-150" href="#">
+<span class="material-symbols-outlined text-[22px]" data-icon="person">person</span>
+<span class="font-headline text-xs font-semibold mt-0.5">Perfil</span>
+</a>
+</nav>
+
+
+</body></html>

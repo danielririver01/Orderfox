@@ -33,7 +33,16 @@
   document.querySelectorAll('[data-suggestion]').forEach((button) => {
     button.addEventListener('click', () => showExample(button.dataset.suggestion));
   });
+  const fromSearch = new URLSearchParams(window.location.search).get('origen') === 'busqueda';
   document.querySelectorAll('[data-demo-action]').forEach((button) => {
-    button.addEventListener('click', () => dialog.showModal());
+    const returnsToSearch = fromSearch && button.dataset.demoAction === 'Volver al Inicio';
+    if (returnsToSearch) button.setAttribute('aria-label', 'Volver a Buscar');
+    button.addEventListener('click', () => {
+      if (returnsToSearch) {
+        window.location.href = '../prototipo-stitch/busqueda/';
+      } else {
+        dialog.showModal();
+      }
+    });
   });
 })();
