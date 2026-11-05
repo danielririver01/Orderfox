@@ -23,7 +23,7 @@
 | Ropa, tiendas y demás | **12%** |
 | Comercio negociado | Solo con aprobación del operador y registro del motivo |
 
-**Domicilio al cliente durante el lanzamiento:** paga una parte por definir, mostrada antes de confirmar. Velzia puede asumir una parte con cargo a su comisión en promociones puntuales; la gratuidad es excepcional y depende de viabilidad. Sin cobro adicional obligatorio al comercio, y sin reducir lo ofrecido al repartidor. Ni el subsidio ni el aporte del cliente son un valor fijo aprobado.
+**Domicilio al cliente durante el lanzamiento:** Daniel aprobó una **tarifa base para entregas cercanas, que aumenta según la distancia**. El valor del domicilio y el total deben mostrarse antes de confirmar. La tarifa base, el rango de cercanía, el incremento, la medición de la ruta y las condiciones concretas de cobertura siguen por definir; no se aprueban automáticamente los importes históricos ni las fórmulas de pago al repartidor como cobro al cliente. Velzia puede asumir una parte con cargo a su comisión en promociones puntuales; la gratuidad es excepcional y depende de viabilidad. Sin cobro adicional obligatorio al comercio, y sin reducir lo ofrecido al repartidor. Ni el subsidio ni el aporte del cliente son un valor fijo aprobado.
 
 **Antecedente, ya sustituido:** el cliente pagaba $4.500 por los primeros 2 km más $800 por km adicional iniciado; en cobertura extendida se agregaba 40% con mínimo $7.000. Estas cifras no deben presentarse ni cobrarse como tarifa vigente al cliente.
 
