@@ -1,6 +1,6 @@
 # Diseño de datos — Marketplace PostgreSQL + PostGIS (VLZ-43)
 
-> **Actualización posterior del 4 de noviembre de 2026:** Daniel reemplazó el domicilio gratis universal durante los tres meses de lanzamiento: el cliente aporta una parte; las promociones pueden financiarse desde la comisión sin cargo adicional obligatorio al comercio. El repartidor recibe íntegro lo ofrecido. Los importes al cliente, promociones, financiación y liquidación aún requieren definición; no reactivar automáticamente tarifas históricas. Ver `TARIFAS-V1.md`.
+> **Actualización posterior del 4 de noviembre de 2026:** Daniel reemplazó el domicilio gratis universal durante los tres meses de lanzamiento: el cliente y Velzia aportan una parte en todos los domicilios; el aporte de Velzia sale de la comisión sin cargo adicional obligatorio al comercio. Las promociones adicionales deben ser viables. El repartidor recibe íntegro lo ofrecido. Los importes al cliente, promociones, financiación y liquidación aún requieren definición; no reactivar automáticamente tarifas históricas. Ver `TARIFAS-V1.md`.
 
 > **Tarea:** VLZ-43 (Fase 0 · Descubrimiento) · **Fecha:** 2026-10-28
 > **Insumos:** [AUDITORIA-BACKEND.md](AUDITORIA-BACKEND.md) (VLZ-39), [MAPA-DE-BRECHAS.md](MAPA-DE-BRECHAS.md)

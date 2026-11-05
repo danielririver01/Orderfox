@@ -1,6 +1,6 @@
 # Revisión de diseños Stitch 4, 5 y 6
 
-> **Actualización posterior del 4 de noviembre de 2026:** Daniel reemplazó el domicilio gratis universal durante los tres meses de lanzamiento: el cliente aporta una parte; las promociones pueden financiarse desde la comisión sin cargo adicional obligatorio al comercio. El repartidor recibe íntegro lo ofrecido. Los importes al cliente, promociones, financiación y liquidación aún requieren definición; no reactivar automáticamente tarifas históricas. Ver `TARIFAS-V1.md`.
+> **Actualización posterior del 4 de noviembre de 2026:** Daniel reemplazó el domicilio gratis universal durante los tres meses de lanzamiento: el cliente y Velzia aportan una parte en todos los domicilios; el aporte de Velzia sale de la comisión sin cargo adicional obligatorio al comercio. Las promociones adicionales deben ser viables. El repartidor recibe íntegro lo ofrecido. Los importes al cliente, promociones, financiación y liquidación aún requieren definición; no reactivar automáticamente tarifas históricas. Ver `TARIFAS-V1.md`.
 
 **Estado:** referencias compartidas por Daniel para revisión. No constituyen aprobación de pantallas, condiciones comerciales ni implementación. Se conserva la referencia del ZIP 4 en `referencias/disenos-stitch-4-5-6/`. Los diseños 5 y 6 fueron reemplazados por las nuevas confirmaciones de recogida y de pedido a petición de Daniel. Los recursos de texto archivados tienen normalizado únicamente el espacio al final de líneas. No se modificaron las pantallas existentes.
 

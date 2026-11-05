@@ -1,6 +1,6 @@
 # Tarifas del piloto — decisión actual y antecedentes (VLZ-37)
 
-> **Decisión posterior del 4 de noviembre de 2026:** Daniel sustituyó el domicilio gratis universal durante el lanzamiento de tres meses: el cliente paga una parte, Velzia puede subsidiar promociones puntuales y la gratuidad se reserva para pedidos que puedan sostenerla. El comercio no paga un cargo adicional obligatorio por el domicilio: cualquier aporte sale de la comisión de Velzia. El repartidor recibe íntegro lo ofrecido. El importe ordinario al cliente, sus fórmulas y las condiciones de promociones siguen por definir; no se reactivan automáticamente las tarifas históricas. Cobertura, mínimo y comisiones no cambian por defecto. Implementación y liquidación pendientes.
+> **Decisión actual:** Daniel sustituyó la gratuidad universal durante el lanzamiento de tres meses. Aclaró que **Velzia aporta una parte del costo en todos los domicilios**, no solo en promociones, y el cliente paga la parte que corresponda; domicilio gratis solo para casos viables. Ese aporte sale de la comisión, sin cobro adicional obligatorio al comercio, y el repartidor recibe íntegro lo ofrecido. Los importes, la distribución exacta y las condiciones de promociones siguen por definir; no se reactivan automáticamente las tarifas históricas. Cobertura, mínimo y comisiones no cambian por defecto. Implementación y liquidación pendientes.
 
 > Todos los montos en COP. El paquete del 2026-10-28 queda sujeto a las decisiones posteriores;
 > la comisión v1 documentada continúa mientras no se confirme otra. Las `commission_rules` se
@@ -23,7 +23,7 @@
 | Ropa, tiendas y demás | **12%** |
 | Comercio negociado | Solo con aprobación del operador y registro del motivo |
 
-**Domicilio al cliente durante el lanzamiento:** Daniel aprobó una **tarifa base para entregas cercanas, que aumenta según la distancia**. El valor del domicilio y el total deben mostrarse antes de confirmar. La tarifa base, el rango de cercanía, el incremento, la medición de la ruta y las condiciones concretas de cobertura siguen por definir; no se aprueban automáticamente los importes históricos ni las fórmulas de pago al repartidor como cobro al cliente. Velzia puede asumir una parte con cargo a su comisión en promociones puntuales; la gratuidad es excepcional y depende de viabilidad. Sin cobro adicional obligatorio al comercio, y sin reducir lo ofrecido al repartidor. Ni el subsidio ni el aporte del cliente son un valor fijo aprobado.
+**Domicilio al cliente durante el lanzamiento:** Daniel aprobó una **tarifa base para entregas cercanas, que aumenta según la distancia**. El valor del domicilio y el total deben mostrarse antes de confirmar. La tarifa base, el rango de cercanía, el incremento, la medición de la ruta y las condiciones concretas de cobertura siguen por definir; no se aprueban automáticamente los importes históricos ni las fórmulas de pago al repartidor como cobro al cliente. Velzia aporta una parte del costo en **todos los domicilios** con cargo a su comisión; las promociones adicionales son puntuales y la gratuidad es excepcional y depende de viabilidad. Sin cobro adicional obligatorio al comercio, y sin reducir lo ofrecido al repartidor. Ni el subsidio ni el aporte del cliente son un valor fijo aprobado.
 
 **Antecedente, ya sustituido:** el cliente pagaba $4.500 por los primeros 2 km más $800 por km adicional iniciado; en cobertura extendida se agregaba 40% con mínimo $7.000. Estas cifras no deben presentarse ni cobrarse como tarifa vigente al cliente.
 
@@ -45,13 +45,25 @@
 
 ## 2. Pago y financiación del domicilio
 
-El cliente paga una parte del domicilio y el comercio no paga un cargo adicional obligatorio; cualquier subsidio de Velzia proviene de la comisión y queda sujeto a la viabilidad de la promoción. El importe ordinario y la fórmula exacta del cliente aún no están definidos. Velzia debe garantizar al repartidor el importe íntegro ofrecido: el repartidor no financia el domicilio ni recibe descuentos. La liquidación, el momento del pago, el manejo de fondos y el mecanismo de financiación deben verificarse con Mercado Pago Connect antes de implementar; no se asume custodia ni integración real. Daniel confirmó 12% en comida/tiendas para el lanzamiento, rechazando aumentar al 15%; sigue documentado 10% en supermercado. Su referencia anterior al «12% al cobro al domiciliario» queda por aclarar sin descontar al repartidor.
+El cliente paga la parte que corresponda del domicilio y Velzia aporta una parte en todos los domicilios, desde su comisión. El comercio no paga un cargo adicional obligatorio; las promociones adicionales deben ser viables. El aporte ordinario de cada actor y la fórmula exacta aún no están definidos. Velzia debe garantizar al repartidor el importe íntegro ofrecido: el repartidor no financia el domicilio ni recibe descuentos. La liquidación, el momento del pago, el manejo de fondos y el mecanismo de financiación deben verificarse con Mercado Pago Connect antes de implementar; no se asume custodia ni integración real. Daniel confirmó 12% en comida/tiendas para el lanzamiento, rechazando aumentar al 15%; sigue documentado 10% en supermercado. Su referencia anterior al «12% al cobro al domiciliario» queda por aclarar sin descontar al repartidor.
 
 ## 3. Simulación ilustrativa del costo compartido — antes de otros costos
 
-Pedido de comida $30.000 y ruta de hasta 2 km: el repartidor recibe **$5.000**. Ejemplo de una promoción puntual, no tarifa aprobada: $4.000 aporta el cliente y $1.000 aporta Velzia desde su comisión; el comercio no paga otra tarifa. Con comisión documentada de 12% ($3.600) y reserva de incentivos del repartidor del 10% de la comisión ($360), a Velzia le quedan **$2.240 antes de infraestructura y otros costos**. La suma $4.000 + $1.000 financia el reparto completo y no debe restarse otra vez el pago completo al calcular el remanente.
+Pedido de comida $30.000 y ruta de hasta 2 km: el repartidor recibe **$5.000**. Ejemplo de reparto hipotético, no tarifa aprobada: $4.000 aporta el cliente y $1.000 aporta Velzia desde su comisión; el comercio no paga otra tarifa. Con comisión documentada de 12% ($3.600) y reserva de incentivos del repartidor del 10% de la comisión ($360), a Velzia le quedan **$2.240 antes de infraestructura y otros costos**. La suma $4.000 + $1.000 financia el reparto completo y no debe restarse otra vez el pago completo al calcular el remanente.
 
-Si se añade la asignación ilustrativa de infraestructura de $1.640 por pedido del piloto de 200 pedidos en 90 días, quedarían $600 con 12%, antes de recompensas del cliente, costos de pago, soporte, impuestos y otros costos: no es utilidad final ni garantía de cero pérdidas. Sin promoción ni subsidio, podría ilustrarse un cliente que cubra los $5.000 completos, pero la tarifa ordinaria aún requiere decisión. El ejemplo de Daniel de repartidor $3.500 no reemplaza el pago base documentado de $5.000.
+Si se añade la asignación ilustrativa de infraestructura de $1.640 por pedido del piloto de 200 pedidos en 90 días, quedarían $600 con 12%, antes de recompensas del cliente, costos de pago, soporte, impuestos y otros costos: no es utilidad final ni garantía de cero pérdidas. El escenario previo donde el cliente cubría todo el pago sin aporte de Velzia no corresponde a la decisión actual. El ejemplo de Daniel de repartidor $3.500 no reemplaza el pago base documentado de $5.000.
+
+### Prueba de aporte en todos los domicilios (no es una tarifa aprobada)
+
+Para explorar la sostenibilidad, suponer una ruta de hasta 2 km con pago al repartidor de $5.000, aporte de cliente $4.500 y aporte de Velzia $500 en cada domicilio, sin aportes comerciales adicionales. La bolsa del repartidor sigue siendo 10% de comisión, y se asigna la estimación de $328.000 de infraestructura de 90 días entre 200 pedidos ($1.640 por pedido); no duplicar ese costo. Sin promociones adicionales:
+
+| Compra | Comisión | Bolsa del repartidor | Aporte de Velzia | Infraestructura asignada | Resultado antes de otros costos |
+|---|---:|---:|---:|---:|---:|
+| Comida $30.000 (12%) | $3.600 | $360 | $500 | $1.640 | $1.100 |
+| Supermercado $30.000 (10%) | $3.000 | $300 | $500 | $1.640 | $560 |
+| Supermercado $10.000 (10%) | $1.000 | $100 | $500 | $1.640 | **−$1.240** |
+
+La asignación de infraestructura es una referencia, no un costo variable medido. Resultados positivos no son utilidad final; faltan soporte, recompensas del cliente, impuestos, pagos, cancelaciones y otros gastos. Ninguno de los montos ni $500 de aporte fijo se aprueba con esta simulación. La última fila muestra el riesgo con pedido pequeño, no autoriza elevar el mínimo o rechazar pedidos. Validar costos, aporte y alternativas con Daniel antes de implementar.
 
 ## 4. Antecedentes: simulaciones de domicilio gratis universal
 
