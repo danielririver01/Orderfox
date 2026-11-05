@@ -2,12 +2,13 @@
 
 **Estado: mapa de trabajo, no maqueta visual ni pantalla programada.** Sirve para
 planear el prototipo y detectar huecos antes de dibujar. Las pantallas reales de las
-apps y la consola no se programan hasta que Daniel apruebe su maqueta pantalla por
-pantalla. Los nombres y números de ejemplo no son datos de personas reales.
+apps y la consola requieren aprobación de sus referencias visuales antes de programarse. Daniel
+aprobó en bloque la serie nueva y los ajustes recomendados; esta aprobación no implementa las pantallas
+ni autoriza cambiar reglas de negocio ajenas al acuerdo. Los nombres y números de ejemplo no son datos reales.
 
 ## Nueva serie de diseños del cliente — revisión inicial
 
-Daniel decidió reiniciar la dirección visual y compartió diez ZIP el 4 de noviembre. Las capturas y los HTML (solo espacios finales normalizados) se conservan en `referencias/disenos-nuevos-2026-11-04/`; los diez ZIP comparten una guía idéntica, guardada una sola vez. Se revisaron las capturas y el contenido, no se probaron interacciones ni datos reales. Las imágenes y nombres son de ejemplo. El código exportado no equivale a implementación móvil. Inicio, Explorar y Buscar fueron aprobadas como referencias visuales por Daniel; las demás siguen pendientes de aprobación pantalla por pantalla; [VLZ-103](https://linear.app/jhoan-rivera/issue/VLZ-103/cliente-revisar-y-programar-la-nueva-serie-de-disenos-de-velzia) recoge el trabajo futuro. No se debe asumir que todo texto de ejemplo constituye una regla aprobada.
+Daniel decidió reiniciar la dirección visual y compartió diez ZIP el 4 de noviembre. Las capturas y los HTML (solo espacios finales normalizados) se conservan en `referencias/disenos-nuevos-2026-11-04/`; los diez ZIP comparten una guía idéntica, guardada una sola vez. Se revisaron las capturas y el contenido, no se probaron interacciones ni datos reales. Las imágenes y nombres son de ejemplo. El código exportado no equivale a implementación móvil. Daniel aprobó Inicio, Explorar y Buscar como referencias visuales y luego aprobó en bloque las siete restantes con los ajustes recomendados. Las diez son bases de referencia, no funcionalidades implementadas ni adaptaciones ya hechas; [VLZ-103](https://linear.app/jhoan-rivera/issue/VLZ-103/cliente-revisar-y-programar-la-nueva-serie-de-disenos-de-velzia) recoge el trabajo futuro. No se debe asumir que todo texto de ejemplo constituye una regla aprobada.
 
 | ZIP | Contenido observado | Archivo local |
 |---|---|---|
@@ -24,7 +25,9 @@ Daniel decidió reiniciar la dirección visual y compartió diez ZIP el 4 de nov
 
 **Primer bloque — Inicio, Explorar y Buscar: aprobadas individualmente como referencias visuales por Daniel el 5 de noviembre de 2026.** Se revisaron las capturas originales, no las interacciones. Inicio reúne volver a pedir, categorías, marcas, ofertas y tiendas destacadas; Explorar agrupa categorías y tiendas por rubro; Buscar muestra resultados de productos, tiendas y marcas con filtros. Son referencias visuales, no catálogos reales. Aparecen importes de envío de ejemplo (como $3.000) y en Explorar un umbral de gratuidad distinto del aprobado; no trasladarlos como reglas. La aprobación no convierte datos ficticios en reales ni implementa funciones. No se ha alterado ninguna captura; evaluar acceso a Copilot VZ sin dar por aprobada una ubicación visual.
 
-**Segundo bloque — Pago, seguimiento y pedido entregado/calificación: pendiente de aprobación individual.** Capturas revisadas, no sus interacciones. Pago muestra métodos y desglose; sus importes y medios no constituyen reglas aprobadas. Seguimiento muestra mapa, estados y ayuda con espera de cuatro horas, incompatible con lo decidido. Pedido entregado muestra la calificación al comercio, pero falta la calificación privada separada al repartidor previamente acordada. En seguimiento y pedido entregado aparece un botón fijo «Confirmar pedido» pese a tratarse de estados posteriores. No modificar unilateralmente las pantallas; revisar con Daniel las adaptaciones y aplicar las reglas reales al programar.
+**Segundo bloque — Pago, seguimiento y pedido entregado/calificación: aprobadas como base con ajustes recomendados por Daniel el 5 de noviembre de 2026.** Capturas revisadas, no sus interacciones. Corregir el total y aplicar gratuidad desde $40.000 en productos; Mercado Pago elegido y medios específicos por verificar. En seguimiento, ayuda sin esperar cuatro horas y sin botón «Confirmar pedido» cuando ya se confirmó. En entrega, añadir calificación separada y privada del repartidor y retirar «Confirmar pedido» tras la entrega. Estos ajustes se registran para el trabajo futuro, no están hechos ni implican pago, rastreo o calificaciones reales.
+
+**Tercer bloque — Ayuda, chat de soporte, recompensas e historial: aprobadas como base en bloque con recomendaciones.** Capturas revisadas; no se probaron interacciones. Recomendaciones para el desarrollo: ayuda sin espera de cuatro horas y con caso registrado; chat solo con disponibilidad y respuestas reales, sin prometer tiempos, reembolsos, saldo Velzia o entregas express ficticias; recompensas con 1 punto por $1.000 en productos de pedidos entregados y 100 puntos por $1.000 de descuento financiado por Velzia, sin tratar rachas, vencimientos o premios de la imagen como reglas aprobadas; historial con estados, totales y comprobantes reales. No mostrar «Confirmar pedido» en soporte, chat o recompensas fuera del checkout. Preservar la referencia visual y aplicar ajustes sin inventar reglas ni capacidades; las capturas originales no fueron modificadas.
 
 **Decisiones y cuestiones para conversar:**
 
@@ -33,7 +36,7 @@ Daniel decidió reiniciar la dirección visual y compartió diez ZIP el 4 de nov
 - Daniel quiere **puntos, niveles y premios en la primera versión** y aprobó: por cada $1.000 en productos de pedidos entregados, **1 punto**; **100 puntos se canjean por $1.000 de descuento** en una compra futura. Velzia financia el descuento, sin cargarlo al comercio ni al repartidor. Las cifras de las capturas y las demás condiciones específicas, incluidos redondeo, tratamiento de descuentos, devoluciones, rachas, niveles y vigencia, siguen por definir; validar sostenibilidad y liquidación. No está implementado.
 - Daniel decidió domicilio gratis **desde $40.000 en productos**, inclusive: el cliente paga $0 de domicilio y Velzia cubre el 100% del pago ofrecido al repartidor. Por debajo de $40.000, el cliente paga el domicilio completo; no hay cobro adicional obligatorio al comercio. El repartidor recibe el monto ofrecido sin descuentos. Por debajo del umbral, Daniel aprobó en zona de promesa $5.000 hasta 2 km más $700 por kilómetro adicional iniciado, y en cobertura extendida $6.500 hasta 2 km más $900 por kilómetro adicional iniciado; distancia por ruta desde comercio a dirección confirmada, mostrando domicilio y total antes de confirmar/pagar. Cambio de dirección previo a confirmar recalcula; al realizar el pedido se guardan distancia estimada y tarifa aplicada, y la cotización confirmada no aumenta por la salida del repartidor. El mapa, integración, promociones, liquidación y sostenibilidad siguen pendientes; ver `TARIFAS-V1.md`. Daniel confirmó el 12% para comida/tiendas al comenzar y descartó el 15%; el 10% documentado para supermercado no cambia automáticamente.
 - Las capturas muestran tarifas de ejemplo y garantías, tiempos, identidad verificada, saldos o reembolsos como hechos; no son datos ni capacidades reales. La gratuidad desde $40.000 es una decisión de producto, no una capacidad ya implementada.
-- Aparece un botón fijo «Confirmar pedido» en seguimiento, soporte y entrega ya completada; revisar su pertinencia. La captura de calificación muestra solo reseña al comercio; sigue vigente el acuerdo de doble calificación separada tras entrega verificada, con calificación del repartidor privada y sin afectar su pago.
+- Aparece un botón fijo «Confirmar pedido» en seguimiento, soporte y entrega ya completada; Daniel aprobó retirarlo de estados posteriores a la confirmación. La captura de calificación muestra solo reseña al comercio; aprobó añadir la calificación separada del repartidor, privada y sin afectar su pago. Ajustes aún pendientes de implementar.
 - Las referencias visuales anteriores no deben asumirse vigentes frente al reinicio. No se han borrado; precisar con Daniel cuáles reemplazar y si el alcance incluye sus ZIP de Drive, en especial las pantallas que no tengan sustituto nuevo. Los acuerdos de negocio no cambian automáticamente por el reinicio visual.
 
 ## Cómo leerlo
@@ -152,6 +155,7 @@ deben diseñarse e implementarse; una etiqueta de rol por sí sola no da acceso.
 - Pendientes de prototipo: mostrar visualmente los estados, contenido completo, foco y
   accesibilidad; confirmar retornos desde proveedores; detallar cambios de estado,
   políticas de cancelación/reembolso, excepciones de verificación y conexión deficiente.
-- Siguiente paso D.2: convertir este mapa en maqueta navegable con identidad Velzia,
-  datos ficticios de Riosucio y revisión de Daniel pantalla por pantalla. Hasta esa
-  aprobación no se programan las pantallas del producto.
+- Siguiente paso D.2: convertir este mapa en maqueta navegable con identidad Velzia y
+  datos ficticios de Riosucio. Daniel aprobó en bloque las diez referencias nuevas del
+  cliente con ajustes recomendados, no un prototipo navegable ya construido ni las demás
+  superficies. Sus ajustes y el resto de recorridos siguen pendientes.
