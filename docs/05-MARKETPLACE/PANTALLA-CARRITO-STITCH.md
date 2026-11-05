@@ -1,6 +1,6 @@
 # Carrito de compras: referencia de Stitch
 
-> **Decisión actual:** domicilio gratis desde $40.000 en productos, inclusive; Velzia cubre el 100% del pago ofrecido al repartidor. Por debajo, el cliente paga el domicilio completo. Sin cargo adicional obligatorio al comercio; el repartidor recibe íntegro lo ofrecido. La tarifa inferior al umbral y la liquidación requieren definición; no reactivar automáticamente tarifas históricas. Ver `TARIFAS-V1.md`.
+> **Decisión actual:** domicilio gratis desde $40.000 en productos, inclusive; Velzia cubre el 100% del pago ofrecido al repartidor. Por debajo, el cliente paga el domicilio completo. Sin cargo adicional obligatorio al comercio; el repartidor recibe íntegro lo ofrecido. Por debajo del umbral en zona de promesa se aprobaron $5.000 hasta 2 km y $700 por km adicional iniciado; tarifa extendida y liquidación requieren definición. No reactivar tarifas históricas. Ver `TARIFAS-V1.md`.
 
 **Estado:** Daniel compartió la captura como referencia para continuar con la pantalla del carrito. El diseño, sus adaptaciones y su funcionamiento **aún no están aprobados**. No hay una nueva pantalla implementada ni compra real.
 
@@ -15,7 +15,7 @@ El ZIP no incluye las dos fotografías de productos por separado: el HTML las en
 ## Acuerdos previos aplicables y puntos por aclarar
 
 - El carrito inicial corresponde a **un comercio por compra**. Los productos sencillos se agregan directamente; los que tienen opciones se configuran antes.
-- Mostrar valores en pesos colombianos como ejemplos, sin presentar la captura en dólares como conversión real. El domicilio debe ser claro para el cliente cuando esté cotizado; $4.500 es una base o ejemplo, no una tarifa fija ni el pago al repartidor.
+- Mostrar valores en pesos colombianos como ejemplos, sin presentar la captura en dólares como conversión real. El domicilio debe ser claro para el cliente cuando esté cotizado; el importe histórico de $4.500 no es la tarifa vigente ni el pago al repartidor.
 - **Decisión de Daniel:** el cliente podrá elegir entre domicilio y recoger en el local. La pantalla muestra recogida seleccionada a modo de ejemplo; cómo operan disponibilidad, horarios y detalles por comercio queda por diseñar y validar, sin dar por aprobada la pantalla completa.
 - La captura y el enlace muestran una tarifa de servicio: no asumir que crea un cobro adicional aprobado. Su tratamiento queda pendiente de aclaración con Daniel.
 - Cupones, pago y datos mostrados en la captura son ilustrativos; no implican que el flujo, su liquidación o una tarjeta estén implementados. La pantalla de producto con opciones sigue pendiente de revisión.
