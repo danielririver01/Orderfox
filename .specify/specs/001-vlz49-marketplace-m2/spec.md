@@ -24,10 +24,12 @@ Crear las tablas base del marketplace (`customers`, `customer_addresses`, `busin
 - Rol `operator` en `users` (texto, `restaurant_id` ya nullable).
 - `commission_rule_id` en orders **aplazado** hasta crear `commission_rules` (M4) para disponer de FK.
 
-## Pendientes conocidos del prototipo (ARRANQUE-M2.md)
-- Conflicto de dos índices de idempotencia a resolver.
-- Casos de horario pendientes de definición.
-- GeoAlchemy2: usar instancias de tipo espacial **separadas** (NOT NULL se propagaba al compartir tipo) — ya corregido en prototipo, mantener la regresión.
+## Estado 2026-11-06 (rama arena/e2a26c8e-orderfox)
+- ✅ Migración M2 real (3a1b2c3d4e5f) + modelos + 12 tests pasando
+- ✅ T4 índice idempotencia marketplace (6d4e5f6a7b8c) — conflicto resuelto
+- ✅ T5 edge cases business_hours (5c3d4e5f6a7b) — weekday 0-6, 24h documentado
+- ✅ T7 rol operator (4b2c3d4e5f6a) — restaurant_id NULL validado
+- ⏳ Pendiente: verificación PostGIS/upgrade real en CI (T9/T10)
 
 ## No-goals
 - No activar modelos en la app ni registrar clientes reales todavía.
