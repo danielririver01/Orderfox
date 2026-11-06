@@ -65,3 +65,21 @@ def test_m2_rol_invalido_rechazado(db):
     from app.models import User
     with pytest.raises(ValueError, match='role inválido'):
         User(username='op3', email='op3@velzia.co', password='x', role='superadmin')
+
+
+def test_m2_business_hours_weekday_fuera_de_rango(db, sample_restaurant):
+    hour = BusinessHour(restaurant_id=sample_restaurant.id, weekday=7,
+                        opens_at=time(8, 0), closes_at=time(22, 0))
+    db.session.add(hour)
+    with pytest.raises(IntegrityError):
+        db.session.commit()
+    db.session.rollback()
+
+
+def test_m2_business_hours_24h_permitido(db, sample_restaurant):
+    # Edge case: opens == closes = abierto 24 horas.
+    hour = BusinessHour(restaurant_id=sample_restaurant.id, weekday=6,
+                        opens_at=time(0, 0), closes_at=time(0, 0))
+    db.session.add(hour)
+    db.session.commit()
+    assert hour.id is not None

@@ -100,9 +100,15 @@ class CustomerAddress(db.Model):
 
 class BusinessHour(db.Model):
     __tablename__ = 'business_hours'
+    __table_args__ = (
+        CheckConstraint('weekday BETWEEN 0 AND 6', name='ck_business_hours_weekday'),
+    )
 
     id = db.Column(db.Integer, primary_key=True)
     restaurant_id = db.Column(db.Integer, db.ForeignKey('restaurants.id'), nullable=False)
+    # 0 = lunes ... 6 = domingo.
     weekday = db.Column(db.Integer, nullable=False)
     opens_at = db.Column(db.Time, nullable=False)
     closes_at = db.Column(db.Time, nullable=False)
+    # Edge cases (VLZ-49 T5): opens_at == closes_at significa abierto 24h;
+    # se permite que closes_at < opens_at para cerraduras que cruzan medianoche.
