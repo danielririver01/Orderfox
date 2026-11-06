@@ -70,3 +70,11 @@ contra manipulación deliberada. **Nunca usar con datos reales.**
 
 Los criterios finales de [1.2] en [BACKLOG.md](BACKLOG.md) siguen pendientes. M1 sigue
 su propio plan de seguridad en [PLAN-REGRESO-M1.md](PLAN-REGRESO-M1.md).
+
+## Addendum 2026-11-06 — M2 promovido a migración real (rama arena/e2a26c8e-orderfox)
+
+- `migrations/versions/3a1b2c3d4e5f_marketplace_m2.py`: tablas nuevas + columnas nullable (head tras M1).
+- `4b2c3d4e5f6a`: rol `operator` (check constraint + validadores de modelo, restaurant_id NULL).
+- `5c3d4e5f6a7b`: check `weekday BETWEEN 0 AND 6` en business_hours; opens==closes = 24h documentado.
+- `6d4e5f6a7b8c`: índice parcial `uq_orders_marketplace_idempotency` (customer_id, idempotency_key) WHERE channel='marketplace' — resuelve el conflicto de índices de idempotencia sin tocar el constraint QR legacy.
+- Tests en `tests/test_marketplace_m2.py`: 12/12 pasan en local (SQLite); verificación PostGIS pendiente en CI.
