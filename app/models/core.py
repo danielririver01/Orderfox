@@ -5,7 +5,13 @@ Modelos del núcleo: tipos base, Restaurant, User, catálogo de productos.
 from datetime import datetime, timezone
 from werkzeug.security import generate_password_hash, check_password_hash
 from sqlalchemy.orm import validates
+from geoalchemy2 import Geometry
 from app.models import db
+
+# M2: instancia propia (no compartida) para no propagar NOT NULL (lección GeoAlchemy2).
+point_type_m2 = db.Text().with_variant(
+    Geometry('POINT', srid=4326, spatial_index=False), 'postgresql'
+)
 
 
 class AwareDateTime(db.TypeDecorator):
@@ -79,6 +85,14 @@ class Restaurant(db.Model):
     web_search_queries_this_month = db.Column(db.Integer, default=0,
                                               nullable=False, server_default='0')
     web_search_month_reset = db.Column(AwareDateTime, nullable=True)
+    # M2 (VLZ-49): opt-in del marketplace, apagado por defecto (regla D6).
+    # marketplace_status: none | pending | approved | rejected.
+    marketplace_enabled = db.Column(db.Boolean, nullable=True, server_default='false')
+    marketplace_status = db.Column(db.String(20), nullable=True, server_default='none')
+    marketplace_status_reason = db.Column(db.Text, nullable=True)
+    address = db.Column(db.Text, nullable=True)
+    location = db.Column(point_type_m2, nullable=True)
+    zone_id = db.Column(db.Integer, db.ForeignKey('delivery_zones.id'), nullable=True)
     # Configuración de expiración de pedidos pendientes (en horas, default 24)
     pending_expiry_hours = db.Column(db.Integer, default=24, nullable=False)
     ntfy_topic = db.Column(db.String(64), unique=True, nullable=True)
