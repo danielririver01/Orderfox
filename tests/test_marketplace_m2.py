@@ -83,3 +83,13 @@ def test_m2_business_hours_24h_permitido(db, sample_restaurant):
     db.session.add(hour)
     db.session.commit()
     assert hour.id is not None
+
+
+def test_m2_idempotency_marketplace_documented():
+    # El índice parcial uq_orders_marketplace_idempotency vive solo en
+    # PostgreSQL; en SQLite (tests) documentamos la resolución del conflicto:
+    # el canal marketplace usa (customer_id, idempotency_key) y no compite
+    # con uq_orders_restaurant_idempotency del canal QR.
+    from app.models.orders import Order
+    cols = {c.name for c in Order.__table__.columns}
+    assert {'channel', 'customer_id', 'idempotency_key'} <= cols
