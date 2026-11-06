@@ -57,7 +57,7 @@ def upgrade():
     op.add_column('restaurants', sa.Column('marketplace_enabled', sa.Boolean, nullable=True,
                                            server_default=sa.text('false')))
     op.add_column('restaurants', sa.Column('marketplace_status', sa.String(20), nullable=True,
-                                           server_default=sa.text('none')))
+                                           server_default=sa.text("'none'")))
     op.add_column('restaurants', sa.Column('marketplace_status_reason', sa.Text, nullable=True))
     op.add_column('restaurants', sa.Column('address', sa.Text, nullable=True))
     op.add_column('restaurants', sa.Column('location', point_type(), nullable=True))
@@ -66,7 +66,7 @@ def upgrade():
     # orders +9 columnas nullable; commission_rule_id aplazado a M4 (FK a commission_rules).
     for column in (
         sa.Column('customer_id', sa.Integer, sa.ForeignKey('customers.id'), nullable=True),
-        sa.Column('channel', sa.String(20), nullable=True, server_default=sa.text('qr')),
+        sa.Column('channel', sa.String(20), nullable=True, server_default=sa.text("'qr'")),
         sa.Column('zone_id', sa.Integer, sa.ForeignKey('delivery_zones.id'), nullable=True),
         sa.Column('delivery_address_snapshot', sa.JSON, nullable=True),
         sa.Column('delivery_fee', sa.Integer, nullable=True),

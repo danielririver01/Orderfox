@@ -8,6 +8,7 @@ distinto — nunca compite con el constraint legacy (regla D6).
 
 revision identifiers, used by Alembic.
 """
+import sqlalchemy as sa
 from alembic import op
 
 revision = '6d4e5f6a7b8c'
@@ -22,7 +23,7 @@ def upgrade():
         'orders',
         ['customer_id', 'idempotency_key'],
         unique=True,
-        postgresql_where=op.text("channel = 'marketplace'"),
+        postgresql_where=sa.text("channel = 'marketplace'"),
     )
 
 

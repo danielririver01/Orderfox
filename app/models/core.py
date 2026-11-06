@@ -152,8 +152,15 @@ class User(db.Model):
     # Relación con Restaurant
     restaurant = db.relationship('Restaurant', backref=db.backref('users', lazy=True, cascade='all, delete-orphan'))
 
-    def __repr__(self):
-        return f'<User {self.username}>'
+    def has_access_to_restaurant(self, restaurant_id):
+        """
+        Verifica si el usuario tiene acceso al restaurante solicitado.
+        - Los propietarios tienen acceso a su restaurante.
+        - Los operadores tienen acceso total (None).
+        """
+        if self.role == 'operator':
+            return True
+        return self.restaurant_id == restaurant_id
 
     @validates('role')
     def _validate_role(self, key, value):
