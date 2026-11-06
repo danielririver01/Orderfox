@@ -4,6 +4,7 @@ Modelos del núcleo: tipos base, Restaurant, User, catálogo de productos.
 
 from datetime import datetime, timezone
 from werkzeug.security import generate_password_hash, check_password_hash
+from sqlalchemy.orm import validates
 from app.models import db
 
 
@@ -118,6 +119,8 @@ class User(db.Model):
     # v2.0.0: ID de Clerk para lookup desde JWT (Scanner IA)
     clerk_id = db.Column(db.String(100), unique=True, nullable=True, index=True)
     # v2.1.0: Sistema de roles. Valores: owner | cashier | waiter.
+    # M2 (VLZ-49): se agrega 'operator' — operador VELZIA del marketplace,
+    # siempre con restaurant_id NULL (sin restaurante propio).
     # Todos los usuarios existentes quedan como 'owner' vía server_default.
     role = db.Column(db.String(20), default='owner', nullable=False, server_default='owner')
     # PIN (hash) solo para empleados (cashier/waiter). El dueño no tiene PIN.
@@ -137,6 +140,20 @@ class User(db.Model):
 
     def __repr__(self):
         return f'<User {self.username}>'
+
+    @validates('role')
+    def _validate_role(self, key, value):
+        allowed = {'owner', 'cashier', 'waiter', 'operator'}
+        if value not in allowed:
+            raise ValueError(f"role inválido: {value!r} (permitidos: {sorted(allowed)})")
+        return value
+
+    @validates('restaurant_id')
+    def _validate_operator_restaurant(self, key, value):
+        # Regla M2: el rol operator no pertenece a ningún restaurante.
+        if getattr(self, 'role', None) == 'operator' and value is not None:
+            raise ValueError('un usuario operator debe tener restaurant_id NULL')
+        return value
 
     def set_password(self, password):
         self.password = generate_password_hash(password)

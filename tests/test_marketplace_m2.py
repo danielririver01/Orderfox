@@ -44,3 +44,24 @@ def test_m2_business_hours_requiere_horario(db, sample_restaurant):
     db.session.add(hour)
     db.session.commit()
     assert hour.id is not None
+
+
+def test_m2_operator_role_sin_restaurante(db):
+    from app.models import User
+    op = User(username='op1', email='op1@velzia.co', password='x', role='operator', restaurant_id=None)
+    db.session.add(op)
+    db.session.commit()
+    assert op.role == 'operator'
+
+
+def test_m2_operator_no_puede_tener_restaurante(db, sample_restaurant):
+    from app.models import User
+    with pytest.raises(ValueError, match='restaurant_id NULL'):
+        User(username='op2', email='op2@velzia.co', password='x', role='operator',
+             restaurant_id=sample_restaurant.id)
+
+
+def test_m2_rol_invalido_rechazado(db):
+    from app.models import User
+    with pytest.raises(ValueError, match='role inválido'):
+        User(username='op3', email='op3@velzia.co', password='x', role='superadmin')
