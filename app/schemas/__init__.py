@@ -144,4 +144,34 @@ class SyncClerkRequest(Schema):
     name = fields.String(dump_default='')
 
 
+class MobileSyncRequest(Schema):
+    """POST /api/auth/mobile-sync — Clerk → JWT propio (VLZ-50 / [1.3])."""
+    clerk_token = fields.String(
+        required=True,
+        metadata={'description': 'JWT de Clerk emitido por la app (SDK de Expo).'},
+    )
+    actor = fields.String(
+        load_default='',
+        metadata={
+            'description': (
+                '`customer` (marketplace, registra en el primer login), '
+                '`merchant`/`user` (dueño o empleado del SaaS) o vacío '
+                '(flujo histórico sobre `users`).'
+            ),
+        },
+    )
+    name = fields.String(
+        load_default=None,
+        metadata={'description': 'Solo `actor=customer` en el primer login (obligatorio ahí).'},
+    )
+    phone = fields.String(
+        load_default=None,
+        metadata={'description': 'Solo `actor=customer` en el primer login (obligatorio ahí).'},
+    )
+    email = fields.String(
+        load_default=None,
+        metadata={'description': 'Email opcional del cliente.'},
+    )
+
+
 
