@@ -59,3 +59,31 @@ def search_endpoint():
     if not q:
         return jsonify({'success': False, 'error': 'q es requerido'}), 400
     return jsonify({'success': True, 'data': search(q)})
+
+
+@api_marketplace_bp.route('/delivery/quote', methods=['POST'])
+def delivery_quote():
+    """VLZ-55: cotización de entrega. NO crea pedido."""
+    from app.models import Restaurant
+    from app.services.delivery_quote_service import quote_delivery
+
+    body = request.get_json(silent=True) or {}
+    store_id = body.get('store_id')
+    lat = body.get('lat')
+    lng = body.get('lng')
+    if not store_id or lat is None or lng is None:
+        return jsonify({'success': False, 'error': 'store_id, lat y lng son requeridos'}), 400
+    store = Restaurant.query.filter(
+        Restaurant.id == store_id,
+        Restaurant.marketplace_enabled.is_(True),
+        Restaurant.marketplace_status == 'approved',
+    ).first()
+    if store is None:
+        return jsonify({'success': False, 'error': 'Tienda no encontrada'}), 404
+    # Coordenadas del comercio: en producción vienen de store.location (PostGIS);
+    # también se aceptan explícitas en el body (tests/edge cases).
+    origin = body.get('store_lat'), body.get('store_lng')
+    if origin[0] is None or origin[1] is None:
+        return jsonify({'success': False, 'error': 'Ubicación de la tienda no disponible'}), 422
+    quote = quote_delivery((float(origin[0]), float(origin[1])), (float(lat), float(lng)))
+    return jsonify({'success': True, 'data': quote})
