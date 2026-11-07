@@ -7,7 +7,7 @@ from app.schemas import (
     RestaurantSchema, UserSchema, CategorySchema, ProductSchema,
     ProductCreate, ModifierSchema, OrderSchema, OrderCreate,
     OrderItemSchema, TableSchema, AITokenWalletSchema,
-    LoginRequest, SyncClerkRequest,
+    LoginRequest, MobileSyncRequest, SyncClerkRequest,
 )
 from settings import APP_VERSION
 
@@ -76,6 +76,7 @@ def _build_spec():
     _spec.components.schema('AITokenWallet', schema=AITokenWalletSchema)
     _spec.components.schema('LoginRequest', schema=LoginRequest)
     _spec.components.schema('SyncClerkRequest', schema=SyncClerkRequest)
+    _spec.components.schema('MobileSyncRequest', schema=MobileSyncRequest)
     # Container schemas — auto-registran Modifier + OrderItem via Nested
     _spec.components.schema('Product', schema=ProductSchema)
     _spec.components.schema('Order', schema=OrderSchema)
@@ -186,9 +187,24 @@ def _register_paths(spec):
         operations=dict(
             post=dict(
                 tags=['Autenticación'],
-                summary='Sincronización inicial de la app móvil',
-                description='Devuelve restaurante, menú y configuración inicial para la app.',
-                responses={'200': {'description': 'Datos de sincronización', 'content': {'application/json': {'schema': 'SuccessResponse'}}}},
+                summary='Clerk → JWT propio (puente de identidad móvil)',
+                description=(
+                    'Intercambia un token de Clerk por el JWT propio de VELZIA. '
+                    'Con `actor=customer` autentica (y en el primer acceso da de '
+                    'alta) al cliente del marketplace en `customers`; con '
+                    '`actor=merchant` o sin `actor` mantiene el flujo histórico '
+                    'del dueño/empleado sobre `users`.'
+                ),
+                requestBody=dict(
+                    required=True,
+                    content={'application/json': {'schema': 'MobileSyncRequest'}},
+                ),
+                responses={
+                    '200': {'description': 'JWT emitido (access + refresh)', 'content': {'application/json': {'schema': 'SuccessResponse'}}},
+                    '400': {'description': 'Falta clerk_token o datos de registro (name/phone)'},
+                    '401': {'description': 'Token de Clerk inválido o expirado'},
+                    '404': {'description': 'El clerk no corresponde a ningún usuario ni cliente'},
+                },
             ),
         ),
     )
