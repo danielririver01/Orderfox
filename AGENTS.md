@@ -70,7 +70,9 @@ cd astro; npm run dev                 # Frontend Astro (menú público)
 El usuario no puede revisar cada cambio: el agente es 100% responsable de que nada se rompa en producción ni en desarrollo. Todo cambio DEBE cumplir:
 
 - **Cero bugs escondidos.** Antes de dar una tarea por terminada: comprobar sintaxis de los archivos tocados (`py_compile`, `node --check`), y revisar manualmente los edge cases que los QA testers no cubren.
-  - **Suite completa SOLO si se tocan archivos críticos:** correr la suite completa de pytest SOLO cuando el cambio toca archivos críticos del sistema (models, services, routes, utils, auth, init, settings, migrations). Si el cambio es solo frontend (JS, CSS, HTML, Astro) o docs/config, basta con `node --check`/build + verificar sintaxis. **No correr la suite completa "por si acaso".**
+  - **Dos niveles de tests (política vigente):** la web SaaS ya está cerrada; el desarrollo activo es el marketplace.
+    - **Día a día local → `/test` (suite rápida):** `pytest -m "marketplace or core" --no-cov` (~181 tests, <30 s). Cubre los tests del marketplace (marcados solos por nombre en `tests/conftest.py`) más los contratos core (modelos, órdenes, checkout, OpenAPI, health). **No correr la completa "por si acaso".**
+    - **Suite completa → `/test-full` (930 tests, ~4 min):** obligatoria antes de mergear y cuando el cambio toque archivos críticos compartidos (models, services, routes, utils, auth, init, settings, migrations o `tests/conftest.py`). El CI de GitHub siempre corre la completa en cada PR.
   - **Tests puntuales para cambios no críticos:** si se modifica un archivo JS/HTML/CSS específico, correr solo los tests que apliquen a ese archivo (si existen), no la suite completa.
 - **No confiar ciegamente en pytest.** Un test en verde no es suficiente. Si una suite falla de forma intermitente, encontrar la causa raíz y arreglarla (ej. stubbear threads/hilos que pelean por recursos, mocks), nunca ignorarla ni asumir que "no volverá a pasar".
 - **Los tests son tan importantes como el código.** Todo bug o regresión detectada se cubre con un test que lo reproduce antes de mergear.
@@ -114,7 +116,8 @@ Astro (astro/)       → menú digital público (SSR, Tailwind v4)
 | `/migrate` | Crea migración + upgrade |
 | `/status` | Git branch + status + últimos commits |
 | `/sync` | `git pull` → install deps → db upgrade → build CSS |
-| `/test` | Tests con cobertura |
+| `/test` | Suite rápida: marketplace + contratos core (~181 tests, <30 s) |
+| `/test-full` | Suite completa con cobertura (930 tests, ~4 min — pre-merge / CI) |
 | `/stress` | `npm run stress:suite` — ejecuta suite completa de estrés (k6) |
 | `/documentacion` | Documenta cambios recientes automáticamente |
 
