@@ -6,6 +6,8 @@ cliente todavía (el JWT llega con [1.3]).
 import math
 
 from flask import Blueprint, jsonify, request
+from app.utils.auth import require_auth
+from app.utils.jwt_auth import get_current_user_jwt
 
 from app.services.marketplace_discovery_service import (
     get_store_detail, list_categories, list_stores, search,
@@ -50,6 +52,17 @@ OPENAPI = {
             'responses': {'200': {'description': 'Resultados de búsqueda',
                 'content': {'application/json': {'schema': {'$ref': '#/components/schemas/SearchResponse'}}}}},
         }},
+        '/merchant/onboarding': {'put': {
+            'operationId': 'publishMerchantStore', 'summary': 'Completar alta y publicar vitrina',
+            'security': [{'BearerAuth': []}],
+            'requestBody': {'required': True, 'content': {'application/json': {
+                'schema': {'$ref': '#/components/schemas/MerchantOnboardingRequest'}}}},
+            'responses': {'200': {'description': 'Vitrina publicada',
+                'content': {'application/json': {'schema': {'$ref': '#/components/schemas/StoreOnboardingResponse'}}}},
+                '400': {'description': 'Datos incompletos o inválidos'},
+                '401': {'description': 'No autenticado'},
+                '403': {'description': 'Se requiere cuenta propietaria de comercio'}},
+        }},
         '/delivery/quote': {'post': {
             'operationId': 'quoteDelivery', 'summary': 'Cotizar entrega sin crear pedido',
             'requestBody': {'required': True, 'content': {'application/json': {
@@ -63,7 +76,20 @@ OPENAPI = {
             },
         }},
     },
-    'components': {'schemas': {
+    'components': {
+      'securitySchemes': {'BearerAuth': {'type': 'http', 'scheme': 'bearer', 'bearerFormat': 'JWT'}},
+      'schemas': {
+        'MerchantOnboardingRequest': {'type': 'object', 'required': ['address', 'lat', 'lng', 'category_ids', 'business_hours'],
+            'properties': {'address': {'type': 'string', 'minLength': 1}, 'lat': {'type': 'number', 'minimum': -90, 'maximum': 90},
+                'lng': {'type': 'number', 'minimum': -180, 'maximum': 180},
+                'category_ids': {'type': 'array', 'minItems': 1, 'items': {'type': 'integer'}},
+                'business_hours': {'type': 'array', 'minItems': 1, 'items': {'type': 'object', 'required': ['weekday', 'opens_at', 'closes_at'],
+                    'properties': {'weekday': {'type': 'integer', 'minimum': 0, 'maximum': 6},
+                        'opens_at': {'type': 'string', 'pattern': '^([01]\\d|2[0-3]):[0-5]\\d$'},
+                        'closes_at': {'type': 'string', 'pattern': '^([01]\\d|2[0-3]):[0-5]\\d$'}}}}}},
+        'StoreOnboardingResponse': {'type': 'object', 'properties': {'success': {'type': 'boolean'},
+            'data': {'type': 'object', 'properties': {'store_id': {'type': 'integer'},
+                'marketplace_status': {'type': 'string', 'enum': ['approved']}, 'published': {'type': 'boolean'}}}}},
         'Category': {'type': 'object', 'required': ['id', 'name', 'slug'], 'properties': {
             'id': {'type': 'integer'}, 'name': {'type': 'string'}, 'slug': {'type': 'string'}}},
         'Store': {'type': 'object', 'required': ['id', 'name', 'is_open_now'], 'properties': {
@@ -183,3 +209,23 @@ def delivery_quote():
         return jsonify({'success': False, 'error': 'Ubicación de la tienda no disponible'}), 422
     quote = quote_delivery(origin, (float(lat), float(lng)))
     return jsonify({'success': True, 'data': quote})
+
+
+@api_marketplace_bp.route('/merchant/onboarding', methods=['PUT'])
+@require_auth
+def merchant_onboarding():
+    """Alta gradual: datos válidos -> publicar sin aprobación manual universal."""
+    from app.services.marketplace_onboarding_service import publish_store
+
+    user = get_current_user_jwt()
+    if user is None or user.role != 'owner' or user.restaurant is None:
+        return jsonify({'success': False, 'error': 'Se requiere una cuenta propietaria de comercio'}), 403
+    try:
+        store = publish_store(user.restaurant, request.get_json(silent=True))
+    except ValueError as exc:
+        return jsonify({'success': False, 'error': str(exc)}), 400
+    return jsonify({'success': True, 'data': {
+        'store_id': store.id,
+        'marketplace_status': store.marketplace_status,
+        'published': bool(store.marketplace_enabled),
+    }})
