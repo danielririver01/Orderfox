@@ -5,7 +5,7 @@ cliente todavía (el JWT llega con [1.3]).
 """
 import math
 
-from flask import Blueprint, jsonify, request
+from flask import Blueprint, current_app, jsonify, request
 from app.utils.auth import require_auth
 from app.utils.jwt_auth import get_current_user_jwt
 
@@ -89,6 +89,7 @@ OPENAPI = {
                 '400': {'description': 'Solicitud o coordenadas inválidas'},
                 '404': {'description': 'Tienda no encontrada'},
                 '422': {'description': 'Tienda sin ubicación registrada'},
+                '503': {'description': 'Proveedor de rutas no configurado o no disponible'},
             },
         }},
     },
@@ -182,7 +183,9 @@ def delivery_quote():
     from sqlalchemy import func
     from app import db
     from app.models import DeliveryZone, Restaurant
-    from app.services.delivery_quote_service import quote_delivery
+    from app.services.delivery_quote_service import (
+        GoogleRoutesProvider, HaversineRouteProvider, RouteProviderError, quote_delivery,
+    )
 
     body = request.get_json(silent=True) or {}
     store_id = body.get('store_id')
@@ -234,7 +237,21 @@ def delivery_quote():
                 DeliveryZone.id == store.zone_id,
                 DeliveryZone.is_active.is_(True),
             ).scalar())
-    quote = quote_delivery(origin, (lat, lng), in_promise_zone=promise_zone)
+    api_key = current_app.config.get('GOOGLE_ROUTES_API_KEY')
+    if api_key:
+        route_provider = GoogleRoutesProvider(api_key)
+    elif current_app.testing:
+        # Fallback geométrico únicamente para tests automatizados.
+        route_provider = HaversineRouteProvider()
+    else:
+        current_app.logger.error('GOOGLE_ROUTES_API_KEY falta; no se cotiza con distancia aproximada')
+        return jsonify({'success': False, 'error': 'Cotización de rutas no disponible'}), 503
+    try:
+        quote = quote_delivery(origin, (lat, lng), route_provider=route_provider,
+                              in_promise_zone=promise_zone)
+    except RouteProviderError:
+        current_app.logger.warning('Google Routes no disponible al cotizar store_id=%s', store.id)
+        return jsonify({'success': False, 'error': 'No se pudo calcular la ruta; intenta de nuevo'}), 503
     return jsonify({'success': True, 'data': quote})
 
 

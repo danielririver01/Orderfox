@@ -14,7 +14,7 @@ Actualizado 2026-11-06. Estado de código de esta rama; no equivale a certificac
 
 ## Bloqueadores para decir “backend listo para piloto”
 
-1. **VLZ-55 / proveedor de rutas:** hoy el fallback es Haversine multiplicado por factor de ruta; no es distancia real por calles ni ETA de proveedor. Confirmar el proveedor/configuración del piloto y probar fallbacks, timeout, error y cache.
+1. **VLZ-55 / proveedor de rutas:** adaptador Google Routes API v2 implementado (manejo de timeout/error y field mask mínima). Falta configurar `GOOGLE_ROUTES_API_KEY` en cada entorno, habilitar la API/billing y validar con una clave de desarrollo. Sin clave, producción devuelve 503; Haversine queda solo para tests.
 2. **Cache en despliegue:** el cache actual no se comparte entre workers ni sobrevive reinicios. Para múltiples instancias usar cache compartido (Redis u otro), con TTL/invalidation y key versionada por proveedor.
 3. **Zonas y tarifa:** el código asigna la zona activa al pin del comercio y clasifica el destino con `ST_Covers` sobre el polígono PostGIS; SQLite conserva fallback por distancia solo para tests. Falta integración contra PostgreSQL/PostGIS real y validar polígonos/tarifas cargados para la ciudad piloto.
 4. **VLZ-54 (backend implementado, falta prueba real/UI):** alta autenticada deja la tienda pendiente; operador lista, aprueba o rechaza con motivo y auditoría. Se acordó revisión manual de todos los comercios al inicio; publicación gradual queda para más adelante si escala. Falta ejecutar migración y probar en PostgreSQL/PostGIS, además de construir las interfaces móviles.

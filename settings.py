@@ -50,6 +50,9 @@ class Config:
         ),
     }
     
+    # Google Routes API (VLZ-55). Clave solo server-side; jamás en el cliente móvil.
+    GOOGLE_ROUTES_API_KEY = os.environ.get('GOOGLE_ROUTES_API_KEY')
+
     # Mercado Pago
     MP_ACCESS_TOKEN = os.environ.get('MP_ACCESS_TOKEN')
     MP_PUBLIC_KEY = os.environ.get('MP_PUBLIC_KEY')

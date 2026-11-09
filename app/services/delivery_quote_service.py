@@ -11,6 +11,8 @@ import time
 from collections import OrderedDict
 from dataclasses import dataclass
 
+import requests
+
 PROMISE_BASE_FEE = 5000
 PROMISE_PER_KM = 700
 EXTENDED_BASE_FEE = 6500
@@ -58,7 +60,7 @@ class RouteResult:
 
 
 class HaversineRouteProvider:
-    """Fallback sin API key: distancia en línea recta con factor de ruta 1.3."""
+    """Estimación solo para tests/desarrollo: no sigue calles reales."""
 
     def route(self, origin, destination) -> RouteResult:
         lat1, lon1 = origin
@@ -71,6 +73,61 @@ class HaversineRouteProvider:
         distance = straight * 1.3
         return RouteResult(distance_km=round(distance, 2),
                            duration_min=int(distance * ETA_MIN_PER_KM))
+
+
+class RouteProviderError(RuntimeError):
+    """Configuración, respuesta o disponibilidad del proveedor de rutas."""
+
+
+class GoogleRoutesProvider:
+    """Proveedor de rutas en automóvil mediante Google Routes API v2."""
+    URL = 'https://routes.googleapis.com/directions/v2:computeRoutes'
+    FIELD_MASK = 'routes.distanceMeters,routes.duration'
+
+    def __init__(self, api_key, timeout=8, http_post=None):
+        if not api_key:
+            raise RouteProviderError('Google Routes API no está configurada')
+        self.api_key = api_key
+        self.timeout = timeout
+        self.http_post = http_post or requests.post
+
+    def route(self, origin, destination) -> RouteResult:
+        lat1, lng1 = origin
+        lat2, lng2 = destination
+        payload = {
+            'origin': {'location': {'latLng': {'latitude': lat1, 'longitude': lng1}}},
+            'destination': {'location': {'latLng': {'latitude': lat2, 'longitude': lng2}}},
+            'travelMode': 'DRIVE',
+            'routingPreference': 'TRAFFIC_AWARE',
+            'computeAlternativeRoutes': False,
+            'languageCode': 'es-CO',
+            'units': 'METRIC',
+        }
+        try:
+            response = self.http_post(
+                self.URL,
+                json=payload,
+                headers={'X-Goog-Api-Key': self.api_key,
+                         'X-Goog-FieldMask': self.FIELD_MASK,
+                         'Content-Type': 'application/json'},
+                timeout=self.timeout,
+            )
+            response.raise_for_status()
+            routes = response.json().get('routes') or []
+            if not routes:
+                raise RouteProviderError('Google Routes no encontró una ruta para esos puntos')
+            route = routes[0]
+            meters = float(route['distanceMeters'])
+            duration = route['duration']
+            seconds = float(duration[:-1]) if isinstance(duration, str) and duration.endswith('s') else float(duration)
+            if meters <= 0 or seconds < 0:
+                raise ValueError('ruta inválida')
+            return RouteResult(distance_km=round(meters / 1000, 2),
+                               duration_min=math.ceil(seconds / 60))
+        except RouteProviderError:
+            raise
+        except (requests.RequestException, KeyError, TypeError, ValueError) as exc:
+            raise RouteProviderError('No se pudo obtener una ruta de Google Routes') from exc
 
 
 def _fee(base, per_km, distance_km):

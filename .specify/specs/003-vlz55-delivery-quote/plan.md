@@ -1,5 +1,7 @@
 # Plan: VLZ-55 — Cotización de entrega
 
-1. `app/services/delivery_quote_service.py`: adaptador de rutas (interfaz `RouteProvider`, impl `HaversineRouteProvider` por defecto; Google Routes cuando haya API key), cálculo de tarifa promesa/extendida, clasificación de zona con `delivery_zones` (PostGIS) o fallback por distancia
-2. Endpoint `POST /api/v1/marketplace/delivery/quote` {store_id, address lat/lng}
-3. Tests con rutas sintéticas; verificar que no crea pedido
+1. Adaptador `GoogleRoutesProvider` para Google Routes API v2, con timeout, field mask, parseo de distancia/ETA y errores controlados; Haversine reservado a tests.
+2. Configuración server-side `GOOGLE_ROUTES_API_KEY`; sin clave en producción, responder 503 (no presentar estimación como ruta real).
+3. Endpoint `POST /api/v1/marketplace/delivery/quote`; origen de ubicación persistida, destino pin, clasificación PostGIS ST_Covers y tarifa promesa/extendida.
+4. Tests del provider mockeando HTTP, zona geográfica y no-creación de pedido.
+5. Validar con key de desarrollo y staging real (pendiente; no poner la clave en Git/chat).
