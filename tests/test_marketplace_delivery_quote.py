@@ -1,9 +1,32 @@
 """VLZ-55 [1.5]: cotización de entrega (promesa vs extendida, sin crear pedido)."""
 from app.services.delivery_quote_service import (
-    EXTENDED_BASE_FEE, PROMISE_BASE_FEE, HaversineRouteProvider, quote_delivery,
+    EXTENDED_BASE_FEE, PROMISE_BASE_FEE, HaversineRouteProvider, RouteResult,
+    _cached_route, clear_route_cache, quote_delivery,
 )
 
 ORIGIN = (6.25, -75.57)  # Riosucio aprox
+
+
+def test_route_cache_reusa_resultado_y_expira_por_ttl():
+    class CountingProvider:
+        def __init__(self):
+            self.calls = 0
+
+        def route(self, origin, destination):
+            self.calls += 1
+            return RouteResult(distance_km=3.0, duration_min=12)
+
+    clear_route_cache()
+    provider = CountingProvider()
+    destination = (6.26, -75.57)
+    first = _cached_route(provider, ORIGIN, destination, now=100.0)
+    cached = _cached_route(provider, ORIGIN, destination, now=399.0)
+    expired = _cached_route(provider, ORIGIN, destination, now=400.0)
+
+    assert first is cached
+    assert expired is not cached
+    assert provider.calls == 2
+    clear_route_cache()
 
 
 def test_quote_promise_dentro_2km():
