@@ -1,0 +1,24 @@
+{
+  "expo": {
+    "name": "VELZIA Clientes",
+    "slug": "velzia-clientes",
+    "scheme": "velzia-clientes",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "newArchEnabled": true,
+    "ios": {
+      "bundleIdentifier": "co.velzia.clientes"
+    },
+    "android": {
+      "package": "co.velzia.clientes"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-secure-store"
+    ],
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "@velzia/auth",
+  "version": "1.0.0",
+  "private": true,
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "dependencies": {
+    "expo-secure-store": "~58.0.2"
+  },
+  "peerDependencies": {
+    "react": "*",
+    "@clerk/clerk-expo": "^2.20.0"
+  },
+  "peerDependenciesMeta": {
+    "@clerk/clerk-expo": { "optional": true }
+  }
+}

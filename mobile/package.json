@@ -1,0 +1,19 @@
+{
+  "name": "@velzia/mobile-workspace",
+  "private": true,
+  "version": "1.0.0",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "start:clientes": "npm --workspace @velzia/clientes run start",
+    "start:comercios": "npm --workspace @velzia/comercios run start",
+    "start:repartidores": "npm --workspace @velzia/repartidores run start",
+    "typecheck": "npm run typecheck --workspaces --if-present"
+  },
+  "devDependencies": {
+    "typescript": "~5.9.3",
+    "@types/react": "~19.2.2"
+  }
+}
