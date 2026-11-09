@@ -8,7 +8,8 @@ from datetime import time
 from geoalchemy2.elements import WKTElement
 
 from app.models import (
-    BusinessHour, MarketplaceCategory, RestaurantMarketplaceCategory, db,
+    BusinessHour, MarketplaceCategory, MarketplaceModerationEvent,
+    RestaurantMarketplaceCategory, db,
 )
 
 
@@ -66,8 +67,11 @@ def validate_onboarding(data):
     return address.strip(), lat, lng, category_ids, hours
 
 
-def publish_store(restaurant, data):
-    """Guarda configuración validada y publica de forma idempotente."""
+def submit_store(owner, data):
+    """Guarda configuración validada y deja la vitrina pendiente de revisión."""
+    restaurant = owner.restaurant
+    if restaurant is None:
+        raise ValueError('La cuenta no tiene un comercio asociado')
     address, lat, lng, category_ids, hours = validate_onboarding(data)
     found = {c.id for c in MarketplaceCategory.query.filter(
         MarketplaceCategory.id.in_(category_ids)
@@ -83,8 +87,10 @@ def publish_store(restaurant, data):
     try:
         restaurant.address = address
         restaurant.location = location
-        restaurant.marketplace_enabled = True
-        restaurant.marketplace_status = 'approved'
+        was_rejected = restaurant.marketplace_status == 'rejected'
+        was_pending = restaurant.marketplace_status == 'pending'
+        restaurant.marketplace_enabled = False
+        restaurant.marketplace_status = 'pending'
         restaurant.marketplace_status_reason = None
 
         RestaurantMarketplaceCategory.query.filter_by(
@@ -102,6 +108,48 @@ def publish_store(restaurant, data):
                          opens_at=opens, closes_at=closes)
             for weekday, opens, closes in hours
         ])
+        if not was_pending:
+            db.session.add(MarketplaceModerationEvent(
+                restaurant_id=restaurant.id,
+                actor_user_id=owner.id,
+                action='resubmitted' if was_rejected else 'submitted',
+                reason=None,
+            ))
+        db.session.commit()
+    except Exception:
+        db.session.rollback()
+        raise
+    return restaurant
+
+
+def pending_review_queue():
+    """Tiendas que todavía no son visibles y esperan revisión del operador."""
+    from app.models import Restaurant
+    return Restaurant.query.filter_by(marketplace_status='pending').order_by(Restaurant.id).all()
+
+
+def review_store(operator, store_id, decision, reason):
+    """Aprueba/rechaza una solicitud pendiente y guarda actor y motivo."""
+    from app.models import Restaurant
+    if decision not in ('approved', 'rejected'):
+        raise ValueError('decision debe ser approved o rejected')
+    if not isinstance(reason, str) or not reason.strip():
+        raise ValueError('El motivo es obligatorio')
+    if len(reason.strip()) > 2000:
+        raise ValueError('El motivo es demasiado largo')
+    restaurant = Restaurant.query.filter_by(id=store_id, marketplace_status='pending').first()
+    if restaurant is None:
+        return None
+    try:
+        restaurant.marketplace_status = decision
+        restaurant.marketplace_enabled = decision == 'approved'
+        restaurant.marketplace_status_reason = None if decision == 'approved' else reason.strip()
+        db.session.add(MarketplaceModerationEvent(
+            restaurant_id=restaurant.id,
+            actor_user_id=operator.id,
+            action=decision,
+            reason=reason.strip(),
+        ))
         db.session.commit()
     except Exception:
         db.session.rollback()

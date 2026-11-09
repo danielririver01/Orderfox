@@ -1,17 +1,21 @@
-# VLZ-54 — Alta de comercio y publicación gradual (backend)
+# VLZ-54 — Alta de comercio y revisión manual inicial
 
-## Decisión de producto
-El comercio completa el alta y publica automáticamente cuando los datos mínimos pasan validación. No se exige aprobación manual universal. Alertas/reportes y pausar/despublicar con intervención humana quedan como flujo de excepciones.
+## Decisión de producto vigente
+Al inicio del piloto cada comercio queda pendiente y una persona del equipo lo revisa antes de publicar. Si el volumen crece, se puede migrar a publicación gradual con revisión humana solo por alertas/reportes; no activar esa automatización por ahora.
 
-## Alcance de esta primera entrega backend
-- Endpoint autenticado para que el dueño solicite/actualice alta: dirección, pin, categorías marketplace y horarios.
-- Validación de coordenadas, categorías existentes y horarios.
-- Si todo es válido: `marketplace_enabled=true`, `marketplace_status='approved'` (publicada) sin cambiar plan/suscripción.
-- El endpoint opera solo sobre el restaurante del dueño autenticado, no acepta `restaurant_id` del cliente.
-- No implementa aún bandeja de alertas/reportes ni auditoría de moderación manual.
+## Alcance backend
+- Endpoint autenticado para que un dueño envíe/actualice solicitud: dirección + pin, categorías marketplace y horarios.
+- Validar el payload completo antes de cambiar datos; guardar ubicación, categorías y horarios en una transacción.
+- La solicitud queda `pending` y no es visible para discovery hasta decisión del operador.
+- Cola operator-only con solicitudes pendientes.
+- Aprobar/rechazar requiere rol `operator`, decisión válida y motivo; registrar actor, acción, motivo y fecha.
+- Rechazo mantiene la tienda oculta y permite corregir/re-enviar; aprobación habilita publicación.
+- Sin nueva suscripción; no aceptar `restaurant_id` del cliente.
 
 ## Aceptación
-- Sin token/actor no dueño: no modifica datos.
-- Payload incompleto/inválido: 400 y sin cambios parciales.
-- Éxito: tienda visible en discovery, pin guardado, relaciones/horarios reemplazados en transacción.
-- Reenvío idempotente: reemplaza configuración del mismo comercio, sin duplicar categorías/horarios.
+- Sin JWT válido o con actor no dueño: no modifica datos.
+- Datos incompletos/inválidos o categoría inexistente: 400 y rollback.
+- Alta válida: 202, estado pending y evento submitted; no visible en listado público.
+- Operador únicamente puede listar la cola y decidir sobre solicitudes pendientes.
+- Rechazo exige motivo y no publica; aprobación publica; ambas acciones quedan auditadas.
+- Reenvío reemplaza configuración idempotentemente y registra resubmitted tras rechazo.

@@ -16,4 +16,4 @@ def test_m1_path_from_reported_mirror_revision():
         '9f0e1d2c3b4a', '2f01a1b2c3d4',
     ]
     # Head tras M2 (VLZ-49): la serie M2/M2b/M2c/M2d cuelga de M1.
-    assert scripts.get_heads() == ['6d4e5f6a7b8c']
+    assert scripts.get_heads() == ['7e5f6a7b8c9d']

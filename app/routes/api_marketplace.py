@@ -52,12 +52,28 @@ OPENAPI = {
             'responses': {'200': {'description': 'Resultados de búsqueda',
                 'content': {'application/json': {'schema': {'$ref': '#/components/schemas/SearchResponse'}}}}},
         }},
+        '/operator/pending': {'get': {
+            'operationId': 'listPendingMerchantStores', 'summary': 'Listar solicitudes pendientes',
+            'security': [{'BearerAuth': []}],
+            'responses': {'200': {'description': 'Solicitudes que esperan revisión'}},
+        }},
+        '/operator/stores/{store_id}/review': {'post': {
+            'operationId': 'reviewMerchantStore', 'summary': 'Aprobar o rechazar una solicitud',
+            'security': [{'BearerAuth': []}],
+            'parameters': [{'name': 'store_id', 'in': 'path', 'required': True, 'schema': {'type': 'integer'}}],
+            'requestBody': {'required': True, 'content': {'application/json': {
+                'schema': {'type': 'object', 'required': ['decision', 'reason'], 'properties': {
+                    'decision': {'type': 'string', 'enum': ['approved', 'rejected']},
+                    'reason': {'type': 'string', 'minLength': 1}}}}}},
+            'responses': {'200': {'description': 'Decisión guardada y auditada'},
+                '403': {'description': 'Se requiere rol operator'}, '404': {'description': 'Solicitud pendiente no encontrada'}},
+        }},
         '/merchant/onboarding': {'put': {
-            'operationId': 'publishMerchantStore', 'summary': 'Completar alta y publicar vitrina',
+            'operationId': 'submitMerchantStore', 'summary': 'Enviar alta para revisión del equipo',
             'security': [{'BearerAuth': []}],
             'requestBody': {'required': True, 'content': {'application/json': {
                 'schema': {'$ref': '#/components/schemas/MerchantOnboardingRequest'}}}},
-            'responses': {'200': {'description': 'Vitrina publicada',
+            'responses': {'202': {'description': 'Solicitud recibida y pendiente de revisión',
                 'content': {'application/json': {'schema': {'$ref': '#/components/schemas/StoreOnboardingResponse'}}}},
                 '400': {'description': 'Datos incompletos o inválidos'},
                 '401': {'description': 'No autenticado'},
@@ -89,7 +105,7 @@ OPENAPI = {
                         'closes_at': {'type': 'string', 'pattern': '^([01]\\d|2[0-3]):[0-5]\\d$'}}}}}},
         'StoreOnboardingResponse': {'type': 'object', 'properties': {'success': {'type': 'boolean'},
             'data': {'type': 'object', 'properties': {'store_id': {'type': 'integer'},
-                'marketplace_status': {'type': 'string', 'enum': ['approved']}, 'published': {'type': 'boolean'}}}}},
+                'marketplace_status': {'type': 'string', 'enum': ['pending']}, 'published': {'type': 'boolean', 'enum': [False]}}}}},
         'Category': {'type': 'object', 'required': ['id', 'name', 'slug'], 'properties': {
             'id': {'type': 'integer'}, 'name': {'type': 'string'}, 'slug': {'type': 'string'}}},
         'Store': {'type': 'object', 'required': ['id', 'name', 'is_open_now'], 'properties': {
@@ -214,18 +230,70 @@ def delivery_quote():
 @api_marketplace_bp.route('/merchant/onboarding', methods=['PUT'])
 @require_auth
 def merchant_onboarding():
-    """Alta gradual: datos válidos -> publicar sin aprobación manual universal."""
-    from app.services.marketplace_onboarding_service import publish_store
+    """Alta inicial: datos válidos -> solicitud pendiente de revisión humana."""
+    from app.services.marketplace_onboarding_service import submit_store
 
     user = get_current_user_jwt()
     if user is None or user.role != 'owner' or user.restaurant is None:
         return jsonify({'success': False, 'error': 'Se requiere una cuenta propietaria de comercio'}), 403
     try:
-        store = publish_store(user.restaurant, request.get_json(silent=True))
+        store = submit_store(user, request.get_json(silent=True))
     except ValueError as exc:
         return jsonify({'success': False, 'error': str(exc)}), 400
     return jsonify({'success': True, 'data': {
         'store_id': store.id,
         'marketplace_status': store.marketplace_status,
+        'published': bool(store.marketplace_enabled),
+    }}), 202
+
+
+@api_marketplace_bp.route('/operator/pending', methods=['GET'])
+@require_auth
+def operator_pending():
+    from sqlalchemy import func
+    from app import db
+    from app.models import BusinessHour, Restaurant, RestaurantMarketplaceCategory
+    from app.services.marketplace_onboarding_service import pending_review_queue
+
+    operator = get_current_user_jwt()
+    if operator is None or operator.role != 'operator':
+        return jsonify({'success': False, 'error': 'Se requiere rol operador'}), 403
+    data = []
+    for store in pending_review_queue():
+        location_wkt = str(store.location) if store.location is not None else None
+        if location_wkt and db.engine.dialect.name == 'postgresql':
+            location_wkt = db.session.query(func.ST_AsText(Restaurant.location)).filter(
+                Restaurant.id == store.id).scalar()
+        data.append({
+            'id': store.id, 'name': store.name, 'address': store.address,
+            'status': store.marketplace_status, 'location_wkt': location_wkt,
+            'category_ids': [row.category_id for row in RestaurantMarketplaceCategory.query.filter_by(
+                restaurant_id=store.id).all()],
+            'business_hours': [{
+                'weekday': h.weekday, 'opens_at': h.opens_at.strftime('%H:%M'),
+                'closes_at': h.closes_at.strftime('%H:%M'),
+            } for h in BusinessHour.query.filter_by(restaurant_id=store.id).order_by(
+                BusinessHour.weekday).all()],
+        })
+    return jsonify({'success': True, 'data': data})
+
+
+@api_marketplace_bp.route('/operator/stores/<int:store_id>/review', methods=['POST'])
+@require_auth
+def operator_review(store_id):
+    from app.services.marketplace_onboarding_service import review_store
+
+    operator = get_current_user_jwt()
+    if operator is None or operator.role != 'operator':
+        return jsonify({'success': False, 'error': 'Se requiere rol operador'}), 403
+    body = request.get_json(silent=True) or {}
+    try:
+        store = review_store(operator, store_id, body.get('decision'), body.get('reason'))
+    except ValueError as exc:
+        return jsonify({'success': False, 'error': str(exc)}), 400
+    if store is None:
+        return jsonify({'success': False, 'error': 'Solicitud pendiente no encontrada'}), 404
+    return jsonify({'success': True, 'data': {
+        'store_id': store.id, 'marketplace_status': store.marketplace_status,
         'published': bool(store.marketplace_enabled),
     }})

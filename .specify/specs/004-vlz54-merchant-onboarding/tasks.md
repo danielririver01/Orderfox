@@ -1,10 +1,12 @@
-# VLZ-54 — checklist backend de publicación gradual
+# VLZ-54 — checklist de alta y revisión manual
 
-- [x] T1. Decisión: auto-publicar al pasar validaciones mínimas; revisión humana solo por alerta/reporte.
-- [x] T2. Endpoint autenticado owner-only (no acepta restaurant_id del cliente).
-- [x] T3. Validar dirección, pin, categorías y business_hours antes de mutar.
-- [x] T4. Guardar ubicación PostGIS y reemplazar categorías/horarios de manera transaccional/idempotente.
-- [x] T5. Documentar operación en OpenAPI y cubrir con tests.
-- [ ] T6. Alertas/reportes y flujo de intervención humana con actor, motivo y resultado auditables.
-- [ ] T7. UI de alta en app de comercios (bloque móvil, no backend).
-- [ ] T8. Validar endpoint con PostgreSQL/PostGIS real.
+- [x] T1. Decisión: revisión humana universal durante el inicio del piloto; publicación gradual solo como evolución futura.
+- [x] T2. Endpoint autenticado owner-only para enviar/editar una solicitud (estado pending).
+- [x] T3. Validar dirección, pin, categorías y horarios antes de mutar datos.
+- [x] T4. Guardar ubicación, categorías, horarios y evento de solicitud en transacción.
+- [x] T5. Modelo + migración de auditoría (actor/acción/motivo/fecha).
+- [x] T6. Cola operator-only y endpoints de aprobación/rechazo con motivo obligatorio.
+- [x] T7. Tests de autorización, pending, aprobar, rechazar, motivo y reenvío.
+- [ ] T8. Validar migración y endpoints contra PostgreSQL/PostGIS real.
+- [ ] T9. UI en app Comercios y consola/flujo de operador.
+- [ ] T10. Reportes/alertas de moderación; revisar publicación gradual cuando haya métricas de volumen.
