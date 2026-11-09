@@ -7,6 +7,8 @@ Tarifas TARIFAS-V1 (VLZ-104): promesa $5.000 hasta 2 km + $700/km adicional
 iniciado; extendida $6.500 hasta 2 km + $900/km adicional iniciado.
 """
 import math
+import time
+from collections import OrderedDict
 from dataclasses import dataclass
 
 PROMISE_BASE_FEE = 5000
@@ -17,6 +19,36 @@ PROMISE_MAX_KM = 2.0
 ETA_BASE_MIN = 20
 ETA_MIN_PER_KM = 4
 ETA_CUSHION_MIN = 10  # colchón prudente
+ROUTE_CACHE_TTL_SECONDS = 300
+ROUTE_CACHE_MAX_ENTRIES = 1024
+_route_cache = OrderedDict()
+
+
+def _cached_route(provider, origin, destination, now=None):
+    """Cachea resultados de ruta por proveedor y coordenadas (TTL 5 min).
+
+    Cache en proceso: reduce llamadas repetidas del proveedor en una instancia.
+    En despliegues multi-worker debe respaldarse con cache compartido (Redis).
+    """
+    key = (type(provider).__name__, tuple(round(float(x), 5) for x in origin),
+           tuple(round(float(x), 5) for x in destination))
+    now = time.monotonic() if now is None else now
+    item = _route_cache.get(key)
+    if item and now - item[0] < ROUTE_CACHE_TTL_SECONDS:
+        _route_cache.move_to_end(key)
+        return item[1]
+    if item:
+        del _route_cache[key]
+    result = provider.route(origin, destination)
+    _route_cache[key] = (now, result)
+    while len(_route_cache) > ROUTE_CACHE_MAX_ENTRIES:
+        _route_cache.popitem(last=False)
+    return result
+
+
+def clear_route_cache():
+    """Vacía cache de ruta (útil en tests y cambios de proveedor)."""
+    _route_cache.clear()
 
 
 @dataclass
@@ -51,7 +83,7 @@ def _fee(base, per_km, distance_km):
 def quote_delivery(store_location, customer_location, route_provider=None):
     """Cotiza entrega. store_location/customer_location: (lat, lng)."""
     provider = route_provider or HaversineRouteProvider()
-    route = provider.route(store_location, customer_location)
+    route = _cached_route(provider, store_location, customer_location)
     zone = 'promise' if route.distance_km <= PROMISE_MAX_KM else 'extended'
     if zone == 'promise':
         fee = _fee(PROMISE_BASE_FEE, PROMISE_PER_KM, route.distance_km)

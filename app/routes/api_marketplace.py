@@ -3,6 +3,8 @@
 Contrato para el api-client móvil. Endpoints de solo lectura; sin auth de
 cliente todavía (el JWT llega con [1.3]).
 """
+import math
+
 from flask import Blueprint, jsonify, request
 
 from app.services.marketplace_discovery_service import (
@@ -64,6 +66,10 @@ def search_endpoint():
 @api_marketplace_bp.route('/delivery/quote', methods=['POST'])
 def delivery_quote():
     """VLZ-55: cotización de entrega. NO crea pedido."""
+    import re
+
+    from sqlalchemy import func
+    from app import db
     from app.models import Restaurant
     from app.services.delivery_quote_service import quote_delivery
 
@@ -73,6 +79,12 @@ def delivery_quote():
     lng = body.get('lng')
     if not store_id or lat is None or lng is None:
         return jsonify({'success': False, 'error': 'store_id, lat y lng son requeridos'}), 400
+    try:
+        lat, lng = float(lat), float(lng)
+    except (TypeError, ValueError):
+        return jsonify({'success': False, 'error': 'Coordenadas inválidas'}), 400
+    if not math.isfinite(lat) or not math.isfinite(lng):
+        return jsonify({'success': False, 'error': 'Coordenadas inválidas'}), 400
     store = Restaurant.query.filter(
         Restaurant.id == store_id,
         Restaurant.marketplace_enabled.is_(True),
@@ -80,10 +92,25 @@ def delivery_quote():
     ).first()
     if store is None:
         return jsonify({'success': False, 'error': 'Tienda no encontrada'}), 404
-    # Coordenadas del comercio: en producción vienen de store.location (PostGIS);
-    # también se aceptan explícitas en el body (tests/edge cases).
-    origin = body.get('store_lat'), body.get('store_lng')
-    if origin[0] is None or origin[1] is None:
+    if not (-90 <= float(lat) <= 90 and -180 <= float(lng) <= 180):
+        return jsonify({'success': False, 'error': 'Coordenadas inválidas'}), 400
+    # Nunca confiar en store_lat/store_lng enviados por el cliente: producirían
+    # tarifas manipulables. PostGIS extrae coordenadas de la geometría persistida.
+    location = store.location
+    origin = None
+    if location:
+        if db.engine.dialect.name == 'postgresql':
+            y, x = db.session.query(
+                func.ST_Y(Restaurant.location), func.ST_X(Restaurant.location)
+            ).filter(Restaurant.id == store.id).one()
+            if x is not None and y is not None:
+                origin = (float(y), float(x))
+        else:
+            # SQLite de tests almacena el POINT como WKT, no simula PostGIS.
+            match = re.fullmatch(r'\s*POINT\s*\(\s*(-?[0-9.]+)\s+(-?[0-9.]+)\s*\)\s*', str(location), re.I)
+            if match:
+                origin = (float(match.group(2)), float(match.group(1)))
+    if origin is None:
         return jsonify({'success': False, 'error': 'Ubicación de la tienda no disponible'}), 422
-    quote = quote_delivery((float(origin[0]), float(origin[1])), (float(lat), float(lng)))
+    quote = quote_delivery(origin, (float(lat), float(lng)))
     return jsonify({'success': True, 'data': quote})

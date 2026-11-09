@@ -36,15 +36,20 @@ def test_quote_no_crea_pedido(client, db, sample_restaurant):
 def test_quote_endpoint_valida_body(client):
     resp = client.post('/api/v1/marketplace/delivery/quote', json={})
     assert resp.status_code == 400
+    invalid = client.post('/api/v1/marketplace/delivery/quote', json={
+        'store_id': 1, 'lat': 'norte', 'lng': -75.57,
+    })
+    assert invalid.status_code == 400
 
 
 def test_quote_endpoint_ok_con_tienda_aprobada(client, db):
     from tests.test_marketplace_api_discovery import _approved_store
     store = _approved_store('Tienda Quote')
     db.session.commit()
+    store.location = 'POINT(-75.57 6.25)'
+    db.session.commit()
     resp = client.post('/api/v1/marketplace/delivery/quote', json={
         'store_id': store.id, 'lat': 6.259, 'lng': -75.57,
-        'store_lat': 6.25, 'store_lng': -75.57,
     })
     assert resp.status_code == 200
     data = resp.get_json()['data']
