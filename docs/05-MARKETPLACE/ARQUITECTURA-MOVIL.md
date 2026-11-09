@@ -77,11 +77,14 @@ servidor, que es quien manda).
 > tokens push de cada teléfono. Se agrega como migración chica junto a M1: `push_devices`
 > (actor + token + plataforma). Sin esto no hay push que valga.
 
-## Mapas sin amarrarse
+## Mapas y navegación integrada (decisión de Daniel)
 
-El proveedor de mapas se cotiza en VLZ-42 (Google vs Mapbox vs OSM). Para no casarnos con
-ninguno, la app habla con una capita propia (`packages/ui` no: un adaptador por app) que
-expone "mostrar mapa con puntos y ruta" — cambiar de proveedor toca el adaptador, no las pantallas.
+- **Repartidores:** usar Google Navigation SDK dentro de `apps/repartidores` para navegación giro a giro con voz y recálculo de ruta, sin abrir Google Maps/Waze ni salir de Velzia. La guía se inicia cuando el repartidor acepta una entrega y se detiene al completar/cancelar la navegación.
+- **Clientes:** no necesitan navegación giro a giro; el mapa del cliente se usa para elegir/ajustar el pin de entrega. No integrar navegación de Google en su app.
+- **Backend:** Google Routes API calcula distancia/ETA para la cotización; es independiente del SDK que presenta la navegación.
+- Navigation SDK es nativo Android/iOS: usar un development build / EAS build con integración nativa, no depender de Expo Go. Revisar permisos de ubicación/voz, términos y pruebas en dispositivos reales.
+- Las claves Google de backend y móvil son distintas y restringidas por uso; ninguna clave secreta del servidor va en el cliente.
+- Las interfaces deben mantener una capa de adaptación para no acoplar pantallas a APIs nativas del proveedor.
 
 ## Deep links (el puente web ↔ app)
 
@@ -126,6 +129,6 @@ ni comisiones: **el servidor valida cada peso** — la app propone, el backend d
 | M2 | Backend: `/api/v1/marketplace/*` con contrato OpenAPI; TanStack Query + Zustand |
 | M3 | Auth: Clerk (las 3 apps) → `mobile_sync` (existente) → JWT propio en SecureStore |
 | M4 | Push con Expo Notifications; tokens en `push_devices` (migración junto a M1) |
-| M5 | Mapas tras un adaptador; el proveedor lo cierra VLZ-42 con costos |
+| M5 | Google Navigation SDK embebido para navegación giro a giro solo en Repartidores; Google Routes API separado para cotizaciones backend; cliente solo mapa/pin |
 | M6 | EAS Build/Update; versión mínima desde el backend con actualización forzada amable |
 | M7 | PIN de empleados fuera del MVP de la app Comercios |
