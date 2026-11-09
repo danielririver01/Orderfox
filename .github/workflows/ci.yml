@@ -130,6 +130,9 @@ jobs:
           export FLASK_APP=app
           flask db upgrade
 
+      - name: Verify marketplace delivery zones against PostGIS
+        run: python scripts/marketplace/test_delivery_quote_postgis.py
+
       # Errores fatales en tiempo de ejecucion. Este paso SI rompe la build.
       #   F821  nombre indefinido  -> NameError garantizado (VLZ-1, VLZ-2)
       #   E999  error de sintaxis
