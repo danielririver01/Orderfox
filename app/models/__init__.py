@@ -22,4 +22,5 @@ from .rewards import (  # noqa: F401, E402
 )
 from .reservations import Reservation, ReservationSettings  # noqa: F401, E402
 from .marketplace import (DeliveryZone, MarketplaceCategory, RestaurantMarketplaceCategory, PushDevice,
-                           Customer, CustomerAddress, BusinessHour)  # noqa: F401, E402
+                           Customer, CustomerAddress, BusinessHour,
+                           MarketplaceModerationEvent)  # noqa: F401, E402

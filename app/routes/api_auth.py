@@ -76,7 +76,7 @@ def initiate_payment():
     if not restaurant:
         return jsonify({'success': False, 'error': 'Restaurante no encontrado'}), 404
 
-    base_url = current_app.config.get('BASE_URL', 'https://velzia.co')
+    base_url = current_app.config.get('BASE_URL') or 'https://velzia.co'
     preference_data, plan_info, coupon = SubscriptionService.build_mp_preference_data(
         plan_type, restaurant.id, base_url
     )
@@ -108,7 +108,7 @@ def initiate_payment():
 
 def _issue_user_jwt(user):
     """JWT del dueño/empleado del SaaS (comportamiento histórico, sin cambios)."""
-    iss = current_app.config.get('BASE_URL', 'https://velzia.co')
+    iss = current_app.config.get('BASE_URL') or 'https://velzia.co'
     claims = {'iss': iss, 'actor': 'user'}
     return {
         'access_token': create_access_token(identity=str(user.id), additional_claims=claims),
@@ -130,7 +130,7 @@ def _issue_customer_jwt(customer):
     `user.id` del panel y así un token de cliente jamás resuelve como usuario
     del SaaS (visibilidad por actor desde el primer byte).
     """
-    iss = current_app.config.get('BASE_URL', 'https://velzia.co')
+    iss = current_app.config.get('BASE_URL') or 'https://velzia.co'
     identity = f'customer:{customer.id}'
     claims = {'iss': iss, 'actor': 'customer', 'customer_id': customer.id}
     return {

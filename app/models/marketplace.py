@@ -98,6 +98,23 @@ class CustomerAddress(db.Model):
     is_default = db.Column(db.Boolean, nullable=False, server_default=text('false'))
 
 
+class MarketplaceModerationEvent(db.Model):
+    """Auditoría inmutable de solicitudes y decisiones de revisión humana."""
+    __tablename__ = 'marketplace_moderation_events'
+    __table_args__ = (
+        CheckConstraint("action IN ('submitted', 'resubmitted', 'approved', 'rejected', 'paused')",
+                        name='ck_marketplace_moderation_action'),
+        Index('ix_marketplace_moderation_restaurant_created', 'restaurant_id', 'created_at'),
+    )
+
+    id = db.Column(db.Integer, primary_key=True)
+    restaurant_id = db.Column(db.Integer, db.ForeignKey('restaurants.id', ondelete='CASCADE'), nullable=False)
+    actor_user_id = db.Column(db.Integer, db.ForeignKey('users.id', ondelete='RESTRICT'), nullable=False)
+    action = db.Column(db.String(20), nullable=False)
+    reason = db.Column(db.Text, nullable=True)
+    created_at = db.Column(db.DateTime(timezone=True), nullable=False, server_default=db.func.now())
+
+
 class BusinessHour(db.Model):
     __tablename__ = 'business_hours'
     __table_args__ = (

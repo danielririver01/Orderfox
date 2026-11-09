@@ -38,6 +38,8 @@ def app():
         # handler captura silenciosamente -> web_results=None determinista.
         # Evita que la suite llame a Tavily (cuota real + tests no herméticos).
         'TAVILY_API_KEY': '',
+        # Clerk calls are mocked in tests; never require a developer's real secret.
+        'CLERK_SECRET_KEY': 'test-clerk-secret',
     })
     with app.app_context():
         _db.create_all()
