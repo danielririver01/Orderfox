@@ -76,7 +76,7 @@ def test_endpoint_usa_google_routes_si_hay_api_key(app, client, db, monkeypatch)
             return RouteResult(3.0, 12)
 
     monkeypatch.setattr(delivery_quote_service, 'GoogleRoutesProvider', Provider)
-    app.config['GOOGLE_ROUTES_API_KEY'] = 'test-google-key'
+    monkeypatch.setitem(app.config, 'GOOGLE_ROUTES_API_KEY', 'test-google-key')
     response = client.post('/api/v1/marketplace/delivery/quote', json={
         'store_id': store.id, 'lat': 5.43, 'lng': -75.72,
     })
