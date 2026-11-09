@@ -9,7 +9,7 @@ Product names approved by the founder: `apps/clientes` is **Velzia GO**, `apps/r
 - `apps/clientes`, `apps/comercios`, `apps/repartidores`: independent Expo Router apps; no app imports another app.
 - `packages/api-client`: typed discovery response shapes and a small fetch client for the existing Flask API.
 - `packages/auth`: secure storage for first-party API tokens and the Clerk-to-Flask `mobile-sync` exchange. The Clerk secret remains server-side.
-- `packages/ui`: shared neutral shell and Warm-Dark / V-dorada tokens; final screen layouts wait for design approval.
+- `packages/ui`: placeholder shell only, intentionally un-styled (no colors, type scale or brand tokens). The Warm-Dark / V-dorada visual system (D.3) is built after the founder approves the designs.
 - `packages/config`: shared strict TypeScript configuration.
 
 ## Start with Expo Go
