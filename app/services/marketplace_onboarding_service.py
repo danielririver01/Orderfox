@@ -8,7 +8,7 @@ from datetime import time
 from geoalchemy2.elements import WKTElement
 
 from app.models import (
-    BusinessHour, MarketplaceCategory, MarketplaceModerationEvent,
+    BusinessHour, DeliveryZone, MarketplaceCategory, MarketplaceModerationEvent,
     RestaurantMarketplaceCategory, db,
 )
 
@@ -87,6 +87,16 @@ def submit_store(owner, data):
     try:
         restaurant.address = address
         restaurant.location = location
+        if db.engine.dialect.name == 'postgresql':
+            from sqlalchemy import func
+            matching_zone = db.session.query(DeliveryZone.id).filter(
+                DeliveryZone.is_active.is_(True),
+                func.ST_Covers(
+                    DeliveryZone.polygon,
+                    func.ST_SetSRID(func.ST_MakePoint(lng, lat), 4326),
+                ),
+            ).order_by(DeliveryZone.id).first()
+            restaurant.zone_id = matching_zone[0] if matching_zone else None
         was_rejected = restaurant.marketplace_status == 'rejected'
         was_pending = restaurant.marketplace_status == 'pending'
         restaurant.marketplace_enabled = False

@@ -10,13 +10,13 @@ Actualizado 2026-11-06. Estado de código de esta rama; no equivale a certificac
 - OpenAPI 3.0.3 formal para endpoints publicados.
 - Horario en `America/Bogota`, incluyendo turnos que cruzan medianoche.
 - Cache TTL 5 min bounded, actualmente en memoria por proceso.
-- Última verificación: 47 tests M1/M2/discovery/quote/alta y revisión/cache/guards pasan en SQLite. SQLite no valida consultas espaciales PostGIS ni migración real.
+- Última verificación: 49 tests M1/M2/discovery/quote/zonas/alta y revisión/cache/guards pasan en SQLite. SQLite no valida consultas espaciales PostGIS ni migración real.
 
 ## Bloqueadores para decir “backend listo para piloto”
 
 1. **VLZ-55 / proveedor de rutas:** hoy el fallback es Haversine multiplicado por factor de ruta; no es distancia real por calles ni ETA de proveedor. Confirmar el proveedor/configuración del piloto y probar fallbacks, timeout, error y cache.
 2. **Cache en despliegue:** el cache actual no se comparte entre workers ni sobrevive reinicios. Para múltiples instancias usar cache compartido (Redis u otro), con TTL/invalidation y key versionada por proveedor.
-3. **Zonas y tarifa:** contrastar clasificación promesa/extendida y tarifas con polígonos PostGIS y la regla aprobada de cobertura; agregar tests de integración contra PostgreSQL + PostGIS. No sustituir geografía por un umbral de distancia sin aprobación.
+3. **Zonas y tarifa:** el código asigna la zona activa al pin del comercio y clasifica el destino con `ST_Covers` sobre el polígono PostGIS; SQLite conserva fallback por distancia solo para tests. Falta integración contra PostgreSQL/PostGIS real y validar polígonos/tarifas cargados para la ciudad piloto.
 4. **VLZ-54 (backend implementado, falta prueba real/UI):** alta autenticada deja la tienda pendiente; operador lista, aprueba o rechaza con motivo y auditoría. Se acordó revisión manual de todos los comercios al inicio; publicación gradual queda para más adelante si escala. Falta ejecutar migración y probar en PostgreSQL/PostGIS, además de construir las interfaces móviles.
 5. **Checkout/pagos:** VLZ-57 depende de la experiencia de dirección/pin [1.7]. Antes del piloto faltan cotización final recalculada por servidor, carrito de tienda única, idempotencia de pedido y total previo al pago, luego integración/verificación de pagos según el plan del proyecto.
 6. **Contrato consumible:** OpenAPI está publicado y describe los endpoints; falta validar generación/consumo tipado en `api-client` cuando exista el monorepo (VLZ-53). Mantener el contrato y response fixtures en CI.

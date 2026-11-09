@@ -181,7 +181,7 @@ def delivery_quote():
 
     from sqlalchemy import func
     from app import db
-    from app.models import Restaurant
+    from app.models import DeliveryZone, Restaurant
     from app.services.delivery_quote_service import quote_delivery
 
     body = request.get_json(silent=True) or {}
@@ -209,6 +209,7 @@ def delivery_quote():
     # tarifas manipulables. PostGIS extrae coordenadas de la geometría persistida.
     location = store.location
     origin = None
+    promise_zone = None
     if location:
         if db.engine.dialect.name == 'postgresql':
             y, x = db.session.query(
@@ -223,7 +224,17 @@ def delivery_quote():
                 origin = (float(match.group(2)), float(match.group(1)))
     if origin is None:
         return jsonify({'success': False, 'error': 'Ubicación de la tienda no disponible'}), 422
-    quote = quote_delivery(origin, (float(lat), float(lng)))
+    if db.engine.dialect.name == 'postgresql':
+        promise_zone = False
+        if store.zone_id is not None:
+            promise_zone = bool(db.session.query(func.ST_Covers(
+                DeliveryZone.polygon,
+                func.ST_SetSRID(func.ST_MakePoint(float(lng), float(lat)), 4326),
+            )).filter(
+                DeliveryZone.id == store.zone_id,
+                DeliveryZone.is_active.is_(True),
+            ).scalar())
+    quote = quote_delivery(origin, (lat, lng), in_promise_zone=promise_zone)
     return jsonify({'success': True, 'data': quote})
 
 

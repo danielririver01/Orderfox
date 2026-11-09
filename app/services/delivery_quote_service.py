@@ -80,11 +80,17 @@ def _fee(base, per_km, distance_km):
     return base + extra * per_km
 
 
-def quote_delivery(store_location, customer_location, route_provider=None):
-    """Cotiza entrega. store_location/customer_location: (lat, lng)."""
+def quote_delivery(store_location, customer_location, route_provider=None, in_promise_zone=None):
+    """Cotiza entrega. Coordenadas (lat, lng).
+
+    Producción pasa `in_promise_zone` calculado contra el polígono PostGIS.
+    None conserva el fallback por distancia para callers legacy/tests aislados.
+    """
     provider = route_provider or HaversineRouteProvider()
     route = _cached_route(provider, store_location, customer_location)
-    zone = 'promise' if route.distance_km <= PROMISE_MAX_KM else 'extended'
+    promise = (route.distance_km <= PROMISE_MAX_KM
+               if in_promise_zone is None else bool(in_promise_zone))
+    zone = 'promise' if promise else 'extended'
     if zone == 'promise':
         fee = _fee(PROMISE_BASE_FEE, PROMISE_PER_KM, route.distance_km)
     else:
