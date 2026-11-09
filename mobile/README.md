@@ -4,6 +4,8 @@ Monorepo npm workspaces for the three Expo apps. The first iteration is delibera
 
 ## Apps and packages
 
+Product names approved by the founder: `apps/clientes` is **Velzia GO**, `apps/repartidores` is **Velzia Rider**, and `apps/comercios` is **Velzia Hub**. The internal operator console is **Velzia Control** if it needs a distinct name.
+
 - `apps/clientes`, `apps/comercios`, `apps/repartidores`: independent Expo Router apps; no app imports another app.
 - `packages/api-client`: typed discovery response shapes and a small fetch client for the existing Flask API.
 - `packages/auth`: secure storage for first-party API tokens and the Clerk-to-Flask `mobile-sync` exchange. The Clerk secret remains server-side.

@@ -9,12 +9,12 @@
 
 Tres aplicaciones hermanas que comparten el mismo motor invisible:
 
-- **VELZIA (clientes):** descubrir comercios de su zona, pedir, pagar en el MP del comercio,
+- **Velzia GO (clientes):** descubrir comercios de su zona, pedir, pagar en el MP del comercio,
   seguir su domicilio y reclamar si algo sale mal.
-- **VELZIA Comercios:** la evolución móvil del panel actual — activar la vitrina, catálogo,
+- **Velzia Hub (comercios):** la evolución móvil del panel actual — activar la vitrina, catálogo,
   pedidos entrantes, preparación, sus números (ventas y comisión, lo suyo) y conectar su Mercado Pago.
-- **VELZIA Repartidores:** conectarse cuando quieran, recibir ofertas con su pago claro,
-  entregar, ver ganancias, misiones, racha y nivel (VLZ-47).
+- **Velzia Rider (repartidores):** conectarse cuando quieran, recibir ofertas con su pago claro,
+  entregar, ver ganancias, misiones, racha y nivel (VLZ-47). La consola interna de operaciones se llamará **Velzia Control** si hace falta distinguirla de Hub.
 
 Lo que el cliente ya conoce **no se toca**: la web `velzia.shop`, el menú QR de cada restaurante
 (Astro) y el panel web siguen vivos. La consola del operador es web (B10).
