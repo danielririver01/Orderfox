@@ -93,4 +93,9 @@ def test_search(client, db):
 def test_openapi_publicado(client):
     resp = client.get('/api/v1/marketplace/openapi.json')
     assert resp.status_code == 200
-    assert resp.get_json()['openapi'] == '3.0.3'
+    spec = resp.get_json()
+    assert spec['openapi'] == '3.0.3'
+    assert spec['servers'][0]['url'] == '/api/v1/marketplace'
+    assert '/stores/{store_id}' in spec['paths']
+    assert spec['paths']['/delivery/quote']['post']['requestBody']['required'] is True
+    assert 'DeliveryQuoteRequest' in spec['components']['schemas']

@@ -4,7 +4,8 @@ Solo tiendas aprobadas (marketplace_status='approved' y marketplace_enabled).
 Nunca se oculta una tienda por estado de horario: se marca is_open_now=false
 (regla de cobertura sin muro).
 """
-from datetime import datetime, time
+from datetime import datetime
+from zoneinfo import ZoneInfo
 
 from sqlalchemy import or_
 
@@ -20,17 +21,30 @@ def is_open_now(restaurant, now=None):
     opens_at == closes_at significa 24h. Si no hay horarios cargados,
     cae al flag legacy is_open para no romper tiendas sin M2.
     """
-    now = now or datetime.now()
-    weekday = now.weekday()  # 0=lunes ... 6=domingo
-    hours = BusinessHour.query.filter_by(restaurant_id=restaurant.id, weekday=weekday).all()
-    if not hours:
+    # Horario comercial de Colombia, independientemente de la zona horaria del host.
+    local_now = now or datetime.now(ZoneInfo('America/Bogota'))
+    if local_now.tzinfo is not None:
+        local_now = local_now.astimezone(ZoneInfo('America/Bogota'))
+    current = local_now.time().replace(tzinfo=None)
+    weekday = local_now.weekday()  # 0=lunes ... 6=domingo
+
+    today = BusinessHour.query.filter_by(restaurant_id=restaurant.id, weekday=weekday).all()
+    yesterday = BusinessHour.query.filter_by(
+        restaurant_id=restaurant.id, weekday=(weekday - 1) % 7
+    ).all()
+    if not today and not yesterday:
         return bool(restaurant.is_open)
-    current = now.time()
-    for h in hours:
+
+    for h in today:
         if h.opens_at == h.closes_at:
             return True  # 24h
-        if h.opens_at <= current <= h.closes_at:
+        if h.opens_at < h.closes_at and h.opens_at <= current < h.closes_at:
             return True
+        if h.opens_at > h.closes_at and current >= h.opens_at:
+            return True  # turno de hoy que cruza medianoche
+    for h in yesterday:
+        if h.opens_at > h.closes_at and current < h.closes_at:
+            return True  # tramo después de medianoche del turno de ayer
     return False
 
 

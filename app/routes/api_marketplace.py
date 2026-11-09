@@ -15,16 +15,85 @@ api_marketplace_bp = Blueprint('api_marketplace', __name__, url_prefix='/api/v1/
 
 OPENAPI = {
     'openapi': '3.0.3',
-    'info': {'title': 'VELZIA Marketplace API v1 — Descubrimiento', 'version': '1.0.0'},
+    'info': {'title': 'VELZIA Marketplace API v1', 'version': '1.0.0'},
+    'servers': [{'url': '/api/v1/marketplace'}],
     'paths': {
-        '/api/v1/marketplace/categories': {'get': {'summary': 'Categorías marketplace'}},
-        '/api/v1/marketplace/stores': {'get': {'summary': 'Listado de tiendas aprobadas',
-                                              'parameters': ['category_id', 'q', 'zone_id']}},
-        '/api/v1/marketplace/stores/{id}': {'get': {'summary': 'Detalle de tienda + productos'}},
-        '/api/v1/marketplace/search': {'get': {'summary': 'Búsqueda de tiendas y productos',
-                                              'parameters': ['q']}},
-        '/api/v1/marketplace/openapi.json': {'get': {'summary': 'Este contrato'}},
+        '/categories': {'get': {
+            'operationId': 'listMarketplaceCategories', 'summary': 'Listar categorías',
+            'responses': {'200': {'description': 'Categorías disponibles',
+                'content': {'application/json': {'schema': {'$ref': '#/components/schemas/CategoryList'}}}}},
+        }},
+        '/stores': {'get': {
+            'operationId': 'listMarketplaceStores', 'summary': 'Listar tiendas aprobadas',
+            'parameters': [
+                {'name': 'category_id', 'in': 'query', 'schema': {'type': 'integer'}},
+                {'name': 'zone_id', 'in': 'query', 'schema': {'type': 'integer'}},
+                {'name': 'q', 'in': 'query', 'schema': {'type': 'string'}},
+            ],
+            'responses': {'200': {'description': 'Tiendas; incluye is_open_now',
+                'content': {'application/json': {'schema': {'$ref': '#/components/schemas/StoreList'}}}}},
+        }},
+        '/stores/{store_id}': {'get': {
+            'operationId': 'getMarketplaceStore', 'summary': 'Detalle y menú de tienda',
+            'parameters': [{'name': 'store_id', 'in': 'path', 'required': True,
+                            'schema': {'type': 'integer'}}],
+            'responses': {
+                '200': {'description': 'Tienda, categorías y productos',
+                        'content': {'application/json': {'schema': {'$ref': '#/components/schemas/StoreDetailResponse'}}}},
+                '404': {'description': 'Tienda no encontrada'},
+            },
+        }},
+        '/search': {'get': {
+            'operationId': 'searchMarketplace', 'summary': 'Buscar tiendas y productos',
+            'parameters': [{'name': 'q', 'in': 'query', 'required': True,
+                            'schema': {'type': 'string', 'minLength': 1}}],
+            'responses': {'200': {'description': 'Resultados de búsqueda',
+                'content': {'application/json': {'schema': {'$ref': '#/components/schemas/SearchResponse'}}}}},
+        }},
+        '/delivery/quote': {'post': {
+            'operationId': 'quoteDelivery', 'summary': 'Cotizar entrega sin crear pedido',
+            'requestBody': {'required': True, 'content': {'application/json': {
+                'schema': {'$ref': '#/components/schemas/DeliveryQuoteRequest'}}}},
+            'responses': {
+                '200': {'description': 'Cotización', 'content': {'application/json': {
+                    'schema': {'$ref': '#/components/schemas/DeliveryQuoteResponse'}}}},
+                '400': {'description': 'Solicitud o coordenadas inválidas'},
+                '404': {'description': 'Tienda no encontrada'},
+                '422': {'description': 'Tienda sin ubicación registrada'},
+            },
+        }},
     },
+    'components': {'schemas': {
+        'Category': {'type': 'object', 'required': ['id', 'name', 'slug'], 'properties': {
+            'id': {'type': 'integer'}, 'name': {'type': 'string'}, 'slug': {'type': 'string'}}},
+        'Store': {'type': 'object', 'required': ['id', 'name', 'is_open_now'], 'properties': {
+            'id': {'type': 'integer'}, 'name': {'type': 'string'}, 'slug': {'type': 'string', 'nullable': True},
+            'address': {'type': 'string', 'nullable': True}, 'zone_id': {'type': 'integer', 'nullable': True},
+            'marketplace_status': {'type': 'string'}, 'is_open_now': {'type': 'boolean'}}},
+        'Product': {'type': 'object', 'required': ['id', 'name', 'price', 'category_id', 'is_available'],
+            'properties': {'id': {'type': 'integer'}, 'name': {'type': 'string'},
+                'description': {'type': 'string', 'nullable': True}, 'price': {'type': 'integer'},
+                'category_id': {'type': 'integer'}, 'is_available': {'type': 'boolean'}}},
+        'CategoryList': {'type': 'object', 'properties': {'success': {'type': 'boolean'},
+            'data': {'type': 'array', 'items': {'$ref': '#/components/schemas/Category'}}}},
+        'StoreList': {'type': 'object', 'properties': {'success': {'type': 'boolean'},
+            'data': {'type': 'array', 'items': {'$ref': '#/components/schemas/Store'}}}},
+        'StoreDetailResponse': {'type': 'object', 'properties': {'success': {'type': 'boolean'},
+            'data': {'type': 'object', 'properties': {
+                'store': {'$ref': '#/components/schemas/Store'},
+                'categories': {'type': 'array', 'items': {'type': 'object'}},
+                'products': {'type': 'array', 'items': {'$ref': '#/components/schemas/Product'}}}}}},
+        'SearchResponse': {'type': 'object', 'properties': {'success': {'type': 'boolean'},
+            'data': {'type': 'object', 'properties': {'stores': {'type': 'array', 'items': {'$ref': '#/components/schemas/Store'}},
+                'products': {'type': 'array', 'items': {'type': 'object'}}}}}},
+        'DeliveryQuoteRequest': {'type': 'object', 'required': ['store_id', 'lat', 'lng'],
+            'properties': {'store_id': {'type': 'integer'}, 'lat': {'type': 'number', 'minimum': -90, 'maximum': 90},
+                'lng': {'type': 'number', 'minimum': -180, 'maximum': 180}}},
+        'DeliveryQuoteResponse': {'type': 'object', 'properties': {'success': {'type': 'boolean'},
+            'data': {'type': 'object', 'properties': {'zone': {'type': 'string', 'enum': ['promise', 'extended']},
+                'distance_km': {'type': 'number'}, 'delivery_fee': {'type': 'integer'},
+                'eta_min': {'type': 'integer'}, 'currency': {'type': 'string', 'enum': ['COP']}}}}},
+    }},
 }
 
 
