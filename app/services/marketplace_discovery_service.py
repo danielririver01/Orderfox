@@ -3,16 +3,162 @@
 Solo tiendas aprobadas (marketplace_status='approved' y marketplace_enabled).
 Nunca se oculta una tienda por estado de horario: se marca is_open_now=false
 (regla de cobertura sin muro).
+
+Ranking justo (BACKLOG 1.4): solo criterios neutrales, en este orden:
+  1. Disponibilidad: abiertas primero, cerradas al final (marcadas, no ocultas).
+  2. Relevancia: match exacto de categoría/marca sobre match parcial.
+  3. Calificación verificada de la tienda (solo reseñas 1-5 de pedidos
+     entregados y tras la muestra mínima; se muestra «Nuevo» si no alcanza).
+  4. Rotación de vendedores nuevos: los recién listados entran por turnos
+     deterministas (estable dentro de la misma hora) a la primera pantalla.
+  5. Desempate alfabético estable.
+
+La nota del repartidor jamás entra aquí, y la suscripción web del SaaS nunca
+influye: `plan_type`/`subscription_*` no se leen en este módulo.
 """
-from datetime import datetime
+import hashlib
+from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
 from sqlalchemy import or_
 
 from app.models import (
     BusinessHour, Category, MarketplaceCategory, Product, Restaurant,
-    RestaurantMarketplaceCategory, db,
+    RestaurantMarketplaceCategory,
 )
+
+# --- Reglas del ranking justo ------------------------------------------------
+
+# Muestra mínima de reseñas entregadas para mostrar una nota pública. Con menos,
+# la tienda se muestra como «Nuevo» y no recibe ventaja ni castigo.
+RATING_MIN_REVIEWS = 5
+# Antigüedad (días) que cuenta como «vendedor nuevo» para la rotación.
+NEW_SELLER_DAYS = 30
+# Tope de tiendas de la misma categoría en la primera pantalla del listado.
+FIRST_SCREEN_SIZE = 5
+FIRST_SCREEN_MAX_PER_CATEGORY = 2
+
+
+def _seller_rating(restaurant):
+    """Calificación verificada de la tienda.
+
+    La tabla de reseñas llega con [1.7]/D.2. Hasta entonces no hay fuente, así
+    que toda tienda queda como «Nuevo» (sin ventaja ni castigo), que es
+    exactamente lo que exige la aceptación para una tienda sin reseñas
+    suficientes. Cuando exista, aquí se lee SOLO la nota de la tienda de
+    reseñas sobre pedidos entregados; nunca la del repartidor.
+    """
+    reviews = getattr(restaurant, 'store_reviews', None) or []
+    verified = [r for r in reviews if getattr(r, 'is_verified', False)]
+    if len(verified) < RATING_MIN_REVIEWS:
+        return None, len(verified)
+    scores = [float(r.rating) for r in verified if 1 <= float(r.rating) <= 5]
+    if not scores:
+        return None, len(verified)
+    return round(sum(scores) / len(scores), 2), len(scores)
+
+
+def _is_new_seller(restaurant, now):
+    created_at = restaurant.created_at
+    if created_at is None:
+        return False
+    if created_at.tzinfo is None:
+        created_at = created_at.replace(tzinfo=timezone.utc)
+    return (now - created_at) <= timedelta(days=NEW_SELLER_DAYS)
+
+
+def _rotation_boost(restaurant, bucket):
+    """Cupo de rotación que recibe un vendedor nuevo dentro del bucket.
+
+    Determinista: la misma tienda conserva el mismo cupo durante la hora y
+    cambia al pasar la siguiente. Se usa para decidir, por turnos, qué
+    vendedores nuevos se promueven a la primera pantalla.
+    """
+    digest = hashlib.sha256(f'{restaurant.id}:{bucket}'.encode()).digest()
+    return int.from_bytes(digest[:4], 'big')
+
+
+def _store_categories(restaurant):
+    rows = RestaurantMarketplaceCategory.query.filter_by(restaurant_id=restaurant.id).all()
+    return [row.category_id for row in rows]
+
+
+def _primary_category(restaurant):
+    cats = _store_categories(restaurant)
+    return cats[0] if cats else None
+
+
+def rank_stores(stores, now=None, category_id=None):
+    """Ordena tiendas con el ranking justo. Devuelve la lista ordenada."""
+    now_utc = now or datetime.now(timezone.utc)
+    if now_utc.tzinfo is None:
+        now_utc = now_utc.replace(tzinfo=timezone.utc)
+    bucket = int(now_utc.timestamp() // 3600)
+
+    enriched = []
+    for store in stores:
+        open_now = is_open_now(store, now=now_utc)
+        cats = _store_categories(store)
+        rating, review_count = _seller_rating(store)
+        # Relevancia: la categoría pedida pesa más si la tienda la tiene.
+        relevance = 1 if (category_id is not None and category_id in cats) else 0
+        if getattr(store, '_q_exact', False):
+            relevance += 1
+        boost = _rotation_boost(store, bucket) if _is_new_seller(store, now_utc) else None
+        enriched.append({
+            'store': store, 'open': open_now, 'rating': rating,
+            'review_count': review_count, 'is_new': rating is None,
+            'relevance': relevance, 'boost': boost, 'cats': cats,
+        })
+
+    # 1) abiertas primero, 3) mejor nota, 2) relevancia. La nota solo desempata
+    #    entre tiendas que ya superaron la muestra mínima.
+    enriched.sort(key=lambda e: (
+        not e['open'],
+        -e['relevance'],
+        -(e['rating'] if e['rating'] is not None else 0.0),
+        e['store'].name.lower(),
+    ))
+
+    # 4) Rotación de vendedores nuevos: por turnos deterministas, un nuevo
+    #    entra a la primera pantalla sin desplazar a los que ya estaban
+    #    abiertos y mejor valorados más allá de un cupo.
+    nuevos = [e for e in enriched if e['boost'] is not None]
+    if nuevos and len(enriched) > 1:
+        nuevos.sort(key=lambda e: e['boost'])
+        cupos = min(len(nuevos), max(1, FIRST_SCREEN_SIZE // 2))
+        promovidos = nuevos[:cupos]
+        resto = [e for e in enriched if e not in promovidos]
+        # Encajan al final de la primera pantalla, respetando el orden justo.
+        cabeza = resto[:max(0, FIRST_SCREEN_SIZE - len(promovidos))]
+        cola = resto[max(0, FIRST_SCREEN_SIZE - len(promovidos)):]
+        enriched = cabeza + promovidos + cola
+
+    return enriched
+
+
+def apply_first_screen_cap(entries, size=FIRST_SCREEN_SIZE,
+                           max_per_category=FIRST_SCREEN_MAX_PER_CATEGORY):
+    """Tope de posiciones por tienda/categoría en la primera pantalla.
+
+    Dentro de la primera pantalla, una categoría no ocupa más de
+    `max_per_category` cupos. El cupo liberado lo toma la siguiente tienda
+    (normalmente de otra categoría). Ninguna tienda se descarta.
+    """
+    if not entries:
+        return entries
+    head, pending, deferred = [], list(entries), []
+    seen_categories = {}
+    while pending and len(head) < size:
+        entry = pending.pop(0)
+        cat = entry.get('primary_category')
+        if cat is not None and seen_categories.get(cat, 0) >= max_per_category:
+            deferred.append(entry)  # baja al listado, nunca se descarta
+            continue
+        if cat is not None:
+            seen_categories[cat] = seen_categories.get(cat, 0) + 1
+        head.append(entry)
+    return head + deferred + pending
 
 
 def is_open_now(restaurant, now=None):
@@ -66,11 +212,28 @@ def list_stores(category_id=None, q=None, zone_id=None, now=None):
     if q:
         like = f'%{q}%'
         query = query.filter(Restaurant.name.ilike(like))
-    stores = query.order_by(Restaurant.name).all()
-    return [_store_summary(s, now=now) for s in stores]
+    stores = query.all()
+    for store in stores:
+        store._q_exact = bool(q) and store.name.casefold() == q.casefold()
+    ranked = rank_stores(stores, now=now, category_id=category_id)
+    entries = []
+    for item in ranked:
+        summary = _store_summary(item['store'], now=now)
+        summary['rating'] = item['rating']
+        summary['review_count'] = item['review_count']
+        summary['is_new'] = item['is_new']
+        summary['badge'] = 'Nuevo' if item['is_new'] else None
+        entries.append({**summary, 'primary_category': _primary_category(item['store'])})
+    return _strip_internal(apply_first_screen_cap(entries))
+
+
+def _strip_internal(entries):
+    """Quita claves solo de uso interno antes de responder al cliente."""
+    return [{k: v for k, v in e.items() if k != 'primary_category'} for e in entries]
 
 
 def _store_summary(restaurant, now=None):
+    rating, review_count = _seller_rating(restaurant)
     return {
         'id': restaurant.id,
         'name': restaurant.name,
@@ -79,6 +242,10 @@ def _store_summary(restaurant, now=None):
         'zone_id': restaurant.zone_id,
         'marketplace_status': restaurant.marketplace_status,
         'is_open_now': is_open_now(restaurant, now=now),
+        'rating': rating,
+        'review_count': review_count,
+        'is_new': rating is None,
+        'badge': 'Nuevo' if rating is None else None,
     }
 
 
@@ -111,7 +278,10 @@ def search(q, now=None):
         Restaurant.marketplace_enabled.is_(True),
         Restaurant.marketplace_status == 'approved',
         Restaurant.name.ilike(like),
-    ).order_by(Restaurant.name).all()
+    ).all()
+    for store in stores:
+        store._q_exact = store.name.casefold() == q.casefold()
+    ranked = rank_stores(stores, now=now)
     products = Product.query.join(Restaurant, Product.restaurant_id == Restaurant.id).filter(
         Restaurant.marketplace_enabled.is_(True),
         Restaurant.marketplace_status == 'approved',
@@ -119,7 +289,7 @@ def search(q, now=None):
         or_(Product.name.ilike(like), Product.description.ilike(like)),
     ).order_by(Product.name).all()
     return {
-        'stores': [_store_summary(s, now=now) for s in stores],
+        'stores': [_store_summary(item['store'], now=now) for item in ranked],
         'products': [{
             'id': p.id, 'name': p.name, 'price': p.price,
             'restaurant_id': p.restaurant_id, 'restaurant_name': p.restaurant.name,
