@@ -3,6 +3,7 @@ Modelos del dominio de pedidos (orders).
 """
 
 from datetime import datetime, timezone
+from sqlalchemy import text
 from app.models import db, AwareDateTime
 
 
@@ -48,6 +49,14 @@ class Order(db.Model):
         db.UniqueConstraint('restaurant_id', 'idempotency_key',
                             name='uq_orders_restaurant_idempotency'),
         db.Index('ix_orders_restaurant_paid_at', 'restaurant_id', 'paid_at'),
+        # Debe reflejar el índice parcial creado en M2d para el canal marketplace;
+        # omitirlo hace que `flask db check` sugiera borrarlo.
+        db.Index(
+            'uq_orders_marketplace_idempotency', 'customer_id', 'idempotency_key',
+            unique=True,
+            postgresql_where=text("channel = 'marketplace'"),
+            sqlite_where=text("channel = 'marketplace'"),
+        ),
     )
     # Fecha de expiración para pedidos pendientes
     expires_at = db.Column(AwareDateTime, nullable=True)
