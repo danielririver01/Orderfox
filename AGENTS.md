@@ -17,9 +17,11 @@
 ### MCP Configurados
 | Servidor | Conexión | Uso |
 |----------|----------|-----|
-| `Conexion_MYSQL` | MariaDB local (XAMPP, :3306, root sin password) | Consultar DB, ver tablas, ejecutar queries |
+| `Conexion_MYSQL` | MySQL legacy (XAMPP, :3306) — **NO es la DB del proyecto** | Tooling local del propietario, opcional. Ver ⚠️ abajo |
 
-> **⚠️ IMPORTANTE:** `Conexion_MYSQL` apunta al **MariaDB de XAMPP** local (puerto 3306, usuario `root` sin password, base `orderfox` — ver `DATABASE_URL` en `.env`). Si el MCP se ve rojo/inaccesible, encender **MySQL** desde el XAMPP Control Panel (Start → MySQL) y verificar que el puerto 3306 esté libre. No usar el contenedor Docker `orderfox-db` para la DB local.
+> **⚠️ IMPORTANTE:** La base de datos del proyecto es **PostgreSQL** (`DATABASE_URL` en `.env` → `postgresql://…@localhost:5432/orderfox`; CI usa el servicio `postgres` de GitHub Actions). Es el motor oficial desde ADR-0003 (2026-09-29).
+>
+> `Conexion_MYSQL` apunta a un **MySQL legacy de XAMPP** (puerto 3306) que **no es la fuente de verdad**: sus datos no son los del proyecto. Si el MCP se ve rojo/inaccesible, **no hace falta encender XAMPP** — usar PostgreSQL (puerto 5432). Si necesitas consultar la DB real desde un MCP, apuntar a PostgreSQL en vez de encender MySQL.
 
 **Regla:** Todo agente DEBE cargar los skills relevantes al iniciar su tarea usando el tool `skill`. Ningún agente debe trabajar sin sus skills cargados.
 
@@ -139,7 +141,7 @@ El agente principal PUEDE invocar sub-agentes automáticamente sin esperar instr
 ### Transparencia
 Siempre informar al usuario cuando se esté delegando: *"Voy a lanzar X en paralelo para Y mientras yo hago Z"*.
 
-Tests usan `sqlite:///:memory:` localmente. CI corre contra MySQL en contenedor.
+Tests usan `sqlite:///:memory:` localmente. CI corre contra PostgreSQL en contenedor (servicio `postgres`).
 
 ## Security Audit
 
@@ -198,7 +200,7 @@ Si tocas el menú público, editas `astro/src/`, no `app/template/`.
 
 ## Gotchas
 
-- Conexión local = **MariaDB XAMPP**: `mysql+pymysql://root:@localhost:3306/orderfox` (root sin password; encender **MySQL** en el XAMPP Control Panel). CI usa MySQL 8 en contenedor. Driver: `mysql+pymysql://user:pass@host/db`
+- Conexión local = **PostgreSQL** (`postgresql://…@localhost:5432/orderfox`, ver `DATABASE_URL` en `.env`). CI usa el servicio `postgres` de GitHub Actions (ver ADR-0003). Driver: `postgresql+psycopg2://user:pass@host/db`. No usar MySQL/MariaDB (legacy) ni el contenedor Docker `orderfox-db`.
 - CSS: Tailwind 4 vía `@tailwindcss/cli`, no hay `tailwind.config.js`. Pre-build obligatorio en prod.
 - `settings.APP_VERSION` debe ir sincronizado con el último tag git (actualmente `v1.6.0`)
 - Rate limiter global (Flask-Limiter) usa **Redis** si `RATELIMIT_STORAGE_URL` está definido (local: `docker compose up -d redis`; prod: `apt install redis-server`). Sin Redis: `memory://` (límite N× con N workers, se pierde al reiniciar; fallback automático si Redis se cae). `/health` vigila Redis cuando está configurado.
