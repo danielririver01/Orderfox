@@ -15,5 +15,6 @@ def test_m1_path_from_reported_mirror_revision():
     assert [revision.revision for revision in reversed(revisions)] == [
         '9f0e1d2c3b4a', '2f01a1b2c3d4',
     ]
-    # Head tras M2 (VLZ-49): la serie M2/M2b/M2c/M2d cuelga de M1.
-    assert scripts.get_heads() == ['7e5f6a7b8c9d']
+    # La radicación de soporte sigue a la auditoría marketplace sin abrir otra rama.
+    assert scripts.get_revision('8f6a7b8c9d0e').down_revision == '7e5f6a7b8c9d'
+    assert scripts.get_heads() == ['8f6a7b8c9d0e']

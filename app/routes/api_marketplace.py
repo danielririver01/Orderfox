@@ -1,11 +1,9 @@
-"""VLZ-51 [1.4]: API v1 pública de descubrimiento del marketplace.
-
-Contrato para el api-client móvil. Endpoints de solo lectura; sin auth de
-cliente todavía (el JWT llega con [1.3]).
-"""
+"""API v1 del marketplace para el cliente móvil y la operación comercial."""
 import math
 
 from flask import Blueprint, current_app, jsonify, request
+from app.routes.api_marketplace_orders import ORDER_PATHS, ORDER_SCHEMAS, orders_bp
+from app.routes.api_marketplace_support import SUPPORT_PATHS, SUPPORT_SCHEMAS, support_bp
 from app.utils.auth import require_auth
 from app.utils.jwt_auth import get_current_user_jwt
 
@@ -14,12 +12,16 @@ from app.services.marketplace_discovery_service import (
 )
 
 api_marketplace_bp = Blueprint('api_marketplace', __name__, url_prefix='/api/v1/marketplace')
+api_marketplace_bp.register_blueprint(orders_bp)
+api_marketplace_bp.register_blueprint(support_bp)
 
 OPENAPI = {
     'openapi': '3.0.3',
     'info': {'title': 'VELZIA Marketplace API v1', 'version': '1.0.0'},
     'servers': [{'url': '/api/v1/marketplace'}],
     'paths': {
+        **ORDER_PATHS,
+        **SUPPORT_PATHS,
         '/categories': {'get': {
             'operationId': 'listMarketplaceCategories', 'summary': 'Listar categorías',
             'responses': {'200': {'description': 'Categorías disponibles',
@@ -96,6 +98,8 @@ OPENAPI = {
     'components': {
       'securitySchemes': {'BearerAuth': {'type': 'http', 'scheme': 'bearer', 'bearerFormat': 'JWT'}},
       'schemas': {
+        **ORDER_SCHEMAS,
+        **SUPPORT_SCHEMAS,
         'MerchantOnboardingRequest': {'type': 'object', 'required': ['address', 'lat', 'lng', 'category_ids', 'business_hours'],
             'properties': {'address': {'type': 'string', 'minLength': 1}, 'lat': {'type': 'number', 'minimum': -90, 'maximum': 90},
                 'lng': {'type': 'number', 'minimum': -180, 'maximum': 180},
