@@ -28,16 +28,16 @@ export function apiBaseUrl(): string {
   return base;
 }
 
-let accessTokenProvider: (() => Promise<string | null>) | null = null;
+let accessTokenProvider: ((path: string) => Promise<string | null>) | null = null;
 
-export function configureApiAccessToken(provider: () => Promise<string | null>): void {
+export function configureApiAccessToken(provider: ((path: string) => Promise<string | null>) | null): void {
   accessTokenProvider = provider;
 }
 
 export async function apiRequest<T>(path: string, init: RequestInit = {}): Promise<T> {
   const headers = new Headers(init.headers);
   headers.set('Accept', 'application/json');
-  const token = await accessTokenProvider?.();
+  const token = await accessTokenProvider?.(path);
   if (token && !headers.has('Authorization')) headers.set('Authorization', `Bearer ${token}`);
   const response = await fetch(`${apiBaseUrl()}${path.startsWith('/') ? path : `/${path}`}`, {
     ...init,
@@ -61,4 +61,43 @@ export const marketplaceApi = {
     const suffix = search.size ? `?${search.toString()}` : '';
     return apiRequest<MarketplaceStore[]>(`/api/v1/marketplace/stores${suffix}`);
   },
+};
+
+export type MarketplaceSupportRequest = {
+  id: number;
+  order_id: number;
+  reason: string;
+  description: string;
+  status: string;
+  created_at: string;
+};
+
+export type MarketplaceOrder = {
+  id: number;
+  order_number: string;
+  store_name: string;
+  status: string;
+  created_at: string | null;
+  items: { name: string; quantity: number }[];
+};
+
+export const marketplaceOrdersApi = {
+  list: (beforeId?: number) => {
+    const query = beforeId === undefined ? '' : `?before_id=${beforeId}`;
+    return apiRequest<{ orders: MarketplaceOrder[]; next_cursor: number | null }>(
+      `/api/v1/marketplace/orders${query}`,
+    );
+  },
+  get: (orderId: number) => apiRequest<MarketplaceOrder>(`/api/v1/marketplace/orders/${orderId}`),
+};
+
+export const marketplaceSupportApi = {
+  list: (orderId: number) =>
+    apiRequest<MarketplaceSupportRequest[]>(`/api/v1/marketplace/orders/${orderId}/support-requests`),
+  create: (orderId: number, idempotencyKey: string, payload: { reason: string; description: string }) =>
+    apiRequest<MarketplaceSupportRequest>(`/api/v1/marketplace/orders/${orderId}/support-requests`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Idempotency-Key': idempotencyKey },
+      body: JSON.stringify(payload),
+    }),
 };

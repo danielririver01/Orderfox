@@ -11,20 +11,26 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "expo": "~58.0.23",
-    "expo-router": "~58.0.30",
-    "react": "19.3.1",
-    "react-native": "0.88.1",
-    "expo-constants": "~58.0.15",
-    "expo-linking": "~58.0.16",
-    "expo-secure-store": "~58.0.2",
-    "expo-dev-client": "~58.0.18",
+    "@clerk/expo": "4.15.1",
+    "@expo/metro-runtime": "~58.0.17",
     "@velzia/api-client": "1.0.0",
     "@velzia/auth": "1.0.0",
     "@velzia/config": "1.0.0",
     "@velzia/ui": "1.0.0",
+    "expo": "~58.0.23",
+    "expo-auth-session": "~58.0.17",
+    "expo-constants": "~58.0.15",
+    "expo-crypto": "~58.0.7",
+    "expo-dev-client": "~58.0.18",
+    "expo-font": "~58.0.11",
+    "expo-linking": "~58.0.16",
+    "expo-router": "~58.0.30",
+    "expo-secure-store": "~58.0.2",
+    "expo-web-browser": "~58.0.7",
+    "react": "19.3.1",
     "react-dom": "19.3.1",
-    "react-native-web": "~0.21.4",
-    "@expo/metro-runtime": "~58.0.17"
+    "react-native": "0.88.1",
+    "react-native-safe-area-context": "~5.11.1",
+    "react-native-web": "~0.21.4"
   }
 }

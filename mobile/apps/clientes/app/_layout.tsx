@@ -1,9 +1,6 @@
 import { Stack } from 'expo-router';
-import { configureApiAccessToken } from '@velzia/api-client';
-import { readAccessToken } from '@velzia/auth';
-
-configureApiAccessToken(readAccessToken);
+import { CustomerSessionProvider } from '../components/customer-session';
 
 export default function RootLayout() {
-  return <Stack screenOptions={{ headerShown: false }} />;
+  return <CustomerSessionProvider><Stack screenOptions={{ headerShown: false }} /></CustomerSessionProvider>;
 }

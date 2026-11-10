@@ -41,6 +41,16 @@ export async function syncClerkSession(
   clerkToken: string,
   profile: MobileSyncProfile = {},
 ): Promise<ApiTokens> {
+  const tokens = await exchangeClerkSession(apiBaseUrl, clerkToken, profile);
+  await storeApiTokens(tokens);
+  return tokens;
+}
+
+export async function exchangeClerkSession(
+  apiBaseUrl: string,
+  clerkToken: string,
+  profile: MobileSyncProfile = {},
+): Promise<ApiTokens> {
   const response = await fetch(`${apiBaseUrl.replace(/\/+$/, '')}/api/auth/mobile-sync`, {
     method: 'POST',
     headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
@@ -54,6 +64,5 @@ export async function syncClerkSession(
   if (!response.ok || !payload?.success || !payload.data?.access_token || !payload.data.refresh_token) {
     throw new Error(payload?.error ?? `No se pudo sincronizar la sesión (HTTP ${response.status}).`);
   }
-  await storeApiTokens(payload.data);
   return payload.data;
 }
