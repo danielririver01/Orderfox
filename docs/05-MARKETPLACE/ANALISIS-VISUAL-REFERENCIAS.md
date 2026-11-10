@@ -232,6 +232,8 @@ Velzia usa **warm dark `#14110c` con ámbar `#eebf4e`** y `--brand` por restaura
 
 Lo que sí hay que fijar es la **regla de rol**: hoy `--primary` y `--warning` comparten hex (§2.5). En dark theme, además, la separación debe venir de `--bg-surface` / `--border-subtle`, no de sombras pesadas.
 
+> **Actualización (6 nov 2026):** este párrafo describe el tema del **menú digital y el panel web**, que siguen en Warm-Dark. Para las **apps del marketplace**, el fundador decidió blanco, negro y naranja: ver [PALETA-VELZIA-V1.md](PALETA-VELZIA-V1.md). La observación de §3.5 sobre roles y sombras se mantiene válida y ya está recogida allí.
+
 ---
 
 ## 4. Eje 4 — UX del flujo completo

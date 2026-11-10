@@ -43,11 +43,11 @@ Es un mapa de trabajo, no reemplaza la maqueta ni la aprobación pantalla por pa
 |---|---|---|
 | D.1 | **Mapa de pantallas y flujos** | Inventario de pantallas por superficie y los recorridos completos (comprar, vender, repartir, operar), con estados: vacío, cargando, error, sin conexión |
 | D.2 | **Prototipo navegable** | La maqueta clicable de las cuatro superficies, recorrida de punta a punta sin callejones sin salida; el fundador la aprueba pantalla por pantalla |
-| D.3 | **Sistema visual móvil Warm-Dark** | Tokens (colores, tipografía, espaciados), componentes reutilizables (botones, tarjetas de tienda/producto, oferta, estados de pedido), iconografía y tono de textos en COP/español de Colombia |
+| D.3 | **Sistema visual móvil Velzia v1** | Tokens (colores, tipografía, espaciados), componentes reutilizables (botones, tarjetas de tienda/producto, oferta, estados de pedido), iconografía y tono de textos en COP/español de Colombia. Base de color: [PALETA-VELZIA-V1.md](PALETA-VELZIA-V1.md) — blanco, negro y naranja, **pendiente de aprobación del fundador** |
 
 ## Reglas de diseño (ley de la casa)
 
-- Identidad Velzia: Warm-Dark y la **V dorada**; el robot chef jubilado no vuelve.
+- Identidad Velzia: **blanco, negro y naranja** ([PALETA-VELZIA-V1.md](PALETA-VELZIA-V1.md), pendiente de aprobación); el robot chef jubilado no vuelve. El logo (incluida la «V») queda por decidir: ver §6 de ese documento.
 - Cada actor ve el 100% de **su** plata y el 0% de la ajena — eso también se diseña
   (qué número aparece en cada pantalla está definido aquí, no en el código).
 - Textos claros para gente real de Riosucio: precios completos antes de pagar, nada de
@@ -75,7 +75,7 @@ Reglas del método:
 
 - **Patrón ≠ clon:** tomamos la *costumbre* (dónde va el botón, cómo se lee un seguimiento,
   cómo se filtra) porque el usuario ya la trae aprendida; el diseño final es Velzia:
-  Warm-Dark, V dorada, textos propios en español de Colombia, fotos y contenidos nuestros.
+  paleta Velzia v1 (blanco/negro/naranja), textos propios en español de Colombia, fotos y contenidos nuestros.
 - **No todo patrón sirve:** si un patrón choca con una ley de Velzia, se adapta o se
   descarta (ej.: nada de «preferidos» pagos que rompan el descubrimiento justo; la
   visibilidad de la plata es por actor, no como la muestre otro).

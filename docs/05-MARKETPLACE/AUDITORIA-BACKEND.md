@@ -28,7 +28,7 @@
 | 4 | Pagos y dinero | **Construir** | Mercado Pago integrado pero para **suscripciones del SaaS** (preferences de Checkout Pro en `subscription_service`) y webhooks en `/api/v1/webhooks` | Cobro marketplace con **reparto a comercios** (¿split de MP en CO? → VLZ-41), libro mayor, liquidaciones, reembolsos de pedidos. Nada de eso existe |
 | 5 | Despacho y geo | **Construir** | Nada: sin PostGIS, sin zonas, sin repartidores, sin GPS | Todo el dominio; a favor: Redis en el stack sirve para ofertas con vencimiento y presencia de repartidores |
 | 6 | Notificaciones | **Adaptable** | ntfy por restaurante (pedido/reserva nuevos) + Flask-Mail | Push móvil (Expo/FCM/APNs) no existe; el **cliente final no tiene ningún canal** hoy |
-| 7 | Admin y reportes | **Adaptable** | Dashboard por comercio (Warm-Dark) reutilizable para la app Comercios; patrones de agregación del Copilot (`PlatformBenchmark`) | Consola del **operador VELZIA** (aprobar comercios/repartidores, zonas, tarifas, conciliación) no existe |
+| 7 | Admin y reportes | **Adaptable** | Dashboard por comercio (Warm-Dark del menú digital) reutilizable como referencia de datos para Velzia Hub, no como identidad visual (ver [PALETA-VELZIA-V1.md](PALETA-VELZIA-V1.md)); patrones de agregación del Copilot (`PlatformBenchmark`) | Consola del **operador VELZIA** (aprobar comercios/repartidores, zonas, tarifas, conciliación) no existe |
 | 8 | Datos e infraestructura | **Adaptable** | Postgres + Alembic (38 migraciones, cadena sana), Redis, Cloudinary, Sentry, scheduler | Habilitar **PostGIS** en la BD real (Oracle) sin romper producción; versionar la API (`/api/v1/...`) para las apps sin tocar lo que ya consume el panel |
 
 ## Hallazgos que cambian el plan (para bien)

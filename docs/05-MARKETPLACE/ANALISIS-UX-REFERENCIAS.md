@@ -69,7 +69,7 @@ Correspondencia con el [mapa D.1](MAPA-PANTALLAS.md). Los detalles son propuesta
 
 **Tarjeta:** imagen opcional, nombre, tipo de tienda, abierto/cerrado, tiempo estimado y domicilio cotizado; mostrar nota y número de reseñas solo si existen y son verificadas. Si falta información, decirlo en vez de poner un cero o prometer una cifra.
 
-**Por qué:** permite explorar por antojo y comparar sin entrar en cada tienda. Mantener los elementos prioritarios por encima de una imagen decorativa grande; usar diseño Warm-Dark y V dorada con contraste suficiente.
+**Por qué:** permite explorar por antojo y comparar sin entrar en cada tienda. Mantener los elementos prioritarios por encima de una imagen decorativa grande; usar la paleta Velzia v1 (blanco/negro/naranja, [PALETA-VELZIA-V1.md](PALETA-VELZIA-V1.md)) con contraste suficiente.
 
 ### C04 · Búsqueda y filtros
 

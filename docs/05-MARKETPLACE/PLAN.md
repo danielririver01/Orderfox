@@ -11,7 +11,7 @@
 
 | Tema | Decisión |
 |---|---|
-| Apps | **Monorepo Expo** (React Native + TypeScript): `apps/clientes`, `apps/comercios`, `apps/repartidores` + paquetes compartidos (api-client, UI Warm-Dark, auth) |
+| Apps | **Monorepo Expo** (React Native + TypeScript): `apps/clientes`, `apps/comercios`, `apps/repartidores` + paquetes compartidos (api-client, UI, auth) |
 | Backend | El Flask actual evoluciona a **API versionada**; PostgreSQL + PostGIS como fuente de verdad; Redis para ofertas efímeras y colas |
 | Ciudad piloto | **Riosucio, Caldas** — metas del dossier: 20 comercios, 15 repartidores, primeros 200 pedidos en 60–90 días |
 | Arranque | **Fase 0 primero**: auditar, decidir y dejar backlog fino antes de construir |
@@ -19,7 +19,7 @@
 | Web vs. marketplace | **La web no la reemplaza el marketplace: se complementan.** La web/menú propio con su link y su marca es la **suscripción** de siempre (su «casa propia»); el marketplace es el «centro comercial»: **entrar no cobra mensualidad**, se paga la comisión v1 (12%/10%) **solo cuando se vende**. Vender un solo producto en el marketplace jamás exige suscripción; quien quiera su casa propia, toma la suscripción |
 | Descubrimiento justo | **Sin preferidos secretos:** nadie compra posición con la suscripción ni por llegar primero. El orden usa disponibilidad, relevancia (categoría/marca), calificación verificada, precio total, domicilio y ETA; con **rotación de exposición para vendedores nuevos**, tope por tienda en la primera pantalla y filtros del cliente (marca, tienda, precio, abierto ahora). La publicidad pagada solo podrá existir post-piloto, etiquetada como «Publicidad» y separada del orden orgánico |
 | Calificaciones (piloto) | **Doble calificación (decisión del fundador, corrige la anterior):** tras una entrega, el cliente califica **tienda y repartidor por separado** (1–5 cada uno, etiquetas rápidas y comentario opcional), estilo iFood adaptado; solo compra verificada y plazo de 7 días; cada quien ve y responde **solo lo suyo**: la tienda responde sus reseñas públicas y el repartidor ve su promedio/etiquetas propios, sin nota pública de perfil. Las notas jamás mezclan culpas (una mala entrega no ensucia a la tienda ni viceversa) y no cambian el pago de nadie (lo ofrecido es lo pagado); solo alimentan ranking de tiendas e indicadores de calidad con muestra mínima — sin reseñas suficientes, la tienda se muestra «Nuevo». Las reseñas por producto se evalúan post-piloto |
-| Etapa de diseño (maqueta) | **Ninguna pantalla se programa sin prototipo aprobado (decisión del fundador):** antes de construir [1.7], [1.8] y [3.9] se recorre la **Etapa D — Diseño UX/UI** (mapa de pantallas, prototipo navegable de las 3 apps + consola del operador, sistema visual Warm-Dark móvil) y el fundador la aprueba pantalla por pantalla. El prototipo aprobado es la «foto oficial» que el desarrollo copia (DISENO-UX.md). **Método honesto (fundador):** apoyarse en los patrones UX ya probados de iFood/Uber Eats/Mercado Libre —cómo va cada elemento ya lo validaron millones de usuarios— con identidad, textos y reglas propias de Velzia: patrón sí, clon jamás; no se inventa la rueda |
+| Etapa de diseño (maqueta) | **Ninguna pantalla se programa sin prototipo aprobado (decisión del fundador):** antes de construir [1.7], [1.8] y [3.9] se recorre la **Etapa D — Diseño UX/UI** (mapa de pantallas, prototipo navegable de las 3 apps + consola del operador, sistema visual móvil, base de color en [PALETA-VELZIA-V1.md](PALETA-VELZIA-V1.md)) y el fundador la aprueba pantalla por pantalla. El prototipo aprobado es la «foto oficial» que el desarrollo copia (DISENO-UX.md). **Método honesto (fundador):** apoyarse en los patrones UX ya probados de iFood/Uber Eats/Mercado Libre —cómo va cada elemento ya lo validaron millones de usuarios— con identidad, textos y reglas propias de Velzia: patrón sí, clon jamás; no se inventa la rueda |
 
 ## Plan de 90 días — propuesta de validación económica
 
@@ -45,7 +45,7 @@ La proyección compartida de 150, 360 y 600 pedidos suma **1.110 pedidos** en 90
 
 **Reutilizable:** Flask modular (`api_orders`, `api_products`, `api_public`, `api_webhooks`…),
 pagos Mercado Pago + webhooks, menú Astro por restaurante, auth Clerk, Copilot VZ,
-panel del comercio Warm-Dark (productos/pedidos/caja).
+panel del comercio (productos/pedidos/caja), que conserva la paleta del menú digital.
 
 **Brechas (detalle fino: [MAPA-DE-BRECHAS.md](MAPA-DE-BRECHAS.md) — VLZ-40 ✅):** el modelo actual es *1 restaurante = 1 tenant*. El marketplace
 invierte el centro: el **cliente final** descubre muchas tiendas. No existen hoy: cuentas de
@@ -68,7 +68,8 @@ repartidores y despacho, libro de comisiones/liquidaciones multiactor, push ni a
 | [LEGAL/](LEGAL/) | Paquete legal de arranque v1.0 firmable (comercios, repartidores, clientes, privacidad, devoluciones) + registro interno de riesgo | VLZ-38 ✅ |
 | [ZONA-RIOSUCIO.md](ZONA-RIOSUCIO.md) | Zona de promesa v0 desde datos (isocrona/huella urbana), validación con actores del piloto y mapa de calor — sin depender del fundador | VLZ-46 ✅ |
 | [TARIFAS-V1.md](TARIFAS-V1.md) | Comisiones, domicilio compartido en lanzamiento, pago al repartidor y simulaciones; importe, financiación y liquidación por validar | VLZ-37 / VLZ-104 |
-| [DISENO-UX.md](DISENO-UX.md) | Etapa D: mapa de pantallas, prototipo navegable (3 apps + consola) y sistema visual Warm-Dark móvil; ninguna pantalla se programa sin su aprobación | Etapa D (D.1–D.3) |
+| [DISENO-UX.md](DISENO-UX.md) | Etapa D: mapa de pantallas, prototipo navegable (3 apps + consola) y sistema visual móvil; ninguna pantalla se programa sin su aprobación | Etapa D (D.1–D.3) |
+| [PALETA-VELZIA-V1.md](PALETA-VELZIA-V1.md) | Decisión de color del marketplace: blanco, negro y naranja; cierra la contradicción Warm-Dark vs. Stitch | Pendiente de aprobación |
 
 ## Índice de tareas (Linear, equipo VLZ)
 

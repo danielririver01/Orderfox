@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paleta Velzia v1 — hoja de muestras</title>
+<style>
+  :root {
+    --canvas: #FFFFFF;
+    --surface: #F6F6F6;
+    --border: #E4E4E7;
+    --ink: #171717;
+    --ink-muted: #6B6B6B;
+    --ink-disabled: #A1A1AA;
+    --accent: #F2460D;
+    --accent-pressed: #D93A08;
+    --accent-text: #C2410C;
+    --accent-subtle: #FFF1EA;
+    --success: #097337;
+    --warning: #B45309;
+    --danger: #BA1A1A;
+    --rating: #F59E0B;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 40px 24px 80px;
+    background: var(--canvas); color: var(--ink);
+    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 960px; margin: 0 auto; }
+  h1 { font-size: 32px; font-weight: 700; margin: 0 0 8px; letter-spacing: -0.02em; }
+  .lede { color: var(--ink-muted); font-size: 16px; line-height: 1.6; margin: 0 0 8px; max-width: 62ch; }
+  .note {
+    display: inline-block; margin: 16px 0 40px; padding: 10px 14px;
+    background: var(--accent-subtle); border: 1px solid var(--border);
+    border-radius: 8px; font-size: 14px; color: var(--ink);
+  }
+  h2 { font-size: 24px; font-weight: 700; margin: 48px 0 4px; letter-spacing: -0.015em; }
+  h2 + p { color: var(--ink-muted); font-size: 14px; margin: 0 0 20px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: 12px; }
+  .sw { border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+  .chip { height: 88px; }
+  .meta { padding: 10px 12px; background: var(--canvas); }
+  .name { font-size: 14px; font-weight: 700; }
+  .hex { font-size: 14px; color: var(--ink-muted); font-variant-numeric: tabular-nums; }
+  .role { font-size: 12px; color: var(--ink-muted); margin-top: 2px; line-height: 1.45; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; margin-top: 8px; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); }
+  th { font-weight: 700; color: var(--ink-muted); font-size: 12px; text-transform: uppercase; letter-spacing: .06em; }
+  td.num { font-variant-numeric: tabular-nums; }
+  .ok { color: var(--success); font-weight: 700; }
+  .warn { color: var(--warning); font-weight: 700; }
+  .bad { color: var(--danger); font-weight: 700; }
+  .scale div { padding: 6px 0; border-bottom: 1px solid var(--border); }
+  .d  { font-size: 32px; font-weight: 700; letter-spacing: -0.02em; }
+  .s  { font-size: 24px; font-weight: 700; letter-spacing: -0.015em; }
+  .u  { font-size: 16px; font-weight: 500; }
+  .u2 { font-size: 16px; font-weight: 400; }
+  .m  { font-size: 14px; font-weight: 400; color: var(--ink-muted); }
+  .demoRow { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 12px 0 4px; }
+  .btnAccent { background: var(--accent); color: var(--accent-text); color: var(--ink); border: 0; border-radius: 8px; padding: 12px 20px; font-size: 16px; font-weight: 700; font-family: inherit; cursor: default; }
+  .btnAccent2 { background: var(--accent-pressed); color: #fff; border: 0; border-radius: 8px; padding: 12px 20px; font-size: 16px; font-weight: 700; font-family: inherit; }
+  .btnGhost { background: transparent; color: var(--accent-text); border: 1px solid var(--border); border-radius: 8px; padding: 12px 20px; font-size: 16px; font-weight: 700; font-family: inherit; }
+  .link { color: var(--accent-text); font-size: 14px; font-weight: 700; text-decoration: none; border-bottom: 1px solid currentColor; }
+  .badge { background: var(--accent); color: var(--ink); font-size: 12px; font-weight: 700; border-radius: 999px; padding: 3px 9px; }
+  .card { background: var(--canvas); border: 1px solid var(--border); border-radius: 12px; padding: 14px; min-width: 220px; }
+  .cardF { background: var(--surface); border: 0; border-radius: 12px; padding: 14px; min-width: 220px; }
+  .cardTitle { font-size: 16px; font-weight: 700; }
+  .cardMeta { font-size: 14px; color: var(--ink-muted); }
+  .caption { font-size: 12px; color: var(--ink-muted); margin-top: 8px; }
+  .foot { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--border); font-size: 14px; color: var(--ink-muted); line-height: 1.6; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <h1>Paleta Velzia v1</h1>
+  <p class="lede">Blanco, negro y naranja. Hoja de muestras para revisión visual del fundador. Todos los contrastes están calculados con la fórmula WCAG 2.1 — no son estimaciones.</p>
+  <div class="note">Propuesta pendiente de aprobación. No hay pantallas diseñadas aquí: esto solo fija los tokens.</div>
+
+  <h2>Neutros</h2>
+  <p>El 90 % de la pantalla. El negro manda la jerarquía; el naranja nunca la reemplaza.</p>
+  <div class="grid">
+    <div class="sw"><div class="chip" style="background:var(--canvas); border-bottom:1px solid var(--border)"></div><div class="meta"><div class="name">canvas</div><div class="hex">#FFFFFF</div><div class="role">Fondo base</div></div></div>
+    <div class="sw"><div class="chip" style="background:var(--surface)"></div><div class="meta"><div class="name">surface</div><div class="hex">#F6F6F6</div><div class="role">Separa bloques sin sombra</div></div></div>
+    <div class="sw"><div class="chip" style="background:var(--border)"></div><div class="meta"><div class="name">border</div><div class="hex">#E4E4E7</div><div class="role">Línea de 1 px</div></div></div>
+    <div class="sw"><div class="chip" style="background:var(--ink)"></div><div class="meta"><div class="name">ink</div><div class="hex">#171717</div><div class="role">Texto y jerarquía · 17.9:1</div></div></div>
+    <div class="sw"><div class="chip" style="background:var(--ink-muted)"></div><div class="meta"><div class="name">ink-muted</div><div class="hex">#6B6B6B</div><div class="role">Metadata · 5.33:1</div></div></div>
+    <div class="sw"><div class="chip" style="background:var(--ink-disabled)"></div><div class="meta"><div class="name">ink-disabled</div><div class="hex">#A1A1AA</div><div class="role">Deshabilitado · no informativo</div></div></div>
+  </div>
+
+  <h2>Naranja — un solo significado</h2>
+  <p>Máximo 5 apariciones por pantalla. Nunca en superficies grandes ni en texto de cuerpo.</p>
+  <div class="grid">
+    <div class="sw"><div class="chip" style="background:var(--accent)"></div><div class="meta"><div class="name">accent</div><div class="hex">#F2460D</div><div class="role">CTA, badge, tab activa</div></div></div>
+    <div class="sw"><div class="chip" style="background:var(--accent-pressed)"></div><div class="meta"><div class="name">accent-pressed</div><div class="hex">#D93A08</div><div class="role">Estado pulsado</div></div></div>
+    <div class="sw"><div class="chip" style="background:var(--accent-text)"></div><div class="meta"><div class="name">accent-text</div><div class="hex">#C2410C</div><div class="role">Naranja como texto · 5.18:1</div></div></div>
+    <div class="sw"><div class="chip" style="background:var(--accent-subtle)"></div><div class="meta"><div class="name">accent-subtle</div><div class="hex">#FFF1EA</div><div class="role">Fondo de badge suave</div></div></div>
+  </div>
+
+  <h2>Semánticos</h2>
+  <p>Nunca se usan como acento de marca. Cada uno significa una sola cosa.</p>
+  <div class="grid">
+    <div class="sw"><div class="chip" style="background:var(--success)"></div><div class="meta"><div class="name">success</div><div class="hex">#097337</div><div class="role">Entregado, abierto · 5.97:1</div></div></div>
+    <div class="sw"><div class="chip" style="background:var(--warning)"></div><div class="meta"><div class="name">warning</div><div class="hex">#B45309</div><div class="role">Cierra pronto · 5.02:1</div></div></div>
+    <div class="sw"><div class="chip" style="background:var(--danger)"></div><div class="meta"><div class="name">danger</div><div class="hex">#BA1A1A</div><div class="role">Error, cancelado · 6.46:1</div></div></div>
+    <div class="sw"><div class="chip" style="background:var(--rating)"></div><div class="meta"><div class="name">rating</div><div class="hex">#F59E0B</div><div class="role">Solo la estrella · nunca texto</div></div></div>
+  </div>
+
+  <h2>Cómo se ve el naranja en uso</h2>
+  <p>Sin diseño de pantalla: solo los casos permitidos, para comprobar que el sistema aguanta.</p>
+  <div class="demoRow">
+    <button class="btnAccent">Hacer pedido</button>
+    <button class="btnAccent2">Pulsado</button>
+    <button class="btnGhost">Ver menú</button>
+    <span class="badge">3</span>
+    <a class="link" href="#">Ver todas las tiendas</a>
+  </div>
+  <p class="caption">El CTA naranja lleva texto en negro (4.83:1). El enlace naranja usa <code>accent-text</code>, no <code>accent</code>.</p>
+
+  <div class="demoRow">
+    <div class="card">
+      <div class="cardTitle">Asadero &amp; Fogón</div>
+      <div class="cardMeta">4.6 ★ · 25–35 min · $3.500</div>
+    </div>
+    <div class="cardF">
+      <div class="cardTitle">Panadería La Esquina</div>
+      <div class="cardMeta">Nuevo · 15–25 min · $2.900</div>
+    </div>
+  </div>
+  <p class="caption">Card con borde y card con superficie: dos formas de separar sin sombra. La estrella va en tinta única.</p>
+
+  <h2>Escala tipográfica</h2>
+  <p>Cuatro tokens y ya. La jerarquía se construye con tamaño y peso, no con color.</p>
+  <div class="scale">
+    <div class="d">display · 32/700</div>
+    <div class="s">section · 24/700</div>
+    <div class="u">ui · 16/500</div>
+    <div class="u2">ui · 16/400 — cuerpo de texto</div>
+    <div class="m">meta · 14/400 · 4.6 ★ · 25–35 min · $3.500</div>
+  </div>
+
+  <h2>Contrastes medidos</h2>
+  <table>
+    <thead><tr><th>Par</th><th>Ratio</th><th>Veredicto</th></tr></thead>
+    <tbody>
+      <tr><td>ink sobre canvas</td><td class="num">17.93:1</td><td class="ok">AA</td></tr>
+      <tr><td>ink-muted sobre canvas</td><td class="num">5.33:1</td><td class="ok">AA</td></tr>
+      <tr><td>ink-muted sobre surface</td><td class="num">4.93:1</td><td class="ok">AA</td></tr>
+      <tr><td>accent-ink sobre accent</td><td class="num">4.83:1</td><td class="ok">AA</td></tr>
+      <tr><td>accent-text sobre canvas</td><td class="num">5.18:1</td><td class="ok">AA</td></tr>
+      <tr><td>accent sobre canvas</td><td class="num">3.71:1</td><td class="warn">Solo gráfico o texto grande</td></tr>
+      <tr><td>blanco sobre accent</td><td class="num">3.71:1</td><td class="warn">Solo texto grande</td></tr>
+      <tr><td>success sobre canvas</td><td class="num">5.97:1</td><td class="ok">AA</td></tr>
+      <tr><td>warning sobre canvas</td><td class="num">5.02:1</td><td class="ok">AA</td></tr>
+      <tr><td>danger sobre canvas</td><td class="num">6.46:1</td><td class="ok">AA</td></tr>
+      <tr><td>rating sobre canvas</td><td class="num">2.15:1</td><td class="bad">Solo ícono, nunca texto</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Radios y sombra</h2>
+  <div class="demoRow">
+    <div style="width:96px;height:56px;border:1px solid var(--border);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--ink-muted)">control 8</div>
+    <div style="width:96px;height:56px;border:1px solid var(--border);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--ink-muted)">card 12</div>
+    <div style="width:96px;height:56px;border:1px solid var(--border);border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--ink-muted)">sheet 16</div>
+    <div style="width:96px;height:56px;border:1px solid var(--border);border-radius:999px;display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--ink-muted)">pill</div>
+    <div style="width:96px;height:56px;background:var(--canvas);border-radius:12px;box-shadow:0 4px 16px rgba(0,0,0,.10);display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--ink-muted)">sombra máx.</div>
+  </div>
+  <p class="caption">Sombra solo en elementos flotantes. Si no flota, se separa con <code>surface</code> o <code>border</code>.</p>
+
+  <div class="foot">
+    <strong>No decide:</strong> el logo (¿V naranja, negra o dorada?), la tipografía definitiva, ni ninguna pantalla.<br>
+    El menú QR y el panel web conservan su paleta actual: son otra superficie y ya están en producción.
+  </div>
+
+</div>
+</body>
+</html>

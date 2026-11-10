@@ -90,9 +90,9 @@ sobre ofertas bien ofrecidas (zona, distancia y pago razonables) premiando **com
 
 ### B9 · Identidad y marca — convivencia de los dos productos
 Hoy Velzia = SaaS para restaurantes.
-**Decisión: una sola marca paraguas VELZIA** (la V dorada Warm-Dark en todo). El SaaS sigue siendo la
-herramienta del comercio — su evolución natural es la app **VELZIA Comercios** — y el marketplace pone la
-cara pública: app **VELZIA** (clientes) y **VELZIA Repartidores**. En web, `velzia.shop` presentará ambos
+**Decisión: una sola marca paraguas VELZIA.** El SaaS sigue siendo la
+herramienta del comercio — su evolución natural es la app **Velzia Hub** — y el marketplace pone la
+cara pública: app **Velzia GO** (clientes) y **Velzia Rider** (repartidores). La identidad de color del marketplace se decide en [PALETA-VELZIA-V1.md](PALETA-VELZIA-V1.md) (blanco/negro/naranja, pendiente de aprobación) y **no hereda la paleta del menú digital**; el menú QR y el panel conservan la suya. En web, `velzia.shop` presentará ambos
 mundos ("gestiona tu restaurante" / "pide en tu ciudad") cuando abra el piloto. No se renombra nada del
 SaaS: costo de migración de marca = cero. *(Ratificar: nombres finales de las apps en tiendas.)*
 · *Fase 1 (apps) · landing en Fase 4 (VLZ-35)*

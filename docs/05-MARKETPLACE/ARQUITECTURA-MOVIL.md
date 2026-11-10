@@ -32,7 +32,7 @@ mobile/
     repartidores/      # Expo Router · shop.velzia.repartidores
   packages/
     api-client/        # cliente tipado de /api/v1/marketplace + auth JWT
-    ui/                # Warm-Dark + V dorada: tokens, componentes, fuentes
+    ui/                # tokens, componentes, fuentes (paleta: PALETA-VELZIA-V1.md, pendiente)
     auth/              # Clerk Expo + mobile_sync + sesión segura
     config/            # tsconfig/eslint compartidos
   package.json         # workspaces
