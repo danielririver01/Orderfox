@@ -1,19 +1,36 @@
 """API v1 del marketplace para el cliente móvil y la operación comercial."""
-import math
+from flask import Blueprint, jsonify, request
 
-from flask import Blueprint, current_app, jsonify, request
+from app.routes.api_marketplace_checkout import (
+    CHECKOUT_PATHS,
+    CHECKOUT_SCHEMAS,
+    checkout_bp,
+)
 from app.routes.api_marketplace_orders import ORDER_PATHS, ORDER_SCHEMAS, orders_bp
-from app.routes.api_marketplace_support import SUPPORT_PATHS, SUPPORT_SCHEMAS, support_bp
+from app.routes.api_marketplace_support import (
+    SUPPORT_PATHS,
+    SUPPORT_SCHEMAS,
+    support_bp,
+)
+from app.services.marketplace_delivery_context import (
+    DeliveryContextError,
+    parse_coordinates,
+    resolve_delivery_quote,
+    resolve_store,
+)
+from app.services.marketplace_discovery_service import (
+    get_store_detail,
+    list_categories,
+    list_stores,
+    search,
+)
 from app.utils.auth import require_auth
 from app.utils.jwt_auth import get_current_user_jwt
-
-from app.services.marketplace_discovery_service import (
-    get_store_detail, list_categories, list_stores, search,
-)
 
 api_marketplace_bp = Blueprint('api_marketplace', __name__, url_prefix='/api/v1/marketplace')
 api_marketplace_bp.register_blueprint(orders_bp)
 api_marketplace_bp.register_blueprint(support_bp)
+api_marketplace_bp.register_blueprint(checkout_bp)
 
 OPENAPI = {
     'openapi': '3.0.3',
@@ -22,6 +39,8 @@ OPENAPI = {
     'paths': {
         **ORDER_PATHS,
         **SUPPORT_PATHS,
+        **CHECKOUT_PATHS,
+        '/orders': {**ORDER_PATHS['/orders'], **CHECKOUT_PATHS['/orders']},
         '/categories': {'get': {
             'operationId': 'listMarketplaceCategories', 'summary': 'Listar categorías',
             'responses': {'200': {'description': 'Categorías disponibles',
@@ -100,6 +119,7 @@ OPENAPI = {
       'schemas': {
         **ORDER_SCHEMAS,
         **SUPPORT_SCHEMAS,
+        **CHECKOUT_SCHEMAS,
         'MerchantOnboardingRequest': {'type': 'object', 'required': ['address', 'lat', 'lng', 'category_ids', 'business_hours'],
             'properties': {'address': {'type': 'string', 'minLength': 1}, 'lat': {'type': 'number', 'minimum': -90, 'maximum': 90},
                 'lng': {'type': 'number', 'minimum': -180, 'maximum': 180},
@@ -130,7 +150,11 @@ OPENAPI = {
         'Product': {'type': 'object', 'required': ['id', 'name', 'price', 'category_id', 'is_available'],
             'properties': {'id': {'type': 'integer'}, 'name': {'type': 'string'},
                 'description': {'type': 'string', 'nullable': True}, 'price': {'type': 'integer'},
-                'category_id': {'type': 'integer'}, 'is_available': {'type': 'boolean'}}},
+                'category_id': {'type': 'integer'}, 'is_available': {'type': 'boolean'},
+                'image_url': {'type': 'string', 'nullable': True},
+                'modifiers': {'type': 'array', 'items': {'type': 'object', 'properties': {
+                    'id': {'type': 'integer'}, 'name': {'type': 'string'}, 'price': {'type': 'integer'},
+                }}}}},
         'CategoryList': {'type': 'object', 'properties': {'success': {'type': 'boolean'},
             'data': {'type': 'array', 'items': {'$ref': '#/components/schemas/Category'}}}},
         'StoreList': {'type': 'object', 'properties': {'success': {'type': 'boolean'},
@@ -191,81 +215,28 @@ def search_endpoint():
 
 @api_marketplace_bp.route('/delivery/quote', methods=['POST'])
 def delivery_quote():
-    """VLZ-55: cotización de entrega. NO crea pedido."""
-    import re
+    """VLZ-55: cotización de entrega. NO crea pedido.
 
-    from sqlalchemy import func
-    from app import db
-    from app.models import DeliveryZone, Restaurant
-    from app.services.delivery_quote_service import (
-        GoogleRoutesProvider, HaversineRouteProvider, RouteProviderError, quote_delivery,
-    )
-
+    La resolución de tienda, geometría, zona y proveedor vive en
+    `marketplace_delivery_context` (compartida con el carrito).
+    """
     body = request.get_json(silent=True) or {}
     store_id = body.get('store_id')
-    lat = body.get('lat')
-    lng = body.get('lng')
-    if not store_id or lat is None or lng is None:
+    if not store_id or body.get('lat') is None or body.get('lng') is None:
         return jsonify({'success': False, 'error': 'store_id, lat y lng son requeridos'}), 400
     try:
-        lat, lng = float(lat), float(lng)
-    except (TypeError, ValueError):
-        return jsonify({'success': False, 'error': 'Coordenadas inválidas'}), 400
-    if not math.isfinite(lat) or not math.isfinite(lng):
-        return jsonify({'success': False, 'error': 'Coordenadas inválidas'}), 400
-    store = Restaurant.query.filter(
-        Restaurant.id == store_id,
-        Restaurant.marketplace_enabled.is_(True),
-        Restaurant.marketplace_status == 'approved',
-    ).first()
+        # Las coordenadas se validan antes de buscar la tienda: mismo contrato
+        # de errores que antes de extraer el contexto.
+        lat, lng = parse_coordinates(body.get('lat'), body.get('lng'))
+    except DeliveryContextError as exc:
+        return jsonify({'success': False, 'error': exc.message}), exc.status
+    store = resolve_store(store_id)
     if store is None:
         return jsonify({'success': False, 'error': 'Tienda no encontrada'}), 404
-    if not (-90 <= float(lat) <= 90 and -180 <= float(lng) <= 180):
-        return jsonify({'success': False, 'error': 'Coordenadas inválidas'}), 400
-    # Nunca confiar en store_lat/store_lng enviados por el cliente: producirían
-    # tarifas manipulables. PostGIS extrae coordenadas de la geometría persistida.
-    location = store.location
-    origin = None
-    promise_zone = None
-    if location:
-        if db.engine.dialect.name == 'postgresql':
-            y, x = db.session.query(
-                func.ST_Y(Restaurant.location), func.ST_X(Restaurant.location)
-            ).filter(Restaurant.id == store.id).one()
-            if x is not None and y is not None:
-                origin = (float(y), float(x))
-        else:
-            # SQLite de tests almacena el POINT como WKT, no simula PostGIS.
-            match = re.fullmatch(r'\s*POINT\s*\(\s*(-?[0-9.]+)\s+(-?[0-9.]+)\s*\)\s*', str(location), re.I)
-            if match:
-                origin = (float(match.group(2)), float(match.group(1)))
-    if origin is None:
-        return jsonify({'success': False, 'error': 'Ubicación de la tienda no disponible'}), 422
-    if db.engine.dialect.name == 'postgresql':
-        promise_zone = False
-        if store.zone_id is not None:
-            promise_zone = bool(db.session.query(func.ST_Covers(
-                DeliveryZone.polygon,
-                func.ST_SetSRID(func.ST_MakePoint(float(lng), float(lat)), 4326),
-            )).filter(
-                DeliveryZone.id == store.zone_id,
-                DeliveryZone.is_active.is_(True),
-            ).scalar())
-    api_key = current_app.config.get('GOOGLE_ROUTES_API_KEY')
-    if api_key:
-        route_provider = GoogleRoutesProvider(api_key)
-    elif current_app.testing:
-        # Fallback geométrico únicamente para tests automatizados.
-        route_provider = HaversineRouteProvider()
-    else:
-        current_app.logger.error('GOOGLE_ROUTES_API_KEY falta; no se cotiza con distancia aproximada')
-        return jsonify({'success': False, 'error': 'Cotización de rutas no disponible'}), 503
     try:
-        quote = quote_delivery(origin, (lat, lng), route_provider=route_provider,
-                              in_promise_zone=promise_zone)
-    except RouteProviderError:
-        current_app.logger.warning('Google Routes no disponible al cotizar store_id=%s', store.id)
-        return jsonify({'success': False, 'error': 'No se pudo calcular la ruta; intenta de nuevo'}), 503
+        quote = resolve_delivery_quote(store, lat, lng)
+    except DeliveryContextError as exc:
+        return jsonify({'success': False, 'error': exc.message}), exc.status
     return jsonify({'success': True, 'data': quote})
 
 
@@ -293,6 +264,7 @@ def merchant_onboarding():
 @require_auth
 def operator_pending():
     from sqlalchemy import func
+
     from app import db
     from app.models import BusinessHour, Restaurant, RestaurantMarketplaceCategory
     from app.services.marketplace_onboarding_service import pending_review_queue

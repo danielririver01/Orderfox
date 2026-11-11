@@ -4,6 +4,21 @@
 > **Este documento es autocontenido:** quien lo retome no necesita acceso a Linear.
 > **Última revisión del código:** 2026-11-10.
 
+La API de confirmación y el carrito de Velzia GO están conectados para domicilio.
+Daniel aprobó la pantalla simplificada con fotos pequeñas el 11 de noviembre de
+2026. La recogida sigue pendiente de reglas por comercio.
+
+El contrato de confirmación requiere el `quote_token` de `POST /cart/quote`,
+con vigencia de diez minutos. Firma comprador, carrito, dirección y valores.
+Un cambio requiere cotizar de nuevo. Para coordenadas sin dirección guardada,
+`delivery.address` debe contener el texto de entrega. El pedido conserva los
+valores y la fecha de la cotización en el snapshot.
+
+La clave enviada se convierte a SHA-256 con el identificador del comprador.
+Así se conserva la idempotencia por cliente sin colisionar con el índice
+legacy por tienda. El reintento devuelve el pedido guardado incluso si la
+cotización venció o el comercio cerró.
+
 ---
 
 ## 1. Objetivo y aceptación
@@ -110,6 +125,7 @@ Cotiza el carrito **sin crear pedido**. Requiere JWT de cliente.
 | 400 | `DELIVERY_REQUIRED` | falta `delivery` |
 | 400 | `INVALID_COORDINATES` | lat/lng no finitos o fuera de rango |
 | 404 | `ADDRESS_NOT_FOUND` | `address_id` no es del cliente |
+| 400 | `STORE_REQUIRED` | falta `store_id` o no es un entero positivo |
 | 404 | `STORE_NOT_FOUND` | tienda no aprobada/habilitada |
 | 409 | `STORE_CLOSED` | fuera de horario (reusar lógica de `marketplace_discovery_service`) |
 | 422 | `STORE_LOCATION_MISSING` | tienda sin geometría |
@@ -168,7 +184,7 @@ Y `OrderItem(product_name, product_price, quantity, subtotal, modifiers_snapshot
 ### 6.1 Validación del carrito
 1. `items` lista no vacía, ≤ 50, sin duplicados de `(product_id, sorted(modifier_ids))`.
 2. `quantity` entero 1..99 (rechazar float/string).
-3. Productos: existen, `is_active`, `restaurant_id == store_id`.
+3. Productos: existen, `is_active`, **`is_sold_out` en `False`** (agotado se rechaza con `INVALID_ITEM`: sigue visible en el menú, pero hoy no se puede pedir), `restaurant_id == store_id`.
 4. Modificadores: existen, `is_active`, `modifier.product_id == product_id`.
 5. Tienda: `marketplace_enabled is True` y `marketplace_status == 'approved'`; **abierta ahora** (misma función que usa el descubrimiento).
 6. Si la `DeliveryZone` de la tienda define `min_order`, rechazar `subtotal < min_order` con `400 MIN_ORDER_NOT_MET`.
@@ -247,7 +263,7 @@ Casos mínimos:
 4. `delivery_fee` de promesa y de extendida con los ejemplos de TARIFAS-V1 (3,2 km → $6.400 promesa; $8.300 extendida).
 5. Precios del cliente **ignorados** (body trae `price`/`subtotal` falsos y el servidor usa el catálogo).
 6. `CART_STORE_MISMATCH` (producto de otra tienda) → 400.
-7. Producto inactivo / modificador de otro producto → 400.
+7. Producto inactivo / **producto agotado** / modificador de otro producto → 400.
 8. `quantity` 0, negativa, decimal o string → 400.
 9. Tienda cerrada → 409; tienda no aprobada → 404.
 10. Sin JWT → 401.

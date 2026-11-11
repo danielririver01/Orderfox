@@ -1,7 +1,7 @@
 import { ApiError, marketplaceOrdersApi } from '@velzia/api-client';
 import type { MarketplaceOrder } from '@velzia/api-client';
-import { Link } from 'expo-router';
-import { useEffect, useState } from 'react';
+import { Link, useFocusEffect } from 'expo-router';
+import { useCallback, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { colors } from '../components/discovery-ui';
 import { OrderScreen, orderStyles } from '../components/order-ui';
@@ -47,7 +47,7 @@ function Orders() {
   const [state, setState] = useState<'loading' | 'ready' | 'login' | 'error'>('loading');
   const [loadingMore, setLoadingMore] = useState(false);
 
-  useEffect(() => {
+  useFocusEffect(useCallback(() => {
     let active = true;
     marketplaceOrdersApi.list().then(
       page => {
@@ -62,7 +62,7 @@ function Orders() {
       },
     );
     return () => { active = false; };
-  }, []);
+  }, []));
 
   async function loadMore() {
     if (cursor === null || loadingMore) return;

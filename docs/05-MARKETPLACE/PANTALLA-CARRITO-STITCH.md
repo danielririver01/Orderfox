@@ -2,7 +2,7 @@
 
 > **Decisión actual:** domicilio gratis desde $40.000 en productos, inclusive; Velzia cubre el 100% del pago ofrecido al repartidor. Por debajo, el cliente paga el domicilio completo. Sin cargo adicional obligatorio al comercio; el repartidor recibe íntegro lo ofrecido. Por debajo del umbral: zona de promesa $5.000 hasta 2 km + $700 por km adicional iniciado; cobertura extendida $6.500 hasta 2 km + $900 por km adicional iniciado. Mapa e integración y liquidación requieren validación. No reactivar tarifas históricas. Ver `TARIFAS-V1.md`.
 
-**Estado:** Daniel compartió la captura como referencia para continuar con la pantalla del carrito. El diseño, sus adaptaciones y su funcionamiento **aún no están aprobados**. No hay una nueva pantalla implementada ni compra real.
+**Estado al 11 de noviembre de 2026.** Daniel aprobó el carrito simplificado con fotos cuadradas pequeñas. Velzia GO lo conecta a la cotización y confirmación de pedidos de domicilio en VLZ-57. La recogida queda visible como no disponible mientras se definen sus reglas por comercio.
 
 ## Referencia recibida
 

@@ -30,9 +30,10 @@ export const orderStyles = StyleSheet.create({
   secondaryText: { color: colors.ink, fontFamily: bold, fontSize: 13 },
 });
 
-export function OrderScreen({ title, back = false, children }: {
+export function OrderScreen({ title, back = false, ordersSection = true, children }: {
   title: string;
   back?: boolean;
+  ordersSection?: boolean;
   children: ReactNode;
 }) {
   useFonts({
@@ -53,6 +54,6 @@ export function OrderScreen({ title, back = false, children }: {
       </View>
       {children}
     </ScrollView>
-    <BottomNavigation current="pedidos" />
+    <BottomNavigation current={ordersSection ? 'pedidos' : undefined} />
   </SafeAreaView>;
 }

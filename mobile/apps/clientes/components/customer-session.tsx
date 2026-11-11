@@ -16,6 +16,7 @@ type Session = {
 };
 
 const SessionContext = createContext<Session>({ status: 'unavailable' });
+export const useCustomerSession = () => useContext(SessionContext);
 const publishableKey = process.env.EXPO_PUBLIC_CLERK_PUBLISHABLE_KEY;
 
 export function CustomerSessionProvider({ children }: { children: ReactNode }) {
@@ -74,12 +75,11 @@ function SessionBridge({ id, getToken, signOut, onChange }: {
       () => {
         if (!active) return;
         configureApiAccessToken(async path =>
-          active && /^\/api\/v1\/marketplace\/orders(?:[/?]|$)/.test(path) ? accessToken() : null);
+          active && /^\/api\/v1\/marketplace\/(orders|cart)(?:[/?]|$)/.test(path) ? accessToken() : null);
         setStatus('ready');
       },
       error => {
         if (!active) return;
-        if (__DEV__) console.warn('Customer session exchange:', process.env.EXPO_PUBLIC_API_URL, error instanceof Error ? error.message : 'Unknown error');
         setStatus(error instanceof Error && error.message === 'MISSING_REGISTRATION_DATA' ? 'profile' : 'error');
       },
     );

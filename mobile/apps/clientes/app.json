@@ -16,7 +16,8 @@
     "plugins": [
       "expo-router",
       "expo-secure-store",
-      "@clerk/expo"
+      "@clerk/expo",
+      ["expo-location", {"locationWhenInUsePermission": "Velzia GO usa tu ubicación para cotizar el domicilio cuando tú lo solicitas."}]
     ],
     "experiments": {
       "typedRoutes": true

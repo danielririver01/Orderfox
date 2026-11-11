@@ -1,4 +1,4 @@
-export type ApiEnvelope<T> = { success: true; data: T } | { success: false; error: string };
+export type ApiEnvelope<T> = { success: true; data: T } | { success: false; error?: string; message?: string; error_code?: string };
 
 export type MarketplaceCategory = { id: number; name: string; slug: string };
 export type MarketplaceStore = {
@@ -15,8 +15,17 @@ export type MarketplaceStore = {
   badge: 'Nuevo' | null;
 };
 
+export type MarketplaceProduct = {
+  id: number;
+  name: string;
+  price: number;
+  is_available: boolean;
+  image_url?: string | null;
+  modifiers?: { id: number; name: string; price: number }[];
+};
+
 export class ApiError extends Error {
-  constructor(message: string, readonly status: number) {
+  constructor(message: string, readonly status: number, readonly code?: string) {
     super(message);
     this.name = 'ApiError';
   }
@@ -45,13 +54,17 @@ export async function apiRequest<T>(path: string, init: RequestInit = {}): Promi
   });
   const body = await response.json().catch(() => null) as ApiEnvelope<T> | null;
   if (!response.ok || !body?.success) {
-    const message = body && 'error' in body ? body.error : `Error HTTP ${response.status}`;
-    throw new ApiError(message, response.status);
+    const message = body && !body.success ? body.message ?? body.error ?? `Error HTTP ${response.status}` : `Error HTTP ${response.status}`;
+    throw new ApiError(message, response.status, body?.success === false ? body.error_code : undefined);
   }
   return body.data;
 }
 
 export const marketplaceApi = {
+  store: (id: number, signal?: AbortSignal) =>
+    apiRequest<{ store: MarketplaceStore; products: MarketplaceProduct[] }>(
+      `/api/v1/marketplace/stores/${id}`, { signal },
+    ),
   categories: () => apiRequest<MarketplaceCategory[]>('/api/v1/marketplace/categories'),
   stores: (params: { categoryId?: number; zoneId?: number; query?: string } = {}) => {
     const search = new URLSearchParams();
@@ -98,6 +111,46 @@ export const marketplaceSupportApi = {
     apiRequest<MarketplaceSupportRequest>(`/api/v1/marketplace/orders/${orderId}/support-requests`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Idempotency-Key': idempotencyKey },
+      body: JSON.stringify(payload),
+    }),
+};
+
+export type MarketplaceCart = {
+  store_id: number;
+  items: { product_id: number; quantity: number; modifier_ids?: number[] }[];
+  delivery: { address_id: number } | { lat: number; lng: number; address: string };
+};
+
+export type MarketplaceCartQuote = {
+  store: { id: number; name: string; is_open: boolean };
+  items: { product_id: number; name: string; unit_price: number; quantity: number;
+    modifiers: { id: number; name: string; price: number }[]; subtotal: number }[];
+  subtotal: number;
+  delivery: { zone: 'promise' | 'extended'; distance_km: number; eta_min: number;
+    quoted_delivery_fee: number; charged_delivery_fee: number; free_delivery: boolean;
+    free_delivery_threshold: number };
+  service_fee: number;
+  total: number;
+  currency: 'COP';
+  quote_token: string;
+};
+
+export type MarketplaceCheckoutResult = {
+  order: { id: number; order_number: string; status: string; created_at: string };
+  totals: Omit<MarketplaceCartQuote, 'quote_token'>;
+  created: boolean;
+};
+
+export const marketplaceCartApi = {
+  quote: (payload: MarketplaceCart) => apiRequest<MarketplaceCartQuote>('/api/v1/marketplace/cart/quote', {
+    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload),
+  }),
+};
+
+export const marketplaceCheckoutApi = {
+  create: (payload: MarketplaceCart & { quote_token: string; notes?: string }, idempotencyKey: string) =>
+    apiRequest<MarketplaceCheckoutResult>('/api/v1/marketplace/orders', {
+      method: 'POST', headers: { 'Content-Type': 'application/json', 'Idempotency-Key': idempotencyKey },
       body: JSON.stringify(payload),
     }),
 };

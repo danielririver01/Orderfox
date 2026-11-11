@@ -1,4 +1,5 @@
 import { Link, useRouter } from 'expo-router';
+import type { Href } from 'expo-router';
 import type { MarketplaceCategory, MarketplaceStore } from '@velzia/api-client';
 import { useFonts } from 'expo-font';
 import { useEffect, useState } from 'react';
@@ -6,6 +7,7 @@ import type { ReactNode } from 'react';
 import { Image, Pressable, ScrollView, StatusBar, StyleSheet, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { discovery } from '../lib/discovery';
+import { useCart } from '../lib/cart';
 import type { Listings } from '../lib/useListings';
 
 type SearchResults = Awaited<ReturnType<typeof discovery.search>>;
@@ -77,13 +79,13 @@ export function ListingSection<T>({
 
 export function StoreCards({ stores }: { stores: MarketplaceStore[] }) {
   return stores.map(store => (
-    <View key={store.id} style={styles.storeCard}>
+    <Link key={store.id} href={`/tienda/${store.id}` as Href} asChild><Pressable accessibilityRole="link" style={styles.storeCard}>
       <Icon name="store" />
       <View style={styles.storeCopy}>
         <Text style={styles.itemTitle}>{store.name}</Text>
         {store.address ? <Text style={styles.metadata}>{store.address}</Text> : null}
       </View>
-    </View>
+    </Pressable></Link>
   ));
 }
 
@@ -130,6 +132,7 @@ export function DiscoveryScreen({ current, categories, placeholder, initialQuery
   children?: ReactNode;
 }) {
   const router = useRouter();
+  const { cart } = useCart();
   const [query, setQuery] = useState(initialQuery);
   const [request, setRequest] = useState<SearchRequest | null>(initialQuery ? { query: initialQuery } : null);
   const [response, setResponse] = useState<{ request: SearchRequest; results: SearchResults | 'error' } | null>(null);
@@ -178,6 +181,7 @@ export function DiscoveryScreen({ current, categories, placeholder, initialQuery
         <View style={[styles.column, styles.location]}>
           <Icon name="location" muted />
           <Text style={styles.itemTitle}>Sin dirección seleccionada</Text>
+          {cart ? <Link href={'/carrito' as Href} style={{ marginLeft: 'auto', paddingVertical: 12, color: colors.ink }}>Carrito</Link> : null}
         </View>
       </SafeAreaView>
 
@@ -235,7 +239,7 @@ export function DiscoveryScreen({ current, categories, placeholder, initialQuery
   );
 }
 
-export function BottomNavigation({ current }: { current: (typeof destinations)[number]['id'] }) {
+export function BottomNavigation({ current }: { current?: (typeof destinations)[number]['id'] }) {
   return <SafeAreaView edges={['bottom']} style={styles.bottomBar}>
     <View style={[styles.column, styles.navigation]}>
       {destinations.map(({ id, href, label, icon }) => current === id ? (
@@ -289,11 +293,11 @@ function SearchMatches({ data, categories }: { data: SearchResults; categories: 
         : (
           <View style={styles.categoryGrid}>
             {data.products.map(product => (
-              <View key={product.id} style={styles.productCard}>
+              <Link key={product.id} href={`/tienda/${product.restaurant_id}` as Href} asChild><Pressable accessibilityRole="link" style={styles.productCard}>
                 <Text style={styles.metadata}>{product.restaurant_name}</Text>
                 <Text style={styles.itemTitle}>{product.name}</Text>
                 <Text style={styles.itemTitle}>{cop.format(product.price)}</Text>
-              </View>
+              </Pressable></Link>
             ))}
           </View>
         )}

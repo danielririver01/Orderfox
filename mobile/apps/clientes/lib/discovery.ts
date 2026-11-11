@@ -5,6 +5,7 @@ type ProductMatch = {
   id: number;
   name: string;
   price: number;
+  restaurant_id: number;
   restaurant_name: string;
 };
 

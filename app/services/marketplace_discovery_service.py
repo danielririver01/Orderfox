@@ -21,9 +21,14 @@ from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
 from sqlalchemy import or_
+from sqlalchemy.orm import selectinload
 
 from app.models import (
-    BusinessHour, Category, MarketplaceCategory, Product, Restaurant,
+    BusinessHour,
+    Category,
+    MarketplaceCategory,
+    Product,
+    Restaurant,
     RestaurantMarketplaceCategory,
 )
 
@@ -258,6 +263,7 @@ def get_store_detail(store_id, now=None):
     if store is None:
         return None
     products = Product.query.filter_by(restaurant_id=store.id, is_active=True) \
+        .options(selectinload(Product.modifiers)) \
         .order_by(Product.name).all()
     categories = Category.query.filter_by(restaurant_id=store.id, is_active=True) \
         .order_by(Category.sort_order).all()
@@ -267,6 +273,9 @@ def get_store_detail(store_id, now=None):
         'products': [{
             'id': p.id, 'name': p.name, 'description': p.description,
             'price': p.price, 'category_id': p.category_id,
+            'image_url': p.image_url,
+            'modifiers': [{'id': m.id, 'name': m.name, 'price': m.extra_price}
+                          for m in sorted(p.modifiers, key=lambda item: item.id) if m.is_active],
             'is_available': p.is_active and not getattr(p, 'is_sold_out', False),
         } for p in products],
     }
