@@ -81,6 +81,23 @@ OPENAPI = {
             'responses': {'200': {'description': 'Productos marcados como destacados',
                 'content': {'application/json': {'schema': {'$ref': '#/components/schemas/FeaturedProductList'}}}}},
         }},
+        '/app-version': {'get': {
+            'operationId': 'getMarketplaceAppVersion',
+            'summary': 'Versión mínima soportada por app móvil',
+            'description': 'Pública (se consulta antes del login). Una app por debajo de '
+                           'min_version muestra la pantalla «actualiza para seguir».',
+            'parameters': [
+                {'name': 'app', 'in': 'query', 'required': True,
+                 'schema': {'type': 'string', 'enum': ['clientes', 'comercios', 'repartidores']}},
+                {'name': 'version', 'in': 'query', 'required': True,
+                 'schema': {'type': 'string', 'example': '1.0.0'}},
+            ],
+            'responses': {
+                '200': {'description': 'Estado de actualización',
+                        'content': {'application/json': {'schema': {'$ref': '#/components/schemas/AppVersionResponse'}}}},
+                '400': {'description': 'App desconocida o versión inválida'},
+            },
+        }},
         '/operator/pending': {'get': {
             'operationId': 'listPendingMerchantStores', 'summary': 'Listar solicitudes pendientes',
             'security': [{'BearerAuth': []}],
@@ -185,6 +202,21 @@ OPENAPI = {
                 'restaurant_id': {'type': 'integer'}, 'restaurant_name': {'type': 'string'}}},
         'FeaturedProductList': {'type': 'object', 'properties': {'success': {'type': 'boolean'},
             'data': {'type': 'array', 'items': {'$ref': '#/components/schemas/FeaturedProduct'}}}},
+        'AppVersionResponse': {'type': 'object', 'properties': {'success': {'type': 'boolean'},
+            'data': {'type': 'object',
+                'required': ['app', 'installed_version', 'min_version', 'latest_version',
+                             'update_required', 'update_available'],
+                'properties': {
+                    'app': {'type': 'string', 'enum': ['clientes', 'comercios', 'repartidores']},
+                    'installed_version': {'type': 'string'},
+                    'min_version': {'type': 'string'},
+                    'latest_version': {'type': 'string'},
+                    'update_required': {'type': 'boolean',
+                        'description': 'Bloquea el arranque: la app está por debajo de la mínima soportada'},
+                    'update_available': {'type': 'boolean',
+                        'description': 'Solo avisa: hay una versión más nueva publicada'},
+                    'store_url': {'type': 'string', 'nullable': True,
+                        'description': 'Destino de «Actualizar ahora»; null si aún no hay tienda'}}}}},
         'DeliveryQuoteRequest': {'type': 'object', 'required': ['store_id', 'lat', 'lng'],
             'properties': {'store_id': {'type': 'integer'}, 'lat': {'type': 'number', 'minimum': -90, 'maximum': 90},
                 'lng': {'type': 'number', 'minimum': -180, 'maximum': 180}}},
@@ -236,6 +268,26 @@ def featured_products_endpoint():
     limit = request.args.get('limit', default=12, type=int) or 12
     limit = max(1, min(limit, 50))
     return jsonify({'success': True, 'data': featured_products(limit=limit)})
+
+
+@api_marketplace_bp.route('/app-version')
+def app_version():
+    """VLZ-53 [1.6]: versión mínima soportada por app (decisión M6).
+
+    Consulta **pública** — la app la hace al arrancar, antes de tener sesión.
+    Solo orquesta: la política de versiones vive en
+    `marketplace_app_version_service`.
+    """
+    from app.services import marketplace_app_version_service as app_versions
+
+    try:
+        status = app_versions.app_version_status(
+            request.args.get('app', '').strip(),
+            request.args.get('version', '').strip(),
+        )
+    except app_versions.AppVersionError as exc:
+        return jsonify({'success': False, 'error': str(exc), 'error_code': exc.code}), 400
+    return jsonify({'success': True, 'data': status})
 
 
 

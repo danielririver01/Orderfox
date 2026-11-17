@@ -17,6 +17,24 @@ def _env_flag(name, default=False):
         return default
     return raw.strip().lower() in ('1', 'true', 'yes', 'on')
 
+
+def _mobile_app_versions(app_key):
+    """Política de versión de una app móvil (M6 / VLZ-53).
+
+    Versión **mínima soportada** y **última publicada**, independientes entre
+    las tres apps (Comercios puede ir en 1.4 mientras Repartidores estrena la
+    1.0). El backend las sirve en `GET /api/v1/marketplace/app-version` y la
+    app que esté por debajo de la mínima muestra «actualiza para seguir».
+    Sobrescribibles por entorno: `MOBILE_CLIENTES_MIN_VERSION`, etc.
+    """
+    prefix = f'MOBILE_{app_key.upper()}'
+    return {
+        'min_version': os.environ.get(f'{prefix}_MIN_VERSION') or '1.0.0',
+        'latest_version': os.environ.get(f'{prefix}_LATEST_VERSION') or '1.0.0',
+        'store_url': os.environ.get(f'{prefix}_STORE_URL') or None,
+    }
+
+
 # App Version
 APP_VERSION = '1.6.0'
 APP_RELEASE_DATE = '2026-09-20'
@@ -52,6 +70,11 @@ class Config:
     
     # Google Routes API (VLZ-55). Clave solo server-side; jamás en el cliente móvil.
     GOOGLE_ROUTES_API_KEY = os.environ.get('GOOGLE_ROUTES_API_KEY')
+
+    # Apps móviles (VLZ-53 [1.6], M6): versión mínima soportada y última
+    # publicada por app. La consulta es pública — se hace antes del login.
+    MOBILE_APP_VERSIONS = {key: _mobile_app_versions(key)
+                           for key in ('clientes', 'comercios', 'repartidores')}
 
     # Mercado Pago
     MP_ACCESS_TOKEN = os.environ.get('MP_ACCESS_TOKEN')
