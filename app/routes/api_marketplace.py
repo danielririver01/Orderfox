@@ -19,6 +19,7 @@ from app.services.marketplace_delivery_context import (
     resolve_store,
 )
 from app.services.marketplace_discovery_service import (
+    featured_products,
     get_store_detail,
     list_categories,
     list_stores,
@@ -72,6 +73,13 @@ OPENAPI = {
                             'schema': {'type': 'string', 'minLength': 1}}],
             'responses': {'200': {'description': 'Resultados de búsqueda',
                 'content': {'application/json': {'schema': {'$ref': '#/components/schemas/SearchResponse'}}}}},
+        }},
+        '/products/featured': {'get': {
+            'operationId': 'listFeaturedProducts', 'summary': 'Productos destacados de tiendas publicadas',
+            'parameters': [{'name': 'limit', 'in': 'query', 'required': False,
+                            'schema': {'type': 'integer', 'minimum': 1, 'maximum': 50, 'default': 12}}],
+            'responses': {'200': {'description': 'Productos marcados como destacados',
+                'content': {'application/json': {'schema': {'$ref': '#/components/schemas/FeaturedProductList'}}}}},
         }},
         '/operator/pending': {'get': {
             'operationId': 'listPendingMerchantStores', 'summary': 'Listar solicitudes pendientes',
@@ -139,6 +147,8 @@ OPENAPI = {
                 'slug': {'type': 'string', 'nullable': True},
                 'address': {'type': 'string', 'nullable': True},
                 'zone_id': {'type': 'integer', 'nullable': True},
+                'cover_image': {'type': 'string', 'nullable': True},
+                'category_ids': {'type': 'array', 'items': {'type': 'integer'}},
                 'marketplace_status': {'type': 'string'},
                 'is_open_now': {'type': 'boolean', 'description': 'Tienda cerrada se marca, nunca se oculta'},
                 'rating': {'type': 'number', 'nullable': True, 'minimum': 1, 'maximum': 5,
@@ -167,6 +177,14 @@ OPENAPI = {
         'SearchResponse': {'type': 'object', 'properties': {'success': {'type': 'boolean'},
             'data': {'type': 'object', 'properties': {'stores': {'type': 'array', 'items': {'$ref': '#/components/schemas/Store'}},
                 'products': {'type': 'array', 'items': {'type': 'object'}}}}}},
+        'FeaturedProduct': {'type': 'object',
+            'required': ['id', 'name', 'price', 'restaurant_id', 'restaurant_name'],
+            'properties': {
+                'id': {'type': 'integer'}, 'name': {'type': 'string'}, 'price': {'type': 'integer'},
+                'image_url': {'type': 'string', 'nullable': True},
+                'restaurant_id': {'type': 'integer'}, 'restaurant_name': {'type': 'string'}}},
+        'FeaturedProductList': {'type': 'object', 'properties': {'success': {'type': 'boolean'},
+            'data': {'type': 'array', 'items': {'$ref': '#/components/schemas/FeaturedProduct'}}}},
         'DeliveryQuoteRequest': {'type': 'object', 'required': ['store_id', 'lat', 'lng'],
             'properties': {'store_id': {'type': 'integer'}, 'lat': {'type': 'number', 'minimum': -90, 'maximum': 90},
                 'lng': {'type': 'number', 'minimum': -180, 'maximum': 180}}},
@@ -211,6 +229,16 @@ def search_endpoint():
     if not q:
         return jsonify({'success': False, 'error': 'q es requerido'}), 400
     return jsonify({'success': True, 'data': search(q)})
+
+
+@api_marketplace_bp.route('/products/featured')
+def featured_products_endpoint():
+    limit = request.args.get('limit', default=12, type=int) or 12
+    limit = max(1, min(limit, 50))
+    return jsonify({'success': True, 'data': featured_products(limit=limit)})
+
+
+
 
 
 @api_marketplace_bp.route('/delivery/quote', methods=['POST'])

@@ -88,11 +88,6 @@ def _store_categories(restaurant):
     return [row.category_id for row in rows]
 
 
-def _primary_category(restaurant):
-    cats = _store_categories(restaurant)
-    return cats[0] if cats else None
-
-
 def rank_stores(stores, now=None, category_id=None):
     """Ordena tiendas con el ranking justo. Devuelve la lista ordenada."""
     now_utc = now or datetime.now(timezone.utc)
@@ -228,7 +223,8 @@ def list_stores(category_id=None, q=None, zone_id=None, now=None):
         summary['review_count'] = item['review_count']
         summary['is_new'] = item['is_new']
         summary['badge'] = 'Nuevo' if item['is_new'] else None
-        entries.append({**summary, 'primary_category': _primary_category(item['store'])})
+        summary['category_ids'] = item['cats']
+        entries.append({**summary, 'primary_category': item['cats'][0] if item['cats'] else None})
     return _strip_internal(apply_first_screen_cap(entries))
 
 
@@ -244,6 +240,7 @@ def _store_summary(restaurant, now=None):
         'name': restaurant.name,
         'slug': restaurant.slug,
         'address': restaurant.address,
+        'cover_image': restaurant.cover_image,
         'zone_id': restaurant.zone_id,
         'marketplace_status': restaurant.marketplace_status,
         'is_open_now': is_open_now(restaurant, now=now),
@@ -268,7 +265,7 @@ def get_store_detail(store_id, now=None):
     categories = Category.query.filter_by(restaurant_id=store.id, is_active=True) \
         .order_by(Category.sort_order).all()
     return {
-        'store': _store_summary(store, now=now),
+        'store': {**_store_summary(store, now=now), 'category_ids': _store_categories(store)},
         'categories': [{'id': c.id, 'name': c.name} for c in categories],
         'products': [{
             'id': p.id, 'name': p.name, 'description': p.description,
@@ -298,9 +295,35 @@ def search(q, now=None):
         or_(Product.name.ilike(like), Product.description.ilike(like)),
     ).order_by(Product.name).all()
     return {
-        'stores': [_store_summary(item['store'], now=now) for item in ranked],
+        'stores': [{
+            **_store_summary(item['store'], now=now),
+            'category_ids': _store_categories(item['store']),
+        } for item in ranked],
         'products': [{
             'id': p.id, 'name': p.name, 'price': p.price,
+            'image_url': p.image_url,
             'restaurant_id': p.restaurant_id, 'restaurant_name': p.restaurant.name,
         } for p in products],
     }
+
+
+def featured_products(limit=12):
+    """Productos marcados como destacados («Más pedido») por comercios publicados."""
+    rows = (
+        Product.query
+        .join(Restaurant, Product.restaurant_id == Restaurant.id)
+        .filter(
+            Product.is_active.is_(True),
+            Product.is_featured.is_(True),
+            Restaurant.marketplace_enabled.is_(True),
+            Restaurant.marketplace_status == 'approved',
+        )
+        .order_by(Product.name)
+        .limit(limit)
+        .all()
+    )
+    return [{
+        'id': p.id, 'name': p.name, 'price': p.price,
+        'image_url': p.image_url,
+        'restaurant_id': p.restaurant_id, 'restaurant_name': p.restaurant.name,
+    } for p in rows]

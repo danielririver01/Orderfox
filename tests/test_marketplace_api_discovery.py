@@ -43,11 +43,14 @@ def test_stores_filtro_categoria(client, db):
     cat = MarketplaceCategory(name='Comida', slug='comida')
     db.session.add(cat)
     store = _approved_store('Tienda Cat')
+    store.cover_image = '/static/uploads/tienda-cat.jpg'
     db.session.add(RestaurantMarketplaceCategory(restaurant_id=store.id, category_id=1))
     db.session.commit()
     resp = client.get('/api/v1/marketplace/stores?category_id=1')
-    names = [s['name'] for s in resp.get_json()['data']]
-    assert names == ['Tienda Cat']
+    rows = resp.get_json()['data']
+    assert [row['name'] for row in rows] == ['Tienda Cat']
+    assert rows[0]['category_ids'] == [cat.id]
+    assert rows[0]['cover_image'] == store.cover_image
 
 
 def test_tienda_cerrada_se_muestra_marcada(client, db):
@@ -76,6 +79,17 @@ def test_store_detail_con_productos(client, db, sample_restaurant):
     assert any(p['name'] == 'Agua' for p in data['products'])
 
 
+def test_store_detail_incluye_categorias_del_comercio(client, db):
+    store = _approved_store('Tienda Categorías Detalle')
+    cat = MarketplaceCategory(name='Pizza', slug='pizza-detalle')
+    db.session.add(cat)
+    db.session.flush()
+    db.session.add(RestaurantMarketplaceCategory(restaurant_id=store.id, category_id=cat.id))
+    db.session.commit()
+    data = client.get(f'/api/v1/marketplace/stores/{store.id}').get_json()['data']
+    assert data['store']['category_ids'] == [cat.id]
+
+
 def test_store_detail_404_si_no_aprobada(client, db, sample_restaurant):
     resp = client.get(f'/api/v1/marketplace/stores/{sample_restaurant.id}')
     assert resp.status_code == 404
@@ -89,6 +103,69 @@ def test_search(client, db):
     assert 'Pizzería Sol' in names
     # sin q -> 400
     assert client.get('/api/v1/marketplace/search').status_code == 400
+
+
+def test_search_incluye_imagen_y_precio_de_producto(client, db):
+    from app.models import Category
+    store = _approved_store('Burger Demo')
+    cat = Category(restaurant_id=store.id, name='Hamburguesas')
+    db.session.add(cat)
+    db.session.flush()
+    db.session.add(Product(restaurant_id=store.id, category_id=cat.id,
+                           name='Hamburguesa clásica', price=18900,
+                           image_url='/static/uploads/demo-burger.jpg'))
+    db.session.commit()
+    products = client.get('/api/v1/marketplace/search?q=hamburguesa').get_json()['data']['products']
+    assert len(products) == 1
+    assert products[0]['name'] == 'Hamburguesa clásica'
+    assert products[0]['price'] == 18900
+    assert products[0]['image_url'] == '/static/uploads/demo-burger.jpg'
+    assert products[0]['restaurant_name'] == 'Burger Demo'
+
+
+def test_search_incluye_categorias_del_comercio(client, db):
+    from app.models import Category
+    store = _approved_store('Burger Categorías')
+    cat = MarketplaceCategory(name='Hamburguesas', slug='hamburguesas-search')
+    db.session.add(cat)
+    db.session.flush()
+    db.session.add(RestaurantMarketplaceCategory(restaurant_id=store.id, category_id=cat.id))
+    db.session.commit()
+    stores = client.get('/api/v1/marketplace/search?q=burger').get_json()['data']['stores']
+    assert stores[0]['category_ids'] == [cat.id]
+
+
+def test_featured_products_solo_destacados_de_tiendas_aprobadas(client, db):
+    from app.models import Category
+    store = _approved_store('Tienda Destacada')
+    plain = _approved_store('Tienda Normal')
+    cat = Category(restaurant_id=store.id, name='Comida')
+    db.session.add(cat)
+    db.session.flush()
+    db.session.add(Product(restaurant_id=store.id, category_id=cat.id,
+                           name='Producto Estrella', price=12000, is_featured=True,
+                           image_url='/static/uploads/estrella.jpg'))
+    db.session.add(Product(restaurant_id=store.id, category_id=cat.id,
+                           name='Producto Común', price=9000))
+    # Producto destacado de una tienda no publicada: no debe salir.
+    db.session.add(Product(restaurant_id=plain.id, category_id=cat.id,
+                           name='Oculto', price=1000, is_featured=True))
+    plain.marketplace_enabled = False
+    db.session.commit()
+
+    rows = client.get('/api/v1/marketplace/products/featured').get_json()['data']
+    assert [row['name'] for row in rows] == ['Producto Estrella']
+    assert rows[0]['image_url'] == '/static/uploads/estrella.jpg'
+    assert rows[0]['restaurant_name'] == 'Tienda Destacada'
+
+    limited = client.get('/api/v1/marketplace/products/featured?limit=1').get_json()['data']
+    assert len(limited) == 1
+
+
+def test_openapi_documenta_destacados(client):
+    spec = client.get('/api/v1/marketplace/openapi.json').get_json()
+    assert spec['paths']['/products/featured']['get']['operationId'] == 'listFeaturedProducts'
+    assert 'FeaturedProductList' in spec['components']['schemas']
 
 
 def test_openapi_publicado(client):
