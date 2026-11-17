@@ -1,43 +1,236 @@
 # Mapa de pantallas y recorridos — Velzia (D.1)
 
-**Estado: mapa de trabajo, no maqueta visual ni pantalla programada.** Sirve para
-planear el prototipo y detectar huecos antes de dibujar. Las pantallas reales de las
-apps y la consola requieren aprobación de sus referencias visuales antes de programarse. Daniel
-aprobó en bloque la serie nueva y los ajustes recomendados; esta aprobación no implementa las pantallas
-ni autoriza cambiar reglas de negocio ajenas al acuerdo. Los nombres y números de ejemplo no son datos reales.
+**Actualizado: 12 de noviembre de 2026.**
 
-## Nueva serie de diseños del cliente — revisión inicial
+**Estado:** mapa de trabajo para alcance, navegación e identificadores; no aprueba
+pantallas por sí solo. La dirección visual vigente se decide contra las capturas
+oficiales aprobadas y el [análisis visual vigente](ESTUDIO-VISUAL-PREMIUM.md).
+Los nombres y números de ejemplo no son datos reales.
 
-Daniel decidió reiniciar la dirección visual y compartió diez ZIP el 4 de noviembre. Las capturas y los HTML (solo espacios finales normalizados) se conservan en `referencias/disenos-nuevos-2026-11-04/`; los diez ZIP comparten una guía idéntica, guardada una sola vez. Se revisaron las capturas y el contenido, no se probaron interacciones ni datos reales. Las imágenes y nombres son de ejemplo. El código exportado no equivale a implementación móvil. Daniel aprobó Inicio, Explorar y Buscar como referencias visuales y luego aprobó en bloque las siete restantes con los ajustes recomendados. Las diez son bases de referencia, no funcionalidades implementadas ni adaptaciones ya hechas; [VLZ-103](https://linear.app/jhoan-rivera/issue/VLZ-103/cliente-revisar-y-programar-la-nueva-serie-de-disenos-de-velzia) recoge el trabajo futuro. No se debe asumir que todo texto de ejemplo constituye una regla aprobada.
+> **La serie visual del 4–5 de noviembre de 2026 quedó descartada.** Daniel la revisó
+> y la consideró un fracaso: sus capturas y HTML dejan de ser referencia de diseño y
+> las aprobaciones del 5 de noviembre quedan **sin efecto**. No usar
+> `referencias/disenos-nuevos-2026-11-04/` para diseñar ni programar; se conserva solo
+> como antecedente histórico. Todo trabajo nuevo se guía por el estudio y las capturas
+> aprobadas del 12 de noviembre de 2026.
 
-| ZIP | Contenido observado | Archivo local |
-|---|---|---|
-| [Inicio multicategoría](https://drive.google.com/file/d/18b3MAEL3ISAOlApXJWzNBG5PMvrUdD_c/view) | Inicio con categorías, volver a pedir y productos de distintos rubros. | `inicio/` |
-| [Explorar multicategoría](https://drive.google.com/file/d/1qzJWVT0SOFN2apF1xwVR6NW9XbmQxUvr/view) | Categorías, destacados y comercios. | `explorar/` |
-| [Resultados de búsqueda](https://drive.google.com/file/d/1XPpMJ5eQ-C7i7vrzblpS_ecZAzIXkq5j/view) | Resultados por productos, tiendas y marcas. | `buscar/` |
-| [perfil.zip](https://drive.google.com/file/d/103U7yDuzVOk0vPyr9yfyWpn4b6ytKMep/view) | Contiene **Ayuda y soporte**, no la pantalla de perfil. | `perfil/` |
-| [Chat de soporte](https://drive.google.com/file/d/16wyPOmn8Cl67fvt2r5PRz0sRwMPLCNGE/view) | Conversación de ejemplo sobre un artículo faltante. | `soporte/` |
-| [Método de pago](https://drive.google.com/file/d/1Cfuw2nGBus5rrsV1J_YfeNnV2IOclo7Q/view) | Opciones de pago y desglose de ejemplo. | `pagos/` |
-| [Seguimiento en vivo](https://drive.google.com/file/d/14O4tnxK5ZWrWRKtce4lN3iF18MIW86_b/view) | Mapa, estados, ejemplo de anonimato y asistencia crítica. | `seguimiento/` |
-| [Pedido entregado y calificación](https://drive.google.com/file/d/19b95jfI1ROZmll9v2eLOBezBlDROQYBI/view) | Entrega, reseña al comercio y reporte de problemas. | `calificacion/` |
-| [Recompensas y descuentos](https://drive.google.com/file/d/1KfqALE2uTkKUfJHIHNU-5n_VeUGKWsUm/view) | Puntos, rachas y premios propuestos. | `recompensas/` |
-| [Historial de pedidos](https://drive.google.com/file/d/1snWd_XMwSaoHjIC9D1FV5TDzXr9PcUNt/view) | Pedido en curso e historial. | `historial/` |
+## Fuentes de verdad vigentes
 
-**Primer bloque — Inicio, Explorar y Buscar: aprobadas individualmente como referencias visuales por Daniel el 5 de noviembre de 2026.** Se revisaron las capturas originales, no las interacciones. Inicio reúne volver a pedir, categorías, marcas, ofertas y tiendas destacadas; Explorar agrupa categorías y tiendas por rubro; Buscar muestra resultados de productos, tiendas y marcas con filtros. Son referencias visuales, no catálogos reales. Aparecen importes de envío de ejemplo (como $3.000) y en Explorar un umbral de gratuidad distinto del aprobado; no trasladarlos como reglas. La aprobación no convierte datos ficticios en reales ni implementa funciones. No se ha alterado ninguna captura; evaluar acceso a Copilot VZ sin dar por aprobada una ubicación visual.
+| Documento | Qué protege |
+|---|---|
+| [ESTUDIO-VISUAL-PREMIUM.md](ESTUDIO-VISUAL-PREMIUM.md) | **Análisis visual vigente (12 nov 2026):** el mapa de diseño que se toma en cuenta para decidir y programar |
+| [referencias/explorar-premium-aprobada-2026-11-12.png](referencias/explorar-premium-aprobada-2026-11-12.png) | Captura oficial aprobada de **Explorar** |
+| [referencias/inicio-premium-aprobada-2026-11-12.png](referencias/inicio-premium-aprobada-2026-11-12.png) | Captura oficial aprobada de **Inicio** |
+| [referencias/pedidos-premium-aprobada-2026-11-12.png](referencias/pedidos-premium-aprobada-2026-11-12.png) | Captura oficial aprobada de **Pedidos** |
+| [referencias/buscar-premium-aprobada-2026-11-12.png](referencias/buscar-premium-aprobada-2026-11-12.png) | Captura oficial aprobada de **Buscar** |
+| [referencias/carrito-premium-aprobada-2026-11-12.png](referencias/carrito-premium-aprobada-2026-11-12.png) | Captura oficial aprobada de **Carrito** |
+| [DESIGN-MD-STITCH.md](DESIGN-MD-STITCH.md) | Sistema visual documentado para GO, cuando aplique |
+| [DISENO-UX.md](DISENO-UX.md) | Reglas de experiencia e identidad de cada superficie |
+| [ANALISIS-VISUAL-REFERENCIAS.md](ANALISIS-VISUAL-REFERENCIAS.md) | Origen y límites de las referencias visuales |
+| [ARQUITECTURA-MOVIL.md](ARQUITECTURA-MOVIL.md) | Stack, separación de aplicaciones y límites |
 
-**Segundo bloque — Pago, seguimiento y pedido entregado/calificación: aprobadas como base con ajustes recomendados por Daniel el 5 de noviembre de 2026.** Capturas revisadas, no sus interacciones. Corregir el total y aplicar gratuidad desde $40.000 en productos; Mercado Pago elegido y medios específicos por verificar. En seguimiento, ayuda sin esperar cuatro horas y sin botón «Confirmar pedido» cuando ya se confirmó. En entrega, añadir calificación separada y privada del repartidor y retirar «Confirmar pedido» tras la entrega. Estos ajustes se registran para el trabajo futuro, no están hechos ni implican pago, rastreo o calificaciones reales.
+Ante un conflicto manda la captura oficial aprobada **más reciente**; después, las
+decisiones aprobadas documentadas; nunca el gusto del agente ni una maqueta descartada.
 
-**Tercer bloque — Ayuda, chat de soporte, recompensas e historial: aprobadas como base en bloque con recomendaciones.** Capturas revisadas; no se probaron interacciones. Recomendaciones para el desarrollo: ayuda sin espera de cuatro horas y con caso registrado; chat solo con disponibilidad y respuestas reales, sin prometer tiempos, reembolsos, saldo Velzia o entregas express ficticias; recompensas con 1 punto por $1.000 en productos de pedidos entregados y 100 puntos por $1.000 de descuento financiado por Velzia, sin tratar rachas, vencimientos o premios de la imagen como reglas aprobadas; historial con estados, totales y comprobantes reales. No mostrar «Confirmar pedido» en soporte, chat o recompensas fuera del checkout. Preservar la referencia visual y aplicar ajustes sin inventar reglas ni capacidades; las capturas originales no fueron modificadas.
+## Pantallas aprobadas
 
-**Decisiones y cuestiones para conversar:**
+### Splash de Velzia GO — aprobación visual vigente
 
-- Daniel confirmó que se podrá pedir ayuda **sin esperar cuatro horas** y aprobó que cada caso quede registrado para seguimiento. La condición de un solo uso, los canales y el procedimiento de atención aún requieren definición; el registro no está implementado y no se ha implementado ningún servicio de emergencia. La anonimización y la restricción de contacto con repartidor también necesitan definición; el HTML contiene contenido no necesariamente visible en la captura.
-- Daniel eligió Mercado Pago para el flujo de pago. Los medios concretos habilitados se deben verificar con el proveedor; no se aprobó dar por válidos comprobantes o pagos manuales mostrados en la imagen. En el ejemplo, $68.700 + $3.000 = $71.700, pero el total central dice $74.700 y el cambio de $25.300 para $100.000 sigue ese otro total. No usar datos ficticios. El saldo Velzia mencionado en soporte no implica aprobación de cartera.
+El 13 de noviembre de 2026 Daniel aprobó la [referencia oficial del Splash](referencias/splash-premium-aprobada-2026-11-13.png). La composición conserva el fondo crema, las curvas doradas, el logotipo completo y el indicador circular. Se usa durante la preparación inicial y cede a la ruta de entrada sin una espera mínima.
+
+La capa nativa de Android usa el fondo crema y un recorte de la V de la referencia. La composición completa se muestra en React Native cuando esa vista está disponible.
+
+### Perfil de Velzia GO — aprobación visual vigente
+
+El 13 de noviembre de 2026 Daniel aprobó la [referencia oficial de Perfil](referencias/perfil-premium-aprobada-2026-11-13.png). Define la cabecera, los datos personales, los accesos de cuenta, las aplicaciones oficiales y el cierre de sesión. Los datos personales de la imagen son ilustrativos. La foto es opcional.
+
+El avatar sustituye la campana del encabezado y abre Perfil. La barra inferior conserva Inicio, Explorar, Pedidos, Buscar y Carrito. Se reutilizan la cuenta, los pedidos, las direcciones y el soporte contextual del pedido. Las secciones que dependen de capacidades futuras conservan su posición y muestran su disponibilidad. Rider y Hub requieren fichas oficiales verificadas por plataforma. El sitio oficial es velzia.shop.
+
+### Inicio de Velzia GO — aprobación visual vigente
+
+El 12 de noviembre de 2026 Daniel aprobó y congeló la referencia visual de **Inicio**
+(captura adjunta en la revisión de ese día). La tarea es implementar con alta
+fidelidad: **no rediseñar, no reinterpretar, no reorganizar ni «mejorar»** la pantalla
+por iniciativa propia. Esta aprobación sustituye a la dirección anterior de Inicio
+(maqueta Stitch del 30 de octubre, [DECISION-INICIO-STITCH.md](DECISION-INICIO-STITCH.md)),
+que deja de ser referencia visual.
+
+Composición que se conserva exactamente, en orden:
+
+1. **Encabezado:** V dorada; selector de ubicación («Tu ubicación» + ciudad, con
+   chevron); campana de notificaciones con indicador; carrito.
+2. **Buscador:** «Buscar productos, platos o comercios».
+3. **Banner principal** (carrusel): «Promos que te antojan», texto de apoyo,
+   botón «Ver promociones» y puntos de paginación.
+4. **Fila de categorías:** Todo (seleccionado), Restaurantes, Supermercados, Café, Postres.
+5. **«Vuelve a pedir»** con enlace «Ver historial».
+6. **«Comercios destacados»** con enlace «Ver todos».
+7. **«Ofertas del día»** con enlace «Ver todas».
+8. **Navegación inferior:** Inicio, Explorar, Pedidos, Buscar, Carrito.
+
+Reglas de esta pantalla:
+
+- No cambiar textos principales, nombres de secciones, ubicación de elementos,
+  estructura, navegación inferior, estilo general ni el peso visual de cada bloque
+  sin autorización expresa de Daniel.
+- Solo se ajustan detalles técnicos: responsividad, accesibilidad, estados (carga,
+  vacío y error), nombres largos, calidad de imágenes y datos dinámicos reales.
+- Ante una limitación técnica no se decide el diseño en solitario: explicar qué no se
+  puede replicar, por qué y proponer la alternativa mínima **antes** de implementar.
+- Tono genérico: la pantalla debe sentirse utilizable en cualquier ciudad, no centrada
+  en una sola.
+- Al cerrar: captura de la implementación comparada lado a lado con la referencia,
+  lista de diferencias y verificaciones ejecutadas. Compilar o pasar tests no sustituye
+  la aprobación visual.
+
+Capturas de validación de la implementación:
+[implementación](referencias/implementacion-inicio-2026-11-12.png) ·
+[comparación lado a lado](referencias/comparacion-inicio-2026-11-12.png).
+
+### Pedidos de Velzia GO — aprobación visual vigente
+
+El 12 de noviembre de 2026 Daniel aprobó la referencia visual de **Pedidos**. La
+captura adjunta es la fuente de verdad de la composición; en el estado vacío
+**prevalece la corrección de copy del propietario** sobre el texto de la imagen.
+
+Composición que se conserva, en orden:
+
+1. **Encabezado** compartido con Inicio: V, ubicación real, campana (visual) y carrito.
+2. **Título** «Pedidos» y descripción «Consulta el estado de tus pedidos y tu historial.».
+3. **Pestañas** «En curso (n)» y «Historial».
+4. **Pedido activo**: comercio, número de pedido, estado, progreso y acceso «Ver pedido».
+5. **«Historial reciente»** con enlace «Ver todo» y filas con estado, importe y «Volver a pedir».
+6. **Estado sin pedidos** con el copy corregido.
+7. **Navegación inferior** compartida con Inicio y Explorar.
+
+Corrección oficial de copy del estado vacío (sustituye al texto de la captura):
+
+- Título: **Aún no tienes pedidos**
+- Descripción: **Descubre comercios y productos cerca de ti.**
+- Botón: **Explorar ahora**
+
+No usar «Explora restaurantes y supermercados»: Velzia GO es un marketplace
+multicategoría y el copy no debe limitar conceptualmente el producto.
+
+Datos disponibles hoy: número, comercio, fecha, estado e ítems del pedido. El flujo
+real de estados es pendiente, confirmado, entregado y cancelado; el módulo de entrega
+(ETA, «En camino», mapa) y el importe en la respuesta de pedidos todavía no existen.
+Cualquier ampliación del backend requiere aprobación previa del propietario.
+
+Capturas de validación de la implementación:
+[pedidos con actividad](referencias/implementacion-pedidos-2026-11-12.png) ·
+[estado sin pedidos](referencias/implementacion-pedidos-vacio-2026-11-12.png) ·
+[comparación lado a lado](referencias/comparacion-pedidos-2026-11-12.png).
+
+### Buscar de Velzia GO — aprobación visual vigente
+
+El 12 de noviembre de 2026 Daniel aprobó la referencia visual de **Buscar**. La
+captura es la fuente de verdad de la composición; la pantalla se implementa con
+fidelidad y sin reinterpretar.
+
+Composición que se conserva, en orden:
+
+1. **Encabezado** compartido: V, ubicación real, campana (visual) y carrito.
+2. **Título** «Buscar» y descripción «Encuentra comercios, productos y más cerca de ti.».
+3. **Buscador** con foco/contorno naranja y acción de limpiar.
+4. **Búsquedas recientes** con chips y enlace «Ver todo».
+5. **«Explorar por categoría»**: fila genérica que admite categorías futuras y un
+   acceso «Más categorías».
+6. **Resultados para la consulta** con recuento total y pestañas «Comercios» / «Productos».
+7. **Tarjetas de comercio** con imagen, nombre, tipos, calificación, tiempo y estado
+   abierto/cerrado; **tarjetas de producto**.
+8. **«Productos destacados»** con «Ver más».
+9. **Navegación inferior** con Buscar activo.
+
+La estructura es multicategoría: las categorías y los tipos de comercio salen de los
+datos reales, no de una lista fija de restaurantes y supermercados.
+
+Datos disponibles hoy: búsqueda de comercios y productos (nombre, precio, comercio),
+categorías reales y estado abierto/cerrado. No existen todavía el cálculo de tiempo de
+entrega por comercio, la imagen del producto en el resultado de búsqueda ni una fuente
+de «productos destacados»; cualquier ampliación del backend requiere aprobación previa
+del propietario y se documenta como limitación mientras tanto.
+
+Capturas de validación de la implementación:
+[inicio de búsqueda](referencias/implementacion-buscar-inicio-2026-11-12.png) ·
+[resultados](referencias/implementacion-buscar-2026-11-12.png) ·
+[sin resultados](referencias/implementacion-buscar-sin-resultados-2026-11-12.png) ·
+[productos](referencias/implementacion-buscar-productos-2026-11-12.png) ·
+[comparación lado a lado](referencias/comparacion-buscar-2026-11-12.png).
+
+Estados definidos: **sin consulta** (recientes si existen + categorías + destacados en
+cuadrícula), **con resultados** (recientes + categorías + pestañas Comercios/Productos +
+destacados en carrusel, como la captura) y **sin resultados** (aviso explícito + el mismo
+contenido de descubrimiento con destacados en cuadrícula). La cuadrícula usa la tarjeta
+de producto ya existente; no se añaden datos ni se inventan resultados.
+
+### Carrito de Velzia GO — aprobación visual vigente
+
+El 12 de noviembre de 2026 Daniel aprobó la referencia visual de **Carrito**. La captura
+es la fuente de verdad de la composición; se implementa con fidelidad y sin reinterpretar.
+
+Composición que se conserva, en orden:
+
+1. **Encabezado** compartido: V, ubicación real, campana y carrito con contador.
+2. **Título** «Carrito» y subtítulo «Revisa tu pedido y finaliza la compra.».
+3. **Bloque del comercio**: imagen, nombre, categorías reales, calificación, tiempo
+   estimado y «Ver tienda».
+4. **Lista de productos** con imagen, nombre, descripción, precio, control de cantidad y
+   menú contextual (visual, sin acciones implementadas).
+5. **«Agregar más productos»** hacia la ficha del comercio.
+6. **Cupón**, **dirección de entrega** y **aviso de domicilio gratis**.
+7. **Resumen del pedido**: subtotal, domicilio (tachado y «Gratis» cuando aplica) y total.
+8. **Método de pago** (informativo).
+9. **CTA «Continuar con el pedido»**.
+10. **Navegación inferior** con Carrito activo.
+
+Datos reales: cotización del carrito con la dirección guardada (subtotal, domicilio, ETA y
+total) y domicilio gratis desde el umbral vigente ($40.000). No existen todavía cupones ni
+selección de método de pago: sus filas son informativas y muestran un aviso al tocarlas.
+La calificación se muestra como «Nuevo» cuando el comercio no tiene reseñas verificadas y
+el tiempo de entrega es la estimación única del cotizador (no un rango). El menú de tres
+puntos es visual. El carrito vive durante la sesión del dispositivo.
+
+Capturas de validación de la implementación:
+[implementación](referencias/implementacion-carrito-2026-11-12.png) ·
+[comparación lado a lado](referencias/comparacion-carrito-2026-11-12.png).
+
+### Explorar de Velzia GO — aprobación visual vigente
+
+El 12 de noviembre de 2026, Daniel aprobó oficialmente la versión premium
+multicategoría de **Explorar**. La [captura oficial aprobada](referencias/explorar-premium-aprobada-2026-11-12.png)
+es la referencia vigente de esta pantalla y prevalece sobre la captura de Explorar
+del 4 de noviembre. La serie anterior queda como antecedente.
+
+- Conservar la composición y la jerarquía de la captura, incluida la cabecera con
+  dirección y búsqueda, los círculos de **Todo**, **Restaurantes** y **Supermercados**,
+  el carrusel **Ideas para pedir**, los comercios en círculos, la cuadrícula de dos
+  columnas **Más para explorar** y la navegación inferior.
+- Mantener fondo claro, acento naranja, V dorada, Plus Jakarta Sans y el tratamiento
+  fotográfico de la maqueta. Combinar platos preparados y productos de supermercado
+  en el descubrimiento, y representar ambos tipos de comercio. Las fotos, nombres
+  y precios de la captura son ilustrativos. Mostrar categorías adicionales solo
+  cuando su fase esté habilitada.
+- Implementar en React Native y Expo. Los ajustes permitidos son de responsividad,
+  accesibilidad y comportamiento dentro del diseño y alcance aprobados. Cualquier
+  rediseño requiere autorización expresa de Daniel.
+- Antes de dar por validada la implementación, comparar capturas del Pixel con la
+  referencia oficial y documentar cualquier diferencia relevante y su motivo.
+- Usar esta pantalla como referencia del nivel de calidad visual de Velzia GO.
+  Las demás pantallas pueden tener composiciones propias según su propósito.
+
+Capturas de validación de la implementación:
+[implementación](referencias/implementacion-explorar-2026-11-12.png) ·
+[comparación lado a lado](referencias/comparacion-explorar-2026-11-12.png).
+
+## Decisiones y cuestiones para conversar
+
+- Daniel confirmó que se podrá pedir ayuda **sin esperar cuatro horas** y aprobó que cada caso quede registrado para seguimiento. La condición de un solo uso, los canales y el procedimiento de atención aún requieren definición; el registro no está implementado y no se ha implementado ningún servicio de emergencia. La anonimización y la restricción de contacto con repartidor también necesitan definir; el HTML contiene contenido no necesariamente visible en la captura.
+- Daniel eligió Mercado Pago para el flujo de pago. Los medios concretos habilitados se deben verificar con el proveedor; no se aprobó dar por válidos comprobantes o pagos manuales mostrados en la imagen. No usar datos ficticios. El saldo Velzia mencionado en soporte no implica aprobación de cartera.
 - Daniel quiere **puntos, niveles y premios en la primera versión** y aprobó: por cada $1.000 en productos de pedidos entregados, **1 punto**; **100 puntos se canjean por $1.000 de descuento** en una compra futura. Velzia financia el descuento, sin cargarlo al comercio ni al repartidor. Las cifras de las capturas y las demás condiciones específicas, incluidos redondeo, tratamiento de descuentos, devoluciones, rachas, niveles y vigencia, siguen por definir; validar sostenibilidad y liquidación. No está implementado.
 - Daniel decidió domicilio gratis **desde $40.000 en productos**, inclusive: el cliente paga $0 de domicilio y Velzia cubre el 100% del pago ofrecido al repartidor. Por debajo de $40.000, el cliente paga el domicilio completo; no hay cobro adicional obligatorio al comercio. El repartidor recibe el monto ofrecido sin descuentos. Por debajo del umbral, Daniel aprobó en zona de promesa $5.000 hasta 2 km más $700 por kilómetro adicional iniciado, y en cobertura extendida $6.500 hasta 2 km más $900 por kilómetro adicional iniciado; distancia por ruta desde comercio a dirección confirmada, mostrando domicilio y total antes de confirmar/pagar. Cambio de dirección previo a confirmar recalcula; al realizar el pedido se guardan distancia estimada y tarifa aplicada, y la cotización confirmada no aumenta por la salida del repartidor. El mapa, integración, promociones, liquidación y sostenibilidad siguen pendientes; ver `TARIFAS-V1.md`. Daniel confirmó el 12% para comida/tiendas al comenzar y descartó el 15%; el 10% documentado para supermercado no cambia automáticamente.
 - Las capturas muestran tarifas de ejemplo y garantías, tiempos, identidad verificada, saldos o reembolsos como hechos; no son datos ni capacidades reales. La gratuidad desde $40.000 es una decisión de producto, no una capacidad ya implementada.
-- Aparece un botón fijo «Confirmar pedido» en seguimiento, soporte y entrega ya completada; Daniel aprobó retirarlo de estados posteriores a la confirmación. La captura de calificación muestra solo reseña al comercio; aprobó añadir la calificación separada del repartidor, privada y sin afectar su pago. Ajustes aún pendientes de implementar.
-- Las referencias visuales anteriores no deben asumirse vigentes frente al reinicio. No se han borrado; precisar con Daniel cuáles reemplazar y si el alcance incluye sus ZIP de Drive, en especial las pantallas que no tengan sustituto nuevo. Los acuerdos de negocio no cambian automáticamente por el reinicio visual.
+- Aparece un botón fijo «Confirmar pedido» en seguimiento, soporte y entrega ya completada; Daniel aprobó retirarlo de estados posteriores a la confirmación. En la captura de calificación solo se reseña al comercio; aprobó añadir la calificación separada del repartidor, privada y sin afectar su pago. Ajustes aún pendientes de implementar.
 
 ## Cómo leerlo
 
@@ -155,7 +348,7 @@ deben diseñarse e implementarse; una etiqueta de rol por sí sola no da acceso.
 - Pendientes de prototipo: mostrar visualmente los estados, contenido completo, foco y
   accesibilidad; confirmar retornos desde proveedores; detallar cambios de estado,
   políticas de cancelación/reembolso, excepciones de verificación y conexión deficiente.
-- Siguiente paso D.2: convertir este mapa en maqueta navegable con identidad Velzia y
-  datos ficticios de Riosucio. Daniel aprobó en bloque las diez referencias nuevas del
-  cliente con ajustes recomendados, no un prototipo navegable ya construido ni las demás
-  superficies. Sus ajustes y el resto de recorridos siguen pendientes.
+- Siguiente paso D.2: convertir este mapa en una maqueta navegable con identidad Velzia
+  y datos de demostración, sin atarla a una sola ciudad. La aprobación visual se da
+  pantalla por pantalla contra su captura oficial; la serie del 4–5 de noviembre ya no
+  es referencia. El resto de recorridos sigue pendiente.

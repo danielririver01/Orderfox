@@ -91,6 +91,22 @@ Reglas del método:
 3. Si al construir aparece un hueco de diseño, se dibuja primero en el prototipo y luego se
    programa — nunca al revés.
 
+## Estados alternativos de Velzia GO
+
+Una pantalla solo puede darse por terminada visual y funcionalmente cuando su módulo haya definido, documentado y verificado los estados que le correspondan. Esta regla aplica a Carrito, Pedidos, Buscar, Favoritos y los demás módulos de Velzia GO.
+
+| Estado | Cuándo aparece |
+|---|---|
+| Con datos | El módulo tiene contenido disponible para la persona. |
+| Vacío | La consulta terminó correctamente y la colección está vacía, como un carrito sin productos. |
+| Sin resultados | Una búsqueda o un filtro terminó correctamente y no encontró coincidencias. |
+| Sin historial | La persona aún no tiene actividad previa en el módulo, como pedidos anteriores. |
+| Sin conexión o sin disponibilidad | La consulta no se puede completar o el servicio o contenido no está disponible. Mostrar la causa cuando se conozca y una acción útil si existe. |
+
+La ficha de diseño de cada módulo debe identificar los estados aplicables y, para cada uno, registrar su condición de entrada, referencia visual, textos, acciones disponibles y cómo se verificó. Se mantienen los estados de carga y error definidos en el mapa. Una consulta fallida no se presenta como vacío ni como búsqueda sin resultados.
+
+Cada estado debe conservar la calidad visual premium aprobada para GO. La composición debe dar contexto, tener una jerarquía clara y ofrecer un siguiente paso cuando corresponda. Evitar mensajes provisionales aislados y grandes espacios sin propósito. Revisar la implementación de cada estado aplicable frente a su referencia antes de cerrar el módulo.
+
 ## Lo que esta etapa NO es
 
 - No reabre decisiones de negocio (tarifas, comisión, legal, zona: ya cerradas en Fase 0).
