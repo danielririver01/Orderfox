@@ -8,6 +8,7 @@ Errores con el contrato del marketplace: `{"success": false, "error_code": ...,
 
 from flask import Blueprint, jsonify, request
 
+from app.models import CustomerAddress
 from app.services.marketplace_cart_service import (
     FREE_DELIVERY_THRESHOLD,
     MAX_CART_LINES,
@@ -21,7 +22,7 @@ from app.services.marketplace_checkout_service import (
     checkout_result,
     sign_quote,
 )
-from app.services.marketplace_delivery_context import resolve_store
+from app.services.marketplace_delivery_context import address_coordinates, resolve_store
 from app.utils.jwt_auth import get_current_customer_jwt
 
 checkout_bp = Blueprint('checkout', __name__)
@@ -36,6 +37,21 @@ def _error(code, message, status):
 def _active_customer():
     customer = get_current_customer_jwt()
     return customer if customer is not None and customer.is_active else None
+
+
+@checkout_bp.get('/cart/addresses')
+def cart_addresses():
+    customer = _active_customer()
+    if customer is None:
+        return _error('CUSTOMER_AUTH_REQUIRED', AUTH_REQUIRED_MESSAGE, 401)
+
+    addresses = CustomerAddress.query.filter_by(customer_id=customer.id).order_by(
+        CustomerAddress.is_default.desc(), CustomerAddress.id).all()
+    return jsonify({'success': True, 'data': [
+        {'id': address.id, 'label': address.label, 'address': address.address,
+         'is_default': address.is_default, 'has_coordinates': address_coordinates(address) is not None}
+        for address in addresses
+    ]})
 
 
 @checkout_bp.post('/cart/quote')

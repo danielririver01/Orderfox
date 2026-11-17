@@ -78,6 +78,10 @@ class OrderItem(db.Model):
     id = db.Column(db.Integer, primary_key=True)
     order_id = db.Column(db.Integer, db.ForeignKey('orders.id', ondelete='CASCADE'), nullable=False)
     restaurant_id = db.Column(db.Integer, db.ForeignKey('restaurants.id', ondelete='CASCADE'), nullable=True)
+    # Producto del catálogo que originó la línea. Nullable: pedidos históricos sin
+    # vínculo (se rellenan por nombre en la migración) y productos eliminados.
+    product_id = db.Column(db.Integer, db.ForeignKey('products.id', ondelete='SET NULL'),
+                           nullable=True, index=True)
     product_name = db.Column(db.String(100), nullable=False)
     product_price = db.Column(db.Integer, nullable=False)
     quantity = db.Column(db.Integer, default=1, nullable=False)
@@ -87,6 +91,7 @@ class OrderItem(db.Model):
     # Relación con Order
     order = db.relationship('Order', backref=db.backref('items', lazy=True, cascade='all, delete-orphan'))
     restaurant = db.relationship('Restaurant', backref=db.backref('order_items', lazy=True, cascade='all, delete-orphan'))
+    product = db.relationship('Product', backref=db.backref('order_items', lazy=True))
 
     def __repr__(self):
         return f'<OrderItem {self.product_name} x{self.quantity}>'

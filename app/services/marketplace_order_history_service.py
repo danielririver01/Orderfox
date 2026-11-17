@@ -2,16 +2,21 @@
 
 from sqlalchemy.orm import joinedload, selectinload
 
-from app.models import Order, db
+from app.models import Order, OrderItem, db
 
 PAGE_SIZE = 20
+
+_ORDER_OPTIONS = (
+    joinedload(Order.restaurant),
+    selectinload(Order.items).joinedload(OrderItem.product),
+)
 
 
 def customer_orders(customer_id, before_id=None):
     query = (
         db.select(Order)
         .where(Order.customer_id == customer_id, Order.channel == 'marketplace')
-        .options(joinedload(Order.restaurant), selectinload(Order.items))
+        .options(*_ORDER_OPTIONS)
         .order_by(Order.id.desc())
         .limit(PAGE_SIZE + 1)
     )
@@ -26,5 +31,5 @@ def customer_order(customer_id, order_id):
     return db.session.scalar(
         db.select(Order)
         .where(Order.id == order_id, Order.customer_id == customer_id, Order.channel == 'marketplace')
-        .options(joinedload(Order.restaurant), selectinload(Order.items))
+        .options(*_ORDER_OPTIONS)
     )

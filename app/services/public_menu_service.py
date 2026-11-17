@@ -282,6 +282,7 @@ class PublicMenuService:
                 order_item = OrderItem(
                     order_id=order.id,
                     restaurant_id=restaurant.id,
+                    product_id=product.id,
                     product_name=product.name,
                     product_price=item_price,
                     quantity=item['quantity'],

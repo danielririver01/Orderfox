@@ -20,11 +20,14 @@ def _serialize(order):
     return {
         'id': order.id,
         'order_number': order.order_number,
+        'store_id': order.restaurant_id,
         'store_name': order.restaurant.name,
         'status': order.status,
+        'total': order.total,
         'created_at': order.created_at.isoformat() if order.created_at else None,
         'items': [
-            {'name': item.product_name, 'quantity': item.quantity}
+            {'name': item.product_name, 'quantity': item.quantity,
+             'image_url': item.product.image_url if item.product is not None else None}
             for item in order.items
         ],
     }
@@ -62,15 +65,24 @@ def get_customer_order(order_id):
 ORDER_SCHEMAS = {
     'CustomerOrder': {
         'type': 'object',
-        'required': ['id', 'order_number', 'store_name', 'status', 'created_at', 'items'],
+        'required': ['id', 'order_number', 'store_id', 'store_name', 'status', 'total',
+                     'created_at', 'items'],
         'properties': {
             'id': {'type': 'integer'},
             'order_number': {'type': 'string'},
+            'store_id': {'type': 'integer',
+                         'description': 'Comercio del pedido; permite repetir la compra en su ficha.'},
             'store_name': {'type': 'string'},
             'status': {'type': 'string'},
+            'total': {'type': 'integer', 'description': 'Total pagado en pesos colombianos.'},
             'created_at': {'type': 'string', 'format': 'date-time', 'nullable': True},
             'items': {'type': 'array', 'items': {'type': 'object', 'required': ['name', 'quantity'],
-                'properties': {'name': {'type': 'string'}, 'quantity': {'type': 'integer'}}}},
+                'properties': {
+                    'name': {'type': 'string'},
+                    'quantity': {'type': 'integer'},
+                    'image_url': {'type': 'string', 'nullable': True,
+                                  'description': 'Foto del producto en el catálogo; null si ya no existe.'},
+                }}},
         },
     },
 }

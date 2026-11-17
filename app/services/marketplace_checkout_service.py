@@ -73,7 +73,18 @@ def checkout(customer, payload, raw_key):
         accepted, quoted_at = _serializer().loads(token, max_age=QUOTE_TTL, return_timestamp=True)
     except BadData:
         raise CartError('CART_CHANGED', 'La cotización venció o no es válida. Cotiza de nuevo', 409) from None
-    if accepted['customer_id'] != customer.id or accepted['cart'] != _cart(payload):
+    submitted_cart = _cart(payload)
+    quoted_delivery = accepted['cart']['delivery']
+    address_added_after_quote = (
+        quoted_delivery.get('address_id') is None and 'address' not in quoted_delivery
+        and isinstance(submitted_cart['delivery'], dict)
+        and submitted_cart['delivery'].get('address_id') is None
+    )
+    if address_added_after_quote:
+        submitted_cart['delivery'] = {
+            key: value for key, value in submitted_cart['delivery'].items() if key != 'address'
+        }
+    if accepted['customer_id'] != customer.id or accepted['cart'] != submitted_cart:
         raise CartError('CART_CHANGED', 'El carrito cambió. Cotiza de nuevo', 409)
     store = resolve_store(payload.get('store_id'))
     if store is None:
@@ -84,7 +95,7 @@ def checkout(customer, payload, raw_key):
     if quote != accepted['quote']:
         raise CartError('CART_CHANGED', 'Los valores del pedido cambiaron. Cotiza de nuevo', 409)
     address = _address(customer, payload['delivery'])
-    if accepted['address'] != address:
+    if not address_added_after_quote and accepted['address'] != address:
         raise CartError('CART_CHANGED', 'La dirección cambió. Cotiza de nuevo', 409)
     delivery = quote['delivery']
     now = datetime.now(timezone.utc)
@@ -107,7 +118,8 @@ def checkout(customer, payload, raw_key):
         db.session.flush()
         for item in quote['items']:
             db.session.add(OrderItem(
-                order_id=order.id, restaurant_id=store.id, product_name=item['name'],
+                order_id=order.id, restaurant_id=store.id, product_id=item['product_id'],
+                product_name=item['name'],
                 product_price=item['unit_price'], quantity=item['quantity'], subtotal=item['subtotal'],
                 modifiers_snapshot=json.dumps(item['modifiers'], ensure_ascii=False),
             ))

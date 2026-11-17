@@ -17,4 +17,6 @@ def test_m1_path_from_reported_mirror_revision():
     ]
     # La radicación de soporte sigue a la auditoría marketplace sin abrir otra rama.
     assert scripts.get_revision('8f6a7b8c9d0e').down_revision == '7e5f6a7b8c9d'
-    assert scripts.get_heads() == ['8f6a7b8c9d0e']
+    # El vínculo producto↔ítem continúa la cadena sin abrir una rama nueva.
+    assert scripts.get_revision('9b8c9d0e1f2a').down_revision == '8f6a7b8c9d0e'
+    assert scripts.get_heads() == ['9b8c9d0e1f2a']

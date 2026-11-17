@@ -8,7 +8,7 @@ from alembic.migration import MigrationContext
 from alembic.operations import Operations
 from flask_jwt_extended import create_access_token
 
-from app.models import Customer, Order, OrderEvent, SupportRequest
+from app.models import Customer, Order, OrderEvent, OrderItem, SupportRequest
 from app.services import marketplace_support_service as support
 
 BODY = {'reason': 'Producto faltante', 'description': 'Faltó un producto del pedido.'}
@@ -56,6 +56,7 @@ def test_customer_can_open_only_own_marketplace_order_from_history(client, db, p
     summary = data['orders'][0]
     assert summary['id'] == order.id
     assert summary['order_number'] == order.order_number
+    assert summary['store_id'] == order.restaurant_id
     assert summary['store_name'] == order.restaurant.name
     assert summary['status'] == 'delivered'
     assert 'customer_phone' not in summary
@@ -97,11 +98,32 @@ def test_customer_order_history_paginates_without_repeating_orders(client, db, p
     assert client.get(f'{url}?before_id=abc', headers=_headers(customer)).status_code == 400
 
 
+def test_order_history_includes_total_and_null_image_without_catalog_product(client, db, purchase):
+    order, customer, _ = purchase
+    db.session.add(OrderItem(
+        order_id=order.id, restaurant_id=order.restaurant_id,
+        product_name='Producto sin catálogo', product_price=1000, quantity=1, subtotal=1000,
+    ))
+    db.session.commit()
+    summary = client.get('/api/v1/marketplace/orders', headers=_headers(customer)).get_json()['data']['orders'][0]
+    assert summary['total'] == order.total
+    assert summary['items'] == [{'name': 'Producto sin catálogo', 'quantity': 1, 'image_url': None}]
+
+
 def test_customer_order_history_contract_is_private(client):
     spec = client.get('/api/v1/marketplace/openapi.json').get_json()
     assert spec['paths']['/orders']['get']['security'] == [{'BearerAuth': []}]
     assert spec['paths']['/orders/{order_id}']['get']['security'] == [{'BearerAuth': []}]
     assert 'CustomerOrder' in spec['components']['schemas']
+    order_schema = spec['components']['schemas']['CustomerOrder']
+    # store_id es aditivo: permite repetir la compra en la ficha del comercio.
+    assert order_schema['properties']['store_id']['type'] == 'integer'
+    assert 'store_id' in order_schema['required']
+    # total e image_url alimentan el historial visible (Pedidos).
+    assert order_schema['properties']['total']['type'] == 'integer'
+    assert 'total' in order_schema['required']
+    item_props = order_schema['properties']['items']['items']['properties']
+    assert item_props['image_url']['nullable'] is True
 
 
 def test_create_and_list_owned_case_with_private_order_evidence(client, db, purchase):

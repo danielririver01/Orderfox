@@ -3,10 +3,43 @@
 # ruff: noqa: F811
 import pytest
 
-from app.models import Customer, Order, OrderEvent
+from app.models import Customer, CustomerAddress, Order, OrderEvent
 from tests.test_marketplace_checkout import _auth, _body, buyer, shop  # noqa: F401
 
 URL = '/api/v1/marketplace/orders'
+
+
+def test_saved_addresses_are_private_and_can_be_used_for_checkout(client, db, shop, buyer):
+    other = Customer(name='Otro', phone='0000000')
+    db.session.add(other)
+    db.session.flush()
+    db.session.add_all([
+        CustomerAddress(customer_id=buyer.id, label='Oficina', address='Calle 2',
+                        location='POINT(-75.57 6.259)'),
+        CustomerAddress(customer_id=buyer.id, label='Casa', address='Calle 1',
+                        location='POINT(-75.57 6.259)', is_default=True),
+        CustomerAddress(customer_id=other.id, label='Privada', address='Calle 3',
+                        location='POINT(-75.57 6.259)'),
+    ])
+    db.session.commit()
+
+    path = '/api/v1/marketplace/cart/addresses'
+    assert client.get(path).status_code == 401
+    response = client.get(path, headers=_auth(buyer))
+    assert response.status_code == 200
+    addresses = response.get_json()['data']
+    assert [item['label'] for item in addresses] == ['Casa', 'Oficina']
+    assert addresses[0]['is_default'] and addresses[0]['has_coordinates']
+
+    store, product, _ = shop
+    body = _body(store, product, delivery={'address_id': addresses[1]['id']})
+    quote = client.post('/api/v1/marketplace/cart/quote', json=body, headers=_auth(buyer))
+    assert quote.status_code == 200
+    body['quote_token'] = quote.get_json()['data']['quote_token']
+    response = client.post(URL, json=body, headers={**_auth(buyer), 'Idempotency-Key': 'saved'})
+    assert response.status_code == 201
+    order = db.session.get(Order, response.get_json()['data']['order']['id'])
+    assert order.delivery_address_snapshot['address'] == 'Calle 2'
 
 
 def _quoted(client, shop, buyer):
@@ -20,6 +53,9 @@ def _quoted(client, shop, buyer):
 
 
 def test_confirmed_order_visible_and_replay_keeps_snapshot(client, db, shop, buyer):
+    store, product, _ = shop
+    product.image_url = '/static/uploads/burger-demo.jpg'
+    db.session.commit()
     body = _quoted(client, shop, buyer)
     headers = {**_auth(buyer), 'Idempotency-Key': 'order-123'}
     response = client.post(URL, json=body, headers=headers)
@@ -32,8 +68,12 @@ def test_confirmed_order_visible_and_replay_keeps_snapshot(client, db, shop, buy
     assert order.total == data['totals']['total']
     assert order.delivery_address_snapshot['address'] == 'Dirección de prueba'
     assert len(order.items) == 1
+    # El ítem conserva el vínculo con el producto del catálogo (imagen del historial).
+    assert order.items[0].product_id == product.id
     listing = client.get(URL, headers=headers).get_json()['data']['orders']
     assert listing[0]['id'] == order.id
+    assert listing[0]['total'] == order.total
+    assert listing[0]['items'][0]['image_url'] == product.image_url
     # Replay precede a la validación del catálogo y al vencimiento del token.
     shop[0].is_open = False
     db.session.commit()
@@ -74,6 +114,25 @@ def test_checkout_identity_and_keys(client, db, shop, buyer):
     second_body = _quoted(client, shop, other)
     assert client.post(URL, json=second_body, headers={**_auth(other), 'Idempotency-Key': 'same'}).status_code == 201
     assert Order.query.count() == 2
+
+
+def test_checkout_can_add_address_after_seeing_shipping_cost(client, db, shop, buyer):
+    store, product, _ = shop
+    body = _body(store, product)
+    headers = {**_auth(buyer), 'Idempotency-Key': 'location-first'}
+    response = client.post('/api/v1/marketplace/cart/quote', json=body, headers=headers)
+    assert response.status_code == 200
+    body['quote_token'] = response.get_json()['data']['quote_token']
+    assert client.post(URL, json=body, headers=headers).status_code == 400
+
+    delivery = {**body['delivery'], 'address': 'Calle 50 #50-50'}
+    moved = {**body, 'delivery': {**delivery, 'lat': delivery['lat'] + 0.01}}
+    assert client.post(URL, json=moved, headers=headers).status_code == 409
+
+    response = client.post(URL, json={**body, 'delivery': delivery}, headers=headers)
+    assert response.status_code == 201
+    order = db.session.get(Order, response.get_json()['data']['order']['id'])
+    assert order.delivery_address_snapshot['address'] == delivery['address']
 
 
 def test_checkout_openapi_keeps_order_history(client):
