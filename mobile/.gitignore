@@ -1,5 +1,8 @@
 node_modules/
 .expo/
+# Generados por `npx expo run:*` (CNG): no se versionan.
+apps/*/android/
+apps/*/ios/
 dist/
 build/
 .env

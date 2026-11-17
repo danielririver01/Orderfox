@@ -6,6 +6,8 @@ export type MarketplaceStore = {
   name: string;
   slug: string | null;
   address: string | null;
+  cover_image?: string | null;
+  category_ids?: number[];
   zone_id: number | null;
   marketplace_status: string;
   is_open_now: boolean;
@@ -18,10 +20,20 @@ export type MarketplaceStore = {
 export type MarketplaceProduct = {
   id: number;
   name: string;
+  description?: string | null;
   price: number;
   is_available: boolean;
   image_url?: string | null;
   modifiers?: { id: number; name: string; price: number }[];
+};
+
+export type MarketplaceFeaturedProduct = {
+  id: number;
+  name: string;
+  price: number;
+  image_url: string | null;
+  restaurant_id: number;
+  restaurant_name: string;
 };
 
 export class ApiError extends Error {
@@ -74,6 +86,8 @@ export const marketplaceApi = {
     const suffix = search.size ? `?${search.toString()}` : '';
     return apiRequest<MarketplaceStore[]>(`/api/v1/marketplace/stores${suffix}`);
   },
+  featuredProducts: (limit = 12) =>
+    apiRequest<MarketplaceFeaturedProduct[]>(`/api/v1/marketplace/products/featured?limit=${limit}`),
 };
 
 export type MarketplaceSupportRequest = {
@@ -88,10 +102,12 @@ export type MarketplaceSupportRequest = {
 export type MarketplaceOrder = {
   id: number;
   order_number: string;
+  store_id: number;
   store_name: string;
   status: string;
+  total: number;
   created_at: string | null;
-  items: { name: string; quantity: number }[];
+  items: { name: string; quantity: number; image_url: string | null }[];
 };
 
 export const marketplaceOrdersApi = {
@@ -121,6 +137,14 @@ export type MarketplaceCart = {
   delivery: { address_id: number } | { lat: number; lng: number; address: string };
 };
 
+export type MarketplaceDeliveryAddress = {
+  id: number;
+  label: string;
+  address: string;
+  is_default: boolean;
+  has_coordinates: boolean;
+};
+
 export type MarketplaceCartQuote = {
   store: { id: number; name: string; is_open: boolean };
   items: { product_id: number; name: string; unit_price: number; quantity: number;
@@ -142,7 +166,10 @@ export type MarketplaceCheckoutResult = {
 };
 
 export const marketplaceCartApi = {
-  quote: (payload: MarketplaceCart) => apiRequest<MarketplaceCartQuote>('/api/v1/marketplace/cart/quote', {
+  addresses: (signal?: AbortSignal) =>
+    apiRequest<MarketplaceDeliveryAddress[]>('/api/v1/marketplace/cart/addresses', { signal }),
+  quote: (payload: Omit<MarketplaceCart, 'delivery'> & { delivery: MarketplaceCart['delivery'] | { lat: number; lng: number } }) =>
+    apiRequest<MarketplaceCartQuote>('/api/v1/marketplace/cart/quote', {
     method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload),
   }),
 };
@@ -153,4 +180,27 @@ export const marketplaceCheckoutApi = {
       method: 'POST', headers: { 'Content-Type': 'application/json', 'Idempotency-Key': idempotencyKey },
       body: JSON.stringify(payload),
     }),
+};
+
+/** Clave de app que el backend reconoce (VLZ-53 [1.6]). */
+export type MobileAppKey = 'clientes' | 'comercios' | 'repartidores';
+
+export type AppVersionStatus = {
+  app: MobileAppKey;
+  installed_version: string;
+  min_version: string;
+  latest_version: string;
+  /** Bloquea el arranque: la app está por debajo de la mínima soportada. */
+  update_required: boolean;
+  /** Solo avisa: hay una versión más nueva publicada. */
+  update_available: boolean;
+  store_url: string | null;
+};
+
+export const marketplaceAppVersionApi = {
+  /** Consulta pública (sin sesión): la app la hace al arrancar. */
+  status: (app: MobileAppKey, version: string) =>
+    apiRequest<AppVersionStatus>(
+      `/api/v1/marketplace/app-version?app=${encodeURIComponent(app)}&version=${encodeURIComponent(version)}`,
+    ),
 };

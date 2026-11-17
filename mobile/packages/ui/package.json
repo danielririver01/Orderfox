@@ -5,6 +5,8 @@
   "main": "./src/index.tsx",
   "types": "./src/index.tsx",
   "peerDependencies": {
+    "@velzia/api-client": "*",
+    "expo-constants": "*",
     "react": "*",
     "react-native": "*"
   }

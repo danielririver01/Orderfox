@@ -1,6 +1,8 @@
 import type { PropsWithChildren } from 'react';
 import { SafeAreaView, StyleSheet, Text, View } from 'react-native';
 
+export { AppVersionGate } from './app-version-gate';
+
 export const palette = {
   ink: '#171817',
   surface: '#232522',
