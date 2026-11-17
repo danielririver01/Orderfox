@@ -1,6 +1,6 @@
 # Mapa de pantallas y recorridos — Velzia (D.1)
 
-**Actualizado: 12 de noviembre de 2026.**
+**Actualizado: 17 de noviembre de 2026.**
 
 **Estado:** mapa de trabajo para alcance, navegación e identificadores; no aprueba
 pantallas por sí solo. La dirección visual vigente se decide contra las capturas
@@ -222,6 +222,47 @@ del 4 de noviembre. La serie anterior queda como antecedente.
 Capturas de validación de la implementación:
 [implementación](referencias/implementacion-explorar-2026-11-12.png) ·
 [comparación lado a lado](referencias/comparacion-explorar-2026-11-12.png).
+
+## Evidencia de validación web — Expo + Playwright (17 de noviembre de 2026)
+
+El 17 de noviembre de 2026 Daniel pidió validar Velzia GO **con Expo web en localhost
+y Playwright** en lugar de en el teléfono. La validación nativa de Android quedó
+pendiente por un bloqueo de entorno (MAX_PATH de Windows en ninja/CMake al compilar
+`react-native-worklets`), no por código.
+
+Estas capturas son **evidencia web** (viewport 448×997 dp, la misma anchura de las
+referencias del Pixel) y **no sustituyen ni modifican** las referencias aprobadas del
+12–13 de noviembre: prueban que los estados implementados se comportan como lo
+documentado. No son aprobación visual de Android.
+
+| Captura | Pantalla / estado verificado |
+|---|---|
+| [go-web-01-inicio.png](referencias/go-web-01-inicio.png) | Inicio con datos reales del seed; gate en estado **pass** |
+| [go-web-02-explorar.png](referencias/go-web-02-explorar.png) | Explorar: chips Todo/Restaurantes/Supermercados, Ideas para pedir, Comercios |
+| [go-web-03-buscar-sin-consulta.png](referencias/go-web-03-buscar-sin-consulta.png) | Buscar sin consulta: buscador, categorías y destacados |
+| [go-web-04-buscar-con-resultados.png](referencias/go-web-04-buscar-con-resultados.png) | Buscar con resultados: recuento, pestañas Comercios/Productos |
+| [go-web-05-buscar-sin-resultados.png](referencias/go-web-05-buscar-sin-resultados.png) | Buscar sin resultados: aviso con la consulta y «Editar búsqueda» |
+| [go-web-06-buscar-cargando.png](referencias/go-web-06-buscar-cargando.png) | Buscar cargando: «Buscando…» con spinner, sin anunciar cero |
+| [go-web-07-carrito-sin-sesion.png](referencias/go-web-07-carrito-sin-sesion.png) | Carrito sin sesión: puerta de acceso de Clerk (estado documentado) |
+| [go-web-08-pedidos-sin-sesion.png](referencias/go-web-08-pedidos-sin-sesion.png) | Pedidos sin sesión: puerta de acceso de Clerk (estado documentado) |
+| [go-web-09-perfil.png](referencias/go-web-09-perfil.png) | Perfil |
+| [go-web-10-gate-bloqueado.png](referencias/go-web-10-gate-bloqueado.png) | Gate de versión **bloqueado** en Clientes («Actualiza para seguir») |
+| [go-web-11-comercios-pass.png](referencias/go-web-11-comercios-pass.png) | Comercios (Velzia Hub): gate en estado **pass**, petición `app-version` 200 |
+| [go-web-12-comercios-gate-bloqueado.png](referencias/go-web-12-comercios-gate-bloqueado.png) | Comercios: gate **bloqueado** con enlace de tienda y «Reintentar» |
+
+Verificación de la actualización forzada amable (VLZ-53): el gate se probó contra un
+segundo Flask con `MOBILE_*_MIN_VERSION=2.0.0` y `MOBILE_*_STORE_URL`; «Reintentar»
+reconsulta y mantiene el bloqueo, y al retirar la condición la app vuelve a pasar sin
+recargar. Cero errores de consola y cero peticiones fallidas en toda la sesión.
+
+**Defecto encontrado y corregido durante la validación:** `expo-secure-store` no tiene
+implementación web (`ExpoSecureStore.web.ts` exporta `{}`), así que en web
+`readAccessToken` rechazaba y **toda** llamada a la API de Comercios/Repartidores
+moría antes del `fetch` — el gate caía en el «falla abierto» en silencio y jamás
+consultaba `app-version`. `@velzia/auth` ahora degrada a no-op en web (leer → `null`;
+escribir/borrar → sin efecto, sin persistir tokens en `localStorage`); en Android/iOS
+no cambia nada. En Clientes no aparecía porque su proveedor de token sale del cache
+de Clerk.
 
 ## Decisiones y cuestiones para conversar
 
