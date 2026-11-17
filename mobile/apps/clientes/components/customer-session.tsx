@@ -1,4 +1,4 @@
-import { ClerkProvider, useAuth } from '@clerk/expo';
+import { ClerkProvider, useAuth, useUser } from '@clerk/expo';
 import { tokenCache } from '@clerk/expo/token-cache';
 import { apiBaseUrl, configureApiAccessToken } from '@velzia/api-client';
 import { exchangeClerkSession } from '@velzia/auth';
@@ -11,6 +11,12 @@ import { OrderScreen, orderStyles } from './order-ui';
 type Session = {
   status: 'unavailable' | 'loading' | 'signedOut' | 'profile' | 'error' | 'ready';
   id?: string;
+  account?: {
+    firstName: string;
+    lastName: string;
+    email?: string;
+    updateName: (firstName: string, lastName: string) => Promise<void>;
+  };
   retry?: (profile?: { name: string; phone: string }) => void;
   signOut?: () => Promise<void>;
 };
@@ -28,11 +34,20 @@ export function CustomerSessionProvider({ children }: { children: ReactNode }) {
 
 function CustomerIdentity({ children }: { children: ReactNode }) {
   const { isLoaded, sessionId, getToken, signOut } = useAuth();
+  const { user } = useUser();
   const [connected, setConnected] = useState<Session | null>(null);
   const session: Session = !isLoaded ? { status: 'loading' }
     : !sessionId ? { status: 'signedOut' }
     : connected?.id === sessionId ? connected : { status: 'loading' };
-  return <SessionContext.Provider value={session}>
+  return <SessionContext.Provider value={{
+    ...session,
+    account: user && sessionId ? {
+      firstName: user.firstName ?? '',
+      lastName: user.lastName ?? '',
+      email: user.primaryEmailAddress?.emailAddress,
+      async updateName(firstName, lastName) { await user.update({ firstName, lastName }); },
+    } : undefined,
+  }}>
     {isLoaded && sessionId ? <SessionBridge key={sessionId} id={sessionId} getToken={getToken}
       signOut={signOut} onChange={setConnected} /> : null}
     {children}

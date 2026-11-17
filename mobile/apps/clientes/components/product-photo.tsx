@@ -1,6 +1,7 @@
 import { apiBaseUrl } from '@velzia/api-client';
 import { useState } from 'react';
 import { Image, StyleSheet, View } from 'react-native';
+import type { ImageStyle, StyleProp } from 'react-native';
 import { colors } from './discovery-ui';
 
 const styles = StyleSheet.create({
@@ -17,10 +18,12 @@ function resolvePhoto(photo?: string | null) {
   }
 }
 
-export function ProductPhoto({ photo }: { photo?: string | null }) {
+export function ProductPhoto({ photo, style, fallback = true }: {
+  photo?: string | null; style?: StyleProp<ImageStyle>; fallback?: boolean;
+}) {
   const [failed, setFailed] = useState<string | null>(null);
   const uri = resolvePhoto(photo);
   return uri && failed !== uri
-    ? <Image accessible={false} source={{ uri }} style={styles.square} onError={() => setFailed(uri)} />
-    : <View style={styles.square} />;
+    ? <Image accessible={false} source={{ uri }} style={[styles.square, style]} onError={() => setFailed(uri)} />
+    : fallback ? <View style={[styles.square, style]} /> : null;
 }

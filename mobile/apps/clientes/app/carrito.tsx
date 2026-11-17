@@ -1,161 +1,225 @@
+import { EmptyState } from '../components/empty-state';
+import { SectionState } from '../components/section-state';
 import { marketplaceCartApi } from '@velzia/api-client';
-import type { MarketplaceCart, MarketplaceCartQuote } from '@velzia/api-client';
+import type { MarketplaceCartQuote } from '@velzia/api-client';
 import { useRouter } from 'expo-router';
-import * as Location from 'expo-location';
-import { useRef, useState } from 'react';
-import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
-import { CustomerGate, useCustomerSession } from '../components/customer-session';
-import { bold, colors } from '../components/discovery-ui';
-import { OrderScreen, orderStyles } from '../components/order-ui';
-import { ProductPhoto } from '../components/product-photo';
-import { checkoutRejected, lineUnitPrice, money, selectedExtras, useCart } from '../lib/cart';
+import { useEffect, useMemo, useState } from 'react';
+import { ScrollView, StatusBar, StyleSheet, Text, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { AddressSheet } from '../components/address-sheet';
+import {
+  AddressCard, CartCard, CartCta, CartNotice, CouponCard, FreeDeliveryCard,
+  OrderSummaryCard, PaymentCard,
+} from '../components/cart-ui';
+import { CustomerGate } from '../components/customer-session';
+import { bold, BottomNavigation, colors } from '../components/discovery-ui';
+import { HomeHeader } from '../components/home-header';
+import { checkoutRejected, lineUnitPrice, useCart } from '../lib/cart';
+import { useDeliveryAddress } from '../lib/delivery-address';
+import { discovery } from '../lib/discovery';
+import { useListings } from '../lib/useListings';
+import { useCustomerSession } from '../components/customer-session';
 
-type Coordinates = { lat: number; lng: number };
+type QuoteState = 'idle' | 'loading' | 'ready' | 'error';
 
+// La API acepta la cotización durante 10 minutos. Renovarla antes del límite.
+const quoteRefreshMs = 9 * 60 * 1000;
+
+/**
+ * Carrito de Velzia GO — diseño aprobado el 12 de noviembre de 2026.
+ * Resumen cotizado con datos reales; sin cupones ni pago todavía.
+ */
 export default function CartScreen() {
-  const { cart, change, confirm, pending } = useCart();
-  const session = useCustomerSession();
+  return <CustomerGate title="Carrito"><CartContent /></CustomerGate>;
+}
+
+function CartContent() {
   const router = useRouter();
-  const [signIn, setSignIn] = useState(false);
-  const [address, setAddress] = useState('');
-  const [coordinates, setCoordinates] = useState<Coordinates | null>(null);
-  const [quote, setQuote] = useState<{ snapshot: string; data: MarketplaceCartQuote } | null>(null);
+  const session = useCustomerSession();
+  const { cart, change, confirm, pending } = useCart();
+  const { selected: savedAddress } = useDeliveryAddress();
+  const categories = useListings(discovery.categories);
+  const [quote, setQuote] = useState<{ key: string; data: MarketplaceCartQuote; refreshAt: number } | null>(null);
+  const [quoteState, setQuoteState] = useState<QuoteState>('idle');
+  const [quoteAttempt, retryQuote] = useState(0);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
-  const busyRef = useRef(false);
+  const [sheetOpen, setSheetOpen] = useState(false);
+  const [couponNotice, setCouponNotice] = useState('');
+  const [paymentNotice, setPaymentNotice] = useState('');
 
-  if (!cart) return <OrderScreen title="Tu carrito" ordersSection={false}><Text style={orderStyles.notice}>Tu carrito está vacío.</Text></OrderScreen>;
-  if ((signIn || pending) && session.status !== 'ready') return <CustomerGate title="Tu carrito">{null}</CustomerGate>;
+  const quoteInput = useMemo(() => {
+    if (!cart || !savedAddress?.has_coordinates) return null;
+    return {
+      store_id: cart.store.id,
+      items: cart.lines.map(line => ({
+        product_id: line.product.id, quantity: line.quantity, modifier_ids: line.modifierIds,
+      })),
+      delivery: { address_id: savedAddress.id },
+    };
+  }, [cart, savedAddress]);
 
-  const payload: MarketplaceCart | null = coordinates && address.trim() ? {
-    store_id: cart.store.id,
-    items: cart.lines.map(line => ({
-      product_id: line.product.id, quantity: line.quantity, modifier_ids: line.modifierIds,
-    })),
-    delivery: { ...coordinates, address: address.trim() },
-  } : null;
-  const snapshot = JSON.stringify([session.id, payload]);
-  const currentQuote = quote?.snapshot === snapshot ? quote.data : null;
-  const locked = busy || pending;
+  const quoteKey = quoteInput ? JSON.stringify(quoteInput) : '';
 
-  async function run(action: () => Promise<void>) {
-    if (busyRef.current) return;
-    busyRef.current = true;
+  useEffect(() => {
+    if (!quoteInput) {
+      setQuote(null);
+      setQuoteState('idle');
+      return;
+    }
+    let active = true;
+    setQuoteState('loading');
+    const refreshAt = Date.now() + quoteRefreshMs;
+    marketplaceCartApi.quote(quoteInput).then(
+      data => { if (active) { setQuote({ key: quoteKey, data, refreshAt }); setQuoteState('ready'); } },
+      () => { if (active) { setQuote(null); setQuoteState('error'); } },
+    );
+    return () => { active = false; };
+  }, [quoteKey, quoteAttempt]);
+
+  useEffect(() => {
+    if (!quote || quote.key !== quoteKey) return;
+    const timer = setTimeout(() => {
+      setQuote(null);
+      retryQuote(value => value + 1);
+    }, Math.max(0, quote.refreshAt - Date.now()));
+    return () => clearTimeout(timer);
+  }, [quote, quoteKey]);
+
+  const currentQuote = quote?.key === quoteKey && quote.refreshAt > Date.now() ? quote.data : null;
+  const categoryNames = useMemo(() => new Map<number, string>(
+    Array.isArray(categories.rows)
+      ? categories.rows.map(category => [category.id, category.name] as [number, string])
+      : [],
+  ), [categories.rows]);
+
+  if (!cart) {
+    return <SafeAreaView edges={['left', 'right']} style={styles.screen}>
+      <StatusBar barStyle="dark-content" />
+      <SafeAreaView edges={['top']}><HomeHeader /></SafeAreaView>
+      <ScrollView contentContainerStyle={styles.emptyWrap}>
+        <Text accessibilityRole="header" style={styles.title}>Carrito</Text>
+        <View style={styles.emptyBody}>
+          <EmptyState illustration={require('../assets/cart-empty.png')} title="Tu carrito está vacío"
+            description="Descubre productos y comercios que te encantarán"
+            action={{ label: 'Explorar comercios', onPress: () => router.push('/explorar') }} />
+        </View>
+      </ScrollView>
+      <BottomNavigation current="carrito" accentActive />
+    </SafeAreaView>;
+  }
+
+  const types = (cart.store.category_ids ?? [])
+    .map(id => categoryNames.get(id))
+    .filter(Boolean)
+    .join(' · ');
+  const productCount = cart.lines.reduce((sum, line) => sum + line.quantity, 0);
+  const clientSubtotal = cart.lines.reduce((sum, line) =>
+    sum + lineUnitPrice(line.product, line.modifierIds) * line.quantity, 0);
+  const subtotal = currentQuote?.subtotal ?? clientSubtotal;
+  const total = currentQuote?.total ?? null;
+  const eta = currentQuote ? `≈ ${currentQuote.delivery.eta_min} min` : '';
+  const locked = busy || pending || quoteState === 'loading';
+
+  async function submit() {
+    if (!cart || busy) return;
+    if (!savedAddress) {
+      setSheetOpen(true);
+      return;
+    }
     setBusy(true);
     setError('');
     try {
-      await action();
+      let data = currentQuote;
+      if (!data) {
+        if (!quoteInput) throw new Error('La dirección necesita una ubicación para calcular el domicilio.');
+        data = await marketplaceCartApi.quote(quoteInput);
+        setQuote({ key: quoteKey, data, refreshAt: Date.now() + quoteRefreshMs });
+      }
+      if (!session.id) return;
+      try {
+        await confirm(session.id, { ...quoteInput!, quote_token: data.quote_token });
+      } catch (failure) {
+        if (checkoutRejected(failure)) {
+          const refreshed = await marketplaceCartApi.quote(quoteInput!);
+          setQuote({ key: quoteKey, data: refreshed, refreshAt: Date.now() + quoteRefreshMs });
+        }
+        throw failure;
+      }
+      router.dismissTo('/pedidos');
     } catch (failure) {
       setError(failure instanceof Error ? failure.message : 'Intenta de nuevo.');
     } finally {
-      busyRef.current = false;
       setBusy(false);
     }
   }
 
-  function locate() {
-    void run(async () => {
-      setCoordinates(null);
-      const permission = await Location.requestForegroundPermissionsAsync();
-      if (!permission.granted) throw new Error('Permite el acceso a tu ubicación para cotizar el domicilio.');
-      const result = await Location.getCurrentPositionAsync({ accuracy: Location.Accuracy.High });
-      setCoordinates({ lat: result.coords.latitude, lng: result.coords.longitude });
-    });
-  }
+  return <SafeAreaView edges={['left', 'right']} style={styles.screen}>
+    <StatusBar barStyle="dark-content" />
+    <SafeAreaView edges={['top']}><HomeHeader /></SafeAreaView>
 
-  function submit() {
-    if (session.status !== 'ready') {
-      setSignIn(true);
-      return;
-    }
-    void run(async () => {
-      if (pending || (payload && currentQuote)) {
-        if (!session.id) return;
-        try {
-          await confirm(session.id, payload && currentQuote ? { ...payload, quote_token: currentQuote.quote_token } : undefined);
-        } catch (failure) {
-          if (checkoutRejected(failure)) setQuote(null);
-          throw failure;
-        }
-        router.dismissTo('/pedidos');
-      } else if (payload) {
-        const data = await marketplaceCartApi.quote(payload);
-        setQuote({ snapshot, data });
-      }
-    });
-  }
+    <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={styles.scroll}>
+      <View style={styles.column}>
+        <View style={styles.heading}>
+          <Text accessibilityRole="header" style={styles.title}>Carrito</Text>
+          <Text style={styles.subtitle}>Revisa tu pedido y finaliza la compra.</Text>
+        </View>
 
-  const actionLabel = pending ? 'Reintentar confirmación'
-    : currentQuote ? 'Confirmar pedido'
-    : session.status === 'ready' ? 'Cotizar domicilio' : 'Iniciar sesión para continuar';
-  const disabled = busy || (session.status === 'ready' && !payload && !pending);
-  const subtotal = cart.lines.reduce((sum, line) =>
-    sum + lineUnitPrice(line.product, line.modifierIds) * line.quantity, 0);
+        <CartCard store={cart.store} types={types} eta={eta} lines={cart.lines}
+          locked={locked} onChangeQuantity={change}
+          onOpenStore={() => router.push(`/tienda/${cart.store.id}`)}
+          onAddMore={() => router.push(`/tienda/${cart.store.id}`)} />
 
-  return <OrderScreen title="Tu carrito" ordersSection={false}>
-    <View style={orderStyles.card}>
-      <Text style={orderStyles.subtitle}>{cart.store.name}</Text>
-      {cart.lines.map((line, index) => {
-        const extras = selectedExtras(line.product, line.modifierIds);
-        const price = lineUnitPrice(line.product, line.modifierIds);
-        return <View key={line.key} style={styles.line}>
-          <ProductPhoto photo={line.product.image_url} />
-          <View style={styles.product}>
-            <Text style={orderStyles.cardTitle}>{line.product.name}</Text>
-            {extras.length > 0 && <Text style={orderStyles.muted}>{extras.map(item => item.name).join(' · ')}</Text>}
-            <Text style={orderStyles.muted}>{money(currentQuote?.items[index]?.subtotal ?? price * line.quantity)}</Text>
-          </View>
-          <View style={styles.stepper}>
-            <Pressable accessibilityRole="button" accessibilityLabel={`Quitar uno de ${line.product.name}`}
-              disabled={locked} style={styles.step} onPress={() => change(line.key, -1)}><Text>−</Text></Pressable>
-            <Text style={orderStyles.body}>{line.quantity}</Text>
-            <Pressable accessibilityRole="button" accessibilityLabel={`Agregar uno de ${line.product.name}`}
-              disabled={locked || line.quantity >= 99} style={styles.step} onPress={() => change(line.key, 1)}><Text>+</Text></Pressable>
-          </View>
-        </View>;
-      })}
-      <View style={styles.deliveryModes}>
-        <Text style={[orderStyles.secondaryText, styles.mode, styles.activeMode]}>Domicilio</Text>
-        <Text accessibilityState={{ disabled: true }} style={[orderStyles.muted, styles.mode]}>Recoger en local · No disponible</Text>
+        <CouponCard onApply={() => {
+          setCouponNotice('Los cupones estarán disponibles próximamente.');
+          setPaymentNotice('');
+        }} />
+        {couponNotice ? <CartNotice>{couponNotice}</CartNotice> : null}
+
+        <AddressCard address={savedAddress?.address ?? 'Elige tu dirección de entrega'}
+          onPress={() => setSheetOpen(true)} />
+
+        {savedAddress && !savedAddress.has_coordinates && <SectionState
+          title="Falta la ubicación de esta dirección" detail="Elige una dirección con ubicación para calcular el domicilio."
+          action="Elegir dirección" onAction={() => setSheetOpen(true)} />}
+        {quoteState === 'error' && <SectionState title="No pudimos calcular el domicilio"
+          detail="Tus productos siguen en el carrito." action="Reintentar" onAction={() => retryQuote(value => value + 1)} />}
+
+        {currentQuote?.delivery.free_delivery
+          ? <FreeDeliveryCard threshold={currentQuote.delivery.free_delivery_threshold} /> : null}
+
+        <OrderSummaryCard subtotal={subtotal} productCount={productCount} hasQuote={!!currentQuote}
+          quoteLabel={quoteState === "loading" ? "Calculando domicilio…" : undefined}
+          quotedFee={currentQuote?.delivery.quoted_delivery_fee ?? null}
+          freeDelivery={!!currentQuote?.delivery.free_delivery} total={total} />
+
+        <PaymentCard onPress={() => {
+          setPaymentNotice('El pago se habilitará próximamente.');
+          setCouponNotice('');
+        }} />
+        {paymentNotice ? <CartNotice>{paymentNotice}</CartNotice> : null}
+
+        {error ? <CartNotice>{error}</CartNotice> : null}
+
+        <CartCta busy={busy} disabled={locked || (!!savedAddress && !currentQuote)} onPress={submit} />
       </View>
-      {!pending && <>
-        <TextInput accessibilityLabel="Dirección de entrega" placeholder="Dirección de entrega"
-          value={address} onChangeText={value => { setAddress(value); setCoordinates(null); setQuote(null); }}
-          maxLength={500} editable={!busy} style={[orderStyles.body, styles.address]} />
-        <Pressable accessibilityRole="button" disabled={busy} style={orderStyles.secondaryAction} onPress={locate}>
-          <Text style={orderStyles.secondaryText}>{coordinates ? 'Actualizar ubicación de entrega' : 'Usar mi ubicación para esta dirección'}</Text>
-        </Pressable>
-        {coordinates && <Text style={orderStyles.muted}>Ubicación lista</Text>}
-      </>}
-      {currentQuote && <View style={styles.amount}>
-        <Text style={orderStyles.muted}>Domicilio</Text>
-        <Text style={orderStyles.muted}>{currentQuote.delivery.free_delivery ? 'Gratis' : money(currentQuote.delivery.charged_delivery_fee)}</Text>
-      </View>}
-      <View style={styles.amount}>
-        <Text style={orderStyles.cardTitle}>{currentQuote ? 'Total' : 'Subtotal de productos'}</Text>
-        <Text style={styles.total}>{money(currentQuote?.total ?? subtotal)}</Text>
-      </View>
-      {pending && <Text style={orderStyles.muted}>Si la respuesta se interrumpió, puedes reintentar el mismo pedido.</Text>}
-      {error ? <Text accessibilityRole="alert" style={orderStyles.notice}>{error}</Text> : null}
-      <Pressable accessibilityRole="button" disabled={disabled} style={[orderStyles.action, disabled && styles.disabled]} onPress={submit}>
-        <Text style={orderStyles.actionText}>{busy ? 'Un momento…' : actionLabel}</Text>
-      </Pressable>
-    </View>
-  </OrderScreen>;
+    </ScrollView>
+
+    <AddressSheet visible={sheetOpen} onClose={() => setSheetOpen(false)} />
+    <BottomNavigation current="carrito" accentActive />
+  </SafeAreaView>;
 }
 
 const styles = StyleSheet.create({
-  line: { flexDirection: 'row', alignItems: 'center', gap: 8, paddingVertical: 10,
-    borderBottomColor: colors.border, borderBottomWidth: StyleSheet.hairlineWidth },
-  product: { flex: 1 },
-  stepper: { flexDirection: 'row', alignItems: 'center', gap: 3 },
-  step: { width: 44, height: 44, borderRadius: 12, backgroundColor: colors.canvas,
-    alignItems: 'center', justifyContent: 'center' },
-  deliveryModes: { flexDirection: 'row', gap: 4, borderRadius: 14, backgroundColor: colors.canvas, padding: 4 },
-  mode: { flex: 1, padding: 8, textAlign: 'center' },
-  activeMode: { backgroundColor: colors.surface, borderRadius: 10 },
-  address: { backgroundColor: colors.neutral, minHeight: 44, borderRadius: 10, paddingHorizontal: 12 },
-  amount: { flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between', gap: 8 },
-  total: { color: colors.ink, fontFamily: bold, fontSize: 22 },
-  disabled: { opacity: 0.5 },
+  screen: { flex: 1, backgroundColor: colors.canvas },
+  scroll: { paddingTop: 8, paddingBottom: 28 },
+  column: {
+    width: '100%', maxWidth: 460, alignSelf: 'center',
+    paddingHorizontal: 16, gap: 10,
+  },
+  heading: { gap: 3, marginBottom: 0 },
+  title: { color: colors.ink, fontFamily: bold, fontSize: 30, lineHeight: 36 },
+  subtitle: { color: colors.muted, fontFamily: 'Plus Jakarta Sans', fontSize: 14, lineHeight: 20 },
+  emptyWrap: { flexGrow: 1, width: '100%', maxWidth: 460, alignSelf: 'center', padding: 16, gap: 10 },
+  emptyBody: { flexGrow: 1, justifyContent: 'center', paddingVertical: 24 },
 });

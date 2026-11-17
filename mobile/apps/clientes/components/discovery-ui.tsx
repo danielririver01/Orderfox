@@ -1,4 +1,4 @@
-import { Link, useRouter } from 'expo-router';
+import { Link, usePathname, useRouter } from 'expo-router';
 import type { Href } from 'expo-router';
 import type { MarketplaceCategory, MarketplaceStore } from '@velzia/api-client';
 import { useFonts } from 'expo-font';
@@ -37,11 +37,24 @@ const destinations = [
   { id: 'explorar', href: '/explorar', label: 'Explorar', icon: 'explore' },
   { id: 'pedidos', href: '/pedidos', label: 'Pedidos', icon: 'orders' },
   { id: 'buscar', href: '/buscar', label: 'Buscar', icon: 'search' },
+  { id: 'carrito', href: '/carrito', label: 'Carrito', icon: 'cart' },
 ] as const;
 
-function Icon({ name, muted = false }: { name: keyof typeof icons | 'orders'; muted?: boolean }) {
-  if (name === 'orders') return <Text accessible={false} style={[styles.receiptIcon, muted && styles.mutedReceipt]}>▤</Text>;
-  return <Image accessible={false} source={icons[name]} style={[styles.icon, muted && styles.mutedIcon]} />;
+function Icon({ name, muted = false, accent = false }: {
+  name: keyof typeof icons | 'orders' | 'cart'; muted?: boolean; accent?: boolean;
+}) {
+  if (name === 'orders') return <Text accessible={false}
+    style={[styles.receiptIcon, muted && styles.mutedReceipt, accent && styles.accentReceipt]}>▤</Text>;
+  if (name === 'cart') return <View accessible={false} style={styles.cartIcon}>
+    <View style={[styles.cartHandle, accent && styles.accentBorder]} />
+    <View style={[styles.cartBasket, accent && styles.accentBorder]} />
+    <View style={styles.cartWheels}>
+      <View style={[styles.cartWheel, accent && styles.accentFill]} />
+      <View style={[styles.cartWheel, accent && styles.accentFill]} />
+    </View>
+  </View>;
+  return <Image accessible={false} source={icons[name]}
+    style={[styles.icon, muted && styles.mutedIcon, accent && styles.accentIcon]} />;
 }
 
 function Notice({ children }: { children: ReactNode }) {
@@ -124,15 +137,15 @@ function searchText(value: string) {
   return value.toLocaleLowerCase('es-CO').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 }
 
-export function DiscoveryScreen({ current, categories, placeholder, initialQuery = '', children }: {
+export function DiscoveryScreen({ current, categories, placeholder, initialQuery = '', header, children }: {
   current: (typeof destinations)[number]['id'];
   categories: Listings<MarketplaceCategory>;
   placeholder: string;
   initialQuery?: string;
+  header?: ReactNode;
   children?: ReactNode;
 }) {
   const router = useRouter();
-  const { cart } = useCart();
   const [query, setQuery] = useState(initialQuery);
   const [request, setRequest] = useState<SearchRequest | null>(initialQuery ? { query: initialQuery } : null);
   const [response, setResponse] = useState<{ request: SearchRequest; results: SearchResults | 'error' } | null>(null);
@@ -177,16 +190,15 @@ export function DiscoveryScreen({ current, categories, placeholder, initialQuery
   return (
     <SafeAreaView edges={['left', 'right']} style={styles.screen}>
       <StatusBar barStyle="dark-content" />
-      <SafeAreaView edges={['top']} style={styles.topBar}>
-        <View style={[styles.column, styles.location]}>
+      <SafeAreaView edges={['top']} style={header ? undefined : styles.topBar}>
+        {header ?? <View style={[styles.column, styles.location]}>
           <Icon name="location" muted />
           <Text style={styles.itemTitle}>Sin dirección seleccionada</Text>
-          {cart ? <Link href={'/carrito' as Href} style={{ marginLeft: 'auto', paddingVertical: 12, color: colors.ink }}>Carrito</Link> : null}
-        </View>
+        </View>}
       </SafeAreaView>
 
-      <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={[styles.column, styles.feed]}>
-        <View style={styles.searchBox}>
+      <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={[styles.column, styles.feed, !!header && styles.exploreFeed]}>
+        <View style={[styles.searchBox, !!header && styles.exploreSearch]}>
           <Pressable
             accessibilityRole="button"
             accessibilityLabel="Buscar"
@@ -239,15 +251,27 @@ export function DiscoveryScreen({ current, categories, placeholder, initialQuery
   );
 }
 
-export function BottomNavigation({ current }: { current?: (typeof destinations)[number]['id'] }) {
+export function BottomNavigation({ current, accentActive = false }: {
+  current?: (typeof destinations)[number]['id'];
+  /**
+   * Inicio aprobado (12 nov 2026): la sección activa se marca en naranja,
+   * sin el punto inferior. Otras pantallas conservan el tratamiento previo.
+   */
+  accentActive?: boolean;
+}) {
+  const pathname = usePathname();
+  const { cart } = useCart();
+  const quantity = cart?.lines.reduce((sum, line) => sum + line.quantity, 0) ?? 0;
+  const active = pathname === '/carrito' ? 'carrito' : current;
   return <SafeAreaView edges={['bottom']} style={styles.bottomBar}>
     <View style={[styles.column, styles.navigation]}>
-      {destinations.map(({ id, href, label, icon }) => current === id ? (
-        <NavigationLabel key={id} label={label} icon={icon} current />
+      {destinations.map(({ id, href, label, icon }) => active === id ? (
+        <NavigationLabel key={id} label={label} icon={icon} quantity={id === 'carrito' ? quantity : 0}
+          current accent={accentActive} />
       ) : (
-        <Link key={id} href={href} dismissTo={id === 'inicio'} asChild>
-          <Pressable accessibilityRole="link" accessibilityLabel={label} style={styles.navigationItem}>
-            <NavigationLabel label={label} icon={icon} />
+        <Link key={id} href={href as Href} dismissTo={id === 'inicio'} asChild>
+          <Pressable accessibilityRole="link" accessibilityLabel={id === 'carrito' && quantity ? `Carrito, ${quantity} en total` : label} style={styles.navigationItem}>
+            <NavigationLabel label={label} icon={icon} quantity={id === 'carrito' ? quantity : 0} />
           </Pressable>
         </Link>
       ))}
@@ -305,21 +329,30 @@ function SearchMatches({ data, categories }: { data: SearchResults; categories: 
   );
 }
 
-function NavigationLabel({ label, icon, current = false }: {
+function NavigationLabel({ label, icon, quantity = 0, current = false, accent = false }: {
   label: string;
   icon: (typeof destinations)[number]['icon'];
   current?: boolean;
+  quantity?: number;
+  accent?: boolean;
 }) {
+  const exploreActive = icon === 'explore' && current && !accent;
   return (
     <View style={[styles.navigationLabel, current && styles.navigationItem]}>
-      <Icon name={icon} muted={!current} />
+      <View>
+        {exploreActive
+          ? <Image accessible={false} source={icons.categories} style={[styles.icon, styles.exploreActiveIcon]} />
+          : <Icon name={icon} muted={!current} accent={current && accent} />}
+        {quantity > 0 && <Text accessible={false} style={styles.cartBadge}>{quantity > 99 ? '99+' : quantity}</Text>}
+      </View>
       <Text
         accessibilityLabel={current ? `${label}, pantalla actual` : undefined}
-        style={[styles.navigationText, current && styles.currentLabel]}
+        style={[styles.navigationText, current && styles.currentLabel,
+          current && accent && styles.accentLabel, exploreActive && styles.exploreActiveLabel]}
       >
         {label}
       </Text>
-      <View style={[styles.navigationDot, current && styles.currentDot]} />
+      {current && accent ? null : <View style={[styles.navigationDot, current && styles.currentDot]} />}
     </View>
   );
 }
@@ -334,6 +367,8 @@ const styles = StyleSheet.create({
   topBar: { backgroundColor: colors.surface, borderBottomColor: colors.border, borderBottomWidth: 1 },
   location: { flexDirection: 'row', alignItems: 'center', gap: 6, minHeight: 56, paddingVertical: 10 },
   feed: { paddingTop: 16, paddingBottom: 24, gap: 24 },
+  exploreFeed: { paddingTop: 10, paddingBottom: 12, gap: 18 },
+  exploreSearch: { borderRadius: 13 },
   searchBox: {
     minHeight: 48, flexDirection: 'row', alignItems: 'center', backgroundColor: colors.surface,
     borderWidth: 1, borderColor: colors.border, borderRadius: 8,
@@ -381,6 +416,26 @@ const styles = StyleSheet.create({
   metadata: { color: colors.muted, fontFamily: regular, fontSize: 13 },
   icon: { width: 20, height: 20, tintColor: colors.ink },
   mutedIcon: { tintColor: colors.muted },
+  accentIcon: { tintColor: colors.accent },
+  accentReceipt: { color: colors.accent },
+  accentBorder: { borderColor: colors.accent },
+  accentFill: { backgroundColor: colors.accent },
+  accentLabel: { color: colors.accent, fontFamily: bold },
+  exploreActiveIcon: { tintColor: colors.accent },
+  exploreActiveLabel: { color: colors.accent },
+  cartIcon: { width: 20, height: 20 },
+  cartHandle: { position: 'absolute', top: 3, left: 1, width: 5, borderTopWidth: 1.5, borderColor: colors.ink },
+  cartBasket: {
+    position: 'absolute', left: 5, top: 5, width: 13, height: 8,
+    borderWidth: 1.5, borderColor: colors.ink, borderBottomLeftRadius: 3, borderBottomRightRadius: 3,
+    transform: [{ skewX: '-10deg' }],
+  },
+  cartWheels: { position: 'absolute', left: 6, top: 15, flexDirection: 'row', gap: 5 },
+  cartWheel: { width: 3, height: 3, borderRadius: 2, backgroundColor: colors.ink },
+  cartBadge: {
+    position: 'absolute', top: -6, left: 15, minWidth: 16, paddingHorizontal: 3,
+    borderRadius: 9, backgroundColor: colors.accent, color: colors.surface, textAlign: 'center', fontSize: 10,
+  },
   bottomBar: { backgroundColor: colors.surface, borderTopColor: colors.border, borderTopWidth: 1 },
   navigation: { flexDirection: 'row' },
   navigationItem: { flex: 1 },

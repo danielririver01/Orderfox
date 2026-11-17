@@ -16,6 +16,12 @@
     "plugins": [
       "expo-router",
       "expo-secure-store",
+      ["expo-splash-screen", {
+        "backgroundColor": "#faf2ea",
+        "image": "./assets/splash-native-mark.png",
+        "imageWidth": 140,
+        "resizeMode": "contain"
+      }],
       "@clerk/expo",
       ["expo-location", {"locationWhenInUsePermission": "Velzia GO usa tu ubicación para cotizar el domicilio cuando tú lo solicitas."}]
     ],
