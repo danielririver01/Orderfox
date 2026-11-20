@@ -4,6 +4,7 @@ from flask import session, redirect, url_for, flash, g, request, jsonify
 import logging
 from app.models import db
 from app.utils.restaurant import get_current_restaurant
+from app.utils.jwt_auth import resolve_user_from_identity
 from app.utils.subscription import is_subscription_active, check_feature_access
 
 logger = logging.getLogger(__name__)
@@ -59,9 +60,7 @@ def _get_restaurant_unified():
     if is_bearer:
         try:
             verify_jwt_in_request()
-            user_id = get_jwt_identity()
-            from app.models import User
-            user = User.query.get(user_id)
+            user = resolve_user_from_identity(get_jwt_identity())
             if user and user.restaurant:
                 return user.restaurant
         except Exception:
@@ -182,7 +181,7 @@ def require_role_check(*roles):
         user = None
         try:
             verify_jwt_in_request()
-            user = User.query.get(get_jwt_identity())
+            user = resolve_user_from_identity(get_jwt_identity())
         except Exception:
             user = None
         if not user or user.role not in roles or not user.is_active:

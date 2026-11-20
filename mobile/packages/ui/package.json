@@ -1,0 +1,13 @@
+{
+  "name": "@velzia/ui",
+  "version": "1.0.0",
+  "private": true,
+  "main": "./src/index.tsx",
+  "types": "./src/index.tsx",
+  "peerDependencies": {
+    "@velzia/api-client": "*",
+    "expo-constants": "*",
+    "react": "*",
+    "react-native": "*"
+  }
+}

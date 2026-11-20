@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>Tu Carrito | Velzia Marketplace Riosucio</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              accent: '#f2460d',
+              ink: '#171717',
+              muted: '#71717a',
+              canvas: '#fbf8ff',
+              border: '#e4e4e7',
+              surface: '#ffffff',
+              neutralchip: '#f4f4f5'
+            }
+          },
+          borderRadius: {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "2xl": "1rem",
+            "3xl": "1.5rem",
+            "full": "9999px"
+          },
+          fontFamily: {
+            headline: ["Plus Jakarta Sans", "sans-serif"],
+            display: ["Plus Jakarta Sans", "sans-serif"],
+            body: ["Plus Jakarta Sans", "sans-serif"],
+            label: ["Plus Jakarta Sans", "sans-serif"]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #fbf8ff;
+      color: #171717;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      display: inline-block;
+      vertical-align: middle;
+      line-height: 1;
+    }
+    .fill-icon {
+      font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<meta content="mobile_tab" name="shell-type"/><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-[#fbf8ff] text-[#171717] min-h-screen pb-36 antialiased selection:bg-orange-100 selection:text-orange-900">
+<!-- TOP BAR INSTITUCIONAL (Shared Component Specification) -->
+<header class="sticky top-0 z-40 w-full flex items-center justify-between px-4 h-14 bg-white border-b border-zinc-200">
+<div class="flex items-center gap-1.5 cursor-pointer active:scale-95 transition-transform duration-150">
+<span class="material-symbols-outlined text-zinc-900 text-[20px]" data-icon="location_on">location_on</span>
+<span class="font-headline text-sm font-bold tracking-tight text-zinc-900 truncate max-w-[200px]">Cra. 15 #18-20, Riosucio</span>
+<span class="material-symbols-outlined text-zinc-500 text-[18px]" data-icon="expand_more">expand_more</span>
+</div>
+<div class="flex items-center gap-3">
+<!-- HOTS Entry -->
+<button aria-label="Beneficios HOTS" class="w-8 h-8 rounded-full flex items-center justify-center text-zinc-700 hover:text-zinc-900 transition-colors" type="button">
+<span class="material-symbols-outlined text-[20px]" data-icon="diamond">diamond</span>
+</button>
+<!-- Cart Icon with Accent Badge [ACENTO #1/5] -->
+<div class="relative flex items-center justify-center w-8 h-8">
+<span class="material-symbols-outlined text-zinc-900 text-[22px]" data-icon="shopping_bag">shopping_bag</span>
+<!-- Badge naranja controlado: Máximo 5 apariciones en pantalla -->
+<span class="absolute -top-1 -right-1 bg-[#f2460d] text-white text-[11px] font-extrabold w-4 h-4 rounded-full flex items-center justify-center leading-none">
+          3
+        </span>
+</div>
+</div>
+</header>
+<!-- MAIN CANVAS CONTAINER -->
+<main class="max-w-md mx-auto px-4 pt-3 pb-8"><div class="flex flex-col w-full pb-8 space-y-5">
+<!-- Loyalty Pass Card -->
+<section class="relative w-full rounded-3xl bg-neutral-900 text-white p-5 shadow-lg overflow-hidden">
+<div class="absolute -right-10 -bottom-10 w-44 h-44 rounded-full bg-[#f2460d]/20 blur-2xl pointer-events-none"></div>
+<div class="absolute top-0 right-0 p-4 opacity-10">
+<span class="material-symbols-outlined text-8xl" style="font-variation-settings: 'FILL' 1;">diamond</span>
+</div>
+<div class="relative z-10 flex flex-col space-y-4">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-white/10 text-amber-400">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">workspace_premium</span>
+</span>
+<div>
+<span class="text-[11px] uppercase tracking-wider text-neutral-400 font-semibold block">Club Velzia Riosucio</span>
+<h2 class="text-sm font-bold text-white tracking-tight leading-none">Nivel Oro · Riosuceño Fiel</h2>
+</div>
+</div>
+<span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-400/20 text-amber-300">
+          Activo
+        </span>
+</div>
+<div class="pt-1">
+<span class="text-xs text-neutral-400 font-medium block">Puntos Fogón acumulados</span>
+<div class="flex items-baseline gap-2 mt-0.5">
+<span class="text-3xl font-extrabold tracking-tight tabular-nums text-white">1.450</span>
+<span class="text-xs font-semibold text-neutral-400">pts</span>
+</div>
+</div>
+<div class="space-y-1.5 pt-1">
+<div class="flex justify-between items-center text-xs text-neutral-300">
+<span class="font-medium">Rumbo a Diamante</span>
+<span class="font-semibold text-white tabular-nums">3/5 pedidos</span>
+</div>
+<div class="w-full h-2 rounded-full bg-neutral-800 overflow-hidden">
+<div class="h-full rounded-full bg-amber-400 transition-all duration-500" style="width: 60%;"></div>
+</div>
+<p class="text-[11px] text-neutral-400 pt-0.5">
+          Faltan 2 pedidos para Nivel Diamante (Doble puntos los fines de semana).
+        </p>
+</div>
+</div>
+</section>
+<!-- Value Proposition Banner -->
+<section class="grid grid-cols-2 gap-2.5">
+<div class="p-3.5 rounded-2xl bg-white shadow-sm flex flex-col justify-between">
+<div class="w-8 h-8 rounded-full bg-orange-50 text-[#f2460d] flex items-center justify-center mb-2">
+<span class="material-symbols-outlined text-[18px]">payments</span>
+</div>
+<div>
+<p class="text-xs font-bold text-neutral-900 leading-tight">1 punto x $1.000</p>
+<p class="text-[11px] text-neutral-500 mt-0.5">En todas las compras del marketplace.</p>
+</div>
+</div>
+<div class="p-3.5 rounded-2xl bg-white shadow-sm flex flex-col justify-between">
+<div class="w-8 h-8 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center mb-2">
+<span class="material-symbols-outlined text-[18px]">local_shipping</span>
+</div>
+<div>
+<p class="text-xs font-bold text-neutral-900 leading-tight">Envío asumido</p>
+<p class="text-[11px] text-neutral-500 mt-0.5">100% cubierto por Velzia en casco urbano.</p>
+</div>
+</div>
+</section>
+<!-- Streak Section -->
+<section class="w-full bg-white rounded-2xl p-4 shadow-sm space-y-3">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-amber-500 text-[20px]" style="font-variation-settings: 'FILL' 1;">local_fire_department</span>
+<h3 class="text-sm font-bold text-neutral-900">Racha Riosuceña</h3>
+</div>
+<span class="text-xs font-semibold text-neutral-600">4 de 5 pedidos</span>
+</div>
+<div class="p-3 rounded-xl bg-orange-50/70 flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-white text-[#f2460d] flex items-center justify-center shadow-xs shrink-0">
+<span class="material-symbols-outlined text-[22px]">bakery_dining</span>
+</div>
+<div class="min-w-0 flex-1">
+<p class="text-xs font-bold text-neutral-900 truncate">Arepa de Choclo con Queso</p>
+<p class="text-[11px] text-neutral-600">Gratis en tu 5to pedido este mes con Asadero &amp; Fogón.</p>
+</div>
+</div>
+<div class="flex items-center justify-between gap-1 pt-1">
+<div class="flex-1 flex flex-col items-center">
+<div class="w-7 h-7 rounded-full bg-neutral-900 text-white flex items-center justify-center text-[10px] font-bold">1</div>
+<span class="text-[10px] text-neutral-500 mt-1">Listo</span>
+</div>
+<div class="h-0.5 flex-1 bg-neutral-900 -mt-3"></div>
+<div class="flex-1 flex flex-col items-center">
+<div class="w-7 h-7 rounded-full bg-neutral-900 text-white flex items-center justify-center text-[10px] font-bold">2</div>
+<span class="text-[10px] text-neutral-500 mt-1">Listo</span>
+</div>
+<div class="h-0.5 flex-1 bg-neutral-900 -mt-3"></div>
+<div class="flex-1 flex flex-col items-center">
+<div class="w-7 h-7 rounded-full bg-neutral-900 text-white flex items-center justify-center text-[10px] font-bold">3</div>
+<span class="text-[10px] text-neutral-500 mt-1">Listo</span>
+</div>
+<div class="h-0.5 flex-1 bg-neutral-900 -mt-3"></div>
+<div class="flex-1 flex flex-col items-center">
+<div class="w-7 h-7 rounded-full bg-neutral-900 text-white flex items-center justify-center text-[10px] font-bold">4</div>
+<span class="text-[10px] text-neutral-500 mt-1">Listo</span>
+</div>
+<div class="h-0.5 flex-1 bg-neutral-200 -mt-3"></div>
+<div class="flex-1 flex flex-col items-center">
+<div class="w-7 h-7 rounded-full bg-neutral-200 text-neutral-700 flex items-center justify-center text-[10px] font-bold">5</div>
+<span class="text-[10px] text-[#f2460d] font-semibold mt-1">¡Premio!</span>
+</div>
+</div>
+</section>
+<!-- Unlocked Coupons Section -->
+<section class="space-y-3">
+<div class="flex items-center justify-between">
+<h3 class="text-base font-bold text-neutral-900">Cupones para canjear</h3>
+<span class="text-xs font-semibold text-neutral-500">3 disponibles</span>
+</div>
+<!-- Coupon Card 1 -->
+<div class="bg-white rounded-2xl p-4 shadow-sm space-y-3 relative overflow-hidden">
+<div class="flex items-start justify-between gap-3">
+<div class="flex gap-3">
+<div class="w-11 h-11 rounded-xl bg-orange-100 text-[#f2460d] flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[22px]">restaurant</span>
+</div>
+<div>
+<div class="flex items-center gap-1.5">
+<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-neutral-100 text-neutral-700">800 pts</span>
+<span class="text-[11px] text-neutral-500">Vence en 5 días</span>
+</div>
+<h4 class="text-sm font-bold text-neutral-900 mt-1 leading-tight">$15.000 OFF en Asadero &amp; Fogón</h4>
+<p class="text-xs text-neutral-500 mt-0.5">Válido en platos especiales y parrilladas.</p>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between pt-1">
+<span class="text-xs font-bold text-emerald-600 flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">check_circle</span> Desbloqueado
+        </span>
+<button class="px-4 py-2 rounded-full text-xs font-bold bg-[#f2460d] text-white active:scale-95 transition-transform" onclick="this.textContent = 'Aplicado en Carrito'" type="button">
+          Aplicar cupón
+        </button>
+</div>
+</div>
+<!-- Coupon Card 2 -->
+<div class="bg-white rounded-2xl p-4 shadow-sm space-y-3">
+<div class="flex items-start justify-between gap-3">
+<div class="flex gap-3">
+<div class="w-11 h-11 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[22px]">shopping_cart</span>
+</div>
+<div>
+<div class="flex items-center gap-1.5">
+<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-neutral-100 text-neutral-700">600 pts</span>
+<span class="text-[11px] text-neutral-500">Compras &gt; $50.000</span>
+</div>
+<h4 class="text-sm font-bold text-neutral-900 mt-1 leading-tight">20% OFF en Supermercado</h4>
+<p class="text-xs text-neutral-500 mt-0.5">Mercacentro Riosucio y La Candelaria.</p>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between pt-1">
+<span class="text-xs font-bold text-emerald-600 flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">check_circle</span> Desbloqueado
+        </span>
+<button class="px-4 py-2 rounded-full text-xs font-bold bg-neutral-900 text-white active:scale-95 transition-transform" onclick="this.textContent = 'Aplicado en Carrito'" type="button">
+          Aplicar cupón
+        </button>
+</div>
+</div>
+<!-- Coupon Card 3 -->
+<div class="bg-white rounded-2xl p-4 shadow-sm space-y-3">
+<div class="flex items-start justify-between gap-3">
+<div class="flex gap-3">
+<div class="w-11 h-11 rounded-xl bg-indigo-100 text-indigo-700 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[22px]">headphones</span>
+</div>
+<div>
+<div class="flex items-center gap-1.5">
+<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-neutral-100 text-neutral-700">500 pts</span>
+<span class="text-[11px] text-neutral-500">Sin mínimo</span>
+</div>
+<h4 class="text-sm font-bold text-neutral-900 mt-1 leading-tight">$10.000 OFF en Tecnología</h4>
+<p class="text-xs text-neutral-500 mt-0.5">Cables, cargadores y audífonos locales.</p>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between pt-1">
+<span class="text-xs font-bold text-emerald-600 flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">check_circle</span> Desbloqueado
+        </span>
+<button class="px-4 py-2 rounded-full text-xs font-bold bg-neutral-900 text-white active:scale-95 transition-transform" onclick="this.textContent = 'Aplicado en Carrito'" type="button">
+          Aplicar cupón
+        </button>
+</div>
+</div>
+</section>
+<!-- Local Gifts Rail -->
+<section class="space-y-3">
+<div class="flex items-center justify-between">
+<div>
+<h3 class="text-base font-bold text-neutral-900">Premios directos del pueblo</h3>
+<p class="text-xs text-neutral-500">Canjea tus puntos por detalles sin costo adicional</p>
+</div>
+</div>
+<div class="flex gap-3 overflow-x-auto pb-1 scrollbar-none">
+<div class="min-w-[190px] bg-white rounded-2xl p-3 shadow-sm flex flex-col justify-between space-y-3">
+<div class="space-y-2">
+<div class="h-24 w-full rounded-xl bg-neutral-100 flex items-center justify-center overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A cold glass of natural lulo juice with ice and a slice of lime on a rustic wooden table in a cafe in Riosucio Caldas Colombia, warm atmospheric ambient lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD9fdcav-R16ZLKxo6jBhwt40uc5YvGJqZWjlAUuE0xyDlG8PNNVVCV2ZikcO86qwkLpgmAUG1gxTvxwn6Em_XUIlvnfWF3kt2K10g6F3bwkjw97SnYc6HCa-SMZztI0I3zFs2ugwlXgdqB4z9YvaXfYlyutZ3F6-pWP8b_wRQWf2C2dHPJGUZfql7-B21AOcOKpBp9W98O50LP6501WPt710RW4QKuJvg_6T8N8gCh"/>
+</div>
+<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-neutral-100 text-neutral-700 inline-block">350 pts</span>
+<h4 class="text-xs font-bold text-neutral-900 line-clamp-1">Jugo Natural en Agua</h4>
+<p class="text-[11px] text-neutral-500">Café Colonial Plaza San Sebastián</p>
+</div>
+<button class="w-full py-1.5 rounded-full bg-neutral-100 hover:bg-neutral-200 text-xs font-bold text-neutral-800 active:scale-95 transition-transform" type="button">
+          Canjear premio
+        </button>
+</div>
+<div class="min-w-[190px] bg-white rounded-2xl p-3 shadow-sm flex flex-col justify-between space-y-3">
+<div class="space-y-2">
+<div class="h-24 w-full rounded-xl bg-neutral-100 flex items-center justify-center overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Warm Colombian baked pandebono bread placed fresh from the stone oven on a traditional ceramic plate in a cozy Riosucio bakery, rich golden crust." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCLHVzmZnpzPqDsx4frxlIbmgMhQwE8OoDfI6nO4CFJhTxxmCkGUq146nEEjFuKB6YnuJsyMSSaHYGmyomySOOH33VeCvfCEL4vCSs0bc4pYk2RXpRy5HD3id9aG6xZ_a_G6wVZOMH2et2Yi_nMWzJMXLnIVOKnBPFZzPSgG2rlQHp8Vs52Bx4lictLQ_ejnrhqDPRk0haZjB6TP1_Kh73_enV28hyCy-O26NgWbCnj"/>
+</div>
+<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-neutral-100 text-neutral-700 inline-block">420 pts</span>
+<h4 class="text-xs font-bold text-neutral-900 line-clamp-1">Combo Pandebono + Tinto</h4>
+<p class="text-[11px] text-neutral-500">Panadería Central La Candelaria</p>
+</div>
+<button class="w-full py-1.5 rounded-full bg-neutral-100 hover:bg-neutral-200 text-xs font-bold text-neutral-800 active:scale-95 transition-transform" type="button">
+          Canjear premio
+        </button>
+</div>
+<div class="min-w-[190px] bg-white rounded-2xl p-3 shadow-sm flex flex-col justify-between space-y-3">
+<div class="space-y-2">
+<div class="h-24 w-full rounded-xl bg-neutral-100 flex items-center justify-center overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Artisanal dessert cup with layered blackberry sweet and cream cheese prepared locally in Caldas Colombia, studio table styling with warm natural sunlight." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC3Q99VJYetQc-Eg3UzuHmcYcZVg2n7Ozwlpo0e_ykQrU3xBd2bP2DfoYH7N7vYj90GpJBkcNgixay6TxU9TVGUX30XpWSNzYRE_j46dvozdwNiPeszojo1_ecLHKb2d0gubAHWA1_7cqDDFQzMDTwVoen50qSxQKN7HSr-Fo54VkjxojGiqxELYPEcqrmo6cypVkcts9yJKt4vXvxhe44NJg_OL_H7WTpmflG7c3rj"/>
+</div>
+<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-neutral-100 text-neutral-700 inline-block">700 pts</span>
+<h4 class="text-xs font-bold text-neutral-900 line-clamp-1">Postre Artesanal de Mora</h4>
+<p class="text-[11px] text-neutral-500">Dulces Típicos Doña Inés</p>
+</div>
+<button class="w-full py-1.5 rounded-full bg-neutral-100 hover:bg-neutral-200 text-xs font-bold text-neutral-800 active:scale-95 transition-transform" type="button">
+          Canjear premio
+        </button>
+</div>
+</div>
+</section>
+<!-- Activity History Section -->
+<section class="bg-white rounded-2xl p-4 shadow-sm space-y-3">
+<div class="flex items-center justify-between">
+<h3 class="text-sm font-bold text-neutral-900">Movimientos recientes</h3>
+<span class="text-xs font-semibold text-neutral-500">Últimos 30 días</span>
+</div>
+<div class="divide-y divide-neutral-100">
+<!-- Movement 1 -->
+<div class="py-2.5 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[18px]">add</span>
+</div>
+<div>
+<p class="text-xs font-bold text-neutral-900">Pedido #VZ-8492</p>
+<p class="text-[11px] text-neutral-500">Asadero &amp; Fogón · Ayer 7:40 pm</p>
+</div>
+</div>
+<span class="text-xs font-extrabold text-emerald-600 tabular-nums">+140 pts</span>
+</div>
+<!-- Movement 2 -->
+<div class="py-2.5 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[18px]">add</span>
+</div>
+<div>
+<p class="text-xs font-bold text-neutral-900">Pedido #VZ-8340</p>
+<p class="text-[11px] text-neutral-500">Mercacentro Riosucio · Hace 4 días</p>
+</div>
+</div>
+<span class="text-xs font-extrabold text-emerald-600 tabular-nums">+85 pts</span>
+</div>
+<!-- Movement 3 -->
+<div class="py-2.5 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-neutral-100 text-neutral-700 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[18px]">redeem</span>
+</div>
+<div>
+<p class="text-xs font-bold text-neutral-900">Canje cupón $10.000</p>
+<p class="text-[11px] text-neutral-500">Panadería La Candelaria · 12 Feb</p>
+</div>
+</div>
+<span class="text-xs font-extrabold text-neutral-700 tabular-nums">-500 pts</span>
+</div>
+</div>
+</section>
+<!-- FAQ / Help Micro Banner -->
+<div class="p-3.5 rounded-2xl bg-neutral-100 flex items-center justify-between">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-neutral-600 text-[20px]">help_outline</span>
+<span class="text-xs font-semibold text-neutral-700">¿Cómo funcionan los Puntos Fogón?</span>
+</div>
+<span class="material-symbols-outlined text-neutral-500 text-[18px]">chevron_right</span>
+</div>
+</div></main>
+<!-- STICKY BOTTOM CHECKOUT SUMMARY (Level 3 Elevation) -->
+<div class="fixed bottom-16 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-[#e4e4e7] px-4 py-2.5 shadow-[0_-8px_24px_rgba(23,23,23,0.08)]">
+<div class="max-w-md mx-auto flex items-center justify-between gap-4">
+<div>
+<p class="text-[11px] font-semibold uppercase tracking-wider text-[#71717a]">Total a pagar</p>
+<p class="text-lg font-extrabold text-[#171717] tabular-nums leading-tight">$ 68.700</p>
+</div>
+<!-- CTA Principal de Confirmación [ACENTO #5/5 - LÍMITE ESTRICTO CUMPLIDO] -->
+<button class="flex-1 max-w-[220px] h-12 bg-[#f2460d] text-white rounded-full font-bold text-sm tracking-tight flex items-center justify-center gap-1.5 active:scale-98 transition-transform shadow-md" type="button">
+<span class="">Confirmar pedido</span>
+<span class="material-symbols-outlined text-[18px]" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- BOTTOM NAVIGATION BAR (Shared Component Specification) -->
+<nav class="fixed bottom-0 w-full z-50 flex items-center justify-around h-16 px-2 bg-white border-t border-zinc-200 pb-safe shadow-[0_-2px_8px_rgba(23,23,23,0.04)]">
+<!-- Inicio -->
+<a class="flex flex-col items-center justify-center text-zinc-500 hover:text-zinc-900 font-normal transition-colors active:scale-95 duration-150" href="#">
+<span class="material-symbols-outlined text-[22px]" data-icon="home">home</span>
+<span class="font-headline text-xs font-semibold mt-0.5">Inicio</span>
+</a>
+<!-- Explorar -->
+<a class="flex flex-col items-center justify-center text-zinc-500 hover:text-zinc-900 font-normal transition-colors active:scale-95 duration-150" href="#">
+<span class="material-symbols-outlined text-[22px]" data-icon="explore">explore</span>
+<span class="font-headline text-xs font-semibold mt-0.5">Explorar</span>
+</a>
+<!-- Pedidos (ACTIVO: Proceso de compra actual en marcha) -->
+<a class="flex flex-col items-center justify-center text-zinc-900 font-bold relative after:content-[''] after:w-1 after:h-1 after:bg-orange-600 after:rounded-full after:mt-1 active:scale-95 duration-150" href="#">
+<span class="material-symbols-outlined text-[22px] fill-icon" data-icon="receipt_long">receipt_long</span>
+<span class="font-headline text-xs font-semibold">Pedidos</span>
+</a>
+<!-- Buscar -->
+<a class="flex flex-col items-center justify-center text-zinc-500 hover:text-zinc-900 font-normal transition-colors active:scale-95 duration-150" href="#">
+<span class="material-symbols-outlined text-[22px]" data-icon="search">search</span>
+<span class="font-headline text-xs font-semibold mt-0.5">Buscar</span>
+</a>
+<!-- Perfil -->
+<a class="flex flex-col items-center justify-center text-zinc-500 hover:text-zinc-900 font-normal transition-colors active:scale-95 duration-150" href="#">
+<span class="material-symbols-outlined text-[22px]" data-icon="person">person</span>
+<span class="font-headline text-xs font-semibold mt-0.5">Perfil</span>
+</a>
+</nav>
+</body></html>

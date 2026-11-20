@@ -4,7 +4,14 @@ Modelos del núcleo: tipos base, Restaurant, User, catálogo de productos.
 
 from datetime import datetime, timezone
 from werkzeug.security import generate_password_hash, check_password_hash
+from sqlalchemy.orm import validates
+from geoalchemy2 import Geometry
 from app.models import db
+
+# M2: instancia propia (no compartida) para no propagar NOT NULL (lección GeoAlchemy2).
+point_type_m2 = db.Text().with_variant(
+    Geometry('POINT', srid=4326, spatial_index=False), 'postgresql'
+)
 
 
 class AwareDateTime(db.TypeDecorator):
@@ -79,6 +86,14 @@ class Restaurant(db.Model):
     web_search_queries_this_month = db.Column(db.Integer, default=0,
                                               nullable=False, server_default='0')
     web_search_month_reset = db.Column(AwareDateTime, nullable=True)
+    # M2 (VLZ-49): opt-in del marketplace, apagado por defecto (regla D6).
+    # marketplace_status: none | pending | approved | rejected.
+    marketplace_enabled = db.Column(db.Boolean, nullable=True, server_default='false')
+    marketplace_status = db.Column(db.String(20), nullable=True, server_default='none')
+    marketplace_status_reason = db.Column(db.Text, nullable=True)
+    address = db.Column(db.Text, nullable=True)
+    location = db.Column(point_type_m2, nullable=True)
+    zone_id = db.Column(db.Integer, db.ForeignKey('delivery_zones.id'), nullable=True)
     # Configuración de expiración de pedidos pendientes (en horas, default 24)
     pending_expiry_hours = db.Column(db.Integer, default=24, nullable=False)
     ntfy_topic = db.Column(db.String(64), unique=True, nullable=True)
@@ -119,6 +134,8 @@ class User(db.Model):
     # v2.0.0: ID de Clerk para lookup desde JWT (Scanner IA)
     clerk_id = db.Column(db.String(100), unique=True, nullable=True, index=True)
     # v2.1.0: Sistema de roles. Valores: owner | cashier | waiter.
+    # M2 (VLZ-49): se agrega 'operator' — operador VELZIA del marketplace,
+    # siempre con restaurant_id NULL (sin restaurante propio).
     # Todos los usuarios existentes quedan como 'owner' vía server_default.
     role = db.Column(db.String(20), default='owner', nullable=False, server_default='owner')
     # PIN (hash) solo para empleados (cashier/waiter). El dueño no tiene PIN.
@@ -136,8 +153,29 @@ class User(db.Model):
     # Relación con Restaurant
     restaurant = db.relationship('Restaurant', backref=db.backref('users', lazy=True, cascade='all, delete-orphan'))
 
-    def __repr__(self):
-        return f'<User {self.username}>'
+    def has_access_to_restaurant(self, restaurant_id):
+        """
+        Verifica si el usuario tiene acceso al restaurante solicitado.
+        - Los propietarios tienen acceso a su restaurante.
+        - Los operadores tienen acceso total (None).
+        """
+        if self.role == 'operator':
+            return True
+        return self.restaurant_id == restaurant_id
+
+    @validates('role')
+    def _validate_role(self, key, value):
+        allowed = {'owner', 'cashier', 'waiter', 'operator'}
+        if value not in allowed:
+            raise ValueError(f"role inválido: {value!r} (permitidos: {sorted(allowed)})")
+        return value
+
+    @validates('restaurant_id')
+    def _validate_operator_restaurant(self, key, value):
+        # Regla M2: el rol operator no pertenece a ningún restaurante.
+        if getattr(self, 'role', None) == 'operator' and value is not None:
+            raise ValueError('un usuario operator debe tener restaurant_id NULL')
+        return value
 
     def set_password(self, password):
         self.password = generate_password_hash(password)

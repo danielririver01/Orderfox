@@ -1,0 +1,498 @@
+<!DOCTYPE html><html lang="es"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport">
+<title>Explorar | Velzia Riosucio</title>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {},
+          borderRadius: {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          spacing: {},
+          fontFamily: {
+            "headline": ["Plus Jakarta Sans", "sans-serif"],
+            "display": ["Plus Jakarta Sans", "sans-serif"],
+            "body": ["Plus Jakarta Sans", "sans-serif"],
+            "label": ["Plus Jakarta Sans", "sans-serif"]
+          },
+          fontSize: {}
+        },
+      },
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #fbf8ff;
+      color: #171717;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      display: inline-block;
+      vertical-align: middle;
+      line-height: 1;
+    }
+    .material-symbols-outlined.fill-icon {
+      font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .hide-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .hide-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<meta content="mobile_tab" name="shell-type"></head>
+<body class="bg-[#fbf8ff] text-[#171717] min-h-screen flex flex-col justify-between antialiased selection:bg-orange-100 selection:text-orange-900">
+<!-- WRAPPER: Mobile Container -->
+<div class="w-full max-w-[420px] mx-auto min-h-screen bg-[#fbf8ff] flex flex-col relative pb-24 shadow-sm">
+<!-- 1. TOP APP BAR (Shared Component Anchor) -->
+<header class="sticky top-0 z-40 w-full flex items-center justify-between px-4 h-14 bg-white/95 backdrop-blur-md border-b border-[#e4e4e7] transition-all">
+<!-- Address selector -->
+<button aria-label="Cambiar dirección" class="flex items-center gap-1.5 text-left active:scale-95 transition-transform duration-150 group">
+<span class="material-symbols-outlined text-[#71717a] text-[20px] shrink-0" data-icon="location_on">location_on</span>
+<div class="flex items-center gap-1">
+<span class="font-headline text-sm font-bold tracking-tight text-[#171717] max-w-[180px] truncate">Cra. 15 #18-20, Riosucio</span>
+<span class="material-symbols-outlined text-[#71717a] text-[18px] group-hover:text-[#171717] transition-colors" data-icon="keyboard_arrow_down">keyboard_arrow_down</span>
+</div>
+</button>
+<!-- Trailing utility actions -->
+<div class="flex items-center gap-2">
+<!-- HOTS Diamond button -->
+<button aria-label="Ofertas y novedades de Riosucio" class="w-9 h-9 rounded-full border border-[#e4e4e7] flex items-center justify-center text-[#171717] hover:bg-zinc-50 active:scale-95 transition-transform duration-150">
+<span class="material-symbols-outlined text-[19px]" data-icon="diamond">diamond</span>
+</button>
+<!-- Shopping cart with ACCENT 1: Cart Badge (#f2460d) -->
+<button aria-label="Carrito de compras" class="w-9 h-9 rounded-full border border-[#e4e4e7] flex items-center justify-center text-[#171717] relative hover:bg-zinc-50 active:scale-95 transition-transform duration-150">
+<span class="material-symbols-outlined text-[20px]" data-icon="shopping_bag">shopping_bag</span>
+<!-- Orange Accent Usage #1: Cart count badge -->
+<span class="absolute -top-1 -right-1 bg-[#f2460d] text-white text-[11px] font-bold w-4 h-4 rounded-full flex items-center justify-center leading-none shadow-sm">2</span>
+</button>
+</div>
+</header>
+<!-- MAIN DISCOVERY CANVAS -->
+<main class="flex-1 px-4 pt-4 pb-6 space-y-5"><div class="flex flex-col w-full space-y-6">
+<!-- 1. BUSCADOR OMNICANAL -->
+<div class="w-full">
+<div class="relative flex items-center">
+<div class="absolute left-3.5 flex items-center pointer-events-none text-[#71717a]">
+<span class="material-symbols-outlined text-[20px]">search</span>
+</div>
+<input class="w-full h-12 pl-11 pr-12 rounded-[8px] bg-white text-[#171717] placeholder:text-[#71717a] text-sm focus:outline-none shadow-[0_2px_8px_rgba(23,23,23,0.04)]" placeholder="¿Qué necesitas hoy? (Tecnología, Mercado, Mascotas...)" type="search">
+<button aria-label="Filtrar búsqueda" class="absolute right-2 w-8 h-8 rounded-[8px] bg-[#f4f4f5] flex items-center justify-center text-[#171717] hover:bg-[#e4e4e7] active:scale-95 transition-transform" type="button">
+<span class="material-symbols-outlined text-[18px]">tune</span>
+</button>
+</div>
+</div>
+<!-- 2. PEDIDOS HABITUALES / VOLVER A PEDIR (Historial multivertical rápido) -->
+<section class="space-y-3">
+<div class="flex items-center justify-between">
+<h2 class="font-headline font-bold text-lg text-[#171717]">Volver a pedir</h2>
+<a class="font-headline text-xs font-semibold text-[#171717] hover:underline" href="#">Historial</a>
+</div>
+<div class="flex gap-3 overflow-x-auto hide-scrollbar -mx-4 px-4 py-1">
+<!-- Ítem habitual 1: Agro / Mascotas -->
+<div class="min-w-[240px] max-w-[240px] bg-white rounded-[16px] p-3 shadow-[0_2px_8px_rgba(23,23,23,0.04)] flex flex-col justify-between shrink-0">
+<div class="flex gap-2.5">
+<img class="w-14 h-14 rounded-[12px] object-cover shrink-0 bg-[#f4f4f5]" data-alt="Bag of dry dog food pet kibble high quality packaging natural lighting studio neutral clean aesthetic" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAPUb2NFiSEl7tKbe7WfGnSEiLzWZAg4ql-nZ4gHgR6DGPbu_8lX4pjpFchLfbRdPcOCwlh7UrjIRg77U16qHSsYYPkpSzi3o8bQ9B7Pcf4oEgtxPBbwuOblsF3VKWe8bRuh5kQUxgwcOmxHDEJZ1zXaixgcV2JiN0dujYuPQkDT7Z9J82kEkQcwiNe-e7ZpyQap6S3APN1KH5dXrWGekfF4KW_p3h37vSRoSo6pNm6">
+<div class="min-w-0 flex-1">
+<h3 class="font-headline font-semibold text-xs text-[#171717] truncate">Concentrado Dog Chow 4kg</h3>
+<p class="text-[11px] text-[#71717a] truncate">AgroMascotas del Ruiz</p>
+<p class="font-headline font-bold text-xs text-[#171717] mt-1">$ 46.500</p>
+</div>
+</div>
+<div class="mt-3 pt-2 flex items-center justify-between">
+<span class="text-[11px] text-[#71717a]">Hace 4 días</span>
+<button class="bg-[#171717] text-white text-[11px] font-semibold px-3 py-1.5 rounded-full active:scale-95 transition-transform flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px]">refresh</span>
+            Repetir
+          </button>
+</div>
+</div>
+<!-- Ítem habitual 2: Plaza / Abarrotes -->
+<div class="min-w-[240px] max-w-[240px] bg-white rounded-[16px] p-3 shadow-[0_2px_8px_rgba(23,23,23,0.04)] flex flex-col justify-between shrink-0">
+<div class="flex gap-2.5">
+<img class="w-14 h-14 rounded-[12px] object-cover shrink-0 bg-[#f4f4f5]" data-alt="Carton flat of fresh organic brown eggs thirty pack clean rustic grocery product white background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB4_MSdgK3oht_N9uS9jD6NA3Ow0BoHKotrPlsZkPLgGaTIx3SWn7C3Mgll1pvaORQp1YEGniIxZWWm2apBj0vhf9B0MiVyzGFHXTMLCr2HveI_8_dGuPDW-lb61_R1Mq2pfvhB_QUcObgj8zmdc_H9T9g9udxIk5tNQTvk3AEh9c_LA-2IXbQECxRzYbeD1PECvKM24cXrM_gB6uOYibfGClVSyyVEIxYhP1GfeTrN">
+<div class="min-w-0 flex-1">
+<h3 class="font-headline font-semibold text-xs text-[#171717] truncate">Canasta Huevos AAA x 30</h3>
+<p class="text-[11px] text-[#71717a] truncate">Granero La 15</p>
+<p class="font-headline font-bold text-xs text-[#171717] mt-1">$ 18.500</p>
+</div>
+</div>
+<div class="mt-3 pt-2 flex items-center justify-between">
+<span class="text-[11px] text-[#71717a]">Hace 6 días</span>
+<button class="bg-[#171717] text-white text-[11px] font-semibold px-3 py-1.5 rounded-full active:scale-95 transition-transform flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px]">refresh</span>
+            Repetir
+          </button>
+</div>
+</div>
+<!-- Ítem habitual 3: Tecnología -->
+<div class="min-w-[240px] max-w-[240px] bg-white rounded-[16px] p-3 shadow-[0_2px_8px_rgba(23,23,23,0.04)] flex flex-col justify-between shrink-0">
+<div class="flex gap-2.5">
+<img class="w-14 h-14 rounded-[12px] object-cover shrink-0 bg-[#f4f4f5]" data-alt="Modern braided USB-C fast charging cable modern sleek packaging tech accessory neutral product shoot" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD-XCmaFciNTB5Wi48IZoAQiNS8x1cUO7MnhUKAAH9UeW-6GVrJrzJGU7Jk5g39aWbd7dKW7nKndO2SGBHuiM5vWjvi5me9wWjEbs9LkMkVnydOxHr7WFzfVCfb3eBoA_vV30okhPJtLd4flMp-Hj10vAkhrdW9pByf3BIO48VbsHI5Rqki3uQjxtL5tAj-rab4iZ1KfBpTl6dkPPixeASzEiFFsJ5o_ZY5C33sK2qe">
+<div class="min-w-0 flex-1">
+<h3 class="font-headline font-semibold text-xs text-[#171717] truncate">Cable C Carga Rápida</h3>
+<p class="text-[11px] text-[#71717a] truncate">TecnoMundo Caldas</p>
+<p class="font-headline font-bold text-xs text-[#171717] mt-1">$ 22.000</p>
+</div>
+</div>
+<div class="mt-3 pt-2 flex items-center justify-between">
+<span class="text-[11px] text-[#71717a]">Hace 12 días</span>
+<button class="bg-[#171717] text-white text-[11px] font-semibold px-3 py-1.5 rounded-full active:scale-95 transition-transform flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px]">refresh</span>
+            Repetir
+          </button>
+</div>
+</div>
+</div>
+</section>
+<!-- 3. CUADRÍCULA MULTIVERTICAL MODERNA (6 Pilares de Riosucio) -->
+<section class="space-y-3">
+<div class="flex items-center justify-between">
+<h2 class="font-headline font-bold text-lg text-[#171717]">Categorías en Riosucio</h2>
+<span class="text-xs text-[#71717a]">Pide todo junto</span>
+</div>
+<div class="grid grid-cols-3 gap-2.5">
+<!-- 1. Supermercado & Plaza -->
+<a class="bg-white rounded-[16px] p-3 flex flex-col items-center text-center shadow-[0_2px_8px_rgba(23,23,23,0.04)] active:scale-95 transition-transform" href="#">
+<div class="w-11 h-11 rounded-full bg-[#f4f4f5] flex items-center justify-center text-[#171717] mb-2">
+<span class="material-symbols-outlined text-[22px]">shopping_basket</span>
+</div>
+<span class="font-headline font-semibold text-xs text-[#171717] leading-tight">Supermercado &amp; Plaza</span>
+<span class="text-[10px] text-[#71717a] mt-0.5">Frescos y granos</span>
+</a>
+<!-- 2. Tecnología & Móviles -->
+<a class="bg-white rounded-[16px] p-3 flex flex-col items-center text-center shadow-[0_2px_8px_rgba(23,23,23,0.04)] active:scale-95 transition-transform" href="#">
+<div class="w-11 h-11 rounded-full bg-[#f4f4f5] flex items-center justify-center text-[#171717] mb-2">
+<span class="material-symbols-outlined text-[22px]">devices</span>
+</div>
+<span class="font-headline font-semibold text-xs text-[#171717] leading-tight">Tecnología &amp; Móviles</span>
+<span class="text-[10px] text-[#71717a] mt-0.5">Cables y audio</span>
+</a>
+<!-- 3. Mascotas & Agro -->
+<a class="bg-white rounded-[16px] p-3 flex flex-col items-center text-center shadow-[0_2px_8px_rgba(23,23,23,0.04)] active:scale-95 transition-transform" href="#">
+<div class="w-11 h-11 rounded-full bg-[#f4f4f5] flex items-center justify-center text-[#171717] mb-2">
+<span class="material-symbols-outlined text-[22px]">pets</span>
+</div>
+<span class="font-headline font-semibold text-xs text-[#171717] leading-tight">Mascotas &amp; Agro</span>
+<span class="text-[10px] text-[#71717a] mt-0.5">Concentrados</span>
+</a>
+<!-- 4. Farmacia & Cuidado -->
+<a class="bg-white rounded-[16px] p-3 flex flex-col items-center text-center shadow-[0_2px_8px_rgba(23,23,23,0.04)] active:scale-95 transition-transform" href="#">
+<div class="w-11 h-11 rounded-full bg-[#f4f4f5] flex items-center justify-center text-[#171717] mb-2">
+<span class="material-symbols-outlined text-[22px]">medication</span>
+</div>
+<span class="font-headline font-semibold text-xs text-[#171717] leading-tight">Farmacia &amp; Salud</span>
+<span class="text-[10px] text-[#71717a] mt-0.5">Medicamentos</span>
+</a>
+<!-- 5. Restaurantes & Café -->
+<a class="bg-white rounded-[16px] p-3 flex flex-col items-center text-center shadow-[0_2px_8px_rgba(23,23,23,0.04)] active:scale-95 transition-transform" href="#">
+<div class="w-11 h-11 rounded-full bg-[#f4f4f5] flex items-center justify-center text-[#171717] mb-2">
+<span class="material-symbols-outlined text-[22px]">restaurant</span>
+</div>
+<span class="font-headline font-semibold text-xs text-[#171717] leading-tight">Restaurantes &amp; Café</span>
+<span class="text-[10px] text-[#71717a] mt-0.5">Sazón local</span>
+</a>
+<!-- 6. Ferretería & Hogar -->
+<a class="bg-white rounded-[16px] p-3 flex flex-col items-center text-center shadow-[0_2px_8px_rgba(23,23,23,0.04)] active:scale-95 transition-transform" href="#">
+<div class="w-11 h-11 rounded-full bg-[#f4f4f5] flex items-center justify-center text-[#171717] mb-2">
+<span class="material-symbols-outlined text-[22px]">build</span>
+</div>
+<span class="font-headline font-semibold text-xs text-[#171717] leading-tight">Ferretería &amp; Hogar</span>
+<span class="text-[10px] text-[#71717a] mt-0.5">Herramientas</span>
+</a>
+</div>
+</section>
+<!-- 4. BANNER BENEFICIOS LOCALES -->
+<section class="space-y-3">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[#f2460d] text-[20px]">verified</span>
+<h2 class="font-headline font-bold text-lg text-[#171717]">Catálogo de marcas</h2>
+</div>
+<a class="font-headline text-xs font-semibold text-[#171717] hover:underline flex items-center gap-0.5" href="#">
+<span class="">Ver todas</span>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</a>
+</div>
+<div class="flex gap-2.5 overflow-x-auto hide-scrollbar -mx-4 px-4 py-1">
+<div class="min-w-[130px] bg-white rounded-[16px] p-3 shadow-[0_2px_8px_rgba(23,23,23,0.04)] border border-[#e4e4e7] flex flex-col items-center text-center shrink-0 active:scale-95 transition-transform cursor-pointer">
+<div class="w-11 h-11 rounded-full bg-[#f4f4f5] flex items-center justify-center text-[#171717] mb-2 font-headline font-bold text-sm tracking-tight">
+<span class="">COL</span>
+</div>
+<h3 class="font-headline font-semibold text-xs text-[#171717] truncate w-full">Colanta</h3>
+<span class="text-[10px] text-[#71717a] mt-0.5 truncate w-full">Lácteos &amp; Plaza</span>
+</div>
+<div class="min-w-[130px] bg-white rounded-[16px] p-3 shadow-[0_2px_8px_rgba(23,23,23,0.04)] border border-[#e4e4e7] flex flex-col items-center text-center shrink-0 active:scale-95 transition-transform cursor-pointer">
+<div class="w-11 h-11 rounded-full bg-[#f4f4f5] flex items-center justify-center text-[#171717] mb-2 font-headline font-bold text-sm tracking-tight">
+<span class="">MI</span>
+</div>
+<h3 class="font-headline font-semibold text-xs text-[#171717] truncate w-full">Xiaomi</h3>
+<span class="text-[10px] text-[#71717a] mt-0.5 truncate w-full">Tecnología &amp; Audio</span>
+</div>
+<div class="min-w-[130px] bg-white rounded-[16px] p-3 shadow-[0_2px_8px_rgba(23,23,23,0.04)] border border-[#e4e4e7] flex flex-col items-center text-center shrink-0 active:scale-95 transition-transform cursor-pointer">
+<div class="w-11 h-11 rounded-full bg-[#f4f4f5] flex items-center justify-center text-[#171717] mb-2 font-headline font-bold text-sm tracking-tight">
+<span class="">PUR</span>
+</div>
+<h3 class="font-headline font-semibold text-xs text-[#171717] truncate w-full">Purina</h3>
+<span class="text-[10px] text-[#71717a] mt-0.5 truncate w-full">Mascotas &amp; Agro</span>
+</div>
+<div class="min-w-[130px] bg-white rounded-[16px] p-3 shadow-[0_2px_8px_rgba(23,23,23,0.04)] border border-[#e4e4e7] flex flex-col items-center text-center shrink-0 active:scale-95 transition-transform cursor-pointer">
+<div class="w-11 h-11 rounded-full bg-[#f4f4f5] flex items-center justify-center text-[#171717] mb-2 font-headline font-bold text-sm tracking-tight">
+<span class="">BAY</span>
+</div>
+<h3 class="font-headline font-semibold text-xs text-[#171717] truncate w-full">Bayer</h3>
+<span class="text-[10px] text-[#71717a] mt-0.5 truncate w-full">Farmacia &amp; Salud</span>
+</div>
+<div class="min-w-[130px] bg-white rounded-[16px] p-3 shadow-[0_2px_8px_rgba(23,23,23,0.04)] border border-[#e4e4e7] flex flex-col items-center text-center shrink-0 active:scale-95 transition-transform cursor-pointer">
+<div class="w-11 h-11 rounded-full bg-[#f4f4f5] flex items-center justify-center text-[#171717] mb-2 font-headline font-bold text-sm tracking-tight">
+<span class="">COR</span>
+</div>
+<h3 class="font-headline font-semibold text-xs text-[#171717] truncate w-full">Corona</h3>
+<span class="text-[10px] text-[#71717a] mt-0.5 truncate w-full">Ferretería &amp; Hogar</span>
+</div>
+</div>
+</section>
+<!-- 5. FLASH DEALS MULTIVERTICAL (Entregas express del pueblo) -->
+<section class="space-y-3">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[#f2460d] text-[20px]">bolt</span>
+<h2 class="font-headline font-bold text-lg text-[#171717]">Flash Deals en Riosucio</h2>
+</div>
+<span class="text-xs font-semibold text-[#171717]">Hoy</span>
+</div>
+<div class="grid grid-cols-2 gap-3">
+<!-- Flash 1: Tecnología -->
+<div class="bg-white rounded-[16px] p-3 shadow-[0_2px_8px_rgba(23,23,23,0.04)] flex flex-col justify-between">
+<div>
+<div class="relative w-full aspect-square rounded-[12px] overflow-hidden bg-[#f4f4f5] mb-2.5">
+<img class="w-full h-full object-cover" data-alt="Durable fast charge nylon braided smartphone cable rolled nicely isolated white surface tech product photo" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCJHgsLlSupbPUD3jiNEE8wkm742uG16V8yDXIvvPJx9tElFKCnkZ8wbWbxQHxGCeQH1lsCZsG5GrpSfRvZtFipE7HtZNjK1oco7lCkpy8lCeqwi4aHONbLDi--EC4mzUZpO6KR6A3OPNcp-A4ueSe6GXOiu0H73kMFM4vfMrAoorQ6ivv4bkfGUHeJ-SFstm11JKoRE4rO04hI9ac9dMuW8WLg9j7nVnNOuZoQIB3k">
+<span class="absolute top-2 left-2 bg-[#171717] text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full">Tecno</span>
+</div>
+<span class="text-[11px] text-[#71717a] block truncate">TecnoMundo Caldas</span>
+<h3 class="font-headline font-semibold text-xs text-[#171717] line-clamp-2 mt-0.5">Kit Cable Tipo C Carga Rápida</h3>
+</div>
+<div class="mt-3 flex items-center justify-between pt-1">
+<span class="font-headline font-bold text-sm text-[#171717]">$ 22.000</span>
+<!-- Orange Accent Usage: Stepper add button for high intent -->
+<button aria-label="Agregar al carrito" class="w-7 h-7 rounded-full bg-[#f2460d] text-white flex items-center justify-center active:scale-90 transition-transform">
+<span class="material-symbols-outlined text-[16px]">add</span>
+</button>
+</div>
+</div>
+<!-- Flash 2: Mascotas -->
+<div class="bg-white rounded-[16px] p-3 shadow-[0_2px_8px_rgba(23,23,23,0.04)] flex flex-col justify-between">
+<div>
+<div class="relative w-full aspect-square rounded-[12px] overflow-hidden bg-[#f4f4f5] mb-2.5">
+<img class="w-full h-full object-cover" data-alt="Bag of adult dog food sack nutritious kibble pet product photography clear neutral lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC8NRyNnemgQDp85eLywqxNo9xZP9d54yvwEhf9MPLk5p04SF5Z9umRg8RzkBxkGZmJc4rOlF0CkyMvD5M1JihvjF_N1BaKuBX70cEPAB12ag66y-3pxm096ifZ-yDLuNf5QNue1FAJoEpiUDeqn0lN5-juvG96xyhJwhjMvvMgOQosBtTXVNZzUh-NP1mejByVIj3-YvFZgYHvTx9lDKJWwNIer0tkfmeCl32A93bM">
+<span class="absolute top-2 left-2 bg-[#171717] text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full">Agro</span>
+</div>
+<span class="text-[11px] text-[#71717a] block truncate">AgroMascotas del Ruiz</span>
+<h3 class="font-headline font-semibold text-xs text-[#171717] line-clamp-2 mt-0.5">Dog Chow Adultos 4kg</h3>
+</div>
+<div class="mt-3 flex items-center justify-between pt-1">
+<span class="font-headline font-bold text-sm text-[#171717]">$ 46.500</span>
+<button aria-label="Agregar al carrito" class="w-7 h-7 rounded-full bg-[#f2460d] text-white flex items-center justify-center active:scale-90 transition-transform">
+<span class="material-symbols-outlined text-[16px]">add</span>
+</button>
+</div>
+</div>
+<!-- Flash 3: Abarrotes / Plaza -->
+<div class="bg-white rounded-[16px] p-3 shadow-[0_2px_8px_rgba(23,23,23,0.04)] flex flex-col justify-between">
+<div>
+<div class="relative w-full aspect-square rounded-[12px] overflow-hidden bg-[#f4f4f5] mb-2.5">
+<img class="w-full h-full object-cover" data-alt="Pack of thirty high quality organic farm fresh eggs in cardboard tray clean supermarket display" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD3aluYZBfB4GRzgDaP4KLDIMGBf9PkEPOIl62yLz6igO9cNyzE9lPWxGGOUYzWJHrPWeSY5ODEvQsKdDQFfPmUoW4PAX0LF2n2-oD5HLnzq026GxjsGgFA60RXABEbmXLx-Nauum0WFEfG0KAjAaAfYg8Tuzv50C6LJCZpYJeYVDOeuuwyP1HuI6Tygdcq7bcHMHdQePzAlA7WOvTj29hgo-6kP8v2JtpUJDtPLUCC">
+<span class="absolute top-2 left-2 bg-[#171717] text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full">Plaza</span>
+</div>
+<span class="text-[11px] text-[#71717a] block truncate">Granero La 15</span>
+<h3 class="font-headline font-semibold text-xs text-[#171717] line-clamp-2 mt-0.5">Canasta Huevos AAA x 30</h3>
+</div>
+<div class="mt-3 flex items-center justify-between pt-1">
+<span class="font-headline font-bold text-sm text-[#171717]">$ 18.500</span>
+<button aria-label="Agregar al carrito" class="w-7 h-7 rounded-full bg-[#f2460d] text-white flex items-center justify-center active:scale-90 transition-transform">
+<span class="material-symbols-outlined text-[16px]">add</span>
+</button>
+</div>
+</div>
+<!-- Flash 4: Gastronomía -->
+<div class="bg-white rounded-[16px] p-3 shadow-[0_2px_8px_rgba(23,23,23,0.04)] flex flex-col justify-between">
+<div>
+<div class="relative w-full aspect-square rounded-[12px] overflow-hidden bg-[#f4f4f5] mb-2.5">
+<img class="w-full h-full object-cover" data-alt="Traditional Colombian lunch plate with grilled steak rice plantain avocado soup appetizing food photography" src="https://lh3.googleusercontent.com/aida-public/AB6AXuABrK8RGCl8w0rr3FgxvKGTEAZoePMdfftC-P_nCD6ehkqrGt0P5NLx4BScc2CRHAvYIeZiJvLT2zBSmdv7hF9GIXKcTYoXPUjRN64KTcyp0fasnPu6eGU__VGVuAS79neB678QNrBf5O7mK4b8bfePSdo5vBnR6SsIwL5AFGqOXjXgtQXv_uctQgDiHr03mB5EyxA8FDY7Wb7bT0VOJLzIL6gjZXdugMDl9E_3n0am">
+<span class="absolute top-2 left-2 bg-[#171717] text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full">Cocina</span>
+</div>
+<span class="text-[11px] text-[#71717a] block truncate">Asadero &amp; Fogón</span>
+<h3 class="font-headline font-semibold text-xs text-[#171717] line-clamp-2 mt-0.5">Combo Almuerzo Casero</h3>
+</div>
+<div class="mt-3 flex items-center justify-between pt-1">
+<span class="font-headline font-bold text-sm text-[#171717]">$ 24.000</span>
+<button aria-label="Agregar al carrito" class="w-7 h-7 rounded-full bg-[#f2460d] text-white flex items-center justify-center active:scale-90 transition-transform">
+<span class="material-symbols-outlined text-[16px]">add</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- 6. TIENDAS DESTACADAS DE RIOSUCIO (Canonical Merchant Cards) -->
+<section class="space-y-4">
+<div class="flex items-center justify-between">
+<h2 class="font-headline font-bold text-lg text-[#171717]">Tiendas destacadas</h2>
+<a class="font-headline text-xs font-semibold text-[#171717] hover:underline" href="#">Ver todas</a>
+</div>
+<div class="space-y-4">
+<!-- Tienda 1: TecnoMundo Caldas -->
+<article class="bg-white rounded-[16px] p-3.5 shadow-[0_2px_8px_rgba(23,23,23,0.04)] space-y-3">
+<div class="relative w-full aspect-[4/3] rounded-[12px] overflow-hidden bg-[#f4f4f5]">
+<img class="w-full h-full object-cover" data-alt="Interior of modern mobile repair and electronics shop in a Colombian town with neatly organized gadgets and bright clean warm light" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB1wVLOKi1hrz5VpMI_Dt96J8KvdpMZ48y9a8s4hgp8JvUpn6mc78fFaGW-3ZXd9yQ_i-9ad1dEkHzWFORxkq4BBTT6IXYFAw1raGkPkHtDtMEueCVEHSvyhsBrXkrHqWIGnxmqP8DO-zeiwb5hLaegOht0470LMyDCUxD0IGmYtY0ozNmKPGwngHImhAE26OJsqczQapMXIZaLZiGPqSIQXe2m4omzcwMBweIbCDOs">
+<span class="absolute top-2.5 left-2.5 bg-white text-[#171717] text-[11px] font-bold px-2 py-0.5 rounded-full shadow-sm">
+            #1 en Tecnología
+          </span>
+<button aria-label="Favorito" class="absolute top-2.5 right-2.5 w-8 h-8 rounded-full bg-white/90 backdrop-blur-sm flex items-center justify-center text-[#171717] active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-[18px]">favorite</span>
+</button>
+</div>
+<div class="space-y-1">
+<div class="flex items-center justify-between">
+<h3 class="font-headline font-semibold text-base text-[#171717] truncate">TecnoMundo Caldas</h3>
+<span class="text-xs text-[#71717a]">Cra. 7 con Cll. 10</span>
+</div>
+<!-- Metadatos unificados (Design System v2) -->
+<p class="text-xs text-[#71717a]">
+            4,9 <span class="text-[#f59e0b]">★</span> · (180+) · 25-35 min · Tecnología y audio
+          </p>
+<p class="text-xs text-[#71717a]">
+            Envío $ 3.000 · Casco urbano
+          </p>
+</div>
+</article>
+<!-- Tienda 2: Supermercado Central La 15 -->
+<article class="bg-white rounded-[16px] p-3.5 shadow-[0_2px_8px_rgba(23,23,23,0.04)] space-y-3">
+<div class="relative w-full aspect-[4/3] rounded-[12px] overflow-hidden bg-[#f4f4f5]">
+<img class="w-full h-full object-cover" data-alt="Authentic colorful Colombian local grocery store supermarket fruit and fresh produce aisle clean daylight" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDjBs2dG3nV-AjMuAZOxFlvZCc34ArAbqCDtL3zViOQLYsimpxj-gpPMhsYEqMvlOC6CIn6Hg5vCMbCZ5h60k6HiGES9WSMUYYFpGZGsy2A_ZoiSX49uJb0yGAccozgrrqD_udXjRhx7UwhCSKM5pzLn36KdsN7CaFLbKLfkw9ABUmENeB7EzI3XPWXrnK-rC0PupDYnNpGTPELmvCH_I5P0vKDLXt9_-NEj1E3txjR">
+<span class="absolute top-2.5 left-2.5 bg-white text-[#171717] text-[11px] font-bold px-2 py-0.5 rounded-full shadow-sm">
+            Mercado completo
+          </span>
+<button aria-label="Favorito" class="absolute top-2.5 right-2.5 w-8 h-8 rounded-full bg-white/90 backdrop-blur-sm flex items-center justify-center text-[#171717] active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-[18px]">favorite</span>
+</button>
+</div>
+<div class="space-y-1">
+<div class="flex items-center justify-between">
+<h3 class="font-headline font-semibold text-base text-[#171717] truncate">Supermercado Central La 15</h3>
+<span class="text-xs text-[#71717a]">Plaza Principal</span>
+</div>
+<p class="text-xs text-[#71717a]">
+            4,8 <span class="text-[#f59e0b]">★</span> · (320+) · 20-30 min · Abarrotes y frutas
+          </p>
+<p class="text-xs text-[#71717a]">
+            Envío $ 2.800 · Paga contraentrega
+          </p>
+</div>
+</article>
+<!-- Tienda 3: AgroMascotas del Ruiz -->
+<article class="bg-white rounded-[16px] p-3.5 shadow-[0_2px_8px_rgba(23,23,23,0.04)] space-y-3">
+<div class="relative w-full aspect-[4/3] rounded-[12px] overflow-hidden bg-[#f4f4f5]">
+<img class="w-full h-full object-cover" data-alt="Friendly local pet supply and veterinarian agricultural store with dog food bags and care products neatly arranged" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAyajHSBPXwO8-U-_YTzp4qFQo4f54k4Wrxbripbb7eU9O5f2uv-_Uh6kbVvT45kw0FBxgiThpdSzmi237sYDycfpsB-_rXJCqt-oV0dGK1_Pqf4VbaRZM7il0qkXyO1jDseg0aw1WdR2pumhA6LvXCldK-iN9WEKKtdwu-dEmiZFbUriok21JyhhEQR3BQck__W9WOxO3wO1Z2ByZb0hUs5iDkn18W-7UpPkOBbiQh">
+<span class="absolute top-2.5 left-2.5 bg-white text-[#171717] text-[11px] font-bold px-2 py-0.5 rounded-full shadow-sm">
+            Veterinaria &amp; Agro
+          </span>
+<button aria-label="Favorito" class="absolute top-2.5 right-2.5 w-8 h-8 rounded-full bg-white/90 backdrop-blur-sm flex items-center justify-center text-[#171717] active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-[18px]">favorite</span>
+</button>
+</div>
+<div class="space-y-1">
+<div class="flex items-center justify-between">
+<h3 class="font-headline font-semibold text-base text-[#171717] truncate">AgroMascotas del Ruiz</h3>
+<span class="text-xs text-[#71717a]">Sector Galería</span>
+</div>
+<p class="text-xs text-[#71717a]">
+            4,9 <span class="text-[#f59e0b]">★</span> · (110+) · 25-40 min · Cuidado animal
+          </p>
+<p class="text-xs text-[#71717a]">
+            Envío gratis desde $ 30.000
+          </p>
+</div>
+</article>
+<!-- Tienda 4: Asadero & Fogón Riosuceño -->
+<article class="bg-white rounded-[16px] p-3.5 shadow-[0_2px_8px_rgba(23,23,23,0.04)] space-y-3">
+<div class="relative w-full aspect-[4/3] rounded-[12px] overflow-hidden bg-[#f4f4f5]">
+<img class="w-full h-full object-cover" data-alt="Traditional charcoal grill rotisserie restaurant in Caldas Colombia serving roasted chicken and local dishes warm atmosphere" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCTL3r6aV_A7u8bW7S2At1mvRzF0TS_8FjeYoxWNB-Zjk5YWW-05E0cIsK0QPu5Mg9jxdjBY4Ea1HGFDT6EDsU81TOAGHYGvc8UEQ62BsRtGCJi_pDfQ5oU7edWMoVLkhQcSbrR5plR1CCHbzYJ4jCnXBlZLWklPrNlDbhtIjaKzIamFm3N2uKtYxqNu9fAvLMiZA8OvRlvtmWl3g1e34406WNTDAfo3gT1lEjoAKpE">
+<span class="absolute top-2.5 left-2.5 bg-white text-[#171717] text-[11px] font-bold px-2 py-0.5 rounded-full shadow-sm">
+            Tradición familiar
+          </span>
+<button aria-label="Favorito" class="absolute top-2.5 right-2.5 w-8 h-8 rounded-full bg-white/90 backdrop-blur-sm flex items-center justify-center text-[#171717] active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-[18px]">favorite</span>
+</button>
+</div>
+<div class="space-y-1">
+<div class="flex items-center justify-between">
+<h3 class="font-headline font-semibold text-base text-[#171717] truncate">Asadero &amp; Fogón Riosuceño</h3>
+<span class="text-xs text-[#71717a]">Av. El Libertador</span>
+</div>
+<p class="text-xs text-[#71717a]">
+            4,8 <span class="text-[#f59e0b]">★</span> · (450+) · 30-45 min · Comida típica
+          </p>
+<p class="text-xs text-[#71717a]">
+            Envío $ 3.000 · Listo en caliente
+          </p>
+</div>
+</article>
+</div>
+</section>
+</div></main>
+<!-- 8. BOTTOM NAVIGATION BAR (Shared Component Anchor) -->
+<!-- Prohibited border lines resolved via subtle elevation; active item: Explorar -->
+<nav aria-label="Navegación principal" class="fixed bottom-0 left-0 right-0 max-w-[420px] mx-auto z-50 flex items-center justify-around h-16 px-2 bg-white shadow-[0_-2px_8px_rgba(23,23,23,0.04)]">
+<!-- Tab 1: Inicio -->
+<a class="flex flex-col items-center justify-center text-[#71717a] font-normal hover:text-[#171717] transition-colors active:scale-95 duration-150 flex-1" href="#">
+<span class="material-symbols-outlined text-[22px]" data-icon="home">home</span>
+<span class="font-headline text-xs font-semibold mt-0.5">Inicio</span>
+</a>
+<!-- Tab 2: Explorar (ACTIVE STATE: ink text + orange dot #f2460d) -->
+<!-- Orange Accent Usage #2: Active navigation indicator dot -->
+<a class="flex flex-col items-center justify-center text-[#171717] font-bold active:scale-95 transition-transform duration-150 flex-1 relative after:content-[''] after:w-1 after:h-1 after:bg-[#f2460d] after:rounded-full after:mt-1" href="#">
+<span class="material-symbols-outlined text-[22px] fill-icon text-[#171717]" data-icon="explore">explore</span>
+<span class="font-headline text-xs font-semibold mt-0.5">Explorar</span>
+</a>
+<!-- Tab 3: Pedidos -->
+<a class="flex flex-col items-center justify-center text-[#71717a] font-normal hover:text-[#171717] transition-colors active:scale-95 duration-150 flex-1" href="#">
+<span class="material-symbols-outlined text-[22px]" data-icon="receipt_long">receipt_long</span>
+<span class="font-headline text-xs font-semibold mt-0.5">Pedidos</span>
+</a>
+<!-- Tab 4: Buscar -->
+<a class="flex flex-col items-center justify-center text-[#71717a] font-normal hover:text-[#171717] transition-colors active:scale-95 duration-150 flex-1" href="#">
+<span class="material-symbols-outlined text-[22px]" data-icon="search">search</span>
+<span class="font-headline text-xs font-semibold mt-0.5">Buscar</span>
+</a>
+<!-- Tab 5: Perfil -->
+<a class="flex flex-col items-center justify-center text-[#71717a] font-normal hover:text-[#171717] transition-colors active:scale-95 duration-150 flex-1" href="#">
+<span class="material-symbols-outlined text-[22px]" data-icon="person">person</span>
+<span class="font-headline text-xs font-semibold mt-0.5">Perfil</span>
+</a>
+</nav>
+</div>
+
+
+</body></html>

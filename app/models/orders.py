@@ -3,6 +3,7 @@ Modelos del dominio de pedidos (orders).
 """
 
 from datetime import datetime, timezone
+from sqlalchemy import text
 from app.models import db, AwareDateTime
 
 
@@ -29,6 +30,18 @@ class Order(db.Model):
     # del mismo pedido (doble tap, respuesta perdida en red) no cree duplicados.
     # Única por restaurante; NULL = flujo viejo sin clave (backward compatible).
     idempotency_key = db.Column(db.String(64), nullable=True)
+    # M2 (VLZ-49): columnas del canal marketplace, todas nullable (regla D6).
+    # channel: 'qr' (legacy, default) | 'marketplace'. commission_rule_id queda
+    # aplazado a M4 porque requiere FK a commission_rules.
+    customer_id = db.Column(db.Integer, db.ForeignKey('customers.id'), nullable=True)
+    channel = db.Column(db.String(20), nullable=True, server_default='qr')
+    zone_id = db.Column(db.Integer, db.ForeignKey('delivery_zones.id'), nullable=True)
+    delivery_address_snapshot = db.Column(db.JSON, nullable=True)
+    delivery_fee = db.Column(db.Integer, nullable=True)
+    service_fee = db.Column(db.Integer, nullable=True)
+    tip = db.Column(db.Integer, nullable=True)
+    commission_percent = db.Column(db.Numeric(5, 2), nullable=True)
+    commission_amount = db.Column(db.Integer, nullable=True)
     # Índice para las consultas del Centro de Caja (restaurant_id + paid_at).
     # Existe en la base desde la migración b5c0d1e2f3a4; se declara aquí con
     # el mismo nombre para que autogenerate no lo detecte como sobrante y lo borre.
@@ -36,6 +49,14 @@ class Order(db.Model):
         db.UniqueConstraint('restaurant_id', 'idempotency_key',
                             name='uq_orders_restaurant_idempotency'),
         db.Index('ix_orders_restaurant_paid_at', 'restaurant_id', 'paid_at'),
+        # Debe reflejar el índice parcial creado en M2d para el canal marketplace;
+        # omitirlo hace que `flask db check` sugiera borrarlo.
+        db.Index(
+            'uq_orders_marketplace_idempotency', 'customer_id', 'idempotency_key',
+            unique=True,
+            postgresql_where=text("channel = 'marketplace'"),
+            sqlite_where=text("channel = 'marketplace'"),
+        ),
     )
     # Fecha de expiración para pedidos pendientes
     expires_at = db.Column(AwareDateTime, nullable=True)
@@ -57,6 +78,10 @@ class OrderItem(db.Model):
     id = db.Column(db.Integer, primary_key=True)
     order_id = db.Column(db.Integer, db.ForeignKey('orders.id', ondelete='CASCADE'), nullable=False)
     restaurant_id = db.Column(db.Integer, db.ForeignKey('restaurants.id', ondelete='CASCADE'), nullable=True)
+    # Producto del catálogo que originó la línea. Nullable: pedidos históricos sin
+    # vínculo (se rellenan por nombre en la migración) y productos eliminados.
+    product_id = db.Column(db.Integer, db.ForeignKey('products.id', ondelete='SET NULL'),
+                           nullable=True, index=True)
     product_name = db.Column(db.String(100), nullable=False)
     product_price = db.Column(db.Integer, nullable=False)
     quantity = db.Column(db.Integer, default=1, nullable=False)
@@ -66,6 +91,7 @@ class OrderItem(db.Model):
     # Relación con Order
     order = db.relationship('Order', backref=db.backref('items', lazy=True, cascade='all, delete-orphan'))
     restaurant = db.relationship('Restaurant', backref=db.backref('order_items', lazy=True, cascade='all, delete-orphan'))
+    product = db.relationship('Product', backref=db.backref('order_items', lazy=True))
 
     def __repr__(self):
         return f'<OrderItem {self.product_name} x{self.quantity}>'

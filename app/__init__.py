@@ -249,6 +249,7 @@ def create_app():
     from .routes.reservations import reservations_bp
     from .routes.api_email import api_email_bp
     from .routes.api_webhooks import api_webhooks_bp
+    from .routes.api_marketplace import api_marketplace_bp
     from .routes.rewards import rewards_bp
     from .routes.employees import employees_bp, employee_portal_bp
     from .routes.health import health_bp
@@ -274,6 +275,7 @@ def create_app():
     app.register_blueprint(reservations_bp)
     app.register_blueprint(api_email_bp)
     app.register_blueprint(api_webhooks_bp)
+    app.register_blueprint(api_marketplace_bp)
     app.register_blueprint(rewards_bp)
     app.register_blueprint(employees_bp)
     app.register_blueprint(employee_portal_bp)

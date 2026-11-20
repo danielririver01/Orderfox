@@ -1,0 +1,458 @@
+<!DOCTYPE html><html class="light" lang="es"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport">
+<title>Tu Carrito | Velzia Marketplace Riosucio</title>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              accent: '#f2460d',
+              ink: '#171717',
+              muted: '#71717a',
+              canvas: '#fbf8ff',
+              border: '#e4e4e7',
+              surface: '#ffffff',
+              neutralchip: '#f4f4f5'
+            }
+          },
+          borderRadius: {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "2xl": "1rem",
+            "3xl": "1.5rem",
+            "full": "9999px"
+          },
+          fontFamily: {
+            headline: ["Plus Jakarta Sans", "sans-serif"],
+            display: ["Plus Jakarta Sans", "sans-serif"],
+            body: ["Plus Jakarta Sans", "sans-serif"],
+            label: ["Plus Jakarta Sans", "sans-serif"]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #fbf8ff;
+      color: #171717;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      display: inline-block;
+      vertical-align: middle;
+      line-height: 1;
+    }
+    .fill-icon {
+      font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<meta content="mobile_tab" name="shell-type"><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-[#fbf8ff] text-[#171717] min-h-screen pb-36 antialiased selection:bg-orange-100 selection:text-orange-900">
+<!-- TOP BAR INSTITUCIONAL (Shared Component Specification) -->
+<header class="sticky top-0 z-40 w-full flex items-center justify-between px-4 h-14 bg-white border-b border-zinc-200">
+<div class="flex items-center gap-1.5 cursor-pointer active:scale-95 transition-transform duration-150">
+<span class="material-symbols-outlined text-zinc-900 text-[20px]" data-icon="location_on">location_on</span>
+<span class="font-headline text-sm font-bold tracking-tight text-zinc-900 truncate max-w-[200px]">Cra. 15 #18-20, Riosucio</span>
+<span class="material-symbols-outlined text-zinc-500 text-[18px]" data-icon="expand_more">expand_more</span>
+</div>
+<div class="flex items-center gap-3">
+<!-- HOTS Entry -->
+<button aria-label="Beneficios HOTS" class="w-8 h-8 rounded-full flex items-center justify-center text-zinc-700 hover:text-zinc-900 transition-colors" type="button">
+<span class="material-symbols-outlined text-[20px]" data-icon="diamond">diamond</span>
+</button>
+<!-- Cart Icon with Accent Badge [ACENTO #1/5] -->
+<div class="relative flex items-center justify-center w-8 h-8">
+<span class="material-symbols-outlined text-zinc-900 text-[22px]" data-icon="shopping_bag">shopping_bag</span>
+<!-- Badge naranja controlado: Máximo 5 apariciones en pantalla -->
+<span class="absolute -top-1 -right-1 bg-[#f2460d] text-white text-[11px] font-extrabold w-4 h-4 rounded-full flex items-center justify-center leading-none">
+          3
+        </span>
+</div>
+</div>
+</header>
+<!-- MAIN CANVAS CONTAINER -->
+<main class="max-w-md mx-auto px-4 pt-3 pb-8"><div class="flex flex-col w-full pb-8">
+<!-- Tarjeta de Estado del Pedido -->
+<div class="bg-white rounded-2xl shadow-sm p-4 mb-4">
+<div class="flex items-center justify-between gap-3 pb-3">
+<div class="flex items-center gap-2.5 min-w-0">
+<span class="flex h-7 w-7 items-center justify-center rounded-full bg-emerald-50 text-emerald-600">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &quot;FILL&quot; 1;">check_circle</span>
+</span>
+<div class="min-w-0">
+<span class="inline-block text-[11px] font-bold uppercase tracking-wider text-emerald-700 bg-emerald-100/70 px-2 py-0.5 rounded-full">
+            Pedido Confirmado
+          </span>
+<p class="font-headline text-xs font-semibold text-zinc-500 mt-0.5">Pedido #VZ-8492</p>
+</div>
+</div>
+<a class="h-8 px-3 rounded-full bg-zinc-100 hover:bg-zinc-200 text-zinc-800 text-xs font-semibold flex items-center gap-1 transition-colors" href="#">
+<span class="material-symbols-outlined text-[16px]">support_agent</span>
+<span class="">Ayuda</span>
+</a>
+</div>
+<div class="pt-2">
+<h1 class="font-headline text-lg font-bold text-zinc-900 leading-snug">
+        En camino hacia tu dirección
+      </h1>
+<p class="font-body text-xs text-zinc-500 mt-0.5">
+        Asadero &amp; Fogón Riosuceño · Entrega estimada: 35–50 min
+      </p>
+</div>
+<!-- Beneficio de envío gratuito asumido por Velzia -->
+
+</div>
+<!-- Vista Cartográfica y de Ruta Urbana (Riosucio, Caldas) -->
+<div class="relative w-full h-56 bg-zinc-100 rounded-3xl overflow-hidden shadow-sm mb-4">
+<!-- Base del Mapa Vectorial Urbano -->
+<svg class="w-full h-full object-cover" fill="none" viewBox="0 0 400 240" xmlns="http://www.w3.org/2000/svg">
+<!-- Fondo Topográfico Suave -->
+<rect fill="#f4f4f5" height="240" width="400"></rect>
+<!-- Manzanas y Espacios Urbanos -->
+<rect fill="#e4e4e7" height="60" rx="8" width="80" x="20" y="20"></rect>
+<rect fill="#e4e4e7" height="50" rx="8" width="110" x="120" y="20"></rect>
+<rect fill="#e4e4e7" height="55" rx="8" width="130" x="250" y="15"></rect>
+<rect fill="#e4e4e7" height="80" rx="8" width="70" x="20" y="100"></rect>
+<!-- Parque de La Candelaria (Área Verde) -->
+<rect fill="#dcfce7" height="75" rx="10" width="120" x="110" y="90"></rect>
+<text fill="#166534" font-family="Plus Jakarta Sans" font-size="9" font-weight="700" text-anchor="middle" x="170" y="132">
+        Parque de La Candelaria
+      </text>
+<!-- Manzanas Sur -->
+<rect fill="#e4e4e7" height="75" rx="8" width="130" x="250" y="90"></rect>
+<rect fill="#e4e4e7" height="35" rx="8" width="180" x="30" y="195"></rect>
+<rect fill="#e4e4e7" height="45" rx="8" width="150" x="230" y="185"></rect>
+<!-- Malla Vial: Calles y Carreras de Riosucio -->
+<path d="M 0 85 L 400 85" stroke="#ffffff" stroke-linecap="round" stroke-width="12"></path>
+<path d="M 0 175 L 400 175" stroke="#ffffff" stroke-linecap="round" stroke-width="14"></path>
+<path d="M 100 0 L 100 240" stroke="#ffffff" stroke-linecap="round" stroke-width="12"></path>
+<path d="M 240 0 L 240 240" stroke="#ffffff" stroke-linecap="round" stroke-width="14"></path>
+<path d="M 330 0 L 330 240" stroke="#ffffff" stroke-linecap="round" stroke-width="10"></path>
+<!-- Indicadores de Nomenclatura Local -->
+<text fill="#71717a" font-family="Plus Jakarta Sans" font-size="8" font-weight="600" x="244" y="232">Cra. 15</text>
+<text fill="#71717a" font-family="Plus Jakarta Sans" font-size="8" font-weight="600" x="12" y="172">Calle 18</text>
+<!-- Trazo de Ruta del Repartidor -->
+<path d="M 60 70 L 100 70 L 100 175 L 240 175 L 240 120" stroke="#f2460d" stroke-dasharray="6 4" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path>
+<!-- Marcador 1: Restaurante (Asadero & Fogón Riosuceño) -->
+<circle cx="60" cy="70" fill="#ffffff" filter="drop-shadow(0 2px 4px rgba(0,0,0,0.15))" r="10"></circle>
+<circle cx="60" cy="70" fill="#171717" r="6"></circle>
+<!-- Marcador 2: Destino (Cra. 15 #18-20) -->
+<circle cx="240" cy="120" fill="#171717" filter="drop-shadow(0 2px 4px rgba(0,0,0,0.2))" r="10"></circle>
+<circle cx="240" cy="120" fill="#ffffff" r="4"></circle>
+</svg>
+<!-- Marcador Dinámico: Repartidor en Ruta -->
+<div class="absolute left-[175px] top-[148px] -translate-x-1/2 -translate-y-1/2 flex items-center justify-center">
+<span class="absolute w-10 h-10 rounded-full bg-orange-400/30 animate-ping"></span>
+<div class="relative w-8 h-8 rounded-full bg-[#f2460d] text-white flex items-center justify-center shadow-lg border-2 border-white">
+<span class="material-symbols-outlined text-[18px]">two_wheeler</span>
+</div>
+</div>
+<!-- Etiqueta Flotante de ETA -->
+<div class="bg-white rounded-2xl shadow-sm p-4 mb-4">
+<div class="flex items-start gap-3.5">
+<div class="w-12 h-12 rounded-full bg-zinc-100 flex items-center justify-center flex-shrink-0 text-zinc-600 border border-zinc-200">
+<span class="material-symbols-outlined text-[24px]">shield_person</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center gap-1.5">
+<h2 class="font-headline text-sm font-bold text-zinc-900 truncate">Repartidor Velzia #R-412</h2>
+<span class="material-symbols-outlined text-emerald-600 text-[16px]" style="font-variation-settings: &quot;FILL&quot; 1;" title="Flota Oficial Verificada">verified</span>
+</div>
+<p class="font-body text-xs text-zinc-500 mt-0.5 truncate">Identidad protegida · Flota verificada Riosucio</p>
+<div class="mt-2.5 bg-zinc-100 rounded-xl p-2.5 flex items-start gap-2 text-zinc-600 text-[11px] leading-snug">
+<span class="material-symbols-outlined text-zinc-500 text-[16px] flex-shrink-0 mt-0.5">lock</span>
+<p class="font-body">Por seguridad vial y concentración en ruta, el contacto directo está restringido. Tu pedido avanza con rastreo GPS activo.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Referencia de Destino Flotante -->
+<div class="bg-white rounded-2xl shadow-sm p-4 mb-4 border border-zinc-200">
+<div class="flex items-center justify-between mb-2.5">
+<div class="flex items-center gap-2">
+<span class="flex h-6 w-6 items-center justify-center rounded-full bg-orange-50/80 text-[#f2460d]">
+<span class="material-symbols-outlined text-[16px]">crisis_alert</span>
+</span>
+<h3 class="font-headline text-xs font-bold uppercase tracking-wider text-zinc-700">
+        Asistencia Crítica / Botón de Pánico
+      </h3>
+</div>
+<span class="text-[10px] font-bold uppercase tracking-wider text-zinc-500 bg-zinc-100 px-2 py-0.5 rounded-full">
+      1 solo uso
+    </span>
+</div>
+<div class="space-y-2.5">
+<div class="flex items-center justify-between text-xs bg-zinc-100 rounded-xl px-3 py-2 text-zinc-600">
+<span class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[15px] text-zinc-500">timer</span>
+<span class="">Condición requerida:</span>
+</span>
+<span class="font-semibold text-zinc-800">Retraso &gt; 4 horas</span>
+</div>
+<div class="flex items-center justify-between text-[11px] px-1 text-zinc-500">
+<span class="">Tiempo transcurrido del pedido:</span>
+<span class="font-bold text-zinc-700 tabular-nums">23 min transcurridos</span>
+</div>
+<button class="w-full py-2.5 px-4 rounded-xl bg-zinc-100 text-zinc-400 text-xs font-bold flex items-center justify-center gap-2 cursor-not-allowed border border-zinc-200" disabled="" type="button">
+<span class="material-symbols-outlined text-[16px]">lock_clock</span>
+<span class="">Reportar emergencia / Pedido perdido (Bloqueado)</span>
+</button>
+<p class="text-[11px] text-zinc-500 leading-snug px-1">
+      Uso único y reservado para casos extremos o retrasos críticos mayores a 4 horas. Al activarse, alerta de inmediato con máxima prioridad a la central operativa local de Velzia.
+    </p>
+</div>
+</div><div class="absolute bottom-3 right-3 bg-white/95 backdrop-blur-sm rounded-xl py-1.5 px-2.5 shadow-md flex items-center gap-1.5 text-zinc-800 text-[11px] font-semibold">
+<span class="material-symbols-outlined text-zinc-700 text-[15px]">home</span>
+<span class="">Cra. 15 #18-20</span>
+</div>
+</div>
+<!-- Ficha del Repartidor Local de Riosucio -->
+
+<!-- Stepper / Línea de Tiempo del Pedido -->
+<div class="bg-white rounded-2xl shadow-sm p-4 mb-4">
+<h3 class="font-headline text-xs font-bold uppercase tracking-wider text-zinc-500 mb-3.5">
+      Estado de preparación
+    </h3>
+<div class="space-y-4 relative before:absolute before:left-3.5 before:top-2 before:bottom-3 before:w-0.5 before:bg-zinc-100">
+<!-- Paso 1 -->
+<div class="flex items-start gap-3 relative">
+<div class="w-7 h-7 rounded-full bg-emerald-500 text-white flex items-center justify-center flex-shrink-0 z-10">
+<span class="material-symbols-outlined text-[16px]">check</span>
+</div>
+<div class="flex-1 flex items-center justify-between min-w-0 pt-0.5">
+<div>
+<p class="font-headline text-xs font-bold text-zinc-900">Pedido recibido</p>
+<p class="font-body text-[11px] text-zinc-500">Confirmado por el restaurante</p>
+</div>
+<span class="font-body text-xs text-zinc-500 tabular-nums">12:42 pm</span>
+</div>
+</div>
+<!-- Paso 2 -->
+<div class="flex items-start gap-3 relative">
+<div class="w-7 h-7 rounded-full bg-emerald-500 text-white flex items-center justify-center flex-shrink-0 z-10">
+<span class="material-symbols-outlined text-[16px]">check</span>
+</div>
+<div class="flex-1 flex items-center justify-between min-w-0 pt-0.5">
+<div>
+<p class="font-headline text-xs font-bold text-zinc-900">En preparación en el fogón</p>
+<p class="font-body text-[11px] text-zinc-500">Asado a fuego vivo y empacado</p>
+</div>
+<span class="font-body text-xs text-zinc-500 tabular-nums">12:48 pm</span>
+</div>
+</div>
+<!-- Paso 3 (Activo) -->
+<div class="flex items-start gap-3 relative">
+<div class="w-7 h-7 rounded-full bg-[#f2460d] text-white flex items-center justify-center flex-shrink-0 z-10 shadow-sm">
+<span class="material-symbols-outlined text-[16px] animate-pulse">two_wheeler</span>
+</div>
+<div class="flex-1 flex items-center justify-between min-w-0 pt-0.5">
+<div>
+<p class="font-headline text-xs font-bold text-zinc-900 flex items-center gap-1.5">
+<span class="">Repartidor en camino</span>
+<span class="h-2 w-2 rounded-full bg-[#f2460d] animate-ping inline-block"></span>
+</p>
+<p class="font-body text-[11px] text-zinc-600 font-medium">Rumbo a Cra. 15 #18-20</p>
+</div>
+<span class="font-body text-xs font-semibold text-zinc-900 tabular-nums">1:02 pm</span>
+</div>
+</div>
+<!-- Paso 4 (Pendiente) -->
+<div class="flex items-start gap-3 relative">
+<div class="w-7 h-7 rounded-full bg-zinc-100 text-zinc-400 flex items-center justify-center flex-shrink-0 z-10">
+<span class="material-symbols-outlined text-[16px]">home</span>
+</div>
+<div class="flex-1 flex items-center justify-between min-w-0 pt-0.5">
+<div>
+<p class="font-headline text-xs font-medium text-zinc-400">Entregado en tu puerta</p>
+<p class="font-body text-[11px] text-zinc-400">¡Buen provecho!</p>
+</div>
+<span class="font-body text-xs text-zinc-400 tabular-nums">Pendiente</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Detalles de Entrega y Pago -->
+<div class="bg-white rounded-2xl shadow-sm p-4 mb-4 space-y-3.5">
+<h3 class="font-headline text-xs font-bold uppercase tracking-wider text-zinc-500">
+      Datos de entrega y pago
+    </h3>
+<!-- Dirección -->
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-zinc-600 text-[20px] mt-0.5">pin_drop</span>
+<div class="min-w-0">
+<p class="font-headline text-xs font-bold text-zinc-900">Cra. 15 #18-20, Riosucio</p>
+<p class="font-body text-xs text-zinc-500 mt-0.5">Indicaciones: Tocar timbre 2B, portón café</p>
+</div>
+</div>
+<!-- Método de Pago -->
+<div class="flex items-start gap-3 pt-2">
+<span class="material-symbols-outlined text-zinc-600 text-[20px] mt-0.5">payments</span>
+<div class="min-w-0">
+<p class="font-headline text-xs font-bold text-zinc-900">Pago en efectivo contra entrega</p>
+<p class="font-body text-xs text-zinc-500 mt-0.5">
+          Total exacto: $ 68.700 (solicitó cambio para $ 100.000)
+        </p>
+</div>
+</div>
+</div>
+<!-- Resumen de Ítems Comprados -->
+<div class="bg-white rounded-2xl shadow-sm p-4 mb-4">
+<div class="flex items-center justify-between mb-3">
+<h3 class="font-headline text-xs font-bold uppercase tracking-wider text-zinc-500">
+        Resumen de productos (3)
+      </h3>
+<span class="font-headline text-xs font-bold text-zinc-700">Asadero &amp; Fogón Riosuceño</span>
+</div>
+<div class="space-y-3">
+<div class="flex items-center justify-between text-xs">
+<div class="flex items-center gap-2 min-w-0">
+<span class="font-bold text-zinc-900 tabular-nums">1x</span>
+<span class="text-zinc-700 truncate">Medio Pollo Asado Riosuceño</span>
+</div>
+<span class="font-bold text-zinc-900 tabular-nums ml-2 flex-shrink-0">$ 46.000</span>
+</div>
+<div class="flex items-center justify-between text-xs">
+<div class="flex items-center gap-2 min-w-0">
+<span class="font-bold text-zinc-900 tabular-nums">1x</span>
+<span class="text-zinc-700 truncate">Arepa de Choclo con Queso</span>
+</div>
+<span class="font-bold text-zinc-900 tabular-nums ml-2 flex-shrink-0">$ 13.200</span>
+</div>
+<div class="flex items-center justify-between text-xs">
+<div class="flex items-center gap-2 min-w-0">
+<span class="font-bold text-zinc-900 tabular-nums">1x</span>
+<span class="text-zinc-700 truncate">Jugo Natural de Maracuyá</span>
+</div>
+<span class="font-bold text-zinc-900 tabular-nums ml-2 flex-shrink-0">$ 9.500</span>
+</div>
+<!-- Desglose Financiero -->
+<div class="pt-3 space-y-1.5">
+<div class="flex justify-between text-xs text-zinc-500">
+<span class="">Subtotal</span>
+<span class="tabular-nums font-medium text-zinc-700">$ 68.700</span>
+</div>
+<div class="flex justify-between text-xs items-center">
+<span class="text-zinc-500">Domicilio local</span>
+<div class="flex items-center gap-1.5">
+<span class="line-through text-zinc-400 tabular-nums">$ 3.500</span>
+<span class="text-emerald-600 font-bold uppercase tracking-tight text-[11px]">GRATIS (Velzia)</span>
+</div>
+</div>
+<div class="flex justify-between text-sm font-bold text-zinc-900 pt-2">
+<span class="">Total a pagar</span>
+<span class="tabular-nums text-base">$ 68.700</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Ayuda y Soporte Local -->
+<div class="bg-white rounded-2xl shadow-sm p-4 mb-4 border border-zinc-200">
+<div class="flex items-center justify-between mb-2.5">
+<div class="flex items-center gap-2">
+<span class="flex h-6 w-6 items-center justify-center rounded-full bg-orange-50/80 text-[#f2460d]">
+<span class="material-symbols-outlined text-[16px]">crisis_alert</span>
+</span>
+<h3 class="font-headline text-xs font-bold uppercase tracking-wider text-zinc-700">
+        Asistencia Crítica / Botón de Pánico
+      </h3>
+</div>
+<span class="text-[10px] font-bold uppercase tracking-wider text-zinc-500 bg-zinc-100 px-2 py-0.5 rounded-full">
+      1 solo uso
+    </span>
+</div>
+<div class="space-y-2.5">
+<div class="flex items-center justify-between text-xs bg-zinc-100 rounded-xl px-3 py-2 text-zinc-600">
+<span class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[15px] text-zinc-500">timer</span>
+<span class="">Condición requerida:</span>
+</span>
+<span class="font-semibold text-zinc-800">Retraso &gt; 4 horas</span>
+</div>
+<div class="flex items-center justify-between text-[11px] px-1 text-zinc-500">
+<span class="">Tiempo transcurrido del pedido:</span>
+<span class="font-bold text-zinc-700 tabular-nums">23 min transcurridos</span>
+</div>
+<button class="w-full py-2.5 px-4 rounded-xl bg-zinc-100 text-zinc-400 text-xs font-bold flex items-center justify-center gap-2 cursor-not-allowed border border-zinc-200" disabled="" type="button">
+<span class="material-symbols-outlined text-[16px]">lock_clock</span>
+<span class="">Reportar emergencia / Pedido perdido (Bloqueado)</span>
+</button>
+<p class="text-[11px] text-zinc-500 leading-snug px-1">
+      Uso único y reservado para casos extremos o retrasos críticos mayores a 4 horas. Al activarse, alerta de inmediato con máxima prioridad a la central operativa local de Velzia.
+    </p>
+</div>
+</div><div class="text-center pt-1 pb-4">
+<button class="text-xs font-bold text-zinc-600 hover:text-zinc-900 inline-flex items-center gap-1.5 py-2 px-4 rounded-full bg-zinc-100 hover:bg-zinc-200 transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px]">contact_support</span>
+<span class="">¿Necesitas ayuda con este pedido?</span>
+</button>
+</div>
+</div></main>
+<!-- STICKY BOTTOM CHECKOUT SUMMARY (Level 3 Elevation) -->
+<div class="fixed bottom-16 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-[#e4e4e7] px-4 py-2.5 shadow-[0_-8px_24px_rgba(23,23,23,0.08)]">
+<div class="max-w-md mx-auto flex items-center justify-between gap-4">
+<div>
+<p class="text-[11px] font-semibold uppercase tracking-wider text-[#71717a]">Total a pagar</p>
+<p class="text-lg font-extrabold text-[#171717] tabular-nums leading-tight">$ 68.700</p>
+</div>
+<!-- CTA Principal de Confirmación [ACENTO #5/5 - LÍMITE ESTRICTO CUMPLIDO] -->
+<button class="flex-1 max-w-[220px] h-12 bg-[#f2460d] text-white rounded-full font-bold text-sm tracking-tight flex items-center justify-center gap-1.5 active:scale-98 transition-transform shadow-md" type="button">
+<span class="">Confirmar pedido</span>
+<span class="material-symbols-outlined text-[18px]" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- BOTTOM NAVIGATION BAR (Shared Component Specification) -->
+<nav class="fixed bottom-0 w-full z-50 flex items-center justify-around h-16 px-2 bg-white border-t border-zinc-200 pb-safe shadow-[0_-2px_8px_rgba(23,23,23,0.04)]">
+<!-- Inicio -->
+<a class="flex flex-col items-center justify-center text-zinc-500 hover:text-zinc-900 font-normal transition-colors active:scale-95 duration-150" href="#">
+<span class="material-symbols-outlined text-[22px]" data-icon="home">home</span>
+<span class="font-headline text-xs font-semibold mt-0.5">Inicio</span>
+</a>
+<!-- Explorar -->
+<a class="flex flex-col items-center justify-center text-zinc-500 hover:text-zinc-900 font-normal transition-colors active:scale-95 duration-150" href="#">
+<span class="material-symbols-outlined text-[22px]" data-icon="explore">explore</span>
+<span class="font-headline text-xs font-semibold mt-0.5">Explorar</span>
+</a>
+<!-- Pedidos (ACTIVO: Proceso de compra actual en marcha) -->
+<a class="flex flex-col items-center justify-center text-zinc-900 font-bold relative after:content-[''] after:w-1 after:h-1 after:bg-orange-600 after:rounded-full after:mt-1 active:scale-95 duration-150" href="#">
+<span class="material-symbols-outlined text-[22px] fill-icon" data-icon="receipt_long">receipt_long</span>
+<span class="font-headline text-xs font-semibold">Pedidos</span>
+</a>
+<!-- Buscar -->
+<a class="flex flex-col items-center justify-center text-zinc-500 hover:text-zinc-900 font-normal transition-colors active:scale-95 duration-150" href="#">
+<span class="material-symbols-outlined text-[22px]" data-icon="search">search</span>
+<span class="font-headline text-xs font-semibold mt-0.5">Buscar</span>
+</a>
+<!-- Perfil -->
+<a class="flex flex-col items-center justify-center text-zinc-500 hover:text-zinc-900 font-normal transition-colors active:scale-95 duration-150" href="#">
+<span class="material-symbols-outlined text-[22px]" data-icon="person">person</span>
+<span class="font-headline text-xs font-semibold mt-0.5">Perfil</span>
+</a>
+</nav>
+
+
+</body></html>

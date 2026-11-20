@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+
+<html lang="es"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_stack" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100vw;margin:0;padding:0;}body{overscroll-behavior:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"surface":"#fbf8ff","surface-tint":"#b12d00","inverse-primary":"#ffb5a0","on-secondary-container":"#636262","secondary-fixed":"#e5e2e1","on-secondary":"#ffffff","on-tertiary":"#ffffff","primary-fixed":"#ffdbd1","on-tertiary-container":"#f7fff2","surface-bright":"#fbf8ff","surface-container-highest":"#e3e1ec","tertiary-container":"#00873a","on-secondary-fixed-variant":"#474746","secondary-fixed-dim":"#c8c6c5","surface-container-low":"#f4f2fd","surface-container-lowest":"#ffffff","tertiary-fixed":"#7ffc97","surface-container-high":"#e8e7f1","outline":"#916f67","background":"#fbf8ff","on-secondary-fixed":"#1c1b1b","surface-container":"#eeedf7","on-primary":"#ffffff","on-surface":"#1a1b22","error":"#ba1a1a","surface-dim":"#dad9e3","primary-fixed-dim":"#ffb5a0","tertiary-fixed-dim":"#62df7d","primary-container":"#d83900","inverse-on-surface":"#f1effa","error-container":"#ffdad6","tertiary":"#006b2c","on-background":"#1a1b22","on-primary-fixed":"#3b0900","primary":"#ad2c00","on-primary-fixed-variant":"#872000","on-surface-variant":"#5c4038","inverse-surface":"#2f3038","secondary-container":"#e2dfde","outline-variant":"#e5beb3","on-error":"#ffffff","on-tertiary-fixed-variant":"#005320","secondary":"#5f5e5e","on-tertiary-fixed":"#002109","on-primary-container":"#fffbff","on-error-container":"#93000a","surface-variant":"#e3e1ec"},borderRadius:{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},spacing:{"space-xs":"0.25rem","space-lg":"1rem","gutter":"1rem","margin":"1rem","space-xl":"1.5rem","space-md":"0.75rem","space-sm":"0.5rem"},fontFamily:{"body-sm":["Plus Jakarta Sans"],"headline-xl":["Plus Jakarta Sans"],"label-lg":["Plus Jakarta Sans"],"headline-lg":["Plus Jakarta Sans"],"price-md":["Plus Jakarta Sans"],"body-md":["Plus Jakarta Sans"],"body-lg":["Plus Jakarta Sans"],"headline-sm":["Plus Jakarta Sans"],"headline-md":["Plus Jakarta Sans"],"label-md":["Plus Jakarta Sans"],"price-lg":["Plus Jakarta Sans"],"label-sm":["Plus Jakarta Sans"]},fontSize:{"body-sm":["12px",{"lineHeight":"16px","letterSpacing":"0.01em","fontWeight":"400"}],"headline-xl":["32px",{"lineHeight":"40px","letterSpacing":"-0.02em","fontWeight":"800"}],"label-lg":["15px",{"lineHeight":"20px","letterSpacing":"0.005em","fontWeight":"700"}],"headline-lg":["24px",{"lineHeight":"32px","letterSpacing":"-0.015em","fontWeight":"700"}],"price-md":["15px",{"lineHeight":"20px","letterSpacing":"0em","fontWeight":"700"}],"body-md":["14px",{"lineHeight":"20px","letterSpacing":"0em","fontWeight":"400"}],"body-lg":["16px",{"lineHeight":"24px","letterSpacing":"0em","fontWeight":"400"}],"headline-sm":["18px",{"lineHeight":"24px","letterSpacing":"-0.005em","fontWeight":"600"}],"headline-md":["20px",{"lineHeight":"28px","letterSpacing":"-0.01em","fontWeight":"700"}],"label-md":["13px",{"lineHeight":"18px","letterSpacing":"0.01em","fontWeight":"600"}],"price-lg":["18px",{"lineHeight":"24px","letterSpacing":"-0.01em","fontWeight":"800"}],"label-sm":["11px",{"lineHeight":"14px","letterSpacing":"0.02em","fontWeight":"600"}]}}}};</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface font-body-md text-body-md text-on-surface flex flex-col min-h-screen"><header class="fixed top-0 w-full z-50 pt-safe bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-16 px-margin flex items-center justify-between"><div class="flex items-center gap-space-sm"><button aria-label="Volver o cerrar" class="w-11 h-11 -ml-space-xs flex items-center justify-center rounded-full text-on-surface hover:bg-surface-container active:scale-95 transition-all" onclick="history.back()" type="button"><span class="material-symbols-outlined text-[24px]">close</span></button><h1 class="font-headline-sm text-headline-sm text-on-surface truncate">Pedido Confirmado</h1></div><div class="flex items-center gap-space-sm"><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="flex flex-col relative w-full pt-16 pb-safe bg-surface flex-1"><div class="flex flex-col w-full pb-8">
+<!-- Celebration Glow Header / Hero Icon -->
+<div class="relative px-margin pt-4 pb-2 flex flex-col items-center text-center">
+<div class="relative mb-3 flex items-center justify-center">
+<div class="w-20 h-20 rounded-full bg-primary flex items-center justify-center shadow-lg shadow-primary/25">
+<span class="material-symbols-outlined text-[44px] text-on-primary" style="font-variation-settings: 'FILL' 1;">check</span>
+</div>
+<div class="absolute -top-1 -right-1 w-6 h-6 rounded-full bg-tertiary-container flex items-center justify-center text-on-tertiary shadow-sm">
+<span class="material-symbols-outlined text-[14px]">done_all</span>
+</div>
+</div>
+<div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-fixed text-on-primary-fixed mb-2.5">
+<span class="material-symbols-outlined text-[15px]">tag</span>
+<span class="font-label-md text-label-md tracking-wider">#VZ-5028</span>
+</div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">¡Tu pedido fue confirmado!</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1 max-w-[280px]">
+      El pedido fue recibido y está a la espera de confirmación por el restaurante.
+    </p>
+<!-- Payment Badge -->
+<div class="mt-3.5 inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-surface-container-low text-on-surface">
+<span class="material-symbols-outlined text-tertiary text-[18px]" style="font-variation-settings: 'FILL' 1;">verified_user</span>
+<span class="font-label-sm text-label-sm">Pago exitoso a través de Mercado Pago</span>
+</div>
+</div>
+<div class="px-margin flex flex-col gap-4 mt-2">
+<!-- Restaurant Information Banner -->
+<div class="rounded-xl bg-surface-container-lowest p-3.5 shadow-sm flex items-center gap-3">
+<div class="w-12 h-12 rounded-lg bg-surface-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary text-[24px]">ramen_dining</span>
+</div>
+<div class="flex-1 min-w-0">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider block">Restaurante</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface truncate">Ramen House Riosucio</h3>
+</div>
+</div>
+<!-- Mode Selector Tabs (Domicilio vs Recogida) -->
+<div class="rounded-xl bg-surface-container-low p-1 flex items-center">
+<button class="flex-1 py-2 rounded-lg font-label-md text-label-md bg-surface-container-lowest text-on-surface shadow-sm transition-all flex items-center justify-center gap-1.5" id="tab-delivery" onclick="switchMethod('delivery')" type="button">
+<span class="material-symbols-outlined text-[18px]">moped</span>
+<span>Domicilio</span>
+</button>
+<button class="flex-1 py-2 rounded-lg font-label-md text-label-md text-on-surface-variant transition-all flex items-center justify-center gap-1.5" id="tab-pickup" onclick="switchMethod('pickup')" type="button">
+<span class="material-symbols-outlined text-[18px]">storefront</span>
+<span>Recogida en local</span>
+</button>
+</div>
+<!-- Fulfillment Section: Domicilio (Default Active) -->
+<div class="flex flex-col gap-3" id="content-delivery">
+<div class="rounded-xl bg-surface-container-lowest p-4 shadow-sm">
+<div class="flex items-start gap-3">
+<div class="w-9 h-9 rounded-full bg-surface-container flex items-center justify-center shrink-0 text-primary">
+<span class="material-symbols-outlined text-[20px]">location_on</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface">Dirección de entrega</span>
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface-variant">Confirmada</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface mt-1">Carrera 7 # 9–42, Barrio San Sebastián</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Riosucio, Caldas</p>
+</div>
+</div>
+<div class="mt-4 pt-3.5 bg-surface-container-low rounded-lg p-3 flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary text-[20px]">schedule</span>
+<div class="text-left">
+<p class="font-label-sm text-label-sm text-on-surface">Estado inicial</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Te notificaremos cuando el comercio apruebe la orden.</p>
+</div>
+</div>
+</div>
+<!-- Action Button Tracking -->
+<button class="w-full h-12 rounded-xl bg-primary text-on-primary font-label-lg text-label-lg flex items-center justify-center gap-2 shadow-md shadow-primary/20 active:scale-[0.98] transition-all" type="button">
+<span class="material-symbols-outlined text-[20px]">radar</span>
+<span>Ver estado de mi pedido</span>
+</button>
+</div>
+<!-- Fulfillment Section: Recogida en local (Initially Hidden) -->
+<div class="hidden flex flex-col gap-3" id="content-pickup">
+<div class="rounded-xl bg-surface-container-lowest p-4 shadow-sm flex flex-col gap-3.5">
+<div class="flex items-start gap-3">
+<div class="w-9 h-9 rounded-full bg-surface-container flex items-center justify-center shrink-0 text-primary">
+<span class="material-symbols-outlined text-[20px]">store</span>
+</div>
+<div class="flex-1 min-w-0">
+<span class="font-label-md text-label-md text-on-surface">Punto de retiro</span>
+<p class="font-body-md text-body-md text-on-surface mt-0.5 font-semibold">Ramen House Riosucio</p>
+<p class="font-body-md text-body-md text-on-surface-variant">Calle 10 # 8–15, Plaza Principal</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Riosucio, Caldas</p>
+</div>
+</div>
+<!-- Delegation Option: Another person picks it up -->
+<div class="rounded-lg bg-surface-container-low p-3.5 flex flex-col gap-2.5">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant">group</span>
+<span class="font-label-md text-label-md text-on-surface">¿Otra persona va a recogerlo?</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+            Presenta o comparte el código único en el mostrador para autorizar la entrega sin filas.
+          </p>
+<div class="p-2.5 rounded-lg bg-surface-container-lowest flex items-center justify-between">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Código de recogida</span>
+<span class="font-headline-sm text-headline-sm text-primary tracking-wider font-extrabold">#VZ-4892</span>
+</div>
+<button class="px-3 py-1.5 rounded-lg bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm flex items-center gap-1 active:scale-95 transition-all" onclick="navigator.clipboard &amp;&amp; navigator.clipboard.writeText('#VZ-4892')" type="button">
+<span class="material-symbols-outlined text-[16px]">share</span>
+<span>Compartir código</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Action Button Tracking Pickup -->
+<button class="w-full h-12 rounded-xl bg-primary text-on-primary font-label-lg text-label-lg flex items-center justify-center gap-2 shadow-md shadow-primary/20 active:scale-[0.98] transition-all" type="button">
+<span class="material-symbols-outlined text-[20px]">qr_code_scanner</span>
+<span>Ver estado de mi pedido</span>
+</button>
+</div>
+<!-- Product Summary Accordion / Card -->
+<div class="rounded-xl bg-surface-container-lowest p-4 shadow-sm flex flex-col gap-3">
+<div class="flex items-center justify-between pb-1">
+<span class="font-label-lg text-label-lg text-on-surface">Resumen de productos</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">2 artículos</span>
+</div>
+<!-- Item 1 -->
+<div class="flex items-start justify-between gap-3 pt-2">
+<div class="flex-1 min-w-0">
+<div class="flex items-center gap-2">
+<span class="font-label-md text-label-md text-primary font-bold">1x</span>
+<span class="font-label-md text-label-md text-on-surface truncate">Shoyu Ramen</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Fideos frescos, huevo Ajitsuke extra</p>
+</div>
+<span class="font-price-md text-price-md text-on-surface shrink-0">$28.000 COP</span>
+</div>
+<!-- Item 2 -->
+<div class="flex items-start justify-between gap-3 pt-2">
+<div class="flex-1 min-w-0">
+<div class="flex items-center gap-2">
+<span class="font-label-md text-label-md text-primary font-bold">1x</span>
+<span class="font-label-md text-label-md text-on-surface truncate">Tonkotsu Ramen</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Caldo artesanal 12h, chashu</p>
+</div>
+<span class="font-price-md text-price-md text-on-surface shrink-0">$24.000 COP</span>
+</div>
+<!-- Total Breakdown -->
+<div class="mt-2 pt-3 bg-surface-container-low rounded-lg p-3 flex flex-col gap-1.5">
+<div class="flex items-center justify-between">
+<span class="font-label-lg text-label-lg text-on-surface">Total pagado</span>
+<span class="font-price-lg text-price-lg text-primary">$50.500 COP</span>
+</div>
+<div class="flex items-center gap-1.5 text-on-surface-variant">
+<span class="material-symbols-outlined text-[15px] text-tertiary">check_circle</span>
+<span class="font-label-sm text-label-sm">Total pagado exitosamente con IVA e impuestos incluidos</span>
+</div>
+</div>
+</div>
+<!-- Secondary Return Home Button -->
+<div class="pt-1 flex flex-col items-center">
+<button class="w-full h-12 rounded-xl bg-secondary-container text-on-secondary-fixed font-label-lg text-label-lg flex items-center justify-center gap-2 hover:bg-surface-container-high active:scale-[0.98] transition-all" onclick="history.back()" type="button">
+<span class="material-symbols-outlined text-[20px]">home</span>
+<span>Volver al Inicio</span>
+</button>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-3 text-center">
+        Comprobante digital enviado a tu correo registrado.
+      </p>
+</div>
+</div>
+</div>
+<script>
+  function switchMethod(method) {
+    var deliveryBtn = document.getElementById('tab-delivery');
+    var pickupBtn = document.getElementById('tab-pickup');
+    var deliveryContent = document.getElementById('content-delivery');
+    var pickupContent = document.getElementById('content-pickup');
+
+    if (method === 'delivery') {
+      deliveryBtn.className = "flex-1 py-2 rounded-lg font-label-md text-label-md bg-surface-container-lowest text-on-surface shadow-sm transition-all flex items-center justify-center gap-1.5";
+      pickupBtn.className = "flex-1 py-2 rounded-lg font-label-md text-label-md text-on-surface-variant transition-all flex items-center justify-center gap-1.5";
+      deliveryContent.classList.remove('hidden');
+      pickupContent.classList.add('hidden');
+    } else {
+      pickupBtn.className = "flex-1 py-2 rounded-lg font-label-md text-label-md bg-surface-container-lowest text-on-surface shadow-sm transition-all flex items-center justify-center gap-1.5";
+      deliveryBtn.className = "flex-1 py-2 rounded-lg font-label-md text-label-md text-on-surface-variant transition-all flex items-center justify-center gap-1.5";
+      pickupContent.classList.remove('hidden');
+      deliveryContent.classList.add('hidden');
+    }
+  }
+</script></main></body></html>

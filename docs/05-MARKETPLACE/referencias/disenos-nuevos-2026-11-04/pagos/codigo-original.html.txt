@@ -1,0 +1,328 @@
+<!DOCTYPE html><html class="light" lang="es"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport">
+<title>Tu Carrito | Velzia Marketplace Riosucio</title>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              accent: '#f2460d',
+              ink: '#171717',
+              muted: '#71717a',
+              canvas: '#fbf8ff',
+              border: '#e4e4e7',
+              surface: '#ffffff',
+              neutralchip: '#f4f4f5'
+            }
+          },
+          borderRadius: {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "2xl": "1rem",
+            "3xl": "1.5rem",
+            "full": "9999px"
+          },
+          fontFamily: {
+            headline: ["Plus Jakarta Sans", "sans-serif"],
+            display: ["Plus Jakarta Sans", "sans-serif"],
+            body: ["Plus Jakarta Sans", "sans-serif"],
+            label: ["Plus Jakarta Sans", "sans-serif"]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #fbf8ff;
+      color: #171717;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      display: inline-block;
+      vertical-align: middle;
+      line-height: 1;
+    }
+    .fill-icon {
+      font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<meta content="mobile_tab" name="shell-type"></head>
+<body class="bg-[#fbf8ff] text-[#171717] min-h-screen pb-36 antialiased selection:bg-orange-100 selection:text-orange-900">
+<!-- TOP BAR INSTITUCIONAL (Shared Component Specification) -->
+<header class="sticky top-0 z-40 w-full flex items-center justify-between px-4 h-14 bg-white border-b border-zinc-200">
+<div class="flex items-center gap-1.5 cursor-pointer active:scale-95 transition-transform duration-150">
+<span class="material-symbols-outlined text-zinc-900 text-[20px]" data-icon="location_on">location_on</span>
+<span class="font-headline text-sm font-bold tracking-tight text-zinc-900 truncate max-w-[200px]">Cra. 15 #18-20, Riosucio</span>
+<span class="material-symbols-outlined text-zinc-500 text-[18px]" data-icon="expand_more">expand_more</span>
+</div>
+<div class="flex items-center gap-3">
+<!-- HOTS Entry -->
+<button aria-label="Beneficios HOTS" class="w-8 h-8 rounded-full flex items-center justify-center text-zinc-700 hover:text-zinc-900 transition-colors" type="button">
+<span class="material-symbols-outlined text-[20px]" data-icon="diamond">diamond</span>
+</button>
+<!-- Cart Icon with Accent Badge [ACENTO #1/5] -->
+<div class="relative flex items-center justify-center w-8 h-8">
+<span class="material-symbols-outlined text-zinc-900 text-[22px]" data-icon="shopping_bag">shopping_bag</span>
+<!-- Badge naranja controlado: Máximo 5 apariciones en pantalla -->
+<span class="absolute -top-1 -right-1 bg-[#f2460d] text-white text-[11px] font-extrabold w-4 h-4 rounded-full flex items-center justify-center leading-none">
+          3
+        </span>
+</div>
+</div>
+</header>
+<!-- MAIN CANVAS CONTAINER -->
+<main class="max-w-md mx-auto px-4 pt-3 pb-8"><div class="flex flex-col w-full pb-8 space-y-5">
+<!-- Cabecera de Navegación de Checkout -->
+<div class="flex items-center justify-between pt-1">
+<div class="flex items-center gap-3">
+<button aria-label="Volver al carrito" class="w-10 h-10 rounded-full bg-white flex items-center justify-center text-[#171717] shadow-sm active:scale-95 transition-transform" type="button">
+<span class="material-symbols-outlined text-[20px]">arrow_back</span>
+</button>
+<div>
+<h1 class="font-headline text-[22px] sm:text-[24px] font-bold leading-tight text-[#171717]">Método de pago</h1>
+<p class="font-body text-xs text-[#71717a] flex items-center gap-1 mt-0.5">
+<span class="material-symbols-outlined text-[14px]">storefront</span>
+          Asadero &amp; Fogón Riosuceño
+        </p>
+</div>
+</div>
+<span class="text-[11px] font-semibold uppercase tracking-wider text-[#71717a] bg-[#f4f4f5] px-2.5 py-1 rounded-full">Paso 2 de 2</span>
+</div>
+<!-- Resumen de Entrega Inmediata -->
+<div class="bg-white rounded-2xl p-4 shadow-[0_2px_8px_rgba(23,23,23,0.04)]">
+<div class="flex items-start justify-between gap-3">
+<div class="flex items-start gap-3">
+<div class="w-10 h-10 rounded-full bg-[#f4f4f5] flex items-center justify-center shrink-0 text-[#171717] mt-0.5">
+<span class="material-symbols-outlined text-[20px]">pin_drop</span>
+</div>
+<div class="min-w-0">
+<div class="flex items-center gap-2">
+<p class="font-headline text-sm font-bold text-[#171717] truncate">Cra. 15 #18-20, Riosucio</p>
+</div>
+<p class="font-body text-xs text-[#71717a] mt-0.5">Casa · Portón café de dos alas</p>
+<div class="flex items-center gap-1.5 mt-2 text-xs font-medium text-[#71717a]">
+<span class="material-symbols-outlined text-[15px] text-[#16a34a]">schedule</span>
+<span class="">Entrega en <strong class="text-[#171717] font-semibold">25–35 min</strong></span>
+</div>
+</div>
+</div>
+<button class="text-xs font-semibold text-[#71717a] hover:text-[#171717] py-1 px-2.5 rounded-full bg-[#f4f4f5] transition-colors" type="button">
+        Cambiar
+      </button>
+</div>
+</div>
+<!-- Métodos de Pago Disponibles -->
+<section class="space-y-3">
+<div class="flex items-baseline justify-between px-0.5">
+<h2 class="font-headline text-[18px] font-bold text-[#171717]">Selecciona cómo pagar</h2>
+<span class="text-xs text-[#71717a]">Opciones de Riosucio</span>
+</div>
+<!-- Opción 1: Efectivo contra entrega (Seleccionada) -->
+<div class="bg-white rounded-2xl p-4 shadow-[0_2px_8px_rgba(23,23,23,0.04)] relative">
+<label class="flex items-start gap-3 cursor-pointer">
+<div class="relative flex items-center justify-center mt-0.5 shrink-0">
+<input checked="" class="sr-only peer" name="payment_method" type="radio" value="cash">
+<div class="w-5 h-5 rounded-full bg-white shadow-sm flex items-center justify-center peer-checked:bg-[#f2460d] transition-colors">
+<div class="w-2 h-2 rounded-full bg-white"></div>
+</div>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between">
+<span class="font-headline text-sm font-bold text-[#171717]">Efectivo contra entrega</span>
+<span class="material-symbols-outlined text-[20px] text-[#71717a]">payments</span>
+</div>
+<p class="font-body text-xs text-[#71717a] mt-0.5">Pagas al recibir en tu puerta</p>
+</div>
+</label>
+<!-- Subsección Dinámica: Vuelto / Cambio -->
+<div class="mt-3.5 pt-3 bg-[#fbf8ff] rounded-xl p-3">
+<p class="text-xs font-semibold text-[#171717] mb-2 flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[15px] text-[#71717a]">paid</span>
+          ¿Con cuánto vas a pagar? <span class="text-[#71717a] font-normal">(Para alistar cambio)</span>
+</p>
+<div class="grid grid-cols-3 gap-2">
+<button class="py-2 px-1 text-center rounded-lg bg-white shadow-sm text-xs font-bold text-[#171717] active:scale-95 transition-transform" type="button">
+            $ 80.000
+          </button>
+<button class="py-2 px-1 text-center rounded-lg bg-[#171717] text-white shadow-sm text-xs font-bold active:scale-95 transition-transform" type="button">
+            $ 100.000
+          </button>
+<button class="py-2 px-1 text-center rounded-lg bg-white shadow-sm text-xs font-medium text-[#71717a] active:scale-95 transition-transform" type="button">
+            Exacto
+          </button>
+</div>
+<p class="text-[11px] text-[#71717a] mt-2">Te llevaremos <strong class="text-[#171717]">$ 25.300</strong> de cambio en billetes limpios.</p>
+</div>
+</div>
+<!-- Opción 2: Transferencia Digital Instantánea -->
+<div class="bg-white rounded-2xl p-4 shadow-[0_2px_8px_rgba(23,23,23,0.04)]">
+<label class="flex items-start gap-3 cursor-pointer">
+<div class="relative flex items-center justify-center mt-0.5 shrink-0">
+<input class="sr-only peer" name="payment_method" type="radio" value="qr">
+<div class="w-5 h-5 rounded-full bg-white shadow-sm flex items-center justify-center peer-checked:bg-[#f2460d] transition-colors">
+<div class="w-2 h-2 rounded-full bg-white"></div>
+</div>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between gap-1">
+<div class="flex items-center gap-2">
+<span class="font-headline text-sm font-bold text-[#171717]">Nequi / Daviplata / Llave</span>
+</div>
+<span class="material-symbols-outlined text-[20px] text-[#71717a]">qr_code_2</span>
+</div>
+<div class="flex items-center gap-1.5 mt-0.5">
+<span class="text-[10px] uppercase font-bold tracking-wider px-1.5 py-0.5 bg-[#f4f4f5] text-[#171717] rounded">Sin contacto</span>
+<p class="font-body text-xs text-[#71717a] truncate">Muestras comprobante al domiciliario</p>
+</div>
+</div>
+</label>
+</div>
+<!-- Opción 3: Tarjeta Débito / Crédito -->
+<div class="bg-white rounded-2xl p-4 shadow-[0_2px_8px_rgba(23,23,23,0.04)]">
+<label class="flex items-start gap-3 cursor-pointer">
+<div class="relative flex items-center justify-center mt-0.5 shrink-0">
+<input class="sr-only peer" name="payment_method" type="radio" value="card">
+<div class="w-5 h-5 rounded-full bg-white shadow-sm flex items-center justify-center peer-checked:bg-[#f2460d] transition-colors">
+<div class="w-2 h-2 rounded-full bg-white"></div>
+</div>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between">
+<span class="font-headline text-sm font-bold text-[#171717]">Tarjeta en línea (PSE / Tarjeta)</span>
+<span class="material-symbols-outlined text-[20px] text-[#71717a]">credit_card</span>
+</div>
+<p class="font-body text-xs text-[#71717a] mt-0.5">Visa, Mastercard o débito bancario seguro</p>
+</div>
+</label>
+</div>
+<!-- Opción 4: Datáfono contra entrega -->
+<div class="bg-white rounded-2xl p-4 shadow-[0_2px_8px_rgba(23,23,23,0.04)]">
+<label class="flex items-start gap-3 cursor-pointer">
+<div class="relative flex items-center justify-center mt-0.5 shrink-0">
+<input class="sr-only peer" name="payment_method" type="radio" value="pos">
+<div class="w-5 h-5 rounded-full bg-white shadow-sm flex items-center justify-center peer-checked:bg-[#f2460d] transition-colors">
+<div class="w-2 h-2 rounded-full bg-white"></div>
+</div>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between">
+<span class="font-headline text-sm font-bold text-[#171717]">Datáfono contra entrega</span>
+<span class="material-symbols-outlined text-[20px] text-[#71717a]">point_of_sale</span>
+</div>
+<p class="font-body text-xs text-[#71717a] mt-0.5">El repartidor lleva datáfono inalámbrico</p>
+</div>
+</label>
+</div>
+</section>
+<!-- Propina Sugerida para el Domiciliario -->
+
+<!-- Notas para el Mensajero -->
+<div class="bg-white rounded-2xl p-4 shadow-[0_2px_8px_rgba(23,23,23,0.04)]">
+<div class="flex items-center justify-between">
+<label class="text-xs font-bold text-[#171717] flex items-center gap-1.5" for="order-notes">
+<span class="material-symbols-outlined text-[16px] text-[#71717a]">edit_note</span>
+        Indicación para la entrega
+      </label>
+<span class="text-[11px] text-[#71717a]">Opcional</span>
+</div>
+<div class="mt-2 bg-[#fbf8ff] rounded-xl p-2.5">
+<input class="w-full bg-transparent text-xs text-[#171717] placeholder-[#71717a] border-0 p-0 focus:ring-0" id="order-notes" placeholder="Ej: Timbrar con fuerza, dejar con doña Rosa..." type="text">
+</div>
+</div>
+<!-- Desglose de Precios Transparente (Regla Mandatoria antes de confirmación) -->
+<section class="bg-white rounded-2xl p-4 shadow-[0_2px_8px_rgba(23,23,23,0.04)] space-y-2.5">
+<h3 class="font-headline text-sm font-bold text-[#171717] mb-2">Desglose de la cuenta</h3>
+<div class="flex items-center justify-between text-xs text-[#71717a]">
+<span class="">Subtotal de productos (3)</span>
+<span class="text-[#171717] font-semibold tabular-nums">$ 68.700</span>
+</div>
+<div class="flex items-center justify-between text-xs text-[#71717a]">
+<span class="">Costo de domicilio local</span>
+<span class="text-[#171717] font-semibold tabular-nums">$ 3.000</span>
+</div>
+
+<div class="flex items-center justify-between text-xs text-[#71717a]">
+<span class="">Descuento aplicado</span>
+<span class="text-[#16a34a] font-semibold tabular-nums">-$ 0</span>
+</div>
+<div class="pt-3 mt-1 flex items-baseline justify-between bg-[#fbf8ff] rounded-xl p-3">
+<div>
+<p class="font-headline text-xs font-bold uppercase tracking-wider text-[#171717]">Total final</p>
+<p class="text-[10px] text-[#71717a]">Impuestos incluidos</p>
+</div>
+<p class="font-headline text-[20px] font-extrabold text-[#171717] tabular-nums leading-none">$ 74.700</p>
+</div>
+<p class="text-[11px] text-[#71717a] text-center pt-1">
+      Sin cargos ocultos · Precios respaldados por Velzia Riosucio
+    </p>
+</section>
+<!-- Confianza y Garantía Comunitaria -->
+<div class="flex items-center justify-center gap-2 py-1 text-center text-xs text-[#71717a]">
+<span class="material-symbols-outlined text-[16px] text-[#16a34a]">verified_user</span>
+<span class="">Garantía de entrega local y directa en Riosucio</span>
+</div>
+</div></main>
+<!-- STICKY BOTTOM CHECKOUT SUMMARY (Level 3 Elevation) -->
+<div class="fixed bottom-16 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-[#e4e4e7] px-4 py-2.5 shadow-[0_-8px_24px_rgba(23,23,23,0.08)]">
+<div class="max-w-md mx-auto flex items-center justify-between gap-4">
+<div>
+<p class="text-[11px] font-semibold uppercase tracking-wider text-[#71717a]">Total a pagar</p>
+<p class="text-lg font-extrabold text-[#171717] tabular-nums leading-tight">$ 71.700</p>
+</div>
+<!-- CTA Principal de Confirmación [ACENTO #5/5 - LÍMITE ESTRICTO CUMPLIDO] -->
+<button class="flex-1 max-w-[220px] h-12 bg-[#f2460d] text-white rounded-full font-bold text-sm tracking-tight flex items-center justify-center gap-1.5 active:scale-98 transition-transform shadow-md" type="button">
+<span class="">Confirmar pedido</span>
+<span class="material-symbols-outlined text-[18px]" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- BOTTOM NAVIGATION BAR (Shared Component Specification) -->
+<nav class="fixed bottom-0 w-full z-50 flex items-center justify-around h-16 px-2 bg-white border-t border-zinc-200 pb-safe shadow-[0_-2px_8px_rgba(23,23,23,0.04)]">
+<!-- Inicio -->
+<a class="flex flex-col items-center justify-center text-zinc-500 hover:text-zinc-900 font-normal transition-colors active:scale-95 duration-150" href="#">
+<span class="material-symbols-outlined text-[22px]" data-icon="home">home</span>
+<span class="font-headline text-xs font-semibold mt-0.5">Inicio</span>
+</a>
+<!-- Explorar -->
+<a class="flex flex-col items-center justify-center text-zinc-500 hover:text-zinc-900 font-normal transition-colors active:scale-95 duration-150" href="#">
+<span class="material-symbols-outlined text-[22px]" data-icon="explore">explore</span>
+<span class="font-headline text-xs font-semibold mt-0.5">Explorar</span>
+</a>
+<!-- Pedidos (ACTIVO: Proceso de compra actual en marcha) -->
+<a class="flex flex-col items-center justify-center text-zinc-900 font-bold relative after:content-[''] after:w-1 after:h-1 after:bg-orange-600 after:rounded-full after:mt-1 active:scale-95 duration-150" href="#">
+<span class="material-symbols-outlined text-[22px] fill-icon" data-icon="receipt_long">receipt_long</span>
+<span class="font-headline text-xs font-semibold">Pedidos</span>
+</a>
+<!-- Buscar -->
+<a class="flex flex-col items-center justify-center text-zinc-500 hover:text-zinc-900 font-normal transition-colors active:scale-95 duration-150" href="#">
+<span class="material-symbols-outlined text-[22px]" data-icon="search">search</span>
+<span class="font-headline text-xs font-semibold mt-0.5">Buscar</span>
+</a>
+<!-- Perfil -->
+<a class="flex flex-col items-center justify-center text-zinc-500 hover:text-zinc-900 font-normal transition-colors active:scale-95 duration-150" href="#">
+<span class="material-symbols-outlined text-[22px]" data-icon="person">person</span>
+<span class="font-headline text-xs font-semibold mt-0.5">Perfil</span>
+</a>
+</nav>
+
+
+</body></html>

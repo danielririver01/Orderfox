@@ -1,5 +1,7 @@
 # Etapa D · Diseño UX/UI (la maqueta) — antes de programar pantallas
 
+> **Decisión actual:** domicilio gratis desde $40.000 en productos, inclusive; Velzia cubre el 100% del pago ofrecido al repartidor. Por debajo, el cliente paga el domicilio completo. Sin cargo adicional obligatorio al comercio; el repartidor recibe íntegro lo ofrecido. Por debajo del umbral: zona de promesa $5.000 hasta 2 km + $700 por km adicional iniciado; cobertura extendida $6.500 hasta 2 km + $900 por km adicional iniciado. Mapa e integración y liquidación requieren validación. No reactivar tarifas históricas. Ver `TARIFAS-V1.md`.
+
 > **Decisión del fundador (2026-10-28):** ninguna pantalla del marketplace se programa sin
 > maqueta aprobada. El planteamiento de negocio/técnica ya cerró (Fase 0); esta etapa es el
 > *storyboard* de la película: dibuja cómo se ve y cómo se mueve cada pantalla antes de
@@ -88,6 +90,22 @@ Reglas del método:
    **[1.7], [1.8] y [3.9] dependen de D.2**.
 3. Si al construir aparece un hueco de diseño, se dibuja primero en el prototipo y luego se
    programa — nunca al revés.
+
+## Estados alternativos de Velzia GO
+
+Una pantalla solo puede darse por terminada visual y funcionalmente cuando su módulo haya definido, documentado y verificado los estados que le correspondan. Esta regla aplica a Carrito, Pedidos, Buscar, Favoritos y los demás módulos de Velzia GO.
+
+| Estado | Cuándo aparece |
+|---|---|
+| Con datos | El módulo tiene contenido disponible para la persona. |
+| Vacío | La consulta terminó correctamente y la colección está vacía, como un carrito sin productos. |
+| Sin resultados | Una búsqueda o un filtro terminó correctamente y no encontró coincidencias. |
+| Sin historial | La persona aún no tiene actividad previa en el módulo, como pedidos anteriores. |
+| Sin conexión o sin disponibilidad | La consulta no se puede completar o el servicio o contenido no está disponible. Mostrar la causa cuando se conozca y una acción útil si existe. |
+
+La ficha de diseño de cada módulo debe identificar los estados aplicables y, para cada uno, registrar su condición de entrada, referencia visual, textos, acciones disponibles y cómo se verificó. Se mantienen los estados de carga y error definidos en el mapa. Una consulta fallida no se presenta como vacío ni como búsqueda sin resultados.
+
+Cada estado debe conservar la calidad visual premium aprobada para GO. La composición debe dar contexto, tener una jerarquía clara y ofrecer un siguiente paso cuando corresponda. Evitar mensajes provisionales aislados y grandes espacios sin propósito. Revisar la implementación de cada estado aplicable frente a su referencia antes de cerrar el módulo.
 
 ## Lo que esta etapa NO es
 

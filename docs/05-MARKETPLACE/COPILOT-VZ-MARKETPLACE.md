@@ -1,5 +1,7 @@
 # Copilot VZ — comprar mejor y vender mejor
 
+> **Decisión actual:** domicilio gratis desde $40.000 en productos, inclusive; Velzia cubre el 100% del pago ofrecido al repartidor. Por debajo, el cliente paga el domicilio completo. Sin cargo adicional obligatorio al comercio; el repartidor recibe íntegro lo ofrecido. Por debajo del umbral: zona de promesa $5.000 hasta 2 km + $700 por km adicional iniciado; cobertura extendida $6.500 hasta 2 km + $900 por km adicional iniciado. Mapa e integración y liquidación requieren validación. No reactivar tarifas históricas. Ver `TARIFAS-V1.md`.
+
 **Estado:** Daniel aprobó y dio por cerrada la definición de las capacidades de Copilot VZ para compradores descritas aquí. Es una decisión de producto, no una funcionalidad implementada ni una autorización para contratar o generar gasto. Daniel eligió DeepSeek para el uso cotidiano y GPT-6.1 Sol de OpenAI para tareas complejas, con pruebas de calidad y consumo pendientes, con un presupuesto orientativo; esto no activa ninguna integración. Las propuestas para comerciantes y repartidores, la ejecución y los detalles técnicos siguen pendientes de diseño e implementación. La propuesta anterior marcada como «idea para discusión» fue retirada por Daniel y no es la base de este documento.
 
 ## La película

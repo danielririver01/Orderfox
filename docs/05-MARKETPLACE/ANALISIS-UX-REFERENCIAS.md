@@ -36,6 +36,8 @@ En los cuatro, el manifiesto incluye `com.android.vending.splits.required=true`;
 
 El inventario, hashes completos de los APK y notas de la primera entrega están en [ESTUDIO-REFERENCIAS.md](ESTUDIO-REFERENCIAS.md).
 
+El análisis de jerarquía, design system, dirección visual y flujo, medido en vivo sobre las webs públicas de las referencias, está en [ANALISIS-VISUAL-REFERENCIAS.md](ANALISIS-VISUAL-REFERENCIAS.md).
+
 ## 2. Qué se observó y cómo lo traducimos
 
 | Pregunta de la persona | Evidencia observada | Propuesta para Velzia | Certeza / límite |

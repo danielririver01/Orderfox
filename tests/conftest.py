@@ -38,6 +38,8 @@ def app():
         # handler captura silenciosamente -> web_results=None determinista.
         # Evita que la suite llame a Tavily (cuota real + tests no herméticos).
         'TAVILY_API_KEY': '',
+        # Clerk calls are mocked in tests; never require a developer's real secret.
+        'CLERK_SECRET_KEY': 'test-clerk-secret',
     })
     with app.app_context():
         _db.create_all()
@@ -261,3 +263,35 @@ def checkout_ready(client, checkout_clock):
             yield token
 
     return _ready
+
+
+# --- Suite rápida: marcado automático (marketplace + contratos core) --------
+# El desarrollo activo es el VELZIA marketplace; la web SaaS ya está cerrada.
+# El marcado por nombre de archivo evita etiquetar a mano cada test nuevo:
+# cualquier test_marketplace_* / test_m1_* / test_m2_* que se agregue entra
+# solo en la suite rápida (``pytest -m "marketplace or core"``).
+# Ojo: test_mp_* es Mercado Pago, no marketplace; no comparte prefijo.
+MARKETPLACE_PREFIXES = ('test_marketplace_', 'test_m1_', 'test_m2_')
+
+# Contratos compartidos que el marketplace sí consume (modelos, órdenes,
+# checkout, OpenAPI y salud). Se listan explícitamente porque no comparten
+# un prefijo común.
+CORE_FILES = frozenset({
+    'test_models.py',
+    'test_order_idempotency.py',
+    'test_order_properties.py',
+    'test_order_traceability.py',
+    'test_checkout_token.py',
+    'test_api_docs.py',
+    'test_health.py',
+})
+
+
+def pytest_collection_modifyitems(config, items):
+    """Marca la suite rápida sin tocar los 930 archivos de test."""
+    for item in items:
+        name = os.path.basename(item.nodeid.split('::')[0])
+        if name.startswith(MARKETPLACE_PREFIXES):
+            item.add_marker(pytest.mark.marketplace)
+        elif name in CORE_FILES:
+            item.add_marker(pytest.mark.core)

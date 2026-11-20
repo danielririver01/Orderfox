@@ -1,0 +1,24 @@
+{
+  "expo": {
+    "name": "Velzia Rider",
+    "slug": "velzia-repartidores",
+    "scheme": "velzia-repartidores",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "newArchEnabled": true,
+    "ios": {
+      "bundleIdentifier": "co.velzia.repartidores"
+    },
+    "android": {
+      "package": "co.velzia.repartidores"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-secure-store"
+    ],
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}

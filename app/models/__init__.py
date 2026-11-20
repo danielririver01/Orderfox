@@ -21,4 +21,7 @@ from .rewards import (  # noqa: F401, E402
     RewardClaim, UserAchievement, Streak, DiscountCoupon,
 )
 from .reservations import Reservation, ReservationSettings  # noqa: F401, E402
-from .marketplace import DeliveryZone, MarketplaceCategory, RestaurantMarketplaceCategory, PushDevice  # noqa: F401, E402
+from .marketplace import (DeliveryZone, MarketplaceCategory, RestaurantMarketplaceCategory, PushDevice,
+                           Customer, CustomerAddress, BusinessHour,
+                           MarketplaceModerationEvent)  # noqa: F401, E402
+from .support import SupportRequest  # noqa: F401, E402

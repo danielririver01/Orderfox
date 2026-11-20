@@ -1,0 +1,397 @@
+<!DOCTYPE html><html class="light" lang="es"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport">
+<title>Tu Carrito | Velzia Marketplace Riosucio</title>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              accent: '#f2460d',
+              ink: '#171717',
+              muted: '#71717a',
+              canvas: '#fbf8ff',
+              border: '#e4e4e7',
+              surface: '#ffffff',
+              neutralchip: '#f4f4f5'
+            }
+          },
+          borderRadius: {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "2xl": "1rem",
+            "3xl": "1.5rem",
+            "full": "9999px"
+          },
+          fontFamily: {
+            headline: ["Plus Jakarta Sans", "sans-serif"],
+            display: ["Plus Jakarta Sans", "sans-serif"],
+            body: ["Plus Jakarta Sans", "sans-serif"],
+            label: ["Plus Jakarta Sans", "sans-serif"]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #fbf8ff;
+      color: #171717;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      display: inline-block;
+      vertical-align: middle;
+      line-height: 1;
+    }
+    .fill-icon {
+      font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<meta content="mobile_tab" name="shell-type"></head>
+<body class="bg-[#fbf8ff] text-[#171717] min-h-screen pb-36 antialiased selection:bg-orange-100 selection:text-orange-900">
+<!-- TOP BAR INSTITUCIONAL (Shared Component Specification) -->
+<header class="sticky top-0 z-40 w-full flex items-center justify-between px-4 h-14 bg-white border-b border-zinc-200">
+<div class="flex items-center gap-1.5 cursor-pointer active:scale-95 transition-transform duration-150">
+<span class="material-symbols-outlined text-zinc-900 text-[20px]" data-icon="location_on">location_on</span>
+<span class="font-headline text-sm font-bold tracking-tight text-zinc-900 truncate max-w-[200px]">Cra. 15 #18-20, Riosucio</span>
+<span class="material-symbols-outlined text-zinc-500 text-[18px]" data-icon="expand_more">expand_more</span>
+</div>
+<div class="flex items-center gap-3">
+<!-- HOTS Entry -->
+<button aria-label="Beneficios HOTS" class="w-8 h-8 rounded-full flex items-center justify-center text-zinc-700 hover:text-zinc-900 transition-colors" type="button">
+<span class="material-symbols-outlined text-[20px]" data-icon="diamond">diamond</span>
+</button>
+<!-- Cart Icon with Accent Badge [ACENTO #1/5] -->
+<div class="relative flex items-center justify-center w-8 h-8">
+<span class="material-symbols-outlined text-zinc-900 text-[22px]" data-icon="shopping_bag">shopping_bag</span>
+<!-- Badge naranja controlado: Máximo 5 apariciones en pantalla -->
+<span class="absolute -top-1 -right-1 bg-[#f2460d] text-white text-[11px] font-extrabold w-4 h-4 rounded-full flex items-center justify-center leading-none">
+          3
+        </span>
+</div>
+</div>
+</header>
+<!-- MAIN CANVAS CONTAINER -->
+<main class="max-w-md mx-auto px-4 pt-3 pb-8"><div class="flex flex-col w-full pb-8">
+<!-- Cabecera de Navegación Contextual -->
+<div class="flex items-center justify-between pb-3 pt-1">
+<div class="flex items-center gap-3">
+<button aria-label="Volver" class="w-10 h-10 rounded-full bg-white flex items-center justify-center text-[#171717] shadow-sm active:scale-95 transition-transform" type="button">
+<span class="material-symbols-outlined text-[22px]">arrow_back</span>
+</button>
+<div>
+<h1 class="font-headline text-[22px] leading-tight font-extrabold text-[#171717] tracking-tight">Ayuda y soporte</h1>
+<div class="flex items-center gap-1.5 mt-0.5">
+<span class="w-2 h-2 rounded-full bg-[#16a34a] animate-pulse"></span>
+<p class="font-body text-xs font-semibold text-[#71717a]">Riosucio, Caldas · Soporte activo</p>
+</div>
+</div>
+</div>
+<a aria-label="Línea de auxilio" class="h-9 px-3 rounded-full bg-[#f4f4f5] text-[#171717] text-xs font-bold flex items-center gap-1.5 active:scale-95 transition-transform" href="tel:+573104508920">
+<span class="material-symbols-outlined text-[17px] text-[#71717a]">call</span>
+<span class="">Línea SOS</span>
+</a>
+</div>
+<!-- Canal de Atención Prioritaria Inmediata -->
+<section class="mt-3">
+<div class="bg-white rounded-2xl p-4 shadow-[0_2px_8px_rgba(23,23,23,0.04)] relative overflow-hidden">
+<div class="flex items-start justify-between gap-3">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 rounded-xl bg-[#f4f4f5] flex items-center justify-center text-[#171717] flex-shrink-0">
+<span class="material-symbols-outlined text-[26px]">support_agent</span>
+</div>
+<div>
+<h2 class="font-headline text-base font-bold text-[#171717] leading-snug">Chat de soporte en vivo</h2>
+
+</div>
+</div>
+<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-[#f4f4f5] text-[#16a34a]">
+          En línea
+        </span>
+</div>
+<p class="font-body text-xs text-[#71717a] mt-3 leading-relaxed">
+        ¿Tienes una duda con tu entrega o necesitas ajustar tu pedido en curso? Habla directamente con nosotros</p>
+<div class="mt-4 flex flex-col gap-2">
+<!-- Acento #1: Botón de acción principal de chat -->
+<button class="w-full h-11 bg-[#f2460d] text-white rounded-full font-headline text-sm font-bold flex items-center justify-center gap-2 active:scale-98 transition-transform shadow-sm" id="btn-open-chat" type="button">
+<span class="material-symbols-outlined text-[19px]">chat</span>
+<span class="">Iniciar chat con un asesor</span>
+</button>
+
+</div>
+</div>
+</section>
+<!-- Contexto Operativo: Último Pedido -->
+<section class="mt-6">
+<div class="flex items-center justify-between mb-2.5">
+<h2 class="font-headline text-[20px] font-bold text-[#171717] tracking-tight leading-snug">
+        ¿Problemas con tu pedido reciente?
+      </h2>
+</div>
+<div class="bg-white rounded-2xl p-4 shadow-[0_2px_8px_rgba(23,23,23,0.04)]">
+<div class="flex items-start justify-between gap-3 pb-3">
+<div class="flex gap-3">
+<div class="w-12 h-12 rounded-xl bg-[#f4f4f5] overflow-hidden flex-shrink-0 relative">
+<img alt="Asadero &amp; Fogón Riosuceño" class="w-full h-full object-cover" data-alt="Traditional Colombian roasted chicken and grilled meats served on a rustic plate in Riosucio Caldas, authentic local culinary presentation" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA7wIZ1QZopPrEKSkmSYECvgrEpVVLP_dYM0XNquFyKgIvb_0M6lG8NU5j2KtGnU5i9-4dItSc5A90KhT9KQQwOdi28NmuVpsEqHWQU47F7XRJh3owshRNuydMI2Q5D_Gj0IEttZfVPY9Oqw6c5Txs-1_Vz_2ZzJXQpftD9QXR2mVtQWIbBEnoAHnjIxwL_cCT0uauRclHur4U4q0hOSuvdVrKaumpFPCVnR-ARZlRO">
+</div>
+<div>
+<div class="flex items-center gap-2">
+<h3 class="font-headline text-sm font-bold text-[#171717]">Asadero &amp; Fogón Riosuceño</h3>
+<span class="text-[11px] font-bold text-[#71717a] tabular-nums">#VZ-8492</span>
+</div>
+<p class="font-body text-xs text-[#71717a] mt-0.5">
+              Entregado hace 45 min · Cra. 15 #18-20 · $ 71.700
+            </p>
+</div>
+</div>
+<span class="w-2 h-2 rounded-full bg-[#16a34a] mt-1.5 flex-shrink-0" title="Entregado"></span>
+</div>
+<div class="pt-3">
+<p class="font-label text-xs font-bold text-[#171717] uppercase tracking-wider mb-2">
+          Selecciona qué ocurrió:
+        </p>
+<div class="flex flex-col gap-1.5">
+<button class="w-full text-left px-3 py-2.5 rounded-xl bg-[#f4f4f5] hover:bg-[#eaeaea] transition-colors flex items-center justify-between group active:scale-98" onclick="selectIssue('Faltó un producto o adición')" type="button">
+<span class="font-body text-xs font-semibold text-[#171717]">Faltó un producto o adición</span>
+<span class="material-symbols-outlined text-[18px] text-[#71717a] group-hover:text-[#171717]">chevron_right</span>
+</button>
+<button class="w-full text-left px-3 py-2.5 rounded-xl bg-[#f4f4f5] hover:bg-[#eaeaea] transition-colors flex items-center justify-between group active:scale-98" onclick="selectIssue('Problema con el estado del pedido')" type="button">
+<span class="font-body text-xs font-semibold text-[#171717]">Comida fría o empaque averiado</span>
+<span class="material-symbols-outlined text-[18px] text-[#71717a] group-hover:text-[#171717]">chevron_right</span>
+</button>
+<button class="w-full text-left px-3 py-2.5 rounded-xl bg-[#f4f4f5] hover:bg-[#eaeaea] transition-colors flex items-center justify-between group active:scale-98" onclick="selectIssue('Cobro o cambio incorrecto')" type="button">
+<span class="font-body text-xs font-semibold text-[#171717]">Cobro o cambio de dinero incorrecto</span>
+<span class="material-symbols-outlined text-[18px] text-[#71717a] group-hover:text-[#171717]">chevron_right</span>
+</button>
+<button class="w-full text-left px-3 py-2.5 rounded-xl bg-[#f4f4f5] hover:bg-[#eaeaea] transition-colors flex items-center justify-between group active:scale-98" onclick="selectIssue('Reportar inconveniente con domiciliario')" type="button">
+<span class="font-body text-xs font-semibold text-[#171717]">Reportar inconveniente con domiciliario</span>
+<span class="material-symbols-outlined text-[18px] text-[#71717a] group-hover:text-[#171717]">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Garantía y Confianza Local Riosucio -->
+<section class="mt-4">
+
+</section>
+<!-- Preguntas Frecuentes (Acordeón Simple) -->
+<section class="mt-6">
+<h2 class="font-headline text-[20px] font-bold text-[#171717] tracking-tight leading-snug mb-2.5">
+      Preguntas frecuentes
+    </h2>
+<div class="bg-white rounded-2xl shadow-[0_2px_8px_rgba(23,23,23,0.04)] overflow-hidden">
+<!-- Item 1 -->
+<div class="accordion-item">
+<button class="w-full px-4 py-3.5 flex items-center justify-between text-left active:bg-[#fbf8ff] transition-colors" onclick="toggleFaq(this)" type="button">
+<span class="font-headline text-sm font-semibold text-[#171717] pr-3">
+            Zonas de cobertura en Riosucio y veredas
+          </span>
+<span class="material-symbols-outlined text-[20px] text-[#71717a] transition-transform duration-200 chevron-icon">expand_more</span>
+</button>
+<div class="faq-content hidden px-4 pb-3.5 pt-0 text-xs text-[#71717a] font-body leading-relaxed bg-[#fbf8ff]/60">
+          Entregamos en todo el casco urbano de Riosucio: Parque de La Candelaria, San Sebastián, Plazoleta San Clemente, La Ye, Avenida Fundadores y salida hacia Supía hasta el sector del Coliseo. Para pedidos hacia veredas o fincas cercanas, consulta directamente en el chat para verificar disponibilidad de mensajeros rurales.
+        </div>
+</div>
+<!-- Item 2 -->
+<div class="accordion-item">
+<button class="w-full px-4 py-3.5 flex items-center justify-between text-left active:bg-[#fbf8ff] transition-colors" onclick="toggleFaq(this)" type="button">
+<span class="font-headline text-sm font-semibold text-[#171717] pr-3">
+            Cómo funciona el pago en efectivo y cambio
+          </span>
+<span class="material-symbols-outlined text-[20px] text-[#71717a] transition-transform duration-200 chevron-icon">expand_more</span>
+</button>
+<div class="faq-content hidden px-4 pb-3.5 pt-0 text-xs text-[#71717a] font-body leading-relaxed bg-[#fbf8ff]/60">
+          Al confirmar tu pedido indicas con cuánto dinero vas a pagar ($ 20.000, $ 50.000 o $ 100.000). El domiciliario llevará el cambio exacto preparado desde el restaurante. Si necesitas ajustar el monto de tu billete una vez pedido, avísanos de inmediato por la línea SOS.
+        </div>
+</div>
+<!-- Item 3 -->
+<div class="accordion-item">
+<button class="w-full px-4 py-3.5 flex items-center justify-between text-left active:bg-[#fbf8ff] transition-colors" onclick="toggleFaq(this)" type="button">
+<span class="font-headline text-sm font-semibold text-[#171717] pr-3">
+            Tiempos de entrega cuando llueve en el municipio
+          </span>
+<span class="material-symbols-outlined text-[20px] text-[#71717a] transition-transform duration-200 chevron-icon">expand_more</span>
+</button>
+<div class="faq-content hidden px-4 pb-3.5 pt-0 text-xs text-[#71717a] font-body leading-relaxed bg-[#fbf8ff]/60">
+          Por seguridad de nuestros domiciliarios en las lomas y calles empinadas de Riosucio, los tiempos de entrega pueden aumentar entre 10 y 15 minutos en caso de lluvias fuertes. Tu comida viaja en maletines térmicos impermeables para conservarse caliente.
+        </div>
+</div>
+<!-- Item 4 -->
+<div class="accordion-item">
+<button class="w-full px-4 py-3.5 flex items-center justify-between text-left active:bg-[#fbf8ff] transition-colors" onclick="toggleFaq(this)" type="button">
+<span class="font-headline text-sm font-semibold text-[#171717] pr-3">
+            Puntos HOTS y beneficios acumulados
+          </span>
+<span class="material-symbols-outlined text-[20px] text-[#71717a] transition-transform duration-200 chevron-icon">expand_more</span>
+</button>
+<div class="faq-content hidden px-4 pb-3.5 pt-0 text-xs text-[#71717a] font-body leading-relaxed bg-[#fbf8ff]/60">
+          Cada pedido completado en restaurantes de Riosucio acumula puntos HOTS según el valor de tu compra. Puedes redimirlos por domicilios bonificados o platos exclusivos en comercios destacados desde la sección de tu Perfil.
+        </div>
+</div>
+<!-- Item 5 -->
+<div class="accordion-item">
+<button class="w-full px-4 py-3.5 flex items-center justify-between text-left active:bg-[#fbf8ff] transition-colors" onclick="toggleFaq(this)" type="button">
+<span class="font-headline text-sm font-semibold text-[#171717] pr-3">
+            Comprobantes digitales (Nequi y Daviplata)
+          </span>
+<span class="material-symbols-outlined text-[20px] text-[#71717a] transition-transform duration-200 chevron-icon">expand_more</span>
+</button>
+<div class="faq-content hidden px-4 pb-3.5 pt-0 text-xs text-[#71717a] font-body leading-relaxed bg-[#fbf8ff]/60">
+          Si pagaste por transferencia a la llave de Velzia o del aliado, el comprobante se valida en automático. En caso de lentitud en la red bancaria, el domiciliario verificará el código M- o número de aprobación antes de entregar.
+        </div>
+</div>
+</div>
+</section>
+<!-- Canales adicionales y Horario -->
+<footer class="mt-6 mb-2">
+<div class="bg-white rounded-2xl p-4 shadow-[0_2px_8px_rgba(23,23,23,0.04)] text-center">
+<div class="w-10 h-10 rounded-full bg-[#f4f4f5] text-[#71717a] mx-auto flex items-center justify-center mb-2.5">
+<span class="material-symbols-outlined text-[20px]">schedule</span>
+</div>
+<p class="font-headline text-xs font-bold text-[#171717]">
+        Centro de Despacho &amp; Soporte Riosucio
+      </p>
+<p class="font-body text-xs text-[#71717a] mt-0.5">
+        Lunes a Domingo · 8:00 a. m. a 10:30 p. m.
+      </p>
+<div class="mt-3 pt-3 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-xs font-medium text-[#71717a]">
+<a class="hover:text-[#171717] transition-colors flex items-center gap-1" href="mailto:soporte@velzia.co">
+<span class="material-symbols-outlined text-[15px]">mail</span>
+<span class="">soporte@velzia.co</span>
+</a>
+<span class="">·</span>
+<span class="">Calle 9 # 8-14, Riosucio</span>
+</div>
+</div>
+</footer>
+<!-- Modal / Bottom Sheet simulado para reporte de pedido -->
+<div class="fixed inset-0 z-50 bg-black/40 backdrop-blur-xs hidden items-end justify-center p-0 transition-opacity" id="issue-modal">
+<div class="w-full max-w-md bg-white rounded-t-3xl p-5 shadow-2xl flex flex-col gap-3">
+<div class="w-12 h-1 bg-[#e4e4e7] rounded-full mx-auto mb-1"></div>
+<div class="flex items-center justify-between">
+<div>
+<h3 class="font-headline text-base font-bold text-[#171717]" id="modal-issue-title">Reportar novedad</h3>
+<p class="font-body text-xs text-[#71717a]">Pedido #VZ-8492 · Asadero &amp; Fogón Riosuceño</p>
+</div>
+<button class="w-8 h-8 rounded-full bg-[#f4f4f5] flex items-center justify-center text-[#71717a]" onclick="closeIssueModal()" type="button">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+<p class="font-body text-xs text-[#71717a]">
+        Un operador de Riosucio tomará el caso inmediatamente para coordinar el reenvío o la devolución correspondiente.
+      </p>
+<textarea class="w-full p-3 rounded-xl bg-[#fbf8ff] text-xs font-body text-[#171717] focus:outline-none focus:ring-1 focus:ring-[#f2460d] resize-none" placeholder="Cuéntanos brevemente qué sucedió con tu pedido..." rows="3"></textarea>
+<!-- Acento #2: Botón de envío de reporte -->
+<button class="w-full h-11 bg-[#f2460d] text-white rounded-full font-headline text-xs font-bold flex items-center justify-center gap-1.5 active:scale-98 transition-transform" onclick="submitIssueReport()" type="button">
+<span class="">Enviar reporte a despacho</span>
+<span class="material-symbols-outlined text-[16px]">send</span>
+</button>
+</div>
+</div>
+</div>
+<script>
+  function toggleFaq(button) {
+    const item = button.closest('.accordion-item');
+    const content = item.querySelector('.faq-content');
+    const icon = button.querySelector('.chevron-icon');
+    const isHidden = content.classList.contains('hidden');
+
+    // Cerrar otros abiertos
+    document.querySelectorAll('.faq-content').forEach(c => c.classList.add('hidden'));
+    document.querySelectorAll('.chevron-icon').forEach(i => i.classList.remove('rotate-180'));
+
+    if (isHidden) {
+      content.classList.remove('hidden');
+      icon.classList.add('rotate-180');
+    }
+  }
+
+  function selectIssue(title) {
+    const modal = document.getElementById('issue-modal');
+    document.getElementById('modal-issue-title').innerText = title;
+    modal.classList.remove('hidden');
+    modal.classList.add('flex');
+  }
+
+  function closeIssueModal() {
+    const modal = document.getElementById('issue-modal');
+    modal.classList.add('hidden');
+    modal.classList.remove('flex');
+  }
+
+  function submitIssueReport() {
+    closeIssueModal();
+    alert('Reporte recibido. Tu gestor asignado en Riosucio te responderá en menos de 3 minutos.');
+  }
+
+  document.getElementById('btn-open-chat')?.addEventListener('click', function() {
+    alert('Conectando con el centro de despacho local de Riosucio...');
+  });
+</script></main>
+<!-- STICKY BOTTOM CHECKOUT SUMMARY (Level 3 Elevation) -->
+<div class="fixed bottom-16 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-[#e4e4e7] px-4 py-2.5 shadow-[0_-8px_24px_rgba(23,23,23,0.08)]">
+<div class="max-w-md mx-auto flex items-center justify-between gap-4">
+<div>
+<p class="text-[11px] font-semibold uppercase tracking-wider text-[#71717a]">Total a pagar</p>
+<p class="text-lg font-extrabold text-[#171717] tabular-nums leading-tight">$ 71.700</p>
+</div>
+<!-- CTA Principal de Confirmación [ACENTO #5/5 - LÍMITE ESTRICTO CUMPLIDO] -->
+<button class="flex-1 max-w-[220px] h-12 bg-[#f2460d] text-white rounded-full font-bold text-sm tracking-tight flex items-center justify-center gap-1.5 active:scale-98 transition-transform shadow-md" type="button">
+<span class="">Confirmar pedido</span>
+<span class="material-symbols-outlined text-[18px]" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- BOTTOM NAVIGATION BAR (Shared Component Specification) -->
+<nav class="fixed bottom-0 w-full z-50 flex items-center justify-around h-16 px-2 bg-white border-t border-zinc-200 pb-safe shadow-[0_-2px_8px_rgba(23,23,23,0.04)]">
+<!-- Inicio -->
+<a class="flex flex-col items-center justify-center text-zinc-500 hover:text-zinc-900 font-normal transition-colors active:scale-95 duration-150" href="#">
+<span class="material-symbols-outlined text-[22px]" data-icon="home">home</span>
+<span class="font-headline text-xs font-semibold mt-0.5">Inicio</span>
+</a>
+<!-- Explorar -->
+<a class="flex flex-col items-center justify-center text-zinc-500 hover:text-zinc-900 font-normal transition-colors active:scale-95 duration-150" href="#">
+<span class="material-symbols-outlined text-[22px]" data-icon="explore">explore</span>
+<span class="font-headline text-xs font-semibold mt-0.5">Explorar</span>
+</a>
+<!-- Pedidos (ACTIVO: Proceso de compra actual en marcha) -->
+<a class="flex flex-col items-center justify-center text-zinc-500 hover:text-zinc-900 font-normal transition-colors active:scale-95 duration-150" href="#">
+<span class="material-symbols-outlined text-[22px]" data-icon="receipt_long">receipt_long</span>
+<span class="font-headline text-xs font-semibold">Pedidos</span>
+</a>
+<!-- Buscar -->
+<a class="flex flex-col items-center justify-center text-zinc-500 hover:text-zinc-900 font-normal transition-colors active:scale-95 duration-150" href="#">
+<span class="material-symbols-outlined text-[22px]" data-icon="search">search</span>
+<span class="font-headline text-xs font-semibold mt-0.5">Buscar</span>
+</a>
+<!-- Perfil -->
+<a class="flex flex-col items-center justify-center text-zinc-900 font-bold relative after:content-[''] after:w-1 after:h-1 after:bg-[#f2460d] after:rounded-full after:mt-1 active:scale-95 duration-150" href="#">
+<span class="material-symbols-outlined text-[22px] fill-icon" data-icon="person">person</span>
+<span class="font-headline text-xs font-semibold mt-0.5">Perfil</span>
+</a>
+</nav>
+
+
+
+
+</body></html>
