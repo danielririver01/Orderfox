@@ -60,7 +60,7 @@ export function OrdersTabs({ tab, activeCount, onSelect }: {
     <Pressable accessibilityRole="tab" accessibilityState={{ selected: tab === 'current' }}
       accessibilityLabel={`En curso, ${activeCount} pedidos`}
       onPress={() => onSelect('current')} style={[styles.tab, tab === 'current' && styles.tabActive]}>
-      <MopedIcon color={tab === 'current' ? colors.accent : colors.ink} size={18} />
+      <MopedIcon color={tab === 'current' ? colors.accentText : colors.ink} size={18} />
       <Text style={[styles.tabLabel, tab === 'current' && styles.tabLabelActive]}>
         En curso ({activeCount})
       </Text>
@@ -68,7 +68,7 @@ export function OrdersTabs({ tab, activeCount, onSelect }: {
     <Pressable accessibilityRole="tab" accessibilityState={{ selected: tab === 'history' }}
       accessibilityLabel="Historial" onPress={() => onSelect('history')}
       style={[styles.tab, tab === 'history' && styles.tabActive]}>
-      <ClockIcon color={tab === 'history' ? colors.accent : colors.ink} />
+      <ClockIcon color={tab === 'history' ? colors.accentText : colors.ink} />
       <Text style={[styles.tabLabel, tab === 'history' && styles.tabLabelActive]}>Historial</Text>
     </Pressable>
   </View>;
@@ -190,64 +190,64 @@ const styles = StyleSheet.create({
   clockMinute: { position: 'absolute', width: 3.5, height: 1.4, left: 7, top: 7 },
   tabs: {
     flexDirection: 'row', padding: 3, borderRadius: 27, backgroundColor: colors.surface,
-    borderWidth: 1, borderColor: '#ECECEF',
+    borderWidth: 1, borderColor: colors.border,
   },
   tab: {
     flex: 1, minHeight: 46, borderRadius: 23, flexDirection: 'row',
     alignItems: 'center', justifyContent: 'center', gap: 7,
   },
-  tabActive: { backgroundColor: '#FCEDE5' },
+  tabActive: { backgroundColor: colors.selected },
   tabLabel: { color: colors.ink, fontFamily: bold, fontSize: 14.5 },
-  tabLabelActive: { color: colors.accent },
+  tabLabelActive: { color: colors.accentText },
   activeCard: {
     backgroundColor: colors.surface, borderRadius: 20, padding: 14, gap: 14,
-    shadowColor: '#1F1A2E', shadowOpacity: 0.06, shadowRadius: 12, shadowOffset: { width: 0, height: 4 },
+    shadowColor: colors.shadow, shadowOpacity: 0.06, shadowRadius: 12, shadowOffset: { width: 0, height: 4 },
     elevation: 2,
   },
   activeTop: { flexDirection: 'row', alignItems: 'flex-start', gap: 12 },
   activePhoto: {
-    width: 84, height: 84, borderRadius: 12, backgroundColor: '#FFF0E8',
+    width: 84, height: 84, borderRadius: 12, backgroundColor: colors.neutral,
     alignItems: 'center', justifyContent: 'center', overflow: 'hidden',
   },
-  activeInitials: { position: 'absolute', color: '#E8B79E', fontFamily: bold, fontSize: 24 },
+  activeInitials: { position: 'absolute', color: colors.muted, fontFamily: bold, fontSize: 24 },
   activeCover: { width: '100%', height: '100%', borderRadius: 12 },
   activeCopy: { flex: 1, gap: 3, paddingTop: 2 },
   activeStore: { color: colors.ink, fontFamily: bold, fontSize: 18 },
   activeNumber: { color: colors.muted, fontFamily: regular, fontSize: 12.5 },
   chip: { flexDirection: 'row', alignItems: 'center', gap: 4, height: 30, paddingHorizontal: 10, borderRadius: 15 },
-  chipAccent: { backgroundColor: '#FCEDE5' },
-  chipGreen: { backgroundColor: '#E6F7EC' },
-  chipNeutral: { backgroundColor: '#F2F2F5' },
+  chipAccent: { backgroundColor: colors.selected },
+  chipGreen: { backgroundColor: colors.successSurface },
+  chipNeutral: { backgroundColor: colors.neutral },
   chipText: { fontFamily: bold, fontSize: 11.5 },
-  chipTextAccent: { color: colors.accent },
-  chipTextGreen: { color: '#1E8E3E' },
+  chipTextAccent: { color: colors.accentText },
+  chipTextGreen: { color: colors.success },
   chipTextNeutral: { color: colors.muted },
   chipCheck: { fontSize: 11 },
   steps: { flexDirection: 'row', alignItems: 'flex-start' },
-  connector: { flex: 1, height: 2, marginTop: 11, backgroundColor: '#E3E3E8' },
-  connectorDone: { backgroundColor: colors.accent },
+  connector: { flex: 1, height: 2, marginTop: 11, backgroundColor: colors.border },
+  connectorDone: { backgroundColor: colors.action },
   step: { width: 66, alignItems: 'center', gap: 6 },
   stepDot: {
-    width: 24, height: 24, borderRadius: 12, borderWidth: 2, borderColor: '#D9D9DE',
+    width: 24, height: 24, borderRadius: 12, borderWidth: 2, borderColor: colors.border,
     backgroundColor: colors.surface, alignItems: 'center', justifyContent: 'center',
   },
-  stepDotDone: { backgroundColor: colors.accent, borderColor: colors.accent },
+  stepDotDone: { backgroundColor: colors.action, borderColor: colors.action },
   stepDotActive: { borderColor: colors.accent },
   stepCenter: { width: 9, height: 9, borderRadius: 5, backgroundColor: colors.accent },
   stepCheck: { color: colors.surface, fontFamily: bold, fontSize: 12 },
   stepLabel: { color: colors.muted, fontFamily: regular, fontSize: 11, textAlign: 'center' },
-  stepLabelActive: { color: colors.accent, fontFamily: bold },
+  stepLabelActive: { color: colors.accentText, fontFamily: bold },
   historyCard: {
     flexDirection: 'row', alignItems: 'center', gap: 7, padding: 9,
     backgroundColor: colors.surface, borderRadius: 16,
-    shadowColor: '#1F1A2E', shadowOpacity: 0.05, shadowRadius: 10, shadowOffset: { width: 0, height: 3 },
+    shadowColor: colors.shadow, shadowOpacity: 0.05, shadowRadius: 10, shadowOffset: { width: 0, height: 3 },
     elevation: 1,
   },
   historyPhoto: {
-    width: 52, height: 52, borderRadius: 10, backgroundColor: '#FFF0E8',
+    width: 52, height: 52, borderRadius: 10, backgroundColor: colors.neutral,
     alignItems: 'center', justifyContent: 'center', overflow: 'hidden',
   },
-  historyInitials: { position: 'absolute', color: '#E8B79E', fontFamily: bold, fontSize: 15 },
+  historyInitials: { position: 'absolute', color: colors.muted, fontFamily: bold, fontSize: 15 },
   historyCover: { width: '100%', height: '100%', borderRadius: 10 },
   historyCopy: { flex: 1, gap: 2 },
   historyStore: { color: colors.ink, fontFamily: bold, fontSize: 14 },
@@ -258,25 +258,25 @@ const styles = StyleSheet.create({
   chipTextSmall: { fontSize: 10.5 },
   chipCheckSmall: { fontSize: 9 },
   reorder: {
-    height: 30, paddingHorizontal: 7, borderRadius: 15, borderWidth: 1, borderColor: colors.accent,
+    height: 30, paddingHorizontal: 7, borderRadius: 15, borderWidth: 1, borderColor: colors.border,
     flexDirection: 'row', alignItems: 'center', gap: 2,
   },
-  reorderGlyph: { color: colors.accent, fontSize: 11, marginTop: -1 },
-  reorderText: { color: colors.accent, fontFamily: bold, fontSize: 10.5 },
+  reorderGlyph: { color: colors.link, fontSize: 11, marginTop: -1 },
+  reorderText: { color: colors.link, fontFamily: bold, fontSize: 10.5 },
   empty: {
-    backgroundColor: '#FFF9F5', borderRadius: 24, paddingVertical: 24, paddingHorizontal: 20,
+    backgroundColor: colors.canvas, borderRadius: 24, paddingVertical: 24, paddingHorizontal: 20,
     alignItems: 'center', gap: 8,
   },
   illustration: { width: 168, height: 118, marginBottom: 4 },
   emptyTitle: { color: colors.ink, fontFamily: bold, fontSize: 20 },
   emptyText: { color: colors.muted, fontFamily: regular, fontSize: 14, lineHeight: 20, textAlign: 'center' },
   exploreAction: {
-    marginTop: 6, height: 52, paddingHorizontal: 26, borderRadius: 26, backgroundColor: colors.accent,
+    marginTop: 6, height: 52, paddingHorizontal: 26, borderRadius: 26, backgroundColor: colors.action,
     flexDirection: 'row', alignItems: 'center', gap: 8,
   },
   exploreIcon: { width: 18, height: 18, tintColor: colors.surface },
   exploreText: { color: colors.surface, fontFamily: bold, fontSize: 15 },
   notice: { color: colors.muted, fontFamily: regular, fontSize: 13, lineHeight: 19 },
   more: { minHeight: 44, alignSelf: 'center', justifyContent: 'center', paddingHorizontal: 16 },
-  moreText: { color: colors.accent, fontFamily: bold, fontSize: 13 },
+  moreText: { color: colors.link, fontFamily: bold, fontSize: 13 },
 });

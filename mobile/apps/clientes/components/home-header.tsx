@@ -18,7 +18,7 @@ function CartIcon({ size = 22 }: { size?: number }) {
 }
 
 /**
- * Encabezado aprobado de Inicio: V, ubicación real del cliente,
+ * Encabezado de GO centrado en la ubicación real del cliente,
  * perfil y carrito.
  */
 export function HomeHeader() {
@@ -30,8 +30,6 @@ export function HomeHeader() {
 
   return <>
     <View style={styles.header}>
-      <Image accessible={false} source={require('../assets/explore-velzia-v.png')} style={styles.mark} />
-      <View style={styles.separator} />
       <Pressable accessibilityRole="button" accessibilityLabel="Elegir dirección de entrega"
         accessibilityValue={{ text: selected?.address ?? 'Sin dirección seleccionada' }}
         onPress={() => setOpen(true)} style={styles.addressAction}>
@@ -61,8 +59,6 @@ const styles = StyleSheet.create({
     width: '100%', maxWidth: 460, alignSelf: 'center', paddingHorizontal: 16,
     flexDirection: 'row', alignItems: 'center', gap: 8, minHeight: 56,
   },
-  mark: { width: 30, height: 27, resizeMode: 'contain' },
-  separator: { width: StyleSheet.hairlineWidth, height: 26, backgroundColor: colors.border },
   addressAction: { flex: 1, minHeight: 44, flexDirection: 'row', alignItems: 'center', gap: 6 },
   pin: { width: 18, height: 18, tintColor: colors.ink },
   addressCopy: { flex: 1 },
@@ -72,7 +68,7 @@ const styles = StyleSheet.create({
   cartAction: { width: 42, height: 42, alignItems: 'center', justifyContent: 'center' },
   cartBadge: {
     position: 'absolute', top: 1, right: 0, minWidth: 16, paddingHorizontal: 3, borderRadius: 9,
-    backgroundColor: colors.accent, color: colors.surface, textAlign: 'center', fontSize: 10,
+    backgroundColor: colors.action, color: colors.surface, textAlign: 'center', fontSize: 10,
   },
   cartHandle: { position: 'absolute', top: 3, left: 1, width: 5, borderTopWidth: 1.6, borderColor: colors.ink },
   cartBasket: {

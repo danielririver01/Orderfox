@@ -12,6 +12,7 @@ from app.routes.api_marketplace_support import (
     SUPPORT_SCHEMAS,
     support_bp,
 )
+from app.routes.api_merchant_dossiers import DOSSIER_PATHS, dossiers_bp
 from app.services.marketplace_delivery_context import (
     DeliveryContextError,
     parse_coordinates,
@@ -29,6 +30,7 @@ from app.utils.auth import require_auth
 from app.utils.jwt_auth import get_current_user_jwt
 
 api_marketplace_bp = Blueprint('api_marketplace', __name__, url_prefix='/api/v1/marketplace')
+api_marketplace_bp.register_blueprint(dossiers_bp)
 api_marketplace_bp.register_blueprint(orders_bp)
 api_marketplace_bp.register_blueprint(support_bp)
 api_marketplace_bp.register_blueprint(checkout_bp)
@@ -38,6 +40,7 @@ OPENAPI = {
     'info': {'title': 'VELZIA Marketplace API v1', 'version': '1.0.0'},
     'servers': [{'url': '/api/v1/marketplace'}],
     'paths': {
+        **DOSSIER_PATHS,
         **ORDER_PATHS,
         **SUPPORT_PATHS,
         **CHECKOUT_PATHS,

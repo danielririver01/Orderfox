@@ -6,12 +6,9 @@ from unittest import mock
 
 from werkzeug.security import generate_password_hash
 
-os.environ['DATABASE_URL'] = 'sqlite:///:memory:'
-os.environ['SECRET_KEY'] = 'test-secret-key-for-testing-only'
-os.environ['JWT_SECRET_KEY'] = 'test-secret-key-for-testing-only'
-# La suite NO depende de Redis (CI no lo tiene): storage en memoria,
-# determinista, aunque el .env del dev apunte a uno real.
-os.environ['RATELIMIT_STORAGE_URL'] = 'memory://'
+from tests import isolation
+
+isolation.install()
 
 from app import create_app
 from app.models import db as _db
@@ -25,8 +22,7 @@ from app.utils import checkout_token
 
 @pytest.fixture(scope='session')
 def app():
-    app = create_app()
-    app.config.update({
+    app = create_app({
         'TESTING': True,
         'SQLALCHEMY_DATABASE_URI': 'sqlite:///:memory:',
         'WTF_CSRF_ENABLED': False,
@@ -38,6 +34,8 @@ def app():
         # handler captura silenciosamente -> web_results=None determinista.
         # Evita que la suite llame a Tavily (cuota real + tests no herméticos).
         'TAVILY_API_KEY': '',
+        # Las cotizaciones de tests nunca consumen la clave de rutas del .env local.
+        'GOOGLE_ROUTES_API_KEY': '',
         # Clerk calls are mocked in tests; never require a developer's real secret.
         'CLERK_SECRET_KEY': 'test-clerk-secret',
     })
@@ -284,6 +282,10 @@ CORE_FILES = frozenset({
     'test_checkout_token.py',
     'test_api_docs.py',
     'test_health.py',
+    'test_test_isolation.py',
+    'test_postgresql_safety.py',
+    'test_catalog_isolation.py',
+    'test_catalog_permissions.py',
 })
 
 
@@ -295,3 +297,22 @@ def pytest_collection_modifyitems(config, items):
             item.add_marker(pytest.mark.marketplace)
         elif name in CORE_FILES:
             item.add_marker(pytest.mark.core)
+
+
+@pytest.fixture(autouse=True)
+def isolated_mailbox(app):
+    """El correo capturado no se comparte entre casos ni conserva OTP anteriores."""
+    app.extensions['mail_outbox'] = []
+    yield
+    app.extensions['mail_outbox'] = []
+
+
+def pytest_terminal_summary(terminalreporter):
+    terminalreporter.write_line(
+        f"Isolation guards: {isolation.ATTEMPTS['network']} network attempts and "
+        f"{isolation.ATTEMPTS['database']} unsafe database attempts blocked."
+    )
+
+
+def pytest_unconfigure(config):
+    isolation.uninstall()

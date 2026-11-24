@@ -16,7 +16,7 @@ export type CartLine = {
 
 /* ── Iconos dibujados ───────────────────────────────────────────────────── */
 
-function ShopIcon({ color = colors.accent }: { color?: string }) {
+function ShopIcon({ color = colors.link }: { color?: string }) {
   return <View accessible={false} style={styles.shopIcon}>
     <View style={[styles.shopAwning, { backgroundColor: color }]} />
     <View style={[styles.shopBody, { borderColor: color }]} />
@@ -156,7 +156,7 @@ export function AddressCard({ address, onPress }: { address: string; onPress: ()
 
 export function FreeDeliveryCard({ threshold }: { threshold: number }) {
   return <View style={styles.freeCard}>
-    <MopedIcon color="#1E8E3E" size={22} />
+    <MopedIcon color={colors.success} size={22} />
     <View style={styles.infoCopy}>
       <Text style={styles.freeTitle}>¡Domicilio gratis!</Text>
       <Text style={styles.infoText}>Tu pedido supera los {money(threshold)}.</Text>
@@ -237,108 +237,108 @@ const styles = StyleSheet.create({
   shopAwning: { position: 'absolute', top: 2, left: 0, width: 15, height: 4.5, borderRadius: 2 },
   shopBody: { position: 'absolute', top: 7.5, left: 2, width: 11, height: 5.5, borderWidth: 1.3 },
   tag: {
-    width: 22, height: 22, borderRadius: 5, borderWidth: 1.8, borderColor: colors.accent,
+    width: 22, height: 22, borderRadius: 5, borderWidth: 1.8, borderColor: colors.link,
     transform: [{ rotate: '-45deg' }],
   },
   tagHole: {
     position: 'absolute', right: 4, top: 2, width: 4, height: 4, borderRadius: 2,
-    backgroundColor: colors.accent,
+    backgroundColor: colors.link,
   },
-  cardIcon: { width: 24, height: 18, borderRadius: 4, borderWidth: 1.8, borderColor: colors.accent, justifyContent: 'center' },
-  cardStripe: { height: 3, backgroundColor: colors.accent },
+  cardIcon: { width: 24, height: 18, borderRadius: 4, borderWidth: 1.8, borderColor: colors.link, justifyContent: 'center' },
+  cardStripe: { height: 3, backgroundColor: colors.link },
   clock: { width: 13, height: 13, borderRadius: 7, borderWidth: 1.3, borderColor: colors.muted, alignItems: 'center', justifyContent: 'center' },
   clockHour: { position: 'absolute', width: 1.2, height: 3, backgroundColor: colors.muted, top: 1.6 },
   clockMinute: { position: 'absolute', width: 2.8, height: 1.2, backgroundColor: colors.muted, left: 5.5, top: 5.5 },
   card: {
     backgroundColor: colors.surface, borderRadius: 18, padding: 10,
-    shadowColor: '#1F1A2E', shadowOpacity: 0.05, shadowRadius: 10, shadowOffset: { width: 0, height: 3 },
+    shadowColor: colors.shadow, shadowOpacity: 0.05, shadowRadius: 10, shadowOffset: { width: 0, height: 3 },
     elevation: 1,
   },
   storeRow: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingBottom: 8 },
   storePhoto: {
-    width: 74, height: 74, borderRadius: 14, backgroundColor: '#FFF0E8',
+    width: 74, height: 74, borderRadius: 14, backgroundColor: colors.neutral,
     alignItems: 'center', justifyContent: 'center', overflow: 'hidden',
   },
-  storeInitials: { position: 'absolute', color: '#E8B79E', fontFamily: bold, fontSize: 22 },
+  storeInitials: { position: 'absolute', color: colors.muted, fontFamily: bold, fontSize: 22 },
   storeCover: { width: '100%', height: '100%', borderRadius: 14 },
   storeCopy: { flex: 1, gap: 2 },
   storeName: { color: colors.ink, fontFamily: bold, fontSize: 17 },
   storeTypes: { color: colors.muted, fontFamily: regular, fontSize: 12.5 },
   storeMeta: { marginTop: 3, flexDirection: 'row', alignItems: 'center', gap: 4 },
-  star: { color: colors.accent, fontSize: 13 },
+  star: { color: colors.rating, fontSize: 13 },
   rating: { color: colors.ink, fontFamily: bold, fontSize: 12.5 },
   reviews: { color: colors.muted, fontFamily: regular, fontSize: 12 },
   newBadge: {
-    paddingHorizontal: 8, paddingVertical: 2, borderRadius: 9, backgroundColor: '#FFF4ED',
-    color: colors.accent, fontFamily: bold, fontSize: 11,
+    paddingHorizontal: 8, paddingVertical: 2, borderRadius: 9, backgroundColor: colors.neutral,
+    color: colors.link, fontFamily: bold, fontSize: 11,
   },
   metaDot: { color: colors.muted, fontSize: 12, marginHorizontal: 2 },
   eta: { color: colors.muted, fontFamily: regular, fontSize: 12 },
   storeAction: {
-    height: 34, paddingHorizontal: 11, borderRadius: 17, backgroundColor: '#FCEDE5',
+    height: 34, paddingHorizontal: 11, borderRadius: 17, backgroundColor: colors.neutral,
     flexDirection: 'row', alignItems: 'center', gap: 4,
   },
-  storeActionText: { color: colors.accent, fontFamily: bold, fontSize: 12 },
+  storeActionText: { color: colors.link, fontFamily: bold, fontSize: 12 },
   line: {
     flexDirection: 'row', alignItems: 'flex-start', gap: 10, paddingVertical: 7,
     borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: colors.border,
   },
   lineFirst: { borderTopWidth: 0 },
   linePhoto: {
-    width: 56, height: 56, borderRadius: 12, backgroundColor: '#FFF0E8',
+    width: 56, height: 56, borderRadius: 12, backgroundColor: colors.neutral,
     alignItems: 'center', justifyContent: 'center', overflow: 'hidden',
   },
-  lineInitials: { position: 'absolute', color: '#E8B79E', fontFamily: bold, fontSize: 18 },
+  lineInitials: { position: 'absolute', color: colors.muted, fontFamily: bold, fontSize: 18 },
   lineCover: { width: '100%', height: '100%', borderRadius: 12 },
   lineCopy: { flex: 1, gap: 1 },
   lineName: { color: colors.ink, fontFamily: bold, fontSize: 14.5 },
   lineDescription: { color: colors.muted, fontFamily: regular, fontSize: 11, lineHeight: 14 },
   linePrice: { marginTop: 2, color: colors.ink, fontFamily: bold, fontSize: 14 },
   lineRight: { alignItems: 'flex-end', gap: 8 },
-  dots: { color: '#B9B9C0', fontSize: 18, lineHeight: 18 },
+  dots: { color: colors.placeholder, fontSize: 18, lineHeight: 18 },
   stepper: {
     flexDirection: 'row', alignItems: 'center', height: 34, borderRadius: 17,
-    borderWidth: 1, borderColor: '#E4E4E8', overflow: 'hidden',
+    borderWidth: 1, borderColor: colors.border, overflow: 'hidden',
   },
   stepButton: { width: 34, height: 32, alignItems: 'center', justifyContent: 'center' },
   stepMinus: { color: colors.muted, fontSize: 17, lineHeight: 20 },
-  stepPlus: { color: colors.accent, fontSize: 17, lineHeight: 20 },
+  stepPlus: { color: colors.link, fontSize: 17, lineHeight: 20 },
   quantity: { minWidth: 22, textAlign: 'center', color: colors.ink, fontFamily: bold, fontSize: 14 },
   addMore: {
-    marginTop: 6, height: 44, borderRadius: 12, backgroundColor: '#FFF1E8',
+    marginTop: 6, height: 44, borderRadius: 12, backgroundColor: colors.neutral,
     flexDirection: 'row', alignItems: 'center', paddingHorizontal: 12, gap: 8,
   },
-  addMorePlus: { width: 22, height: 22, borderRadius: 11, backgroundColor: colors.accent, alignItems: 'center', justifyContent: 'center' },
+  addMorePlus: { width: 22, height: 22, borderRadius: 11, backgroundColor: colors.action, alignItems: 'center', justifyContent: 'center' },
   addMorePlusText: { color: colors.surface, fontSize: 16, lineHeight: 18, fontFamily: bold },
-  addMoreText: { flex: 1, color: colors.accent, fontFamily: bold, fontSize: 14.5 },
-  addMoreChevron: { color: colors.accent, fontSize: 20, marginTop: -2 },
+  addMoreText: { flex: 1, color: colors.link, fontFamily: bold, fontSize: 14.5 },
+  addMoreChevron: { color: colors.link, fontSize: 20, marginTop: -2 },
   infoCard: {
     flexDirection: 'row', alignItems: 'center', gap: 12, padding: 12,
     backgroundColor: colors.surface, borderRadius: 16,
-    shadowColor: '#1F1A2E', shadowOpacity: 0.05, shadowRadius: 8, shadowOffset: { width: 0, height: 3 },
+    shadowColor: colors.shadow, shadowOpacity: 0.05, shadowRadius: 8, shadowOffset: { width: 0, height: 3 },
     elevation: 1,
   },
   infoCopy: { flex: 1, gap: 2 },
   infoTitle: { color: colors.ink, fontFamily: bold, fontSize: 15.5 },
   infoText: { color: colors.muted, fontFamily: regular, fontSize: 12.5, lineHeight: 17 },
-  applyButton: { height: 34, paddingHorizontal: 14, borderRadius: 17, backgroundColor: '#FCEDE5', alignItems: 'center', justifyContent: 'center' },
-  applyText: { color: colors.accent, fontFamily: bold, fontSize: 12.5 },
-  pin: { width: 22, height: 22, tintColor: colors.accent },
-  chevron: { color: colors.accent, fontSize: 20, marginTop: -2 },
+  applyButton: { height: 34, paddingHorizontal: 14, borderRadius: 17, backgroundColor: colors.neutral, alignItems: 'center', justifyContent: 'center' },
+  applyText: { color: colors.link, fontFamily: bold, fontSize: 12.5 },
+  pin: { width: 22, height: 22, tintColor: colors.link },
+  chevron: { color: colors.link, fontSize: 20, marginTop: -2 },
   freeCard: {
     flexDirection: 'row', alignItems: 'center', gap: 12, padding: 14,
-    backgroundColor: '#EAF7EE', borderRadius: 16,
+    backgroundColor: colors.successSurface, borderRadius: 16,
   },
-  freeTitle: { color: '#1E8E3E', fontFamily: bold, fontSize: 15 },
+  freeTitle: { color: colors.success, fontFamily: bold, fontSize: 15 },
   freeChip: {
-    height: 26, paddingHorizontal: 8, borderRadius: 13, backgroundColor: '#CDEFD8',
+    height: 26, paddingHorizontal: 8, borderRadius: 13, backgroundColor: colors.successBadge,
     flexDirection: 'row', alignItems: 'center', gap: 3,
   },
-  freeCheck: { color: '#1E8E3E', fontSize: 10, fontFamily: bold },
-  freeChipText: { color: '#1E8E3E', fontFamily: bold, fontSize: 11 },
+  freeCheck: { color: colors.success, fontSize: 10, fontFamily: bold },
+  freeChipText: { color: colors.success, fontFamily: bold, fontSize: 11 },
   summary: {
     backgroundColor: colors.surface, borderRadius: 16, padding: 14, gap: 7,
-    shadowColor: '#1F1A2E', shadowOpacity: 0.05, shadowRadius: 8, shadowOffset: { width: 0, height: 3 },
+    shadowColor: colors.shadow, shadowOpacity: 0.05, shadowRadius: 8, shadowOffset: { width: 0, height: 3 },
     elevation: 1,
   },
   summaryTitle: { color: colors.ink, fontFamily: bold, fontSize: 17, marginBottom: 2 },
@@ -348,14 +348,14 @@ const styles = StyleSheet.create({
   summaryMuted: { color: colors.muted, fontFamily: regular, fontSize: 12.5 },
   deliveryValues: { flexDirection: 'row', alignItems: 'baseline', gap: 8 },
   strikethrough: { color: colors.muted, fontFamily: regular, fontSize: 12.5, textDecorationLine: 'line-through' },
-  freeValue: { color: '#1E8E3E', fontFamily: bold, fontSize: 13.5 },
+  freeValue: { color: colors.success, fontFamily: bold, fontSize: 13.5 },
   divider: { height: StyleSheet.hairlineWidth, backgroundColor: colors.border, marginVertical: 4 },
   totalLabel: { flex: 1, color: colors.ink, fontFamily: bold, fontSize: 16 },
   totalValue: { color: colors.ink, fontFamily: bold, fontSize: 20 },
   cta: {
-    height: 54, borderRadius: 27, backgroundColor: colors.accent,
+    height: 54, borderRadius: 27, backgroundColor: colors.action,
     flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8,
-    shadowColor: '#C2410C', shadowOpacity: 0.25, shadowRadius: 12, shadowOffset: { width: 0, height: 6 },
+    shadowColor: colors.shadow, shadowOpacity: 0.25, shadowRadius: 12, shadowOffset: { width: 0, height: 6 },
     elevation: 3,
   },
   ctaDisabled: { opacity: 0.55 },

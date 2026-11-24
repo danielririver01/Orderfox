@@ -16,7 +16,14 @@ import { marketplaceAppVersionApi, type MobileAppKey } from '@velzia/api-client'
  * app — un gate jamás puede inmovilizar un arranque que todavía funciona.
  * Solo bloquea cuando el servidor responde explícitamente `update_required`.
  */
-export function AppVersionGate({ app, children }: PropsWithChildren<{ app: MobileAppKey }>) {
+type GateColors = {
+  canvas: string; ink: string; muted: string; accentText: string;
+  action: string; onAction: string; link: string;
+};
+
+export function AppVersionGate({ app, children, appearance }: PropsWithChildren<{
+  app: MobileAppKey; appearance?: GateColors;
+}>) {
   const [required, setRequired] = useState(false);
   const [storeUrl, setStoreUrl] = useState<string | null>(null);
   const [minVersion, setMinVersion] = useState('');
@@ -45,26 +52,26 @@ export function AppVersionGate({ app, children }: PropsWithChildren<{ app: Mobil
   };
 
   return (
-    <View style={styles.screen}>
-      <Text style={styles.brand}>VELZIA</Text>
-      <Text accessibilityRole="header" style={styles.title}>Actualiza para seguir</Text>
-      <Text style={styles.body}>
+    <View style={[styles.screen, appearance && { backgroundColor: appearance.canvas }]}>
+      <Text style={[styles.brand, appearance && { color: appearance.accentText }]}>VELZIA</Text>
+      <Text accessibilityRole="header" style={[styles.title, appearance && { color: appearance.ink }]}>Actualiza para seguir</Text>
+      <Text style={[styles.body, appearance && { color: appearance.muted }]}>
         Tu versión ({Constants.expoConfig?.version ?? ''}) ya no es compatible
         {minVersion ? ` (mínima soportada: ${minVersion})` : ''}. Actualiza la app para seguir
         usando Velzia.
       </Text>
       {storeUrl ? (
-        <Pressable accessibilityRole="button" onPress={openStore} style={styles.button}>
-          <Text style={styles.buttonLabel}>Actualizar ahora</Text>
+        <Pressable accessibilityRole="button" onPress={openStore} style={[styles.button, appearance && { backgroundColor: appearance.action }]}>
+          <Text style={[styles.buttonLabel, appearance && { color: appearance.onAction }]}>Actualizar ahora</Text>
         </Pressable>
       ) : (
         <View style={styles.retrying}>
-          <ActivityIndicator color="#D8B45A" />
-          <Text style={styles.body}>No hay enlace de tienda disponible. Reintentando…</Text>
+          <ActivityIndicator color={appearance?.accentText ?? '#D8B45A'} />
+          <Text style={[styles.body, appearance && { color: appearance.muted }]}>No hay enlace de tienda disponible. Reintentando…</Text>
         </View>
       )}
       <Pressable accessibilityRole="button" onPress={check} style={styles.retry}>
-        <Text style={styles.retryLabel}>Reintentar</Text>
+        <Text style={[styles.retryLabel, appearance && { color: appearance.link }]}>Reintentar</Text>
       </Pressable>
     </View>
   );

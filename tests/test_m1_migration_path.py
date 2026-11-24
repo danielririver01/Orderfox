@@ -19,4 +19,5 @@ def test_m1_path_from_reported_mirror_revision():
     assert scripts.get_revision('8f6a7b8c9d0e').down_revision == '7e5f6a7b8c9d'
     # El vínculo producto↔ítem continúa la cadena sin abrir una rama nueva.
     assert scripts.get_revision('9b8c9d0e1f2a').down_revision == '8f6a7b8c9d0e'
-    assert scripts.get_heads() == ['9b8c9d0e1f2a']
+    assert scripts.get_revision('ab80d1e2f3a4').down_revision == '9b8c9d0e1f2a'
+    assert scripts.get_heads() == ['ab80d1e2f3a4']

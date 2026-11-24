@@ -150,6 +150,9 @@ def review_store(operator, store_id, decision, reason):
     restaurant = Restaurant.query.filter_by(id=store_id, marketplace_status='pending').first()
     if restaurant is None:
         return None
+    from app.models.merchant_dossier import MerchantDossier
+    if MerchantDossier.query.filter_by(restaurant_id=store_id).first():
+        raise ValueError('Revisa el expediente digital y todas sus comprobaciones antes de publicar')
     try:
         restaurant.marketplace_status = decision
         restaurant.marketplace_enabled = decision == 'approved'

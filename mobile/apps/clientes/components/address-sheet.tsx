@@ -44,7 +44,7 @@ export function AddressSheet({ visible, onClose }: { visible: boolean; onClose: 
 }
 
 const styles = StyleSheet.create({
-  backdrop: { flex: 1, justifyContent: 'flex-end', backgroundColor: '#0006' },
+  backdrop: { flex: 1, justifyContent: 'flex-end', backgroundColor: colors.scrim },
   sheet: {
     padding: 20, gap: 12, backgroundColor: colors.surface,
     borderTopLeftRadius: 20, borderTopRightRadius: 20,

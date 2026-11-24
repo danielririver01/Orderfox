@@ -27,7 +27,7 @@ const styles = StyleSheet.create({
   description: { fontFamily: 'Plus Jakarta Sans', color: colors.muted, fontSize: 15,
     lineHeight: 22, textAlign: 'center', maxWidth: 290 },
   action: { marginTop: 12, minHeight: 48, justifyContent: 'center', alignItems: 'center',
-    borderRadius: 24, backgroundColor: '#c93508', paddingHorizontal: 32, paddingVertical: 10 },
-  actionText: { fontFamily: bold, color: '#fff', fontSize: 15, textAlign: 'center' },
+    borderRadius: 24, backgroundColor: colors.action, paddingHorizontal: 32, paddingVertical: 10 },
+  actionText: { fontFamily: bold, color: colors.onAction, fontSize: 15, textAlign: 'center' },
 });
 

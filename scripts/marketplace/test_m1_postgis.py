@@ -46,17 +46,23 @@ with engine.begin() as conn:
     conn.execute(text('CREATE EXTENSION pg_trgm'))
 
 # Un registro vivo demuestra que la migración y el rollback no lo alteran.
+# INSERT Core con columnas explícitas: el modelo actual trae columnas M2 que
+# aún no existen en el esquema base, y el INSERT del ORM las incluía como
+# NULL reventando con UndefinedColumn (CI rota desde f4f8555, 2026-11-06).
 sys.path.insert(0, os.getcwd())
 from app import create_app  # noqa: E402
 from app.models import db, Restaurant, Order  # noqa: E402
 app = create_app()
 with app.app_context():
-    restaurant = Restaurant(name='M1 prueba', slug='m1-prueba', whatsapp_phone='3000000000')
-    db.session.add(restaurant)
-    db.session.commit()
-    restaurant_id = restaurant.id
-    db.session.add(Order(restaurant_id=restaurant_id, order_number='M1-FAKE-1',
-                         total=12500, payment_method='cash'))
+    restaurant_id = db.session.execute(
+        Restaurant.__table__.insert().values(
+            name='M1 prueba', slug='m1-prueba', whatsapp_phone='3000000000'
+        ).returning(Restaurant.__table__.c.id)
+    ).scalar_one()
+    db.session.execute(
+        Order.__table__.insert().values(
+            restaurant_id=restaurant_id, order_number='M1-FAKE-1',
+            total=12500, payment_method='cash'))
     db.session.commit()
 
 
@@ -103,7 +109,18 @@ with engine.connect() as conn:
 
 flask_db('upgrade')
 with engine.begin() as conn:
-    assert old_schema(conn) == baseline
+    upgraded = old_schema(conn)
+    # M1/M2 son aditivos: crean tablas y agregan columnas, pero ninguna columna
+    # base de restaurants/orders puede desaparecer ni cambiar tipo/nulabilidad.
+    # La igualdad exacta solo aplica al downgrade (M2 agrega 6+9 columnas).
+    for table, columns in baseline.items():
+        actual = {name: (type_, nullable, default)
+                  for name, type_, nullable, default in upgraded[table]}
+        for name, type_, nullable, default in columns:
+            assert name in actual, f'{table}.{name} desapareció tras upgrade'
+            assert actual[name] == (type_, nullable, default), (
+                f'{table}.{name} cambió tras upgrade: '
+                f'{actual[name]} != {(type_, nullable, default)}')
     conn.execute(text("INSERT INTO delivery_zones (city,name,polygon,base_fee) VALUES ('Riosucio','Prueba',ST_GeomFromText('POLYGON((0 0,0 1,1 1,1 0,0 0))',4326),4500)"))
     assert conn.execute(text("SELECT ST_Contains(polygon, ST_SetSRID(ST_Point(0.5,0.5),4326)) FROM delivery_zones")).scalar_one()
     assert conn.execute(text("SELECT indexdef FROM pg_indexes WHERE indexname='ix_delivery_zones_polygon_gist'")).scalar_one().lower().find('using gist') >= 0

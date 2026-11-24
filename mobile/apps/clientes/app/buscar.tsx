@@ -9,16 +9,22 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { bold, BottomNavigation, colors } from '../components/discovery-ui';
 import { HomeHeader } from '../components/home-header';
 import { SectionHeader } from '../components/home-ui';
+import { EditorialRail } from '../components/editorial-cards';
+import { homeEditorialSelections } from '../lib/home-promotions';
 import {
   CategoryTiles, FeaturedRail, ProductResultCard, RecentSearches, ResultsTabs, SearchEmptyResults, SearchField,
   StoreResultCard,
 } from '../components/search-ui';
+import { EMPTY_SEARCH_FILTERS, SearchFilterChips } from '../components/search-filters';
+import type { SearchFilters } from '../components/search-filters';
 import { discovery } from '../lib/discovery';
 import { loadRecentSearches, rememberSearch } from '../lib/recent-searches';
 import { useListings } from '../lib/useListings';
 
 type SearchResults = Awaited<ReturnType<typeof discovery.search>>;
 const loadFeatured = () => marketplaceApi.featuredProducts(12);
+// Categorías paraguas: solo se usan como chip si no hay ninguna más específica.
+const CONTAINER_SLUGS = ['restaurantes', 'restaurante', 'supermercados', 'supermercado'];
 
 /**
  * Buscar de Velzia GO — diseño aprobado el 12 de noviembre de 2026.
@@ -40,6 +46,7 @@ export default function SearchScreen() {
   const [attempt, setAttempt] = useState(0);
   const [results, setResults] = useState<{ term: string; data: SearchResults } | { term: string; error: true } | null>(null);
   const [featuredExpanded, setFeaturedExpanded] = useState(false);
+  const [filters, setFilters] = useState<SearchFilters>(EMPTY_SEARCH_FILTERS);
 
   useEffect(() => { loadRecentSearches().then(setRecent); }, []);
 
@@ -51,6 +58,10 @@ export default function SearchScreen() {
     }, 350);
     return () => clearTimeout(handle);
   }, [query]);
+
+  // Cada búsqueda nueva empieza sin filtros: evita arrastrar un filtro que ya no
+  // corresponde al término y deja el estado vacío siempre explicable.
+  useEffect(() => { setFilters(EMPTY_SEARCH_FILTERS); }, [term]);
 
   useEffect(() => {
     if (!term) {
@@ -94,6 +105,51 @@ export default function SearchScreen() {
   const stores = data?.stores ?? [];
   const products = data?.products ?? [];
   const total = stores.length + products.length;
+
+  const categoryMeta = useMemo(() => new Map<number, { name: string; slug: string }>(
+    Array.isArray(categories.rows)
+      ? categories.rows.map(category => [category.id, { name: category.name, slug: category.slug }] as [number, { name: string; slug: string }])
+      : [],
+  ), [categories.rows]);
+
+  // Chips de categoría derivados de los resultados reales: solo aparecen las
+  // categorías que ya tienen comercios en esta búsqueda.
+  const presentCategories = useMemo(() => {
+    const counts = new Map<number, number>();
+    for (const store of stores) {
+      for (const id of store.category_ids ?? []) {
+        if (categoryMeta.has(id)) counts.set(id, (counts.get(id) ?? 0) + 1);
+      }
+    }
+    const ordered = [...counts.entries()]
+      .sort((a, b) => b[1] - a[1]
+        || (categoryMeta.get(a[0])?.name ?? '').localeCompare(categoryMeta.get(b[0])?.name ?? ''))
+      .map(([id]) => ({ id, name: categoryMeta.get(id)?.name ?? '', slug: categoryMeta.get(id)?.slug ?? '' }));
+    const specific = ordered.filter(category => !CONTAINER_SLUGS.includes(category.slug));
+    return (specific.length > 0 ? specific : ordered).slice(0, 6).map(({ id, name }) => ({ id, name }));
+  }, [stores, categoryMeta]);
+
+  const filteredStores = useMemo(() => stores.filter(store =>
+    (!filters.openNow || store.is_open_now)
+    && (filters.categories.length === 0
+      || (store.category_ids ?? []).some(id => filters.categories.includes(id))),
+  ), [stores, filters]);
+
+  const filteredProducts = useMemo(() => filters.cheapest
+    ? [...products].sort((a, b) => a.price - b.price || a.name.localeCompare(b.name))
+    : products, [products, filters.cheapest]);
+
+  const visibleTotal = filteredStores.length + filteredProducts.length;
+
+  const clearFilters = () => setFilters(EMPTY_SEARCH_FILTERS);
+  const toggleOpenNow = () => setFilters(current => ({ ...current, openNow: !current.openNow }));
+  const toggleCheapest = () => setFilters(current => ({ ...current, cheapest: !current.cheapest }));
+  const toggleCategory = (id: number) => setFilters(current => ({
+    ...current,
+    categories: current.categories.includes(id)
+      ? current.categories.filter(categoryId => categoryId !== id)
+      : [...current.categories, id],
+  }));
   const openProduct = (product: MarketplaceFeaturedProduct) => router.push(`/tienda/${product.restaurant_id}`);
 
   // Sin consulta (o sin resultados) la pantalla sería demasiado corta: los
@@ -130,6 +186,9 @@ export default function SearchScreen() {
         <SearchField inputRef={inputRef} value={query} onChange={setQuery} onSubmit={() => run(query)}
           onClear={() => { setQuery(''); setTerm(''); setResults(null); }} />
 
+        {!query.trim() && !term && <EditorialRail title="Sugerencias para ti"
+          items={homeEditorialSelections} variant="discovery" testID="search-editorial-section" />}
+
         <RecentSearches terms={recent} expanded={expanded} onPick={run}
           onToggle={() => setExpanded(current => !current)} />
         {Array.isArray(categories.rows) && categories.rows.length > 0
@@ -147,26 +206,34 @@ export default function SearchScreen() {
             <Text accessibilityRole="header" numberOfLines={2} style={styles.resultsTitle}>
               Resultados para “{term}”
             </Text>
-            {data && <Text style={styles.resultsCount}>{total} resultados</Text>}
+            {data && <Text accessibilityLiveRegion="polite" style={styles.resultsCount}>{visibleTotal} resultados</Text>}
           </View>
 
           {loading ? <SectionState title="Buscando…" busy />
             : searchFailed ? <SectionState title="No pudimos completar la búsqueda" detail="Revisa tu conexión e inténtalo de nuevo."
               action="Reintentar" onAction={() => setAttempt(value => value + 1)} />
             : total === 0 ? <SearchEmptyResults onEdit={() => inputRef.current?.focus()} />
+            : visibleTotal === 0 ? <SectionState title="Ningún resultado con estos filtros"
+              detail="Quita los filtros para ver todas las coincidencias."
+              action="Quitar filtros" onAction={clearFilters} />
             : <>
-              <ResultsTabs tab={tab} storeCount={stores.length} productCount={products.length}
+              <ResultsTabs tab={tab} storeCount={filteredStores.length} productCount={filteredProducts.length}
                 onSelect={setTab} />
+              <SearchFilterChips tab={tab} categories={presentCategories} filters={filters}
+                onToggleOpenNow={toggleOpenNow} onToggleCheapest={toggleCheapest}
+                onToggleCategory={toggleCategory} onClear={clearFilters} />
               {tab === 'stores' ? (
                 stores.length === 0
                   ? <SectionState title="No hay comercios para esta búsqueda" action="Ver productos" onAction={() => setTab("products")} />
-                  : stores.map(store => <StoreResultCard key={store.id} store={store}
-                    types={storeTypes(store)} onPress={() => router.push(`/tienda/${store.id}`)} />)
+                  : filteredStores.length === 0
+                    ? <SectionState title="Ningún comercio coincide con los filtros" action="Quitar filtros" onAction={clearFilters} />
+                    : filteredStores.map(store => <StoreResultCard key={store.id} store={store}
+                      types={storeTypes(store)} onPress={() => router.push(`/tienda/${store.id}`)} />)
               ) : (
-                products.length === 0
+                filteredProducts.length === 0
                   ? <SectionState title="No hay productos para esta búsqueda" action="Ver comercios" onAction={() => setTab("stores")} />
                   : <View style={styles.grid}>
-                    {products.map(product => <ProductResultCard key={product.id} product={product}
+                    {filteredProducts.map(product => <ProductResultCard key={product.id} product={product}
                       onPress={() => router.push(`/tienda/${product.restaurant_id}`)} />)}
                   </View>
               )}
@@ -197,5 +264,5 @@ const styles = StyleSheet.create({
   resultsHeader: { flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'space-between', gap: 8 },
   resultsTitle: { flex: 1, color: colors.ink, fontFamily: bold, fontSize: 19, lineHeight: 24 },
   resultsCount: { color: colors.muted, fontFamily: 'Plus Jakarta Sans', fontSize: 12 },
-  grid: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', rowGap: 10 },
+  grid: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', rowGap: 20 },
 });

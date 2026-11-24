@@ -1,0 +1,76 @@
+{
+  "library": "Lucide",
+  "version": "1.78.0",
+  "commit": "e00b2b26350fe4dfb6f5273aa366f94974430903",
+  "repository": "https://github.com/lucide-icons/lucide",
+  "license": "LICENSE-LUCIDE",
+  "strokeWidth": 2,
+  "icons": [
+    {
+      "local": "all",
+      "icon": "layout-grid",
+      "url": "https://raw.githubusercontent.com/lucide-icons/lucide/e00b2b26350fe4dfb6f5273aa366f94974430903/icons/layout-grid.svg",
+      "sha256": "b8903f61d09b1d75e55c71158277d26570962f69c2099446a251871e0a2d6678"
+    },
+    {
+      "local": "dining",
+      "icon": "utensils",
+      "url": "https://raw.githubusercontent.com/lucide-icons/lucide/e00b2b26350fe4dfb6f5273aa366f94974430903/icons/utensils.svg",
+      "sha256": "9b5eb803bc342b8503b6a154ff63a0f754ba52a13fa24c2e270d2ab89c70f76a"
+    },
+    {
+      "local": "groceries",
+      "icon": "shopping-basket",
+      "url": "https://raw.githubusercontent.com/lucide-icons/lucide/e00b2b26350fe4dfb6f5273aa366f94974430903/icons/shopping-basket.svg",
+      "sha256": "eb844af87b5858eef48effb43548e2bcce3b87cc5c18c12329c1cb3da338d6dd"
+    },
+    {
+      "local": "coffee",
+      "icon": "coffee",
+      "url": "https://raw.githubusercontent.com/lucide-icons/lucide/e00b2b26350fe4dfb6f5273aa366f94974430903/icons/coffee.svg",
+      "sha256": "970595bdafac0df42c00b847d53fd00c2283ecc3b83881274de2aa7dbce2bbc8"
+    },
+    {
+      "local": "dessert",
+      "icon": "cake-slice",
+      "url": "https://raw.githubusercontent.com/lucide-icons/lucide/e00b2b26350fe4dfb6f5273aa366f94974430903/icons/cake-slice.svg",
+      "sha256": "c390127e7b3297f0f2340f8ff8dbb9d410094abdd10388b2dd0eff3bd998c0e4"
+    },
+    {
+      "local": "burger",
+      "icon": "hamburger",
+      "url": "https://raw.githubusercontent.com/lucide-icons/lucide/e00b2b26350fe4dfb6f5273aa366f94974430903/icons/hamburger.svg",
+      "sha256": "234e5d31db5167b9a817032ad9c7f3c4d86503a6269e20c7f3fbf01bfcc6b38b"
+    },
+    {
+      "local": "pizza",
+      "icon": "pizza",
+      "url": "https://raw.githubusercontent.com/lucide-icons/lucide/e00b2b26350fe4dfb6f5273aa366f94974430903/icons/pizza.svg",
+      "sha256": "6ef052b3d1fee883d6c8526545661f6e87b0f3e45db8a4beab92413f2c958c41"
+    },
+    {
+      "local": "leaf",
+      "icon": "leaf",
+      "url": "https://raw.githubusercontent.com/lucide-icons/lucide/e00b2b26350fe4dfb6f5273aa366f94974430903/icons/leaf.svg",
+      "sha256": "ac2b65d8d35b5038c9388cd1f161e74570fce6ef6a4c3d99a6b0c2bd68e0cb28"
+    },
+    {
+      "local": "taco",
+      "icon": "cooking-pot",
+      "url": "https://raw.githubusercontent.com/lucide-icons/lucide/e00b2b26350fe4dfb6f5273aa366f94974430903/icons/cooking-pot.svg",
+      "sha256": "f44a2639fb86ad9e3b0284a87b6083f6656491fd9e09f6c5e173b81f98b8c090"
+    },
+    {
+      "local": "bowl",
+      "icon": "soup",
+      "url": "https://raw.githubusercontent.com/lucide-icons/lucide/e00b2b26350fe4dfb6f5273aa366f94974430903/icons/soup.svg",
+      "sha256": "e8272ad08bf70332ce5f8f8b60d821a1347dfadcf57a95ce932ab4861cb9d5ef"
+    },
+    {
+      "local": "store",
+      "icon": "store",
+      "url": "https://raw.githubusercontent.com/lucide-icons/lucide/e00b2b26350fe4dfb6f5273aa366f94974430903/icons/store.svg",
+      "sha256": "ab2cb92d8cff487f5a53a06f5ee3ba0c2cf522b95281adc1de9ec8410c26e99a"
+    }
+  ]
+}

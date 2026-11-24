@@ -7,7 +7,7 @@ import type { ImageSourcePropType } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { AddressSheet } from '../components/address-sheet';
 import { CustomerGate, useCustomerSession } from '../components/customer-session';
-import { bold, BottomNavigation } from '../components/discovery-ui';
+import { bold, BottomNavigation, colors } from '../components/discovery-ui';
 import { HomeHeader } from '../components/home-header';
 
 const icon = {
@@ -200,30 +200,30 @@ export default function ProfileScreen() {
   </SafeAreaView>;
 }
 
-const ink = '#12121c';
-const accent = '#d73b05';
+const ink = colors.ink;
+const accent = colors.link;
 const regular = 'Plus Jakarta Sans';
 
 const styles = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: '#fbf5f3' },
+  screen: { flex: 1, backgroundColor: colors.canvas },
   column: { width: '100%', maxWidth: 460, alignSelf: 'center', paddingHorizontal: 16, paddingTop: 4, paddingBottom: 18, gap: 9 },
   titleBlock: { paddingHorizontal: 7, paddingBottom: 2 },
   title: { fontFamily: bold, fontSize: 26, color: ink },
   subtitle: { fontFamily: regular, fontSize: 12, color: ink },
-  card: { paddingHorizontal: 12, borderRadius: 12, backgroundColor: '#fff', borderColor: '#f0e7e6',
-    borderWidth: StyleSheet.hairlineWidth, shadowColor: '#583425', shadowOpacity: 0.08,
+  card: { paddingHorizontal: 12, borderRadius: 12, backgroundColor: colors.surface, borderColor: colors.border,
+    borderWidth: StyleSheet.hairlineWidth, shadowColor: colors.shadow, shadowOpacity: 0.08,
     shadowOffset: { width: 0, height: 2 }, shadowRadius: 4, elevation: 1 },
   grow: { flex: 1 },
   row: { flexDirection: 'row', alignItems: 'center', minHeight: 44, paddingVertical: 4, gap: 11 },
   rowTitle: { fontFamily: bold, fontSize: 13, color: ink },
   caption: { fontFamily: regular, fontSize: 11, color: ink },
-  status: { fontFamily: regular, fontSize: 10, color: '#625951' },
+  status: { fontFamily: regular, fontSize: 10, color: colors.muted },
   icon: { width: 32, height: 31, resizeMode: 'contain' },
   chevron: { color: ink, fontSize: 23, lineHeight: 26 },
-  divider: { borderTopWidth: StyleSheet.hairlineWidth, borderColor: '#e6e1e5' },
+  divider: { borderTopWidth: StyleSheet.hairlineWidth, borderColor: colors.border },
   identity: { minHeight: 72, paddingVertical: 10 },
-  identityDivider: { height: 36, borderLeftWidth: StyleSheet.hairlineWidth, borderColor: '#a49da6' },
-  initials: { height: 49, width: 49, borderRadius: 25, backgroundColor: '#ffe5ce',
+  identityDivider: { height: 36, borderLeftWidth: StyleSheet.hairlineWidth, borderColor: colors.border },
+  initials: { height: 49, width: 49, borderRadius: 25, backgroundColor: colors.neutral,
     alignItems: 'center', justifyContent: 'center' },
   initialsText: { fontFamily: bold, fontSize: 21, color: accent },
   accountName: { fontFamily: bold, fontSize: 16, color: ink },
@@ -233,5 +233,5 @@ const styles = StyleSheet.create({
   storeMarks: { width: 48, height: 16, resizeMode: 'contain' },
   form: { padding: 16, gap: 8 },
   modalAction: { minHeight: 44, justifyContent: 'center', paddingHorizontal: 16 },
-  input: { minHeight: 44, backgroundColor: '#fff', borderRadius: 10, paddingHorizontal: 12, color: ink },
+  input: { minHeight: 44, backgroundColor: colors.surface, borderRadius: 10, paddingHorizontal: 12, color: ink },
 });

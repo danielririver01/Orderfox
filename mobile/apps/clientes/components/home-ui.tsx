@@ -6,20 +6,13 @@ import {
   Image, Pressable, ScrollView, StyleSheet, Text, TextInput, View, useWindowDimensions,
 } from 'react-native';
 import { bold, colors } from './discovery-ui';
+import { storeInitials } from './store-badge';
 import { ProductPhoto } from './product-photo';
+import { CategoryIcon } from './category-icon';
 import { heroBanner, homeCategories } from '../lib/home';
 import type { HomeCategoryId } from '../lib/home';
 
 const regular = 'Plus Jakarta Sans';
-
-/* ── Iconos dibujados (sin dependencias nuevas) ─────────────────────────── */
-
-function ClockIcon() {
-  return <View accessible={false} style={styles.clock}>
-    <View style={styles.clockHour} />
-    <View style={styles.clockMinute} />
-  </View>;
-}
 
 /* ── Buscador ───────────────────────────────────────────────────────────── */
 
@@ -42,7 +35,7 @@ export function HomeSearch() {
       onChangeText={setQuery}
       onSubmitEditing={submit}
       placeholder="Buscar productos, platos o comercios"
-      placeholderTextColor="#8A8A8E"
+      placeholderTextColor={colors.placeholder}
       returnKeyType="search"
       style={styles.searchInput}
     />
@@ -56,7 +49,7 @@ export function HeroBanner({ onPress }: { onPress: () => void }) {
     <Image accessible={false} source={{ uri: heroBanner.photo }} style={styles.bannerPhoto} resizeMode="cover" />
     <View style={styles.bannerScrim} accessible={false}>
       {Array.from({ length: 26 }, (_, index) => (
-        <View key={index} style={{ flex: 1, backgroundColor: `rgba(42, 19, 6, ${fadeAlpha(index)})` }} />
+        <View key={index} style={{ flex: 1, backgroundColor: `rgba(26, 26, 24, ${fadeAlpha(index)})` }} />
       ))}
     </View>
     <View style={styles.bannerCopy}>
@@ -89,12 +82,9 @@ export function CategoryRail({ selected, onSelect }: {
       return <Pressable key={category.id} accessibilityRole="button" accessibilityState={{ selected: active }}
         accessibilityLabel={category.name} onPress={() => onSelect(category.id)} style={styles.categoryItem}>
         <View style={[styles.categoryRing, active && styles.categoryRingActive]}>
-          {category.photo
-            ? <Image accessible={false} source={category.photo} style={styles.categoryPhoto} />
-            : <View style={[styles.todoTile, active && styles.todoTileActive]}>
-              <Image accessible={false} source={require('../assets/categories.png')}
-                style={[styles.todoIcon, active && styles.todoIconActive]} />
-            </View>}
+          <View style={[styles.todoTile, active && styles.todoTileActive]}>
+            <CategoryIcon category={category.id} size={28} selected={active} />
+          </View>
         </View>
         <Text numberOfLines={1} style={[styles.categoryLabel, active && styles.categoryLabelActive]}>
           {category.name}
@@ -138,44 +128,45 @@ export function RecentOrderCard({ order, onPress }: { order: MarketplaceOrder; o
   </View>;
 }
 
-/* ── Comercios destacados ───────────────────────────────────────────────── */
+/* ── Comercios para descubrir: tarjeta compacta con logotipo circular ───── */
 
-export function StoreRail({ stores, categoryNames }: {
+/** Logotipo circular propio; círculo neutro con iniciales si aún no existe. */
+function StoreLogo({ store }: { store: MarketplaceStore }) {
+  return <View accessible={false} style={styles.storeLogo}>
+    <Text numberOfLines={1} style={styles.storeInitials}>{storeInitials(store.name)}</Text>
+    <ProductPhoto photo={store.logo_url} fallback={false} style={styles.storeLogoImage} />
+  </View>;
+}
+
+export function StoreRail({ stores }: {
   stores: MarketplaceStore[];
-  categoryNames: Map<number, string>;
 }) {
   const { width } = useWindowDimensions();
   const cardWidth = Math.floor((Math.min(width, 460) - 32 - 20) / 3);
   return <ScrollView horizontal showsHorizontalScrollIndicator={false}
     accessibilityLabel="Comercios destacados" contentContainerStyle={styles.storeRow}>
     {stores.map(store => {
-      const type = (store.category_ids ?? []).map(id => categoryNames.get(id)).find(Boolean);
       const status = store.is_open_now ? 'Abierto ahora' : 'Cerrado';
-      return <StoreCard key={store.id} store={store} type={type} status={status} width={cardWidth} />;
+      return <StoreCard key={store.id} store={store} status={status} width={cardWidth} />;
     })}
   </ScrollView>;
 }
 
-function StoreCard({ store, type, status, width }: {
-  store: MarketplaceStore; type?: string; status: string; width: number;
+function StoreCard({ store, status, width }: {
+  store: MarketplaceStore; status: string; width: number;
 }) {
   const router = useRouter();
-  return <Pressable accessibilityRole="link" accessibilityLabel={`${store.name}, ${type ?? 'Comercio'}, ${status}`}
-    onPress={() => router.push(`/tienda/${store.id}`)} style={[styles.storeCard, { width }]}>
-    <View style={[styles.storePhoto, { height: Math.round(width * 0.72) }]}>
-      <Text accessible={false} style={styles.storeInitials}>{store.name.trim().slice(0, 1).toUpperCase()}</Text>
-      <ProductPhoto photo={store.cover_image} style={styles.storeCover} fallback={false} />
-      {/* Corazón: elemento visual aprobado. Sin favoritos hasta definir esa funcionalidad. */}
-      <Text accessible={false} style={styles.heart}>♡</Text>
+  return <Pressable accessibilityRole="link" accessibilityLabel={`${store.name}, ${status}`}
+    onPress={() => router.push(`/tienda/${store.id}`)}
+    style={({ pressed }) => [styles.storeCard, { width }, pressed && styles.storeCardPressed]}>
+    <StoreLogo store={store} />
+    <Text numberOfLines={2} style={styles.storeName}>{store.name}</Text>
+    <View style={styles.storeMetaRow}>
+      <View accessible={false} style={[styles.storeDot, store.is_open_now && styles.storeDotOpen]} />
+      <Text numberOfLines={1} style={styles.storeStatus}>{status}</Text>
     </View>
-    <View style={styles.storeBody}>
-      <Text numberOfLines={1} style={styles.storeName}>{store.name}</Text>
-      <Text numberOfLines={1} style={styles.storeType}>{type ?? 'Comercio'}</Text>
-      <View style={styles.storeStatusRow}>
-        <ClockIcon />
-        <Text numberOfLines={1} style={styles.storeStatus}>{status}</Text>
-      </View>
-    </View>
+    {/* Corazón: elemento visual aprobado. Sin favoritos hasta definir esa funcionalidad. */}
+    <Text accessible={false} style={styles.heart}>♡</Text>
   </Pressable>;
 }
 
@@ -196,35 +187,32 @@ const styles = StyleSheet.create({
   searchBox: {
     width: '100%', height: 48, flexDirection: 'row',
     alignItems: 'center', gap: 10, paddingHorizontal: 16, backgroundColor: colors.surface,
-    borderWidth: 1, borderColor: '#EAEAEE', borderRadius: 24,
-    shadowColor: '#1F1A2E', shadowOpacity: 0.05, shadowRadius: 8, shadowOffset: { width: 0, height: 3 },
+    borderWidth: 1, borderColor: colors.border, borderRadius: 24,
+    shadowColor: colors.shadow, shadowOpacity: 0.05, shadowRadius: 8, shadowOffset: { width: 0, height: 3 },
     elevation: 1,
   },
   searchIcon: { width: 20, height: 20, tintColor: colors.ink },
   searchInput: { flex: 1, paddingVertical: 8, color: colors.ink, fontFamily: regular, fontSize: 15 },
   /* banner */
-  banner: { borderRadius: 16, overflow: 'hidden', aspectRatio: 2.62, backgroundColor: '#3A1F0E' },
+  banner: { borderRadius: 16, overflow: 'hidden', aspectRatio: 2.62, backgroundColor: colors.promo },
   bannerPhoto: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, width: '100%', height: '100%' },
   bannerScrim: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, flexDirection: 'row' },
   bannerCopy: { flex: 1, paddingHorizontal: 18, paddingVertical: 14, justifyContent: 'center', alignItems: 'flex-start' },
   bannerTitle: { color: colors.surface, fontFamily: bold, fontSize: 24, lineHeight: 28 },
-  bannerBody: { marginTop: 5, color: '#FFF4ED', fontFamily: regular, fontSize: 12.5, lineHeight: 17 },
+  bannerBody: { marginTop: 5, color: colors.surface, fontFamily: regular, fontSize: 12.5, lineHeight: 17 },
   bannerAction: {
     marginTop: 11, height: 36, paddingHorizontal: 15, borderRadius: 18, backgroundColor: colors.surface,
     flexDirection: 'row', alignItems: 'center', gap: 6,
   },
-  bannerActionText: { color: colors.accent, fontFamily: bold, fontSize: 13 },
-  bannerArrow: { color: colors.accent, fontFamily: bold, fontSize: 16, marginTop: -1 },
+  bannerActionText: { color: colors.link, fontFamily: bold, fontSize: 13 },
+  bannerArrow: { color: colors.link, fontFamily: bold, fontSize: 16, marginTop: -1 },
   /* categorías */
   categoryRow: { gap: 5, paddingVertical: 2 },
   categoryItem: { width: 78, alignItems: 'center', gap: 6 },
   categoryRing: { width: 58, height: 58, borderRadius: 29, padding: 2, borderWidth: 2, borderColor: 'transparent' },
   categoryRingActive: { borderColor: colors.accent },
-  categoryPhoto: { width: '100%', height: '100%', borderRadius: 25, backgroundColor: '#F1F1F4' },
-  todoTile: { flex: 1, borderRadius: 24, backgroundColor: '#FFF4ED', alignItems: 'center', justifyContent: 'center' },
-  todoTileActive: { backgroundColor: '#FFE9DC' },
-  todoIcon: { width: 24, height: 24, tintColor: colors.ink },
-  todoIconActive: { tintColor: colors.accent },
+  todoTile: { flex: 1, borderRadius: 24, backgroundColor: colors.neutral, alignItems: 'center', justifyContent: 'center' },
+  todoTileActive: { backgroundColor: colors.selected },
   categoryLabel: { color: colors.ink, fontFamily: regular, fontSize: 10, textAlign: 'center' },
   categoryLabelActive: { fontFamily: bold },
   /* secciones */
@@ -233,46 +221,51 @@ const styles = StyleSheet.create({
   },
   sectionTitle: { flexShrink: 1, color: colors.ink, fontFamily: bold, fontSize: 21, lineHeight: 26 },
   linkPill: {
-    height: 32, paddingHorizontal: 12, borderRadius: 16, backgroundColor: '#F3F3F5',
+    height: 32, paddingHorizontal: 12, borderRadius: 16, backgroundColor: colors.neutral,
     flexDirection: 'row', alignItems: 'center', gap: 3,
   },
   linkText: { color: colors.ink, fontFamily: bold, fontSize: 12.5 },
-  linkChevron: { color: colors.accent, fontFamily: bold, fontSize: 16, marginTop: -2 },
+  linkChevron: { color: colors.link, fontFamily: bold, fontSize: 16, marginTop: -2 },
   notice: { color: colors.muted, fontFamily: regular, fontSize: 13, lineHeight: 19 },
   retry: { minHeight: 44, alignSelf: 'flex-start', justifyContent: 'center' },
-  retryText: { color: colors.accent, fontFamily: bold, fontSize: 13 },
+  retryText: { color: colors.link, fontFamily: bold, fontSize: 13 },
   /* vuelve a pedir */
   reorderCard: {
     flexDirection: 'row', alignItems: 'center', gap: 12, padding: 10,
     backgroundColor: colors.surface, borderRadius: 16,
-    shadowColor: '#1F1A2E', shadowOpacity: 0.05, shadowRadius: 10, shadowOffset: { width: 0, height: 3 },
+    shadowColor: colors.shadow, shadowOpacity: 0.05, shadowRadius: 10, shadowOffset: { width: 0, height: 3 },
     elevation: 1,
   },
-  reorderPhoto: { width: 56, height: 56, borderRadius: 12, backgroundColor: '#FFF0E8', alignItems: 'center', justifyContent: 'center' },
-  reorderInitials: { color: colors.accent, fontFamily: bold, fontSize: 17 },
+  reorderPhoto: { width: 56, height: 56, borderRadius: 12, backgroundColor: colors.neutral, alignItems: 'center', justifyContent: 'center' },
+  reorderInitials: { color: colors.muted, fontFamily: bold, fontSize: 17 },
   reorderCopy: { flex: 1, gap: 2 },
   reorderTitle: { color: colors.ink, fontFamily: bold, fontSize: 15 },
   reorderStore: { color: colors.muted, fontFamily: regular, fontSize: 12.5 },
-  reorderAction: { height: 36, paddingHorizontal: 14, borderRadius: 18, backgroundColor: '#FCE7DD', alignItems: 'center', justifyContent: 'center' },
-  reorderActionText: { color: colors.accent, fontFamily: bold, fontSize: 12.5 },
-  /* comercios destacados */
+  reorderAction: { height: 36, paddingHorizontal: 14, borderRadius: 18, backgroundColor: colors.neutral, alignItems: 'center', justifyContent: 'center' },
+  reorderActionText: { color: colors.link, fontFamily: bold, fontSize: 12.5 },
+  /* comercios para descubrir */
   storeRow: { gap: 10, paddingBottom: 4 },
   storeCard: {
-    backgroundColor: colors.surface, borderRadius: 14, overflow: 'hidden',
-    shadowColor: '#1F1A2E', shadowOpacity: 0.06, shadowRadius: 10, shadowOffset: { width: 0, height: 3 },
+    backgroundColor: colors.surface, borderRadius: 16, overflow: 'hidden',
+    borderWidth: 1, borderColor: colors.border,
+    paddingVertical: 12, paddingHorizontal: 10, alignItems: 'center', gap: 8,
+    shadowColor: colors.shadow, shadowOpacity: 0.05, shadowRadius: 8, shadowOffset: { width: 0, height: 3 },
     elevation: 2,
   },
-  storePhoto: { backgroundColor: '#FFEDE3', alignItems: 'center', justifyContent: 'center' },
-  storeInitials: { position: 'absolute', color: '#E8B79E', fontFamily: bold, fontSize: 30 },
-  storeCover: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, width: '100%', height: '100%' },
-  heart: { position: 'absolute', top: 6, right: 8, color: colors.surface, fontSize: 20, lineHeight: 22,
-    textShadowColor: 'rgba(0,0,0,0.35)', textShadowRadius: 4 },
-  storeBody: { paddingHorizontal: 9, paddingTop: 7, paddingBottom: 9, gap: 1 },
-  storeName: { color: colors.ink, fontFamily: bold, fontSize: 12.5 },
-  storeType: { color: colors.muted, fontFamily: regular, fontSize: 11.5 },
-  storeStatusRow: { marginTop: 3, flexDirection: 'row', alignItems: 'center', gap: 4 },
-  storeStatus: { flexShrink: 1, color: colors.muted, fontFamily: regular, fontSize: 11.5 },
-  clock: { width: 11, height: 11, borderRadius: 6, borderWidth: 1.3, borderColor: colors.muted, alignItems: 'center', justifyContent: 'center' },
-  clockHour: { position: 'absolute', width: 1.3, height: 3, backgroundColor: colors.muted, top: 1.5 },
-  clockMinute: { position: 'absolute', width: 2.6, height: 1.3, backgroundColor: colors.muted, left: 5, top: 5 },
+  storeCardPressed: { opacity: 0.92 },
+  storeLogo: {
+    width: 60, height: 60, borderRadius: 30, backgroundColor: colors.neutral,
+    alignItems: 'center', justifyContent: 'center', overflow: 'hidden',
+  },
+  storeLogoImage: {
+    position: 'absolute', top: 0, left: 0, right: 0, bottom: 0,
+    width: '100%', height: '100%', borderRadius: 30,
+  },
+  storeInitials: { color: colors.muted, fontFamily: bold, fontSize: 20, letterSpacing: 0.5 },
+  storeName: { color: colors.ink, fontFamily: bold, fontSize: 12.5, lineHeight: 16, textAlign: 'center', minHeight: 32 },
+  storeMetaRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 3, maxWidth: '100%' },
+  storeDot: { width: 6, height: 6, borderRadius: 3, backgroundColor: colors.muted },
+  storeDotOpen: { backgroundColor: colors.success },
+  storeStatus: { flexShrink: 1, color: colors.muted, fontFamily: regular, fontSize: 10.5 },
+  heart: { position: 'absolute', top: 7, right: 9, color: colors.muted, fontSize: 15, lineHeight: 17 },
 });

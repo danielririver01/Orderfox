@@ -25,3 +25,5 @@ from .marketplace import (DeliveryZone, MarketplaceCategory, RestaurantMarketpla
                            Customer, CustomerAddress, BusinessHour,
                            MarketplaceModerationEvent)  # noqa: F401, E402
 from .support import SupportRequest  # noqa: F401, E402
+
+from .merchant_dossier import MerchantDossier, MerchantDossierDocument  # noqa: F401, E402

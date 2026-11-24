@@ -23,8 +23,8 @@ const styles = StyleSheet.create({
   optionText: { color: colors.ink, fontFamily: 'Plus Jakarta Sans', fontSize: 14 },
   input: { backgroundColor: colors.canvas, color: colors.ink, borderRadius: 12,
     minHeight: 110, padding: 14, textAlignVertical: 'top', fontFamily: 'Plus Jakarta Sans', fontSize: 14 },
-  error: { color: '#B42318', fontFamily: 'Plus Jakarta Sans', fontSize: 13 },
-  caseTitle: { color: colors.accent },
+  error: { color: colors.error, fontFamily: 'Plus Jakarta Sans', fontSize: 13 },
+  caseTitle: { color: colors.success },
 });
 
 type PendingSubmission = { key: string; reason: string; description: string };

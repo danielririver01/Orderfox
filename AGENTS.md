@@ -254,6 +254,35 @@ El usuario no puede revisar cada cambio: el agente es 100% responsable de que na
 
 
 
+## PROTOCOLO OBLIGATORIO DE CALIDAD DE PRUEBAS
+
+Aplicable a todas las funcionalidades nuevas y correcciones de errores.
+
+### Principios
+
+1. **Los requisitos mandan.** Las pruebas deben derivarse de reglas de negocio y criterios de aceptación, no únicamente del código implementado.
+2. **Test-First cuando sea viable.** Para funcionalidades nuevas, escribir primero pruebas de comportamiento y comprobar que fallan por el motivo esperado antes de implementar.
+3. **Aserciones verificables.** Comprobar resultados, cambios de estado, persistencia y ausencia de efectos secundarios cuando corresponda.
+4. **Casos positivos y negativos.** Incluir entradas válidas, inválidas, condiciones límite y operaciones rechazadas según el riesgo.
+5. **Mocks con criterio.** Usarlos para dependencias externas, sin sustituir toda la lógica que necesitamos verificar.
+6. **Integración real.** Las operaciones críticas con PostgreSQL deben probarse con una base aislada y verificaciones del estado persistido.
+7. **Pruebas de regresión.** Ante un defecto, crear primero una prueba que lo reproduzca y confirmar que falla antes de corregirlo.
+8. **Mutaciones basadas en riesgo.** Evaluar periódicamente si las pruebas críticas detectan modificaciones incorrectas del comportamiento.
+9. **Revisión independiente.** Revisar los tests contra los requisitos; no aprobarlos exclusivamente porque pasan.
+10. **No manipular resultados.** Nunca cambiar aserciones o reglas del negocio solo para conseguir pruebas verdes.
+
+### Condición de aceptación
+
+Una funcionalidad no se considera terminada hasta que:
+
+- Cumpla los criterios de aceptación.
+- Pase las pruebas pertinentes.
+- Tenga evidencia de validación de sus efectos críticos.
+- No introduzca regresiones conocidas.
+- Registre cualquier limitación o riesgo pendiente.
+
+**Regla fundamental:** la cantidad de pruebas y la cobertura de líneas no sustituyen la comprobación de los comportamientos esperados.
+
 ## Arquitectura
 
 

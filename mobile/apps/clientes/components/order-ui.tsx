@@ -22,7 +22,7 @@ export const orderStyles = StyleSheet.create({
   muted: { color: colors.muted, fontFamily: 'Plus Jakarta Sans', fontSize: 13, lineHeight: 19 },
   notice: { backgroundColor: colors.surface, borderRadius: 16, padding: 16,
     color: colors.muted, fontFamily: 'Plus Jakarta Sans', fontSize: 14, lineHeight: 21 },
-  action: { minHeight: 48, paddingHorizontal: 18, borderRadius: 24, backgroundColor: colors.accent,
+  action: { minHeight: 48, paddingHorizontal: 18, borderRadius: 24, backgroundColor: colors.action,
     alignItems: 'center', justifyContent: 'center' },
   actionText: { color: colors.surface, fontFamily: bold, fontSize: 14 },
   secondaryAction: { minHeight: 44, paddingHorizontal: 16, borderRadius: 22,

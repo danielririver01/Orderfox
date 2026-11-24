@@ -4,24 +4,19 @@ import type { MarketplaceCategory, MarketplaceStore } from '@velzia/api-client';
 import { useFonts } from 'expo-font';
 import { useEffect, useState } from 'react';
 import type { ReactNode } from 'react';
-import { Image, Pressable, ScrollView, StatusBar, StyleSheet, Text, TextInput, View } from 'react-native';
+import { Image, Pressable, StatusBar, StyleSheet, Text, TextInput, View } from 'react-native';
+import { ProductViewport } from './product-viewport';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { discovery } from '../lib/discovery';
 import { useCart } from '../lib/cart';
+import { colors } from '../lib/colors';
+import { CategoryIcon } from './category-icon';
 import type { Listings } from '../lib/useListings';
 
 type SearchResults = Awaited<ReturnType<typeof discovery.search>>;
 type SearchRequest = { query: string };
 
-export const colors = {
-  canvas: '#FBF8FF',
-  surface: '#FFFFFF',
-  ink: '#171717',
-  muted: '#71717A',
-  border: '#E4E4E7',
-  neutral: '#F4F4F5',
-  accent: '#F2460D',
-} as const;
+export { colors } from '../lib/colors';
 
 const icons = {
   categories: require('../assets/categories.png'),
@@ -111,7 +106,7 @@ export function CategoryCards({ categories, onSelect, selectedId }: {
     <View style={styles.categoryGrid}>
       {categories.map(category => {
         const content = <>
-          <View style={styles.categoryIcon}><Icon name="categories" /></View>
+          <View style={styles.categoryIcon}><CategoryIcon category={category.slug} size={22} /></View>
           <Text style={styles.categoryName}>{category.name}</Text>
         </>;
         if (!onSelect) return <View key={category.id} style={styles.categoryCard}>{content}</View>;
@@ -197,7 +192,7 @@ export function DiscoveryScreen({ current, categories, placeholder, initialQuery
         </View>}
       </SafeAreaView>
 
-      <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={[styles.column, styles.feed, !!header && styles.exploreFeed]}>
+      <ProductViewport keyboardShouldPersistTaps="handled" contentContainerStyle={[styles.column, styles.feed, !!header && styles.exploreFeed]}>
         <View style={[styles.searchBox, !!header && styles.exploreSearch]}>
           <Pressable
             accessibilityRole="button"
@@ -244,7 +239,7 @@ export function DiscoveryScreen({ current, categories, placeholder, initialQuery
               : <SearchMatches data={results} categories={categoryMatches} />}
           </View>
         ) : current === 'buscar' ? <Notice>Escribe lo que quieres buscar.</Notice> : children}
-      </ScrollView>
+      </ProductViewport>
 
       <BottomNavigation current={current} />
     </SafeAreaView>
@@ -420,9 +415,9 @@ const styles = StyleSheet.create({
   accentReceipt: { color: colors.accent },
   accentBorder: { borderColor: colors.accent },
   accentFill: { backgroundColor: colors.accent },
-  accentLabel: { color: colors.accent, fontFamily: bold },
+  accentLabel: { color: colors.accentText, fontFamily: bold },
   exploreActiveIcon: { tintColor: colors.accent },
-  exploreActiveLabel: { color: colors.accent },
+  exploreActiveLabel: { color: colors.accentText },
   cartIcon: { width: 20, height: 20 },
   cartHandle: { position: 'absolute', top: 3, left: 1, width: 5, borderTopWidth: 1.5, borderColor: colors.ink },
   cartBasket: {
@@ -434,7 +429,7 @@ const styles = StyleSheet.create({
   cartWheel: { width: 3, height: 3, borderRadius: 2, backgroundColor: colors.ink },
   cartBadge: {
     position: 'absolute', top: -6, left: 15, minWidth: 16, paddingHorizontal: 3,
-    borderRadius: 9, backgroundColor: colors.accent, color: colors.surface, textAlign: 'center', fontSize: 10,
+    borderRadius: 9, backgroundColor: colors.action, color: colors.surface, textAlign: 'center', fontSize: 10,
   },
   bottomBar: { backgroundColor: colors.surface, borderTopColor: colors.border, borderTopWidth: 1 },
   navigation: { flexDirection: 'row' },

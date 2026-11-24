@@ -10,6 +10,7 @@ from whitenoise import WhiteNoise
 from werkzeug.middleware.proxy_fix import ProxyFix
 from flask import session
 from .extensions import scheduler, limiter
+from .runtime import configure_app, start_scheduler
 from flask_cors import CORS
 from flask_jwt_extended import JWTManager
 from .csrf import csrf
@@ -24,12 +25,12 @@ from app.utils.subscription import can_perform_crud, get_subscription_status, PL
 # ver R-08 / VLZ-16).
 
 
-def create_app():
+def create_app(config=None):
     app = Flask(__name__, 
                 template_folder='template',
                 static_folder='static',
                 static_url_path='/static')
-    app.config.from_object('settings.Config')
+    configure_app(app, config)
     db.init_app(app)
     migrate.init_app(app, db)
     limiter.init_app(app)
@@ -224,11 +225,7 @@ def create_app():
         app.wsgi_app = WhiteNoise(app.wsgi_app, root=static_folder, prefix='static/',
                                   autorefresh=True)
 
-    scheduler.init_app(app)
-    scheduler.start()
-
-    from .tasks import init_tasks
-    init_tasks(scheduler)
+    start_scheduler(app, scheduler)
 
     from .routes.auth import auth_bp
     from .routes.dashboard import dashboard_bp
@@ -511,5 +508,3 @@ def create_app():
         return render_template('errors/429.html', user=user, is_admin=is_admin), 429
 
     return app
-
-    

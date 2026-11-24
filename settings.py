@@ -158,6 +158,10 @@ class Config:
     SESSION_COOKIE_SAMESITE = _samesite if _samesite in ('Lax', 'Strict', 'None') else 'Lax'
 
     # Correo (Gmail SMTP) — reemplaza el envío que hacía n8n
+    MERCHANT_EVIDENCE_KEY = os.environ.get('MERCHANT_EVIDENCE_KEY')
+    MERCHANT_CONTRACT_FILE = os.environ.get('MERCHANT_CONTRACT_FILE')
+    MERCHANT_CONTRACT_VERSION = os.environ.get('MERCHANT_CONTRACT_VERSION')
+
     MAIL_SERVER = os.environ.get('MAIL_SERVER') or 'smtp.gmail.com'
     MAIL_PORT = int(os.environ.get('MAIL_PORT') or 587)
     MAIL_USE_TLS = os.environ.get('MAIL_USE_TLS', 'true').lower() in ('1', 'true', 'yes', 'on')

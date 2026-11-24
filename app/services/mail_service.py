@@ -12,9 +12,16 @@ from flask import current_app
 def send_email(to: str, subject: str, html_body: str, text_body: str | None = None, sender_name: str = 'Velzia') -> bool:
     """
     Envía un correo HTML usando las variables MAIL_* del config.
-    Devuelve True si se envió, False si faltó configuración o falló el envío.
+    Devuelve True si se envió o capturó, False si faltó configuración o falló.
     """
     cfg = current_app.config
+    if current_app.testing or cfg.get('MAIL_SUPPRESS_SEND', False):
+        current_app.extensions.setdefault('mail_outbox', []).append({
+            'to': to, 'subject': subject, 'html_body': html_body,
+            'text_body': text_body, 'sender_name': sender_name,
+        })
+        return True
+
     username = cfg.get('MAIL_USERNAME')
     password = cfg.get('MAIL_PASSWORD')
     server = cfg.get('MAIL_SERVER') or 'smtp.gmail.com'

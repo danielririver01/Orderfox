@@ -31,6 +31,6 @@ const styles = StyleSheet.create({
   title: { fontFamily: bold, color: colors.ink, fontSize: 15 },
   detail: { fontFamily: 'Plus Jakarta Sans', color: colors.muted, fontSize: 13, lineHeight: 19 },
   action: { minHeight: 44, justifyContent: 'center', paddingHorizontal: 14,
-    borderRadius: 22, backgroundColor: '#fff0e8' },
-  actionText: { fontFamily: bold, color: '#b3330a', fontSize: 13 },
+    borderRadius: 22, backgroundColor: colors.neutral },
+  actionText: { fontFamily: bold, color: colors.link, fontSize: 13 },
 });

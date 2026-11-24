@@ -159,8 +159,60 @@ jobs:
       - name: Run tests
         run: pytest --tb=short -q --no-header
 
+  postgresql-transactions:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    services:
+      postgres:
+        image: postgis/postgis:14-3.4
+        env:
+          POSTGRES_USER: velzia_ci_admin
+          POSTGRES_PASSWORD: ephemeral-ci-service-only
+          POSTGRES_DB: velzia_ci_control
+        ports:
+          - 5432/tcp
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    env:
+      PYTHON_DOTENV_DISABLED: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install existing test dependencies
+        run: python -m pip install -r requirements-dev.txt
+      - name: Provision restricted per-run target
+        env:
+          PG_TEST_ADMIN_PASSWORD: ephemeral-ci-service-only
+          TEST_POSTGRESQL_CONTAINER_ID: ${{ job.services.postgres.id }}
+          TEST_POSTGRESQL_PORT: ${{ job.services.postgres.ports[5432] }}
+        run: python -m scripts.testing.provision_postgresql
+      - name: Test real order transactions (stop on first failure)
+        env:
+          TEST_POSTGRESQL_CONTAINER_ID: ${{ job.services.postgres.id }}
+          TEST_POSTGRESQL_PORT: ${{ job.services.postgres.ports[5432] }}
+        run: >-
+          python -m pytest -c pytest-postgresql.ini tests_postgresql
+          --no-cov --junitxml=postgresql-transactions.xml
+      - name: Preserve results without credentials or manifest
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: postgresql-transactions-${{ github.run_id }}-${{ github.run_attempt }}
+          path: postgresql-transactions.xml
+          if-no-files-found: warn
+
   deploy:
-    needs: test
+    needs: [test, postgresql-transactions]
     if: github.ref == 'refs/heads/main' && github.event_name == 'push'
     runs-on: ubuntu-latest
     environment: production

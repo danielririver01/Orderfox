@@ -5,8 +5,10 @@ import { Image, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, Vi
 import type { TextStyle } from 'react-native';
 import { bold, colors } from './discovery-ui';
 import { ProductPhoto } from './product-photo';
-import { categoryPhotos } from '../lib/home';
+import { ProductPhotoFrame } from './product-photo-frame';
+import { CategoryIcon } from './category-icon';
 import { money } from '../lib/cart';
+import { categoryTints } from '../lib/colors';
 
 const regular = 'Plus Jakarta Sans';
 
@@ -19,7 +21,7 @@ export type SearchProduct = {
   restaurant_name: string;
 };
 
-const TINTS = ['#FFEFE3', '#EAF6EC', '#F2ECFA', '#EAF2FA', '#FDF4E4', '#FDEBEF'];
+const TINTS = categoryTints;
 
 /* ── Iconos dibujados ───────────────────────────────────────────────────── */
 
@@ -66,7 +68,7 @@ export function SearchField({ value, onChange, onSubmit, onClear, inputRef }: {
       onFocus={() => setFocused(true)}
       onBlur={() => setFocused(false)}
       placeholder="Busca comercios, productos y más"
-      placeholderTextColor="#8A8A8E"
+      placeholderTextColor={colors.placeholder}
       returnKeyType="search"
       style={[styles.fieldInput, webInputReset]}
     />
@@ -139,13 +141,10 @@ export function CategoryTiles({ categories, onPick, onMore }: {
     <Text accessibilityRole="header" style={styles.categoryTitle}>Explorar por categoría</Text>
     <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.categoryRow}>
       {ordered.map((category, index) => {
-        const photo = categoryPhotos[category.slug];
         return <Pressable key={category.id} accessibilityRole="button" accessibilityLabel={category.name}
           onPress={() => onPick(category.name)} style={styles.categoryItem}>
           <View style={[styles.categoryTile, { backgroundColor: TINTS[index % TINTS.length] }]}>
-            {photo
-              ? <Image accessible={false} source={photo} style={styles.categoryPhoto} />
-              : <Text accessible={false} style={styles.categoryInitial}>{category.name.trim().slice(0, 1).toUpperCase()}</Text>}
+            <CategoryIcon category={category.slug} size={32} />
           </View>
           <Text numberOfLines={2} style={styles.categoryName}>{category.name}</Text>
         </Pressable>;
@@ -153,7 +152,7 @@ export function CategoryTiles({ categories, onPick, onMore }: {
       <Pressable accessibilityRole="button" accessibilityLabel="Más categorías" onPress={onMore}
         style={styles.categoryItem}>
         <View style={[styles.categoryTile, styles.moreTile]}>
-          <Image accessible={false} source={require('../assets/categories.png')} style={styles.moreIcon} />
+          <CategoryIcon category="todo" size={26} />
         </View>
         <Text style={styles.categoryName}>Más{'\n'}categorías</Text>
       </Pressable>
@@ -231,15 +230,10 @@ export function StoreResultCard({ store, types, onPress }: {
 export function ProductResultCard({ product, onPress }: { product: SearchProduct; onPress: () => void }) {
   return <Pressable accessibilityRole="link" accessibilityLabel={`${product.name}, ${money(product.price)}`}
     onPress={onPress} style={styles.productCard}>
-    <View style={styles.productPhoto}>
-      <Text accessible={false} style={styles.productInitials}>{product.name.trim().slice(0, 1).toUpperCase()}</Text>
-      <ProductPhoto photo={product.image_url} style={styles.productCover} fallback={false} />
-    </View>
-    <View style={styles.productCopy}>
-      <Text numberOfLines={1} style={styles.productName}>{product.name}</Text>
-      <Text numberOfLines={1} style={styles.productStore}>{product.restaurant_name}</Text>
-      <Text style={styles.productPrice}>{money(product.price)}</Text>
-    </View>
+    <ProductPhotoFrame aspectRatio={1} photo={product.image_url} name={product.name} storeName={product.restaurant_name} />
+    <Text style={styles.productPrice}>{money(product.price)}</Text>
+    <Text numberOfLines={2} style={styles.productName}>{product.name}</Text>
+    <Text numberOfLines={1} style={styles.productStore}>{product.restaurant_name}</Text>
   </Pressable>;
 }
 
@@ -253,13 +247,12 @@ export function FeaturedRail({ products, onOpen }: {
     {products.map(product => <Pressable key={product.id} accessibilityRole="link"
       accessibilityLabel={`${product.name}, ${money(product.price)}`} onPress={() => onOpen(product)}
       style={styles.featuredCard}>
-      <View style={styles.featuredPhoto}>
-        <Text accessible={false} style={styles.productInitials}>{product.name.trim().slice(0, 1).toUpperCase()}</Text>
-        <ProductPhoto photo={product.image_url} style={styles.featuredCover} fallback={false} />
+      <ProductPhotoFrame photo={product.image_url} name={product.name} storeName={product.restaurant_name}>
         <Text accessible={false} style={styles.featuredHeart}>♡</Text>
-      </View>
-      <Text numberOfLines={1} style={styles.featuredName}>{product.name}</Text>
+      </ProductPhotoFrame>
       <Text style={styles.featuredPrice}>{money(product.price)}</Text>
+      <Text numberOfLines={2} style={styles.featuredName}>{product.name}</Text>
+      <Text numberOfLines={1} style={styles.featuredStore}>{product.restaurant_name}</Text>
     </Pressable>)}
   </ScrollView>;
 }
@@ -277,7 +270,7 @@ const styles = StyleSheet.create({
   emptyResults: {
     alignItems: 'center', gap: 12, paddingVertical: 22, paddingHorizontal: 20,
     backgroundColor: colors.surface, borderRadius: 18,
-    shadowColor: '#1F1A2E', shadowOpacity: 0.05, shadowRadius: 10,
+    shadowColor: colors.shadow, shadowOpacity: 0.05, shadowRadius: 10,
     shadowOffset: { width: 0, height: 3 }, elevation: 1,
   },
   emptyArt: { width: 132, aspectRatio: 499 / 386 },
@@ -286,9 +279,9 @@ const styles = StyleSheet.create({
   emptyDetail: { fontFamily: regular, color: colors.muted, fontSize: 14.5, lineHeight: 20, textAlign: 'center' },
   emptyAction: {
     minHeight: 44, justifyContent: 'center', paddingHorizontal: 20, borderRadius: 22,
-    backgroundColor: '#fff0e8',
+    backgroundColor: colors.neutral,
   },
-  emptyActionText: { fontFamily: bold, color: '#b3330a', fontSize: 14.5 },
+  emptyActionText: { fontFamily: bold, color: colors.link, fontSize: 14.5 },
   clockSmall: { width: 15, height: 15, borderRadius: 8, borderWidth: 1.4, alignItems: 'center', justifyContent: 'center' },
   clockHour: { position: 'absolute', width: 1.4, height: 3.5, top: 2 },
   clockMinute: { position: 'absolute', width: 3.2, height: 1.4, left: 6.5, top: 6.5 },
@@ -303,29 +296,29 @@ const styles = StyleSheet.create({
   bagBody: { position: 'absolute', top: 6.5, left: 2, width: 14, height: 9.5, borderWidth: 1.4, borderRadius: 3 },
   field: {
     height: 54, flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 16,
-    backgroundColor: colors.surface, borderRadius: 27, borderWidth: 1.5, borderColor: '#E7E7EC',
-    shadowColor: '#1F1A2E', shadowOpacity: 0.05, shadowRadius: 8, shadowOffset: { width: 0, height: 3 },
+    backgroundColor: colors.surface, borderRadius: 27, borderWidth: 1.5, borderColor: colors.border,
+    shadowColor: colors.shadow, shadowOpacity: 0.05, shadowRadius: 8, shadowOffset: { width: 0, height: 3 },
     elevation: 1,
   },
   fieldFocused: { borderColor: colors.accent },
   fieldIcon: { width: 20, height: 20, tintColor: colors.ink },
   fieldInput: { flex: 1, paddingVertical: 8, color: colors.ink, fontFamily: regular, fontSize: 15.5 },
-  clear: { width: 24, height: 24, borderRadius: 12, backgroundColor: '#D9D9DE', alignItems: 'center', justifyContent: 'center' },
+  clear: { width: 24, height: 24, borderRadius: 12, backgroundColor: colors.border, alignItems: 'center', justifyContent: 'center' },
   clearGlyph: { color: colors.surface, fontSize: 15, lineHeight: 17, fontFamily: bold },
   block: { gap: 10 },
   blockHeader: { flexDirection: 'row', alignItems: 'center', gap: 7 },
   blockTitle: { flex: 1, color: colors.ink, fontFamily: bold, fontSize: 17 },
   linkPill: {
-    height: 30, paddingHorizontal: 11, borderRadius: 15, backgroundColor: '#F3F3F5',
+    height: 30, paddingHorizontal: 11, borderRadius: 15, backgroundColor: colors.neutral,
     flexDirection: 'row', alignItems: 'center', gap: 3,
   },
   linkText: { color: colors.ink, fontFamily: bold, fontSize: 12 },
-  linkChevron: { color: colors.accent, fontFamily: bold, fontSize: 15, marginTop: -2 },
+  linkChevron: { color: colors.link, fontFamily: bold, fontSize: 15, marginTop: -2 },
   chips: { gap: 8, paddingBottom: 2 },
   chip: {
     height: 38, paddingHorizontal: 11, borderRadius: 19, backgroundColor: colors.surface,
     flexDirection: 'row', alignItems: 'center', gap: 5,
-    shadowColor: '#1F1A2E', shadowOpacity: 0.05, shadowRadius: 6, shadowOffset: { width: 0, height: 2 },
+    shadowColor: colors.shadow, shadowOpacity: 0.05, shadowRadius: 6, shadowOffset: { width: 0, height: 2 },
     elevation: 1,
   },
   chipText: { color: colors.ink, fontFamily: regular, fontSize: 12.5 },
@@ -333,74 +326,63 @@ const styles = StyleSheet.create({
   categoryRow: { gap: 10, paddingVertical: 2 },
   categoryItem: { width: 72, alignItems: 'center', gap: 6 },
   categoryTile: { width: 72, height: 72, borderRadius: 18, alignItems: 'center', justifyContent: 'center', overflow: 'hidden' },
-  categoryPhoto: { width: '100%', height: '100%' },
-  categoryInitial: { color: colors.ink, fontFamily: bold, fontSize: 24 },
-  moreTile: { backgroundColor: '#F1F1F4' },
-  moreIcon: { width: 26, height: 26, tintColor: colors.ink },
+  moreTile: { backgroundColor: colors.neutral },
   categoryName: { color: colors.ink, fontFamily: regular, fontSize: 11, textAlign: 'center' },
   tabs: {
     flexDirection: 'row', padding: 3, borderRadius: 27, backgroundColor: colors.surface,
-    borderWidth: 1, borderColor: '#ECECEF',
+    borderWidth: 1, borderColor: colors.border,
   },
   tab: {
     flex: 1, minHeight: 46, borderRadius: 23, flexDirection: 'row',
     alignItems: 'center', justifyContent: 'center', gap: 7,
   },
-  tabActive: { backgroundColor: '#FCEDE5' },
+  tabActive: { backgroundColor: colors.selected },
   tabLabel: { color: colors.ink, fontFamily: bold, fontSize: 14 },
-  tabLabelActive: { color: colors.accent },
+  tabLabelActive: { color: colors.accentText },
   storeCard: {
     flexDirection: 'row', alignItems: 'center', gap: 10, padding: 10,
     backgroundColor: colors.surface, borderRadius: 16,
-    shadowColor: '#1F1A2E', shadowOpacity: 0.05, shadowRadius: 10, shadowOffset: { width: 0, height: 3 },
+    shadowColor: colors.shadow, shadowOpacity: 0.05, shadowRadius: 10, shadowOffset: { width: 0, height: 3 },
     elevation: 1,
   },
   storePhotoBox: {
-    width: 78, height: 78, borderRadius: 12, backgroundColor: '#FFF0E8',
+    width: 78, height: 78, borderRadius: 12, backgroundColor: colors.neutral,
     alignItems: 'center', justifyContent: 'center', overflow: 'hidden',
   },
-  storeInitials: { position: 'absolute', color: '#E8B79E', fontFamily: bold, fontSize: 20 },
+  storeInitials: { position: 'absolute', color: colors.muted, fontFamily: bold, fontSize: 20 },
   storeCover: { width: '100%', height: '100%', borderRadius: 12 },
   storeCopy: { flex: 1, gap: 2 },
   storeName: { color: colors.ink, fontFamily: bold, fontSize: 16 },
   storeTypes: { color: colors.muted, fontFamily: regular, fontSize: 12 },
   storeMeta: { marginTop: 3, flexDirection: 'row', alignItems: 'center', gap: 4 },
-  star: { color: colors.accent, fontSize: 13 },
+  star: { color: colors.rating, fontSize: 13 },
   rating: { color: colors.ink, fontFamily: bold, fontSize: 12.5 },
   reviews: { color: colors.muted, fontFamily: regular, fontSize: 12 },
   newBadge: {
-    paddingHorizontal: 8, paddingVertical: 2, borderRadius: 9, backgroundColor: '#FFF4ED',
-    color: colors.accent, fontFamily: bold, fontSize: 11,
+    paddingHorizontal: 8, paddingVertical: 2, borderRadius: 9, backgroundColor: colors.neutral,
+    color: colors.link, fontFamily: bold, fontSize: 11,
   },
   storeRight: { alignItems: 'flex-end', justifyContent: 'space-between', alignSelf: 'stretch', paddingVertical: 2 },
-  heart: { color: '#B9B9C0', fontSize: 20, lineHeight: 22 },
+  heart: { color: colors.placeholder, fontSize: 20, lineHeight: 22 },
   stateChip: { flexDirection: 'row', alignItems: 'center', gap: 5, height: 24, paddingHorizontal: 9, borderRadius: 12 },
-  stateOpen: { backgroundColor: '#E6F7EC' },
-  stateClosed: { backgroundColor: '#FDE8E8' },
+  stateOpen: { backgroundColor: colors.successSurface },
+  stateClosed: { backgroundColor: colors.errorSurface },
   stateDot: { width: 6, height: 6, borderRadius: 3 },
-  dotOpen: { backgroundColor: '#1E8E3E' },
-  dotClosed: { backgroundColor: '#C0392B' },
+  dotOpen: { backgroundColor: colors.success },
+  dotClosed: { backgroundColor: colors.error },
   stateText: { fontFamily: bold, fontSize: 10.5 },
-  stateTextOpen: { color: '#1E8E3E' },
-  stateTextClosed: { color: '#C0392B' },
-  productCard: { width: '48.5%', backgroundColor: colors.surface, borderRadius: 14, overflow: 'hidden' },
-  productPhoto: { width: '100%', aspectRatio: 1.5, backgroundColor: '#FFF0E8', alignItems: 'center', justifyContent: 'center' },
-  productInitials: { position: 'absolute', color: '#E8B79E', fontFamily: bold, fontSize: 26 },
-  productCover: { width: '100%', height: '100%' },
-  productCopy: { padding: 9, gap: 2 },
-  productName: { color: colors.ink, fontFamily: bold, fontSize: 12.5 },
-  productStore: { color: colors.muted, fontFamily: regular, fontSize: 11 },
-  productPrice: { color: colors.ink, fontFamily: bold, fontSize: 12.5 },
-  featuredRow: { gap: 10, paddingBottom: 2 },
+  stateTextOpen: { color: colors.success },
+  stateTextClosed: { color: colors.error },
+  productCard: { width: '48.5%' },
+  productName: { marginTop: 4, minHeight: 37, color: colors.ink, fontFamily: bold, fontSize: 14, lineHeight: 18.5 },
+  productStore: { marginTop: 3, color: colors.muted, fontFamily: regular, fontSize: 12.5 },
+  productPrice: { marginTop: 10, color: colors.ink, fontFamily: bold, fontSize: 17, letterSpacing: -0.2 },
+  featuredRow: { gap: 12, paddingBottom: 2 },
   featuredCard: { width: 140 },
-  featuredPhoto: {
-    width: 140, height: 108, borderRadius: 14, backgroundColor: '#FFF0E8',
-    alignItems: 'center', justifyContent: 'center', overflow: 'hidden',
-  },
-  featuredCover: { width: '100%', height: '100%' },
+  featuredPrice: { marginTop: 10, color: colors.ink, fontFamily: bold, fontSize: 17, letterSpacing: -0.2 },
+  featuredName: { marginTop: 4, minHeight: 37, color: colors.ink, fontFamily: bold, fontSize: 14, lineHeight: 18.5 },
+  featuredStore: { marginTop: 3, color: colors.muted, fontFamily: regular, fontSize: 12.5 },
   featuredHeart: { position: 'absolute', top: 5, right: 8, color: colors.surface, fontSize: 19,
     textShadowColor: 'rgba(0,0,0,0.35)', textShadowRadius: 4 },
-  featuredName: { marginTop: 6, color: colors.ink, fontFamily: bold, fontSize: 12.5 },
-  featuredPrice: { color: colors.ink, fontFamily: regular, fontSize: 12 },
   notice: { color: colors.muted, fontFamily: regular, fontSize: 13, lineHeight: 19 },
 });

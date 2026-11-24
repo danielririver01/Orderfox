@@ -1,11 +1,11 @@
 import { marketplaceApi } from '@velzia/api-client';
 import type { MarketplaceProduct, MarketplaceStore } from '@velzia/api-client';
-import { Link, useLocalSearchParams } from 'expo-router';
+import { useLocalSearchParams } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
-import { bold, colors } from '../../components/discovery-ui';
+import { Pressable, Text, View } from 'react-native';
 import { OrderScreen, orderStyles } from '../../components/order-ui';
 import { ProductPhoto } from '../../components/product-photo';
+import { StoreCartBar } from '../../components/store-cart-bar';
 import { lineUnitPrice, money, useCart } from '../../lib/cart';
 type Menu = Awaited<ReturnType<typeof marketplaceApi.store>>;
 
@@ -14,20 +14,12 @@ export default function StoreScreen() {
   const [menu, setMenu] = useState<Menu | null>(null);
   const [error, setError] = useState(false);
   const [retry, setRetry] = useState(0);
-  const [confirmation, setConfirmation] = useState<{ name: string } | null>(null);
-  const { cart } = useCart();
   const id = Number(storeId);
-  useEffect(() => {
-    if (!confirmation) return;
-    const timer = setTimeout(() => setConfirmation(null), 4200);
-    return () => clearTimeout(timer);
-  }, [confirmation]);
   useEffect(() => {
     if (!Number.isSafeInteger(id) || id < 1) return;
     const controller = new AbortController();
     setMenu(null);
     setError(false);
-    setConfirmation(null);
     marketplaceApi.store(id, controller.signal).then(value => {
       if (!controller.signal.aborted) setMenu(value);
     }, () => {
@@ -35,21 +27,7 @@ export default function StoreScreen() {
     });
     return () => controller.abort();
   }, [id, retry]);
-  const footer = confirmation && cart?.store.id === id ? (
-    <View style={styles.confirmation}>
-      <Text accessible={false} style={styles.check}>✓</Text>
-      <View style={styles.confirmationCopy} accessibilityLiveRegion="polite">
-        <Text style={styles.confirmationTitle}>Agregado al carrito</Text>
-        <Text numberOfLines={1} style={styles.confirmationProduct}>{confirmation.name}</Text>
-      </View>
-      <Link href="/carrito" asChild>
-        <Pressable accessibilityRole="link" style={styles.confirmationLink}>
-          <Text style={styles.confirmationTitle}>Ver carrito</Text>
-        </Pressable>
-      </Link>
-    </View>
-  ) : null;
-  return <OrderScreen title={menu?.store.name ?? 'Tienda'} ordersSection={false} footer={footer}>
+  return <OrderScreen title={menu?.store.name ?? 'Tienda'} ordersSection={false} footer={<StoreCartBar storeId={id} />}>
     {error || !Number.isSafeInteger(id) || id < 1 ? <>
       <Text style={orderStyles.notice}>No pudimos cargar esta tienda.</Text>
       <Pressable accessibilityRole="button" onPress={() => setRetry(value => value + 1)} style={orderStyles.secondaryAction}>
@@ -58,16 +36,14 @@ export default function StoreScreen() {
     </> : menu ? <>
       {!menu.store.is_open_now && <Text style={orderStyles.notice}>La tienda está cerrada.</Text>}
       {menu.products.length === 0 && <Text style={orderStyles.notice}>Esta tienda aún no tiene productos.</Text>}
-      {menu.products.map(product => <Product key={product.id} store={menu.store} product={product}
-        onAdded={name => setConfirmation({ name })} />)}
+      {menu.products.map(product => <Product key={product.id} store={menu.store} product={product} />)}
     </> : <Text style={orderStyles.notice}>Cargando menú…</Text>}
   </OrderScreen>;
 }
 
-function Product({ store, product, onAdded }: {
+function Product({ store, product }: {
   store: MarketplaceStore;
   product: MarketplaceProduct;
-  onAdded: (name: string) => void;
 }) {
   const { cart, pending, add } = useCart();
   const [selected, setSelected] = useState<number[]>([]);
@@ -83,7 +59,6 @@ function Product({ store, product, onAdded }: {
     }
     add(store, product, selected, overwrite);
     setReplace(false);
-    onAdded(product.name);
   }
   return <View style={orderStyles.card}>
     <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
@@ -109,19 +84,3 @@ function Product({ store, product, onAdded }: {
     </View>}
   </View>;
 }
-
-const styles = StyleSheet.create({
-  confirmation: {
-    width: '100%', maxWidth: 388, alignSelf: 'center', flexDirection: 'row', alignItems: 'center',
-    gap: 10, paddingHorizontal: 12, paddingVertical: 6, borderRadius: 14,
-    backgroundColor: colors.ink, marginBottom: 8,
-  },
-  check: {
-    width: 24, lineHeight: 24, borderRadius: 12, overflow: 'hidden', textAlign: 'center',
-    backgroundColor: colors.surface, color: colors.ink, fontFamily: bold,
-  },
-  confirmationCopy: { flex: 1, minWidth: 0 },
-  confirmationTitle: { color: colors.surface, fontFamily: bold, fontSize: 13 },
-  confirmationProduct: { color: colors.border, fontSize: 12 },
-  confirmationLink: { minHeight: 44, justifyContent: 'center', paddingHorizontal: 4 },
-});

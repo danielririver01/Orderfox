@@ -8,8 +8,11 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { BottomNavigation, colors } from '../components/discovery-ui';
 import { HomeHeader } from '../components/home-header';
 import {
-  CategoryRail, HeroBanner, HomeSearch, Notice, RecentOrderCard, RetryAction, SectionHeader, StoreRail,
+  CategoryRail, HomeSearch, Notice, RecentOrderCard, RetryAction, SectionHeader, StoreRail,
 } from '../components/home-ui';
+import { PromoCarousel } from '../components/promo-carousel';
+import { EditorialRail } from '../components/editorial-cards';
+import { homeEditorialSelections, homePromoSlides } from '../lib/home-promotions';
 import { useCustomerSession } from '../components/customer-session';
 import { discovery } from '../lib/discovery';
 import { homeCategories } from '../lib/home';
@@ -21,8 +24,8 @@ type RecentOrder = MarketplaceOrder | 'loading' | 'signedOut' | 'error' | 'empty
 
 /**
  * Inicio de Velzia GO — diseño aprobado el 12 de noviembre de 2026.
- * Composición congelada: encabezado, buscador, banner, categorías,
- * «Vuelve a pedir», «Comercios destacados», «Ofertas del día» y navegación.
+ * Ajuste autorizado: carrusel de tres campañas y fila editorial debajo.
+ * Se conservan categorías, pedidos recientes, comercios y navegación.
  */
 export default function HomeScreen() {
   const router = useRouter();
@@ -54,12 +57,6 @@ export default function HomeScreen() {
     return () => { active = false; };
   }, [session.status]);
 
-  const categoryNames = useMemo(() => new Map<number, string>(
-    Array.isArray(categories.rows)
-      ? categories.rows.map(category => [category.id, category.name] as [number, string])
-      : [],
-  ), [categories.rows]);
-
   const featured: Listings<MarketplaceStore> = useMemo(() => {
     if (!Array.isArray(stores.rows) || !Array.isArray(categories.rows)) return stores.rows;
     const slugs = homeCategories.find(category => category.id === selected)?.slugs ?? [];
@@ -71,6 +68,10 @@ export default function HomeScreen() {
   }, [stores.rows, categories.rows, selected]);
 
   const retryDiscovery = categories.rows === 'error' ? categories.retry : stores.retry;
+  const campaigns = useMemo(() => homePromoSlides(
+    Array.isArray(stores.rows) ? stores.rows : [],
+    Array.isArray(categories.rows) ? categories.rows : [],
+  ), [stores.rows, categories.rows]);
 
   return <SafeAreaView edges={['left', 'right']} style={styles.screen}>
     <StatusBar barStyle="dark-content" />
@@ -80,7 +81,9 @@ export default function HomeScreen() {
       <View style={styles.column}>
         <HomeSearch />
 
-        <HeroBanner onPress={() => router.push('/explorar')} />
+        <PromoCarousel slides={campaigns} />
+
+        <EditorialRail items={homeEditorialSelections} title="Para tu antojo" />
 
         <CategoryRail selected={selected} onSelect={setSelected} />
 
@@ -104,7 +107,7 @@ export default function HomeScreen() {
               <RetryAction onPress={retryDiscovery} />
             </>
             : featured.length === 0 ? <Notice>Por ahora no hay comercios para mostrar.</Notice>
-            : <StoreRail stores={featured.slice(0, 12)} categoryNames={categoryNames} />}
+            : <StoreRail stores={featured.slice(0, 12)} />}
         </View>
 
         <View style={styles.section}>

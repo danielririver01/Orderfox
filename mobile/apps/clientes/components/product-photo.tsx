@@ -24,6 +24,6 @@ export function ProductPhoto({ photo, style, fallback = true }: {
   const [failed, setFailed] = useState<string | null>(null);
   const uri = resolvePhoto(photo);
   return uri && failed !== uri
-    ? <Image accessible={false} source={{ uri }} style={[styles.square, style]} onError={() => setFailed(uri)} />
+    ? <Image accessible={false} source={{ uri }} resizeMode="cover" style={[styles.square, style]} onError={() => setFailed(uri)} />
     : fallback ? <View style={[styles.square, style]} /> : null;
 }

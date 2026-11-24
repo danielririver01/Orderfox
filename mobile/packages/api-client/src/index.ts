@@ -7,6 +7,8 @@ export type MarketplaceStore = {
   slug: string | null;
   address: string | null;
   cover_image?: string | null;
+  /** Logotipo propio del comercio (opcional; cuando no existe se usan iniciales). */
+  logo_url?: string | null;
   category_ids?: number[];
   zone_id: number | null;
   marketplace_status: string;

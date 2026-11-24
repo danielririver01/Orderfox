@@ -1,6 +1,6 @@
 import { ProfileAvatar } from '../components/profile-avatar';
 import { marketplaceApi } from '@velzia/api-client';
-import type { MarketplaceProduct, MarketplaceStore } from '@velzia/api-client';
+import type { MarketplaceCategory, MarketplaceProduct, MarketplaceStore } from '@velzia/api-client';
 import { Link, useRouter } from 'expo-router';
 import { useCallback, useMemo, useState } from 'react';
 import { AccessibilityInfo, Image, Modal, Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
@@ -8,22 +8,38 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { useCustomerSession } from '../components/customer-session';
 import { bold, colors, DiscoveryScreen, ListingSection } from '../components/discovery-ui';
 import { ProductPhoto } from '../components/product-photo';
+import { ProductPhotoFrame } from '../components/product-photo-frame';
+import { CategorySection } from '../components/category-sections';
+import { ExploreShowcase } from '../components/explore-showcase';
+import { splitCategories } from '../lib/category-groups';
 import { money, useCart } from '../lib/cart';
 import { useDeliveryAddress } from '../lib/delivery-address';
 import { discovery } from '../lib/discovery';
 import { useListings } from '../lib/useListings';
+import { exploreScenario } from '../lib/explore-scenario';
 
 const regular = 'Plus Jakarta Sans';
+// Órdenes de presentación de los productos: primero restaurantes, después
+// supermercados. Las categorías seleccionables salen del catálogo real.
 const types = [
-  { id: 'restaurants', name: 'Restaurantes', photo: require('../assets/explore-restaurants.png'),
+  { id: 'restaurants',
     slugs: ['restaurante', 'restaurantes', 'comida', 'hamburguesas', 'pizza', 'saludable', 'mexicana', 'colombiana'] },
-  { id: 'groceries', name: 'Supermercados', photo: require('../assets/explore-groceries.png'),
+  { id: 'groceries',
     slugs: ['supermercado', 'supermercados'] },
 ] as const;
 
 type BusinessType = (typeof types)[number]['id'];
 type ExploreStore = { store: MarketplaceStore; type: BusinessType };
 type ExploreProduct = ExploreStore & { product: MarketplaceProduct };
+
+function businessType(store: MarketplaceStore, categories: MarketplaceCategory[]): BusinessType {
+  const match = types.find(type => {
+    const ids = categories.filter(category => type.slugs.some(slug => slug === category.slug))
+      .map(category => category.id);
+    return store.category_ids?.some(id => ids.includes(id));
+  });
+  return match?.id ?? 'restaurants';
+}
 
 async function loadProducts(stores: ExploreStore[]): Promise<ExploreProduct[]> {
   const results = await Promise.allSettled(stores.slice(0, 10).map(async ({ store, type }) => ({
@@ -44,23 +60,23 @@ function alternate<T>(groups: T[][]) {
 }
 
 export default function ExploreScreen() {
-  const [selected, setSelected] = useState<BusinessType>();
+  const [selectedCategoryId, setSelectedCategoryId] = useState<number>();
   const { width } = useWindowDimensions();
   const featuredWidth = Math.round((Math.min(width, 420) - 32) * 0.76);
   const categories = useListings(discovery.categories);
   const stores = useListings(discovery.stores);
+  const grouped = useMemo(() => splitCategories(Array.isArray(categories.rows) ? categories.rows : []),
+    [categories.rows]);
   const visible = useMemo(() => {
     if (!Array.isArray(stores.rows) || !Array.isArray(categories.rows)) return [];
-    const storeRows = stores.rows;
     const categoryRows = categories.rows;
-    const groups = types.filter(type => !selected || type.id === selected).map(type => {
-      const ids = categoryRows.filter(category => type.slugs.some(slug => slug === category.slug))
-        .map(category => category.id);
-      return storeRows.filter(store => store.category_ids?.some(id => ids.includes(id)))
-        .map(store => ({ store, type: type.id }));
-    });
+    const matches = stores.rows.filter(store => !selectedCategoryId
+      || store.category_ids?.includes(selectedCategoryId));
+    const groups = types.map(type => matches
+      .filter(store => businessType(store, categoryRows) === type.id)
+      .map(store => ({ store, type: type.id })));
     return [...new Map(alternate(groups).map(entry => [entry.store.id, entry])).values()];
-  }, [categories.rows, stores.rows, selected]);
+  }, [categories.rows, stores.rows, selectedCategoryId]);
   const loadItems = useCallback(() => loadProducts(visible), [visible]);
   const products = useListings(loadItems);
   const storeRows = Array.isArray(stores.rows) && Array.isArray(categories.rows) ? visible
@@ -71,16 +87,38 @@ export default function ExploreScreen() {
   const featured = Array.isArray(rows) ? alternate(featuredGroups) : rows;
   const more = alternate(groups.map((group, index) => group.slice(featuredGroups[index].length)));
   const retryStores = categories.rows === 'error' ? categories.retry : stores.retry;
+  const showcase = useMemo(() => {
+    if (!Array.isArray(rows)) return [];
+    const seen = new Set<number>();
+    const unique = rows.filter(item => {
+      if (seen.has(item.product.id)) return false;
+      seen.add(item.product.id);
+      return true;
+    });
+    const withPhoto = unique.filter(item => !!item.product.image_url);
+    const selection = withPhoto.length >= 3 ? withPhoto : unique;
+    return selection.slice(0, 6).map(item => ({
+      key: `${item.store.id}-${item.product.id}`,
+      name: item.product.name,
+      storeName: item.store.name,
+      price: money(item.product.price),
+      image: item.product.image_url,
+      href: `/tienda/${item.store.id}` as const,
+      steam: exploreScenario.hotProductIds.has(item.product.id),
+    }));
+  }, [rows]);
 
   return <DiscoveryScreen current="explorar" categories={categories.rows} placeholder="Buscar productos o comercios"
     header={<ExploreHeader />}>
     <View style={styles.categories}>
       <Text accessibilityRole="header" style={styles.pageTitle}>Explorar</Text>
-      <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.categoryRow}>
-        <CategoryCircle name="Todo" selected={!selected} onPress={() => setSelected(undefined)} />
-        {types.map(type => <CategoryCircle key={type.id} name={type.name} photo={type.photo}
-          selected={type.id === selected} onPress={() => setSelected(type.id)} />)}
-      </ScrollView>
+      <ExploreShowcase items={showcase} />
+      <View style={styles.categorySections}>
+        <CategorySection title="Explora categorías" categories={grouped.commerce}
+          selectedId={selectedCategoryId} onSelect={setSelectedCategoryId} />
+        <CategorySection title="¿Qué se te antoja?" categories={grouped.cuisine}
+          selectedId={selectedCategoryId} onSelect={setSelectedCategoryId} />
+      </View>
     </View>
     <ExploreSection title="Ideas para pedir" rows={featured}
       empty="Por ahora no hay productos para mostrar." onRetry={storeRows === 'error' ? retryStores : products.retry}>
@@ -128,8 +166,6 @@ function ExploreHeader() {
   const { rows, selected, select, retry } = useDeliveryAddress();
   return <>
     <View style={styles.header}>
-      <Image accessible={false} source={require('../assets/explore-velzia-v.png')} style={styles.mark} />
-      <View style={styles.separator} />
       <Pressable accessibilityRole="button" accessibilityLabel="Dirección de entrega"
         accessibilityValue={{ text: selected?.address ?? 'Elige tu dirección' }}
         onPress={() => setOpen(true)} style={styles.addressAction}>
@@ -171,19 +207,6 @@ function ExploreHeader() {
   </>;
 }
 
-function CategoryCircle({ name, photo, selected, onPress }: {
-  name: string; photo?: number; selected: boolean; onPress: () => void;
-}) {
-  return <Pressable accessibilityRole="button" accessibilityState={{ selected }} onPress={onPress}
-    style={styles.categoryItem}>
-    <View style={[styles.categoryRing, selected && styles.selectedRing]}>
-      {photo ? <Image accessible={false} source={photo} style={styles.categoryPhoto} />
-        : <View style={styles.allCircle}><Image accessible={false} source={require('../assets/categories.png')} style={styles.categoryIcon} /></View>}
-    </View>
-    <Text numberOfLines={2} style={[styles.circleLabel, selected && styles.selectedLabel]}>{name}</Text>
-  </Pressable>;
-}
-
 function ProductCard({ item, width }: { item: ExploreProduct; width?: number }) {
   const { product, store } = item;
   const { cart, pending, add } = useCart();
@@ -202,22 +225,18 @@ function ProductCard({ item, width }: { item: ExploreProduct; width?: number }) 
     AccessibilityInfo.announceForAccessibility(`${product.name} agregado al carrito`);
   }
 
-  return <View style={[styles.productCard, width ? { width } : styles.gridCard]}>
+  return <View style={width ? { width } : styles.gridCard}>
     <Link href={href} asChild>
       <Pressable accessibilityRole="link" accessibilityLabel={`${product.name}, ${store.name}, ${money(product.price)}`}>
-        <ProductPhoto photo={product.image_url} style={width ? styles.heroPhoto : styles.gridPhoto} />
-        <View style={[styles.productCopy, !!width && canAdd && styles.productCopyWithAction]}>
-          <View style={styles.productNames}>
-            <Text numberOfLines={2} style={styles.productName}>{product.name}</Text>
-            {!!width && <Text numberOfLines={1} style={styles.storeName}>{store.name}</Text>}
-          </View>
-          <Text style={styles.price}>{money(product.price)}</Text>
-        </View>
+        <ProductPhotoFrame photo={product.image_url} name={product.name} storeName={store.name} />
+        <Text style={styles.price}>{money(product.price)}</Text>
+        <Text numberOfLines={2} style={styles.productName}>{product.name}</Text>
+        <Text numberOfLines={1} style={styles.storeName}>{store.name}</Text>
       </Pressable>
     </Link>
-    {!!width && canAdd && <Pressable accessibilityRole="button"
+    {!!width && canAdd && <Pressable accessibilityRole="button" hitSlop={8}
       accessibilityLabel={requiresChoice ? `Ver opciones para ${product.name}` : `Agregar ${product.name}`}
-      onPress={addProduct} style={styles.add}>
+      onPress={addProduct} style={[styles.add, { top: Math.round(width * 0.75) - 44 }]}>
       <Text accessible={false} style={styles.addIcon}>+</Text>
     </Pressable>}
   </View>;
@@ -226,8 +245,6 @@ function ProductCard({ item, width }: { item: ExploreProduct; width?: number }) 
 const styles = StyleSheet.create({
   header: { width: '100%', maxWidth: 420, alignSelf: 'center', paddingHorizontal: 16,
     flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 49 },
-  mark: { width: 26, height: 23, resizeMode: 'contain' },
-  separator: { width: StyleSheet.hairlineWidth, height: 24, backgroundColor: colors.border },
   addressAction: { flex: 1, minHeight: 44, flexDirection: 'row', alignItems: 'center', gap: 8 },
   pin: { width: 18, height: 18, tintColor: colors.ink },
   addressCopy: { flex: 1 },
@@ -238,39 +255,26 @@ const styles = StyleSheet.create({
   pageTitle: { color: colors.ink, fontFamily: bold, fontSize: 29, lineHeight: 35 },
   section: { gap: 10 },
   sectionTitle: { color: colors.ink, fontFamily: bold, fontSize: 22, lineHeight: 27 },
-  categoryRow: { gap: 7, paddingVertical: 1 },
-  categoryItem: { width: 105, alignItems: 'center', gap: 4 },
-  categoryRing: { width: 68, height: 68, borderRadius: 34, borderWidth: 2, borderColor: 'transparent', padding: 2 },
-  selectedRing: { borderColor: colors.accent },
-  categoryPhoto: { width: '100%', height: '100%', borderRadius: 32 },
-  allCircle: { flex: 1, borderRadius: 32, backgroundColor: '#FFF2E4', alignItems: 'center', justifyContent: 'center' },
-  categoryIcon: { width: 26, height: 26, tintColor: colors.ink },
+  categorySections: { gap: 18, marginTop: 6 },
   circleLabel: { color: colors.ink, fontFamily: regular, fontSize: 12, textAlign: 'center' },
-  selectedLabel: { fontFamily: bold },
-  featuredRow: { gap: 10, paddingBottom: 3 },
+  featuredRow: { gap: 12, paddingBottom: 3 },
   storeRow: { gap: 8 },
   storeItem: { width: 81, alignItems: 'center', gap: 5 },
   storeCircle: { width: 80, height: 80, borderRadius: 40, overflow: 'hidden',
-    alignItems: 'center', justifyContent: 'center', backgroundColor: '#FFF0E9' },
+    alignItems: 'center', justifyContent: 'center', backgroundColor: colors.neutral },
   storePhoto: { position: 'absolute', top: 0, left: 0, width: 80, height: 80, borderRadius: 40 },
   initials: { color: colors.ink, fontFamily: bold, fontSize: 19 },
-  grid: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', rowGap: 12 },
-  productCard: { backgroundColor: colors.surface, borderRadius: 14, overflow: 'hidden', elevation: 2 },
+  grid: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', rowGap: 20 },
   gridCard: { width: '48.5%' },
-  heroPhoto: { width: '100%', height: undefined, aspectRatio: 2.36, borderRadius: 0 },
-  gridPhoto: { width: '100%', height: undefined, aspectRatio: 2.25, borderRadius: 0 },
-  productCopy: { minHeight: 32, paddingHorizontal: 9, paddingVertical: 6,
-    flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 5 },
-  productCopyWithAction: { paddingRight: 44, minHeight: 44 },
-  productNames: { flex: 1 },
-  productName: { color: colors.ink, fontFamily: bold, fontSize: 12 },
-  storeName: { color: colors.muted, fontFamily: regular, fontSize: 11 },
-  price: { color: colors.ink, fontFamily: bold, fontSize: 12 },
-  add: { position: 'absolute', bottom: 0, right: 1, width: 44, height: 44,
-    alignItems: 'center', justifyContent: 'center' },
-  addIcon: { width: 24, height: 24, lineHeight: 24, borderRadius: 12, overflow: 'hidden',
-    textAlign: 'center', backgroundColor: colors.accent, color: colors.surface, fontSize: 19 },
-  modalBackdrop: { flex: 1, justifyContent: 'flex-end', backgroundColor: '#0006' },
+  price: { marginTop: 10, color: colors.ink, fontFamily: bold, fontSize: 17, letterSpacing: -0.2 },
+  productName: { marginTop: 4, minHeight: 37, color: colors.ink, fontFamily: bold, fontSize: 14, lineHeight: 18.5 },
+  storeName: { marginTop: 3, color: colors.muted, fontFamily: regular, fontSize: 12.5 },
+  add: { position: 'absolute', right: 8, width: 36, height: 36, borderRadius: 18,
+    alignItems: 'center', justifyContent: 'center', backgroundColor: colors.action,
+    shadowColor: colors.shadow, shadowOpacity: 0.28, shadowRadius: 5, shadowOffset: { width: 0, height: 2 },
+    elevation: 4 },
+  addIcon: { color: colors.onAction, fontFamily: bold, fontSize: 22, lineHeight: 26 },
+  modalBackdrop: { flex: 1, justifyContent: 'flex-end', backgroundColor: colors.scrim },
   addressSheet: { padding: 20, gap: 12, backgroundColor: colors.surface, borderTopLeftRadius: 20, borderTopRightRadius: 20 },
   addressList: { maxHeight: 260 },
   addressOption: { minHeight: 44, justifyContent: 'center', borderBottomWidth: StyleSheet.hairlineWidth,
