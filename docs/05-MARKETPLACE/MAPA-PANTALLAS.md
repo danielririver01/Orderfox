@@ -354,7 +354,7 @@ La suscripción web es opcional y no compra posición en el marketplace.
 | R04 | Disponibilidad y estado de cuenta | Activarse/desactivarse voluntariamente; R05, R09, R10 | Resumen propio si existe |
 | R05 | Oferta vigente | Aceptar → R06 si servidor confirma; rechazar/vencer → R04, sin castigo por rechazo | **Pago ofrecido**, distancia/tiempo y bonos propios aplicables; nunca comisión del comercio |
 | R06 | Recogida y confirmación del comercio | Confirmada → R07; incidencia → R11; volver a oferta/estado | Pago propio congelado al asignar |
-| R07 | Navegación a entrega activa | Abrir navegación externa → regresar a R07; llegada → R08; incidencia → R11 | Pago propio y datos necesarios de entrega |
+| R07 | Navegación a entrega activa | Guía interna de Google Navigation SDK, voz y recálculo sin salir de Velzia → R07; llegada → R08; incidencia → R11 | Pago propio y datos necesarios de entrega |
 | R08 | Entrega con PIN/foto y estado | Confirmada por servidor → R09/R04; no-show/retorno → R11 | Pago propio; lo ofrecido es lo pagado |
 | R09 | Ganancias y detalle | Detalle → R04; vacío → R04 | **Solo** pagos, propinas y bonos propios; nunca porcentaje de comisión |
 | R10 | Nivel, misiones y calificación privada | Detalle → R04 | Bonos propios si corresponden; promedio/etiquetas privados |

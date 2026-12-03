@@ -28,7 +28,7 @@ plata: productos vendidos y comisión en dos líneas (comisión + domicilio del 
 
 **App Repartidores** — onboarding digital (identidad, selfie, vehículo, aceptación
 electrónica), ofertas con pago y ETA claros (aceptar/rechazar sin castigo), navegación por
-deep link, triple llave (recogida, GPS en entrega, PIN/foto), sus ganancias y nivel, su
+Google Navigation SDK dentro de Velzia, triple llave (recogida, GPS en entrega, PIN/foto), sus ganancias y nivel, su
 promedio y etiquetas **privados**.
 
 **Consola del operador (web)** — aprobación de comercios/repartidores con motivo, casos
@@ -83,6 +83,13 @@ Reglas del método:
   como cliente/comercio/repartidor de Riosucio y decir «esto se entiende / esto no».
 
 ## Validación y puerta de salida
+
+**Ajuste aprobado por Daniel (2 de diciembre de 2026):** la revisión se separa por
+aplicación. GO continúa con sus diseños vigentes aprobados y presenta las pantallas
+nuevas en una revisión consolidada. Hub, Rider y Control mantienen sus revisiones
+propias; su aprobación pendiente no bloquea GO. Esto sustituye la dependencia
+global de D.2 descrita en el procedimiento original de abajo, sin aprobar diseños
+nuevos ni dar por implementadas funciones ausentes.
 
 1. El fundador recorre el prototipo y aprueba o pide correcciones (como con el login y la
    landing); se itera hasta su visto bueno.

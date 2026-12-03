@@ -13,7 +13,7 @@
 - **Cobertura sin muro** (VLZ-46): el polígono es *zona de promesa* (tarifa/ETA firmes), nunca frontera
   de ventas. Fuera = cobertura extendida con precio/tiempo por ruta, mostrados antes de pagar.
 - **El tiempo de viaje lo calcula un proveedor de rutas** (recomendado: Google Routes tras un
-  adaptador propio); el repartidor navega con Google Maps o Waze por deep link. Waze no calcula por API.
+  adaptador propio); el repartidor navega dentro de Velzia con Google Navigation SDK, voz y recálculo, sin abrir Google Maps/Waze. Routes y Navigation son piezas distintas; Waze no calcula por API.
 - **Triple llave de entrega**: recogida confirmada por el comercio (código/QR, paquete sellado) +
   GPS coherente solo durante la entrega + PIN del cliente al entregar. Nadie cobra por decir
   «entregué»: cobra por probarlo. El *no-show* no cierra el pedido: el paquete vuelve a la tienda
@@ -94,7 +94,7 @@ La tarea 3.1 (incentivos) ya existe como VLZ-47.*
 | 3.6 | **Ayuda del cliente sin pánico**: estados contextuales, un toque = un registro (idempotente), tracking en vivo | M | 3.4 | Tocar 50 veces genera 1 evento; «no ha llegado» con el repartidor en ruta solo informa la ETA; nadie es sancionado por un toque |
 | 3.7 | **Pago al repartidor**: `courier_payouts` desde el fee, ventana de revisión para perfiles nuevos, pausa por reclamo abierto | M | 3.4, 2.4 | Lo ofrecido = lo pagado, siempre; el desglose que ve el repartidor es solo **su** plata (nunca el %) |
 | 3.8 | **Anomalías y evidencia**: viajes imposibles, saltos de GPS, patrones de colusión; paquete de evidencia exportable para contracargos | M | 3.4 | Un «entregado en 1 minuto» cruzando el pueblo levanta alerta con la película completa; cero sanciones automáticas: revisa un humano |
-| 3.9 | **App Repartidores**: ofertas con pago/ETA claros, botón navegar (Google Maps/Waze), ganancias y nivel propios. Ve **su propio promedio y etiquetas** de los clientes (privado, sin perfil público) junto a sus métricas operativas (`courier_stats`: completadas, tiempos, incidentes verificados); su nota jamás cambia su pago (lo ofrecido es lo pagado) y solo pesa como indicador de calidad con muestra mínima | L | 3.3, 1.6, D.2 | Aceptar → navegar → entregar con PIN en dispositivo real; la app no muestra ni un peso ajeno; el repartidor ve solo su plata, su promedio propio y sus métricas, jamás la nota de la tienda ni el % de comisión de nadie |
+| 3.9 | **App Repartidores**: ofertas con pago/ETA claros, navegación interna de Google con voz y recálculo, ganancias y nivel propios. Ve **su propio promedio y etiquetas** de los clientes (privado, sin perfil público) junto a sus métricas operativas (`courier_stats`: completadas, tiempos, incidentes verificados); su nota jamás cambia su pago (lo ofrecido es lo pagado) y solo pesa como indicador de calidad con muestra mínima | L | 3.3, 1.6, D.2 | Aceptar → navegar dentro de Velzia → entregar con PIN en dispositivo real; la app no muestra ni un peso ajeno; el repartidor ve solo su plata, su promedio propio y sus métricas, jamás la nota de la tienda ni el % de comisión de nadie |
 
 ## Fase 4 · Piloto Riosucio (épico VLZ-35)
 
