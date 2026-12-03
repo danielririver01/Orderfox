@@ -1,5 +1,5 @@
 from flask import Blueprint, jsonify, request, current_app
-from app.utils.auth import require_auth, require_active, require_feature
+from app.utils.auth import require_auth, require_active, require_feature, require_role
 from app.utils.jwt_auth import get_current_restaurant_jwt
 from app.services.product_service import ProductService
 from app.services.auto_photo_service import AutoPhotoService
@@ -10,6 +10,7 @@ api_products_bp = Blueprint('api_products', __name__, url_prefix='/api/products'
 @api_products_bp.route('', methods=['GET'])
 @require_auth
 @require_active
+@require_role('owner')
 def list_products():
     restaurant = get_current_restaurant_jwt()
     if not restaurant:
@@ -64,6 +65,7 @@ def list_products():
 @api_products_bp.route('/<int:id>', methods=['GET'])
 @require_auth
 @require_active
+@require_role('owner')
 def get_product(id):
     restaurant = get_current_restaurant_jwt()
     if not restaurant:
@@ -105,6 +107,7 @@ def get_product(id):
 @api_products_bp.route('', methods=['POST'])
 @require_auth
 @require_active
+@require_role('owner')
 def create_product():
     restaurant = get_current_restaurant_jwt()
     if not restaurant:
@@ -161,6 +164,7 @@ def create_product():
 @api_products_bp.route('/<int:id>', methods=['PUT'])
 @require_auth
 @require_active
+@require_role('owner')
 def update_product(id):
     restaurant = get_current_restaurant_jwt()
     if not restaurant:
@@ -227,6 +231,7 @@ def update_product(id):
 @api_products_bp.route('/<int:id>', methods=['DELETE'])
 @require_auth
 @require_active
+@require_role('owner')
 def delete_product(id):
     restaurant = get_current_restaurant_jwt()
     if not restaurant:
@@ -247,6 +252,7 @@ def delete_product(id):
 @api_products_bp.route('/<int:id>/toggle', methods=['PATCH'])
 @require_auth
 @require_active
+@require_role('owner')
 def toggle_product(id):
     restaurant = get_current_restaurant_jwt()
     if not restaurant:
@@ -277,6 +283,7 @@ def toggle_product(id):
 @api_products_bp.route('/<int:id>/swap-photo', methods=['PATCH', 'POST'])
 @require_auth
 @require_active
+@require_role('owner')
 def swap_photo(id):
     restaurant = get_current_restaurant_jwt()
     if not restaurant:
@@ -295,6 +302,7 @@ def swap_photo(id):
 @api_products_bp.route('/<int:id>/modifiers', methods=['GET'])
 @require_auth
 @require_active
+@require_role('owner')
 def list_modifiers(id):
     restaurant = get_current_restaurant_jwt()
     if not restaurant:
@@ -325,6 +333,7 @@ def list_modifiers(id):
 @api_products_bp.route('/<int:id>/modifiers', methods=['POST'])
 @require_auth
 @require_active
+@require_role('owner')
 @require_feature('has_modifiers')
 def create_modifier(id):
     restaurant = get_current_restaurant_jwt()
@@ -368,6 +377,7 @@ def create_modifier(id):
 @api_products_bp.route('/modifiers/<int:id>/toggle', methods=['PATCH'])
 @require_auth
 @require_active
+@require_role('owner')
 def toggle_modifier(id):
     restaurant = get_current_restaurant_jwt()
     if not restaurant:
@@ -393,6 +403,7 @@ def toggle_modifier(id):
 @api_products_bp.route('/modifiers/<int:id>', methods=['DELETE'])
 @require_auth
 @require_active
+@require_role('owner')
 def delete_modifier(id):
     restaurant = get_current_restaurant_jwt()
     if not restaurant:

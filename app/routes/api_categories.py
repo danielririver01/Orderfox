@@ -1,6 +1,6 @@
 from flask import Blueprint, jsonify, request, session as flask_session, current_app
 from flask_jwt_extended import verify_jwt_in_request
-from app.utils.auth import require_auth, require_active
+from app.utils.auth import require_auth, require_active, require_role
 from app.utils.jwt_auth import get_current_restaurant_jwt
 from app.utils.restaurant import get_current_restaurant
 from app.services.category_service import CategoryService
@@ -20,6 +20,7 @@ def _get_restaurant():
 @api_categories_bp.route('', methods=['GET'])
 @require_auth
 @require_active
+@require_role('owner')
 def list_categories():
     restaurant = _get_restaurant()
     if not restaurant:
@@ -47,6 +48,7 @@ def list_categories():
 @api_categories_bp.route('', methods=['POST'])
 @require_auth
 @require_active
+@require_role('owner')
 def create_category():
     restaurant = _get_restaurant()
     if not restaurant:
@@ -78,6 +80,7 @@ def create_category():
 @api_categories_bp.route('/<int:id>', methods=['GET'])
 @require_auth
 @require_active
+@require_role('owner')
 def get_category(id):
     restaurant = _get_restaurant()
     if not restaurant:
@@ -100,6 +103,7 @@ def get_category(id):
 @api_categories_bp.route('/<int:id>', methods=['PUT'])
 @require_auth
 @require_active
+@require_role('owner')
 def update_category(id):
     restaurant = _get_restaurant()
     if not restaurant:
@@ -131,6 +135,7 @@ def update_category(id):
 @api_categories_bp.route('/<int:id>', methods=['DELETE'])
 @require_auth
 @require_active
+@require_role('owner')
 def delete_category(id):
     restaurant = _get_restaurant()
     if not restaurant:
@@ -146,6 +151,7 @@ def delete_category(id):
 @api_categories_bp.route('/<int:id>/toggle', methods=['PATCH'])
 @require_auth
 @require_active
+@require_role('owner')
 def toggle_category(id):
     restaurant = _get_restaurant()
     if not restaurant:
@@ -160,6 +166,7 @@ def toggle_category(id):
 @api_categories_bp.route('/<int:id>/reorder', methods=['PATCH'])
 @require_auth
 @require_active
+@require_role('owner')
 def reorder_category(id):
     restaurant = _get_restaurant()
     if not restaurant:

@@ -204,7 +204,7 @@ def require_role_check(*roles):
     elif employee_id:
         user = User.query.get(employee_id)
     if not user or user.role not in roles or not user.is_active:
-        if request.is_json or request.headers.get('X-Requested-With') == 'XMLHttpRequest':
+        if request.path.startswith('/api/') or request.is_json or request.headers.get('X-Requested-With') == 'XMLHttpRequest':
             return jsonify({
                 'success': False,
                 'error': 'forbidden',
@@ -236,4 +236,3 @@ def require_role(*roles):
             return f(*args, **kwargs)
         return decorated_function
     return decorator
-    

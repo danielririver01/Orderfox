@@ -2,6 +2,29 @@
 
 Fecha: 2026-11-18. Diagnóstico terminado; corrección de producción pendiente de revisión.
 
+## Actualización autorizada — 2 de diciembre de 2026
+
+Daniel autorizó corregir y validar localmente el control de permisos. Esta sección
+actualiza el estado; el diagnóstico original de abajo se conserva como evidencia
+histórica. La evidencia permanece en el repositorio y el chat, sin publicarse en Linear.
+
+- `app/routes/api_products.py`: control existente de propietario activo en las 11 rutas.
+- `app/routes/api_categories.py`: mismo control en las 7 rutas.
+- `app/utils/auth.py`: denegaciones de rol en `/api/` devuelven JSON 403 también sin XHR.
+- `tests/test_catalog_api_access.py`: 14 controles nuevos de acceso directo sin XHR,
+  propietario inactivo y ambos alias de cambio de foto, incluyendo propietarios
+  autorizados y comprobación del estado persistido. No se simuló la autorización.
+- Catálogo: **272 aprobadas**, 715 advertencias, 96,17 s.
+- Suite Python completa: **1.462 aprobadas**, 2.184 advertencias, 213,65 s.
+  Los 32 fallos originales quedaron resueltos sin omisiones ni cambios de expectativas.
+- Sintaxis Python y `git diff --check` correctos. Revisión adicional de decoradores,
+  precedencia JWT/cookie y consumidores administrativos; menú público intacto.
+- Evidencia local: `.pytest_cache/linear-continuous-20261202/catalog.xml`,
+  `catalog.log`, `sqlite-final.xml` y `sqlite-final.log`.
+
+Verificación limitada a los contratos descritos; no certifica todos los permisos
+del producto ni el estado de producción. Sin commits, push ni despliegue.
+
 ## Resultado
 
 No se confirmó acceso cruzado entre comercios en los contratos evaluados. Sí se confirmó una vulnerabilidad **alta / P1 de autorización por rol** en las APIs administrativas de catálogo: meseros y cajeros pueden leer catálogo oculto y modificar productos, categorías y extras de su propio comercio. También se aceptó una escritura con la cookie de un empleado desactivado.
