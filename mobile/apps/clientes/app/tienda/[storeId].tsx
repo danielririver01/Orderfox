@@ -6,6 +6,7 @@ import { Pressable, Text, View } from 'react-native';
 import { OrderScreen, orderStyles } from '../../components/order-ui';
 import { ProductPhoto } from '../../components/product-photo';
 import { StoreCartBar } from '../../components/store-cart-bar';
+import { ProductCustomization } from '../../components/product-customization';
 import { lineUnitPrice, money, useCart } from '../../lib/cart';
 type Menu = Awaited<ReturnType<typeof marketplaceApi.store>>;
 
@@ -14,12 +15,14 @@ export default function StoreScreen() {
   const [menu, setMenu] = useState<Menu | null>(null);
   const [error, setError] = useState(false);
   const [retry, setRetry] = useState(0);
+  const [customizing, setCustomizing] = useState<MarketplaceProduct | null>(null);
   const id = Number(storeId);
   useEffect(() => {
     if (!Number.isSafeInteger(id) || id < 1) return;
     const controller = new AbortController();
     setMenu(null);
     setError(false);
+    setCustomizing(null);
     marketplaceApi.store(id, controller.signal).then(value => {
       if (!controller.signal.aborted) setMenu(value);
     }, () => {
@@ -36,20 +39,21 @@ export default function StoreScreen() {
     </> : menu ? <>
       {!menu.store.is_open_now && <Text style={orderStyles.notice}>La tienda está cerrada.</Text>}
       {menu.products.length === 0 && <Text style={orderStyles.notice}>Esta tienda aún no tiene productos.</Text>}
-      {menu.products.map(product => <Product key={product.id} store={menu.store} product={product} />)}
+      {menu.products.map(product => <Product key={product.id} store={menu.store} product={product} onCustomize={() => setCustomizing(product)} />)}
+      {customizing && menu.store.id === id && <ProductCustomization key={customizing.id} product={customizing} store={menu.store} onClose={() => setCustomizing(null)} />}
     </> : <Text style={orderStyles.notice}>Cargando menú…</Text>}
   </OrderScreen>;
 }
 
-function Product({ store, product }: {
+function Product({ store, product, onCustomize }: {
   store: MarketplaceStore;
   product: MarketplaceProduct;
+  onCustomize: () => void;
 }) {
   const { cart, pending, add } = useCart();
-  const [selected, setSelected] = useState<number[]>([]);
   const [replace, setReplace] = useState(false);
   const modifiers = product.modifiers ?? [];
-  const total = lineUnitPrice(product, selected);
+  const total = lineUnitPrice(product, []);
   const available = product.is_available && store.is_open_now && !pending;
   function addProduct(overwrite = false) {
     if (!available) return;
@@ -57,7 +61,7 @@ function Product({ store, product }: {
       setReplace(true);
       return;
     }
-    add(store, product, selected, overwrite);
+    add(store, product, [], overwrite);
     setReplace(false);
   }
   return <View style={orderStyles.card}>
@@ -66,15 +70,8 @@ function Product({ store, product }: {
       <View style={{ flex: 1 }}><Text style={orderStyles.cardTitle}>{product.name}</Text>
         <Text style={orderStyles.muted}>{money(total)}</Text></View>
     </View>
-    {available && modifiers.map(modifier => {
-      const checked = selected.includes(modifier.id);
-      return <Pressable key={modifier.id} accessibilityRole="checkbox" accessibilityState={{ checked }}
-        style={orderStyles.secondaryAction} onPress={() => {
-          setSelected(current => checked ? current.filter(id => id !== modifier.id) : [...current, modifier.id]);
-        }}><Text style={orderStyles.secondaryText}>{checked ? '✓ ' : '+ '}{modifier.name} · {money(modifier.price)}</Text></Pressable>;
-    })}
-    {available && <Pressable accessibilityRole="button" style={orderStyles.action} onPress={() => addProduct()}>
-      <Text style={orderStyles.actionText}>Agregar</Text>
+    {available && <Pressable accessibilityRole="button" style={orderStyles.action} onPress={() => modifiers.length ? onCustomize() : addProduct()}>
+      <Text style={orderStyles.actionText}>{modifiers.length ? 'Personalizar' : 'Agregar'}</Text>
     </Pressable>}
     {!product.is_available && <Text style={orderStyles.muted}>Agotado</Text>}
     {replace && available && <View style={{ gap: 8 }}>

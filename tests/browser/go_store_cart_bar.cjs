@@ -26,7 +26,18 @@ async function main() {
     return { page, context };
   }
   const bar = page => page.getByRole('link', { name: /^Ver carrito, / });
-  const add = (page, index = 0) => page.getByRole('button', { name: 'Agregar', exact: true }).nth(index).click();
+  const add = async (page, index = 0) => {
+    const personalize = page.getByRole('button', { name: 'Personalizar', exact: true });
+    if (await personalize.count()) {
+      if (index === 0) {
+        await personalize.first().click(); const panel = page.getByTestId('product-customization');
+        await panel.getByRole('checkbox', { name: /Queso/ }).click();
+        await panel.getByRole('button', { name: /^Agregar al carrito/ }).click(); return;
+      }
+      return page.getByRole('button', { name: 'Agregar', exact: true }).nth(index - 1).click();
+    }
+    return page.getByRole('button', { name: 'Agregar', exact: true }).nth(index).click();
+  };
   async function summary(page, quantity, subtotal) {
     await bar(page).waitFor();
     assert(await bar(page).getByText(`${quantity} ${quantity === 1 ? 'unidad' : 'unidades'}`, { exact: true }).isVisible());
@@ -36,7 +47,7 @@ async function main() {
   try {
     const { page, context } = await open();
     assert.equal(await bar(page).count(), 0); await page.screenshot({ path: path.join(out, '01-empty.png') }); checks.push('empty cart hides compact bar');
-    await page.getByRole('checkbox').first().click(); await add(page);
+    await add(page);
     await page.screenshot({ path: path.join(out, '02-first-product.png') });
     await summary(page, 1, '$26.000'); checks.push('first product shows one unit and real subtotal including selected extra');
     await add(page); await add(page, 1); await summary(page, 3, '$70.000');
@@ -78,7 +89,11 @@ async function main() {
       await c.page.screenshot({ path: path.join(out, `store-${width}.png`) }); await c.context.close(); checks.push(`fixed bar and unobscured last product at ${width}x${height}`);
     }
     const limit = await open({ cart: seed(99) }); await summary(limit.page, 99, '$2.574.000');
-    await limit.page.getByRole('checkbox').first().click(); await add(limit.page); await summary(limit.page, 99, '$2.574.000'); await limit.context.close(); checks.push('existing 99-unit cap retained');
+    await limit.page.getByRole('button', { name: 'Personalizar', exact: true }).click();
+    const limitPanel = limit.page.getByTestId('product-customization'); await limitPanel.getByRole('checkbox', { name: /Queso/ }).click();
+    assert(await limitPanel.getByRole('button', { name: /^Agregar al carrito/ }).isDisabled());
+    await limitPanel.getByRole('button', { name: 'Cerrar', exact: true }).click();
+    await summary(limit.page, 99, '$2.574.000'); await limit.context.close(); checks.push('existing 99-unit cap retained');
     const closed = await open({ cart: seed(), closed: true }); await summary(closed.page, 2, '$52.000');
     assert.equal(await closed.page.getByRole('button', { name: 'Agregar', exact: true }).count(), 0); await closed.context.close(); checks.push('closed-store restriction retained while existing cart stays accessible');
     assert.deepEqual(errors, []);

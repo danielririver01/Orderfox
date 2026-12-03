@@ -12,7 +12,7 @@ type Attempt = { key: string; sessionId: string; input: OrderInput };
 type CartContextValue = {
   cart: Cart | null;
   pending: boolean;
-  add: (store: MarketplaceStore, product: MarketplaceProduct, modifierIds: number[], replace?: boolean) => void;
+  add: (store: MarketplaceStore, product: MarketplaceProduct, modifierIds: number[], replace?: boolean, quantity?: number) => void;
   change: (key: string, step: number) => void;
   confirm: (sessionId: string, input?: OrderInput) => ReturnType<typeof marketplaceCheckoutApi.create>;
 };
@@ -39,6 +39,10 @@ export function lineUnitPrice(product: MarketplaceProduct, modifierIds: number[]
   return product.price + selectedExtras(product, modifierIds).reduce((sum, item) => sum + item.price, 0);
 }
 
+export function cartLineKey(productId: number, modifierIds: number[]) {
+  return [productId, ...[...modifierIds].sort((a, b) => a - b)].join('-');
+}
+
 const cop = new Intl.NumberFormat('es-CO');
 export const money = (amount: number) => '$' + cop.format(amount);
 
@@ -63,18 +67,18 @@ export function CartProvider({ children }: { children: ReactNode }) {
     }
   }, [cart]);
 
-  function add(store: MarketplaceStore, product: MarketplaceProduct, modifierIds: number[], replace = false) {
-    if (attempt.current) return;
+  function add(store: MarketplaceStore, product: MarketplaceProduct, modifierIds: number[], replace = false, quantity = 1) {
+    if (attempt.current || !Number.isInteger(quantity) || quantity < 1 || quantity > 99) return;
     const selected = [...modifierIds].sort((a, b) => a - b);
-    const key = [product.id, ...selected].join('-');
+    const key = cartLineKey(product.id, selected);
     setCart(current => {
       if (current && current.store.id !== store.id && !replace) return current;
       const lines = current?.store.id === store.id ? current.lines : [];
       const match = lines.find(line => line.key === key);
       if (match) return { store, lines: lines.map(line => line.key === key
-        ? { ...line, quantity: Math.min(99, line.quantity + 1) } : line) };
+        ? { ...line, quantity: Math.min(99, line.quantity + quantity) } : line) };
       if (lines.length >= 50) return current;
-      return { store, lines: [...lines, { key, product, quantity: 1, modifierIds: selected }] };
+      return { store, lines: [...lines, { key, product, quantity, modifierIds: selected }] };
     });
   }
 
