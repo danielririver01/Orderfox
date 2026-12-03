@@ -59,7 +59,8 @@ function CartContent() {
     };
   }, [cart, savedAddress]);
 
-  const quoteKey = quoteInput ? JSON.stringify(quoteInput) : '';
+  // El mismo address_id puede tener otro pin o texto después de editarse.
+  const quoteKey = quoteInput ? JSON.stringify([quoteInput, savedAddress]) : '';
 
   useEffect(() => {
     if (!quoteInput) {

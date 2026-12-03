@@ -145,6 +145,17 @@ export type MarketplaceDeliveryAddress = {
   address: string;
   is_default: boolean;
   has_coordinates: boolean;
+  lat?: number | null;
+  lng?: number | null;
+  instructions?: string | null;
+};
+
+export type MarketplaceAddressInput = {
+  label: string;
+  address: string;
+  lat: number;
+  lng: number;
+  instructions?: string | null;
 };
 
 export type MarketplaceCartQuote = {
@@ -170,6 +181,11 @@ export type MarketplaceCheckoutResult = {
 export const marketplaceCartApi = {
   addresses: (signal?: AbortSignal) =>
     apiRequest<MarketplaceDeliveryAddress[]>('/api/v1/marketplace/cart/addresses', { signal }),
+  saveAddress: (payload: MarketplaceAddressInput, addressId?: number) =>
+    apiRequest<MarketplaceDeliveryAddress>('/api/v1/marketplace/cart/addresses' + (addressId ? `/${addressId}` : ''), {
+      method: addressId ? 'PATCH' : 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    }),
   quote: (payload: Omit<MarketplaceCart, 'delivery'> & { delivery: MarketplaceCart['delivery'] | { lat: number; lng: number } }) =>
     apiRequest<MarketplaceCartQuote>('/api/v1/marketplace/cart/quote', {
     method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload),

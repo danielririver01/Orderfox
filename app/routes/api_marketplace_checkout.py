@@ -9,6 +9,7 @@ Errores con el contrato del marketplace: `{"success": false, "error_code": ...,
 from flask import Blueprint, jsonify, request
 
 from app.models import CustomerAddress
+from app.services.marketplace_address_service import save_address, serialize_address
 from app.services.marketplace_cart_service import (
     FREE_DELIVERY_THRESHOLD,
     MAX_CART_LINES,
@@ -22,7 +23,7 @@ from app.services.marketplace_checkout_service import (
     checkout_result,
     sign_quote,
 )
-from app.services.marketplace_delivery_context import address_coordinates, resolve_store
+from app.services.marketplace_delivery_context import resolve_store
 from app.utils.jwt_auth import get_current_customer_jwt
 
 checkout_bp = Blueprint('checkout', __name__)
@@ -47,11 +48,22 @@ def cart_addresses():
 
     addresses = CustomerAddress.query.filter_by(customer_id=customer.id).order_by(
         CustomerAddress.is_default.desc(), CustomerAddress.id).all()
-    return jsonify({'success': True, 'data': [
-        {'id': address.id, 'label': address.label, 'address': address.address,
-         'is_default': address.is_default, 'has_coordinates': address_coordinates(address) is not None}
-        for address in addresses
-    ]})
+    return jsonify({'success': True, 'data': [serialize_address(address) for address in addresses]})
+
+
+@checkout_bp.post('/cart/addresses')
+@checkout_bp.patch('/cart/addresses/<int:address_id>')
+def write_address(address_id=None):
+    customer = _active_customer()
+    if customer is None:
+        return _error('CUSTOMER_AUTH_REQUIRED', AUTH_REQUIRED_MESSAGE, 401)
+    try:
+        address = save_address(customer, request.get_json(silent=True), address_id)
+    except ValueError as exc:
+        return _error('INVALID_ADDRESS', str(exc), 400)
+    if address is None:
+        return _error('ADDRESS_NOT_FOUND', 'Dirección no encontrada', 404)
+    return jsonify({'success': True, 'data': serialize_address(address)}), 201 if address_id is None else 200
 
 
 @checkout_bp.post('/cart/quote')
@@ -252,3 +264,65 @@ CHECKOUT_PATHS['/orders'] = {'post': {
         '422': 'Ubicación no disponible', '503': 'Proveedor de rutas no disponible',
     }.items()},
 }}
+
+# VLZ-52: extensión compatible de la lista de direcciones existente.
+CHECKOUT_SCHEMAS['MarketplaceAddressInput'] = {
+    'type': 'object', 'required': ['label', 'address', 'lat', 'lng'],
+    'properties': {
+        'label': {'type': 'string', 'minLength': 1, 'maxLength': 80},
+        'address': {'type': 'string', 'minLength': 1},
+        'instructions': {'type': 'string', 'nullable': True},
+        'lat': {'type': 'number', 'minimum': -90, 'maximum': 90},
+        'lng': {'type': 'number', 'minimum': -180, 'maximum': 180},
+    },
+    'description': 'Ubicación explícita del pin; cliente y zona se resuelven en servidor.',
+}
+CHECKOUT_SCHEMAS['MarketplaceAddress'] = {
+    'type': 'object', 'properties': {
+        **CHECKOUT_SCHEMAS['MarketplaceAddressInput']['properties'],
+        'id': {'type': 'integer'}, 'is_default': {'type': 'boolean'},
+        'has_coordinates': {'type': 'boolean'},
+        'lat': {'type': 'number', 'nullable': True},
+        'lng': {'type': 'number', 'nullable': True},
+    },
+}
+
+
+def _address_operation(editing):
+    schema = CHECKOUT_SCHEMAS['MarketplaceAddressInput']
+    if editing:
+        schema = {**schema, 'required': [], 'minProperties': 1,
+                  'description': 'Cambios parciales; lat y lng deben enviarse juntos.'}
+    return {
+        'operationId': 'editMarketplaceAddress' if editing else 'createMarketplaceAddress',
+        'summary': 'Editar dirección propia' if editing else 'Guardar dirección propia',
+        'security': [{'BearerAuth': []}],
+        'requestBody': {'required': True, 'content': {'application/json': {'schema': schema}}},
+        'responses': {
+            '200' if editing else '201': {
+                'description': 'Dirección guardada', 'content': {'application/json': {'schema': {
+                    'type': 'object', 'properties': {'success': {'type': 'boolean'},
+                        'data': {'$ref': '#/components/schemas/MarketplaceAddress'}},
+                }}}},
+            '400': {'description': 'Dirección o pin inválidos (`INVALID_ADDRESS`)'},
+            '401': {'description': 'Cliente activo requerido (`CUSTOMER_AUTH_REQUIRED`)'},
+            **({'404': {'description': 'Dirección ajena o inexistente (`ADDRESS_NOT_FOUND`)'}} if editing else {}),
+        },
+    }
+
+
+CHECKOUT_PATHS['/cart/addresses'] = {
+    'get': {'operationId': 'listMarketplaceAddresses', 'summary': 'Listar direcciones propias',
+        'security': [{'BearerAuth': []}], 'responses': {
+            '200': {'description': 'Direcciones propias', 'content': {'application/json': {'schema': {
+                'type': 'object', 'properties': {'success': {'type': 'boolean'}, 'data': {
+                    'type': 'array', 'items': {'$ref': '#/components/schemas/MarketplaceAddress'}}},
+            }}}}, '401': {'description': 'Cliente activo requerido'},
+        }},
+    'post': _address_operation(False),
+}
+CHECKOUT_PATHS['/cart/addresses/{address_id}'] = {
+    'parameters': [{'name': 'address_id', 'in': 'path', 'required': True,
+                    'schema': {'type': 'integer', 'minimum': 1}}],
+    'patch': _address_operation(True),
+}
