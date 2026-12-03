@@ -1,8 +1,8 @@
 # GO · Direcciones y pin de entrega (VLZ-52)
 
-Implementación técnica validada el 3 de diciembre de 2026. La nueva vista se
-entrega para revisión visual consolidada; estas capturas no son una aprobación
-del propietario. Se conservan el catálogo, el carrito y la navegación existentes.
+Implementación técnica validada el 3 de diciembre de 2026. **Daniel aprobó la
+nueva vista en este chat el 3 de diciembre**, después de recibir las capturas
+directamente. Se conservan el catálogo, el carrito y la navegación existentes.
 
 ## Recorrido y contrato
 

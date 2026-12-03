@@ -11,7 +11,7 @@ from sqlalchemy.exc import IntegrityError
 
 from app.models import CustomerAddress, Order, OrderEvent, OrderItem, Restaurant, db
 from app.services.marketplace_cart_service import CartError, build_quote
-from app.services.marketplace_delivery_context import resolve_store
+from app.services.marketplace_delivery_context import address_coordinates, resolve_store
 from app.services.order_service import OrderService
 
 QUOTE_TTL = 600
@@ -44,8 +44,11 @@ def _address(customer, delivery):
             id=delivery['address_id'], customer_id=customer.id).first()
         if address is None:
             raise CartError('ADDRESS_NOT_FOUND', 'Dirección no encontrada', 404)
+        coordinates = address_coordinates(address)
+        if coordinates is None:
+            raise CartError('INVALID_COORDINATES', 'La dirección no tiene ubicación válida', 422)
         return {'address_id': address.id, 'address': address.address, 'label': address.label,
-                'instructions': address.instructions}
+                'instructions': address.instructions, 'lat': coordinates[0], 'lng': coordinates[1]}
     text = delivery.get('address')
     if not isinstance(text, str) or not 1 <= len(text.strip()) <= 500:
         raise CartError('DELIVERY_REQUIRED', 'Indica el texto de la dirección de entrega')

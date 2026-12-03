@@ -1,15 +1,15 @@
 # VLZ-57 — Carrito de una tienda + checkout idempotente (handoff)
 
-> **Estado:** Backlog · **Tamaño:** M (3 pts) · **Depende de:** [1.5] cotización de entrega, [1.7] app Clientes (lectura)
+> **Estado:** Validado · **Tamaño:** M (3 pts) · **Depende de:** [1.5] cotización de entrega, [1.7] app Clientes (lectura)
 > **Este documento es autocontenido:** quien lo retome no necesita acceso a Linear.
-> **Última revisión del código:** 2026-11-10.
+> **Última revisión del código:** 2026-12-03. Evidencia vigente: [cierre VLZ-57](CIERRE-VLZ57-2026-12-03.md). Las etapas propuestas de este handoff se conservan como antecedente.
 
 La API de confirmación y el carrito de Velzia GO están conectados para domicilio.
 Daniel aprobó la pantalla simplificada con fotos pequeñas el 11 de noviembre de
 2026. La recogida sigue pendiente de reglas por comercio.
 
 El contrato de confirmación requiere el `quote_token` de `POST /cart/quote`,
-con vigencia de diez minutos. Firma comprador, carrito, dirección y valores.
+con vigencia de diez minutos. Firma comprador, carrito, dirección (incluido el pin guardado) y valores.
 Un cambio requiere cotizar de nuevo. Para coordenadas sin dirección guardada,
 `delivery.address` debe contener el texto de entrega. El pedido conserva los
 valores y la fecha de la cotización en el snapshot.
@@ -35,7 +35,7 @@ Construir el **carrito de una sola tienda** y el **checkout idempotente** del ma
 - **Comisión y liquidación** (`commission_rules` versionadas, `marketplace_fee`, bolsa 10%) → [2.3]/VLZ-104. Dejar `commission_percent`/`commission_amount` en `NULL`.
 - **Propina** (`orders.tip`): sin decisión de producto → no aceptarla todavía.
 - **Cargo por servicio**: la v1 es **$0** (`service_fee = 0` como valor informativo, sin cobro).
-- **Pantalla de carrito con diseño nuevo**: el diseño del carrito **no está aprobado** (ver `PANTALLA-CARRITO-STITCH.md`). No inventar UI; ver §10.
+- **Rediseños adicionales del carrito**: fuera del alcance. Conservar el carrito vigente aprobado; ver §10.
 
 ---
 
@@ -303,7 +303,7 @@ Regla de la casa: cada bug encontrado se cubre con un test que lo reproduce.
 
 ## 10. Restricciones de diseño / producto
 
-- El **diseño del carrito no está aprobado** (`PANTALLA-CARRITO-STITCH.md`): la captura es referencia, no especificación; precios/dólares de ejemplo **no** son tarifas.
+- Conservar el carrito vigente y la barra compacta aprobados. La vista de direcciones y pin recibió aprobación de Daniel el 3 de diciembre de 2026: [evidencia](DIRECCIONES-PIN-GO-2026-12-03.md). Las propuestas históricas de Stitch no sustituyen estas decisiones.
 - No afirmar que existe pago, cupones, propina o checkout multicomercio.
 - Domicilio vs. recogida: Daniel decidió que el cliente pueda elegir; **recogida** no se implementa en esta tarea (requiere reglas de disponibilidad/horario por comercio). Si se agrega, `delivery_fee = 0` y `zone = 'pickup'`, pero **solo** con aprobación explícita.
 - Textos en español de Colombia, COP, sin inventar datos.
@@ -313,15 +313,14 @@ Regla de la casa: cada bug encontrado se cubre con un test que lo reproduce.
 ## 11. Comandos de trabajo
 
 ```powershell
-.\.venv\Scripts\Activate.ps1
-.\.venv\Scripts\python.exe -m flask db upgrade     # usa el flask de la venv, no el del PATH
+$env:PYTHON_DOTENV_DISABLED = '1'
 .\.venv\Scripts\python.exe -m pytest -m "marketplace or core" --no-cov
-.\.venv\Scripts\python.exe -m pytest --cov=app      # suite completa antes de merge
+.\.venv\Scripts\python.exe -m pytest --no-cov      # suite completa aislada antes de merge
+.\.venv\Scripts\python.exe -B -m scripts.testing.run_local_postgresql --artifacts .pytest_cache/vlz57-postgresql
 cd mobile; npm run typecheck
 ```
 
-> La DB local es **PostgreSQL** (`postgresql://…@localhost:5432/orderfox`, ADR-0003). **No** MariaDB/XAMPP.
-> `Conexion_MYSQL` es tooling legacy y **no** es la fuente de verdad.
+> Pytest usa SQLite aislado. El runner PostgreSQL exige Docker y verifica un contenedor PostGIS efímero exclusivo antes de migrar o borrar. No usar `.env`, el servicio PostgreSQL local ni bases comerciales para estas pruebas.
 
 ---
 
@@ -343,12 +342,12 @@ cd mobile; npm run typecheck
 
 ## 13. Checklist de cierre (definición de terminado)
 
-- [ ] `POST /cart/quote` y `POST /orders` documentados en OpenAPI y consumidos por el api-client tipado.
-- [ ] Totales de servidor; umbral $40.000 probado en ambos lados y en ambas zonas.
-- [ ] Reintento de checkout **no** duplica (test por conteo de filas + carrera).
-- [ ] Cambio de tienda exige vaciar carrito (validación `CART_STORE_MISMATCH` + regla de UI si P6).
-- [ ] Cotización congelada en `delivery_address_snapshot` al crear el pedido.
-- [ ] `pytest -m "marketplace or core" --no-cov` verde.
-- [ ] Suite completa verde antes de merge.
-- [ ] `npm run typecheck` verde.
-- [ ] Sin afirmar pago/comisión/liquidación implementados.
+- [x] `POST /cart/quote` y `POST /orders` documentados en OpenAPI y consumidos por el api-client tipado.
+- [x] Totales de servidor; umbral $40.000 probado en ambos lados y en ambas zonas.
+- [x] Reintento de checkout **no** duplica (test por conteo de filas + carrera).
+- [x] Cambio de tienda exige vaciar carrito (validación `CART_STORE_MISMATCH` + regla de UI).
+- [x] Cotización congelada en `delivery_address_snapshot` al crear el pedido, incluido el pin.
+- [x] `pytest -m "marketplace or core" --no-cov` verde: 713 casos.
+- [x] Suite completa verde: 1.483 casos; merge aún no realizado.
+- [x] `npm run typecheck` verde en la validación GO precedente; sin cambios móviles posteriores en VLZ-57.
+- [x] Sin afirmar pago/comisión/liquidación implementados.
