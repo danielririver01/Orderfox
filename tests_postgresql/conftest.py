@@ -25,7 +25,15 @@ def pg_target():
 
 
 @pytest.fixture(scope='session')
-def pg_app(pg_target):
+def m1_roundtrip(pg_target):
+    # Ejecutar antes de migrar a head, independientemente del orden de colección.
+    from .test_m1_roundtrip import run_m1_roundtrip
+    run_m1_roundtrip(pg_target)
+    return True
+
+
+@pytest.fixture(scope='session')
+def pg_app(pg_target, m1_roundtrip):
     from app import create_app
     from app.models import db
     from flask_migrate import upgrade
