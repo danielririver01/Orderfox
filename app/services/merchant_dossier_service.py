@@ -1,4 +1,4 @@
-"""Expediente privado, aceptación OTP y revisión humana del piloto."""
+"""Expediente privado, aceptación autenticada y compatibilidad con el piloto."""
 import base64
 import hashlib
 import hmac
@@ -19,6 +19,8 @@ from app.services.mail_service import send_email
 
 KINDS = ('identity', 'rut', 'bank_account', 'selfie')
 CHECKS = ('identity_matches', 'selfie_matches', 'documents_valid', 'bank_account_matches')
+REQUIRED_KINDS = ('identity', 'selfie')
+REQUIRED_CHECKS = ('identity_matches', 'selfie_matches', 'documents_valid')
 
 
 def _key():
@@ -74,8 +76,8 @@ def _document(upload, kind):
 def create(owner, fields, uploads):
     if owner.role != 'owner' or owner.restaurant is None:
         raise ValueError('Se requiere una cuenta propietaria de comercio')
-    if set(uploads) != set(KINDS):
-        raise ValueError('Faltan documentos de identidad, RUT, cuenta bancaria o selfie')
+    if not set(REQUIRED_KINDS) <= set(uploads) <= set(KINDS):
+        raise ValueError('Adjunta identidad y selfie')
     name = str(fields.get('legal_name', '')).strip()
     document_id = str(fields.get('document_id', '')).strip()
     device = str(fields.get('device', '')).strip()
@@ -87,7 +89,7 @@ def create(owner, fields, uploads):
         MerchantDossier.status.in_(('draft', 'pending')),
     ).first():
         raise ValueError('El comercio ya está activo o tiene un expediente en trámite')
-    documents = [_document(uploads[kind], kind) for kind in KINDS]
+    documents = [_document(uploads[kind], kind) for kind in KINDS if kind in uploads]
     agreement = contract()
     now = datetime.now(timezone.utc)
     row = MerchantDossier(owner_id=owner.id, restaurant_id=owner.restaurant.id,
@@ -145,12 +147,42 @@ def accept(owner, dossier_id, code, contract_hash):
         db.session.commit()
         raise ValueError('Código incorrecto')
     store = db.session.query(Restaurant).filter_by(id=row.restaurant_id).populate_existing().with_for_update().one()
+    return _finish_acceptance(row, store, now)
+
+
+def accept_authenticated(owner, dossier_id, contract_hash, *, session_id, device):
+    store = db.session.query(Restaurant).filter_by(id=owner.restaurant_id).populate_existing().with_for_update().first()
+    row = owner_dossier(owner, dossier_id, lock=True)
+    if row is None or owner.role != 'owner' or not owner.is_active:
+        raise ValueError('Expediente propio no encontrado')
+    snapshot = json.loads(row.snapshot)
+    if contract_hash != snapshot['contract']['sha256']:
+        raise ValueError('Debes aceptar el texto exacto de tu expediente')
+    if row.accepted_at:
+        if snapshot.get('acceptance', {}).get('method') != 'authenticated_session':
+            raise ValueError('Este expediente ya fue aceptado mediante otro procedimiento')
+        verify(row)
+        return row
+    if row.status != 'draft' or not isinstance(session_id, str) or not session_id:
+        raise ValueError('Se requiere un borrador y una sesión autenticada')
+    now = datetime.now(timezone.utc)
+    snapshot['acceptance'] = {
+        'method': 'authenticated_session', 'actor_user_id': owner.id,
+        'accepted_at': now.isoformat(), 'device': str(device or snapshot['device'])[:500],
+        'session_fingerprint': hashlib.sha256(session_id.encode()).hexdigest(),
+    }
+    return _finish_acceptance(row, store, now, snapshot)
+
+
+def _finish_acceptance(row, store, now, snapshot=None):
     existing = MerchantDossier.query.filter(
         MerchantDossier.restaurant_id == row.restaurant_id,
         MerchantDossier.status.in_(('pending', 'approved')),
     ).first()
     if existing:
         raise ValueError('Ya existe un expediente aceptado para este comercio')
+    if snapshot is not None:
+        row.snapshot = _json(snapshot)
     row.accepted_at = now
     row.seal = _mac(row.snapshot + now.isoformat())
     row.status = 'pending'
@@ -168,7 +200,7 @@ def verify(row):
     if not hmac.compare_digest(expected, row.seal):
         raise ValueError('La integridad del expediente no coincide')
     manifest = {d['kind']: d for d in json.loads(row.snapshot)['documents']}
-    if set(manifest) != set(KINDS) or len(row.documents) != len(KINDS):
+    if not set(REQUIRED_KINDS) <= set(manifest) <= set(KINDS) or len(row.documents) != len(manifest):
         raise ValueError('El expediente no tiene todos los documentos')
     for doc in row.documents:
         raw = _cipher().decrypt(doc.ciphertext)
@@ -187,11 +219,19 @@ def review(operator, dossier_id, checks, reason):
     row = db.session.query(MerchantDossier).filter_by(id=dossier_id).populate_existing().with_for_update().one()
     if row.status != 'pending':
         raise ValueError('El expediente no está pendiente')
+    from app.models.merchant_exception import MerchantException
+    if MerchantException.query.filter_by(dossier_id=row.id, status='open').first():
+        raise ValueError('Resuelve este caso desde la cola de excepciones')
     verify(row)
-    from app.models import BusinessHour, RestaurantMarketplaceCategory
-    if not isinstance(checks, dict) or set(checks) != set(CHECKS) or any(type(v) is not bool for v in checks.values()):
+    if not isinstance(checks, dict) or set(checks) not in (set(REQUIRED_CHECKS), set(CHECKS)) or any(type(v) is not bool for v in checks.values()):
         raise ValueError('Registra el resultado de cada comprobación manual')
-    if all(checks.values()) and (
+    return finish_review(operator, row, store, checks, reason, approved=all(checks.values()))
+
+
+def finish_review(operator, row, store, checks, reason, *, approved, commit=True):
+    """Persistencia común; el llamador valida y bloquea el expediente antes."""
+    from app.models import BusinessHour, RestaurantMarketplaceCategory
+    if approved and (
         not store.address or store.location is None
         or not BusinessHour.query.filter_by(restaurant_id=store.id).first()
         or not RestaurantMarketplaceCategory.query.filter_by(restaurant_id=store.id).first()
@@ -203,11 +243,12 @@ def review(operator, dossier_id, checks, reason):
     row.reason = reason.strip()
     row.reviewed_by = operator.id
     row.reviewed_at = datetime.now(timezone.utc)
-    row.status = 'approved' if all(checks.values()) else 'observed'
+    row.status = 'approved' if approved else 'observed'
     store.marketplace_enabled = row.status == 'approved'
     store.marketplace_status = 'approved' if store.marketplace_enabled else 'rejected'
     store.marketplace_status_reason = row.reason
-    db.session.commit()
+    if commit:
+        db.session.commit()
     return row
 
 

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Velzia · Nueva dirección visual</title>
+  <link rel="stylesheet" href="propuesta.css">
+  <script src="propuesta.js" defer></script>
+</head>
+<body>
+  <header class="presentation">
+    <div><span class="overline">VELZIA / DIRECCIÓN VISUAL PROPUESTA</span><h1>Una nueva energía.</h1><p>Grafito, blanco frío y lima. Tres herramientas, una misma familia.</p></div>
+    <div class="palette" aria-label="Paleta propuesta"><span class="swatch-graphite">Grafito</span><span class="swatch-mist">Niebla</span><span class="swatch-lime">Lima</span></div>
+  </header>
+  <main class="showcase">
+    <section class="surface mobile-surface"><div class="surface-label"><h2>Hub</h2><span>EL NEGOCIO, AL FRENTE</span></div>
+      <article class="phone hub" aria-label="Hub: propuesta de alta M01 y documentos M03">
+        <div class="statusbar"><b>9:41</b><span>● ▰</span></div>
+        <header class="appbar"><span class="wordmark">velzia<span class="product-tag">hub</span></span><span class="private"><span class="icon">lock</span> Privado</span></header>
+        <div id="hub-welcome">
+          <div class="hero"><img src="../prototipo/assets/tienda.jpg" alt="Interior de comercio de muestra"><span class="hero-sticker">Tu próximo<br>capítulo. <span>↗</span></span><span class="photo-caption">COMERCIO DE MUESTRA</span></div>
+          <div class="hub-content"><span class="overline">MÁS CERCA. MÁS POSIBILIDADES.</span><h3>Tu negocio.<br>En más manos.</h3><p>Abre tu vitrina y conecta con los clientes de tu zona.</p>
+            <div class="benefit"><span class="benefit-icon icon">storefront</span><div><b>Tu identidad. Tu catálogo.</b><small>Tu negocio sigue siendo tuyo.</small></div></div>
+            <div class="benefit"><span class="benefit-icon icon">verified_user</span><div><b>Un registro, paso a paso.</b><small>Datos, documentos y revisión humana.</small></div></div>
+          </div>
+          <footer class="hub-action"><p>Sin suscripción web obligatoria.</p><button class="primary" id="hub-start">Activar marketplace <span>↗</span></button><small>Vista de diseño · no inicia un registro real</small></footer>
+        </div>
+        <div id="hub-documents" hidden>
+          <div class="hub-content documents-view"><button class="back" id="hub-back">← Volver a bienvenida</button><div class="step"><span></span><span></span><span class="inactive"></span><small>PASO 02 / 03</small></div><span class="overline">SOLO PARA VERIFICARTE</span><h3>Detrás del negocio,<br>estás tú.</h3><p>El equipo revisa tus documentos. Nunca aparecen en tu vitrina.</p><label>Nombre legal<input placeholder="Como aparece en tu documento" autocomplete="off"></label><label>Identificación<input placeholder="Número de documento" inputmode="numeric" autocomplete="off"></label>
+            <div class="document"><span class="icon">badge</span><div><b>Documento de identidad</b><small>PDF, JPG o PNG · hasta 3 MB</small></div><span>＋</span></div>
+            <div class="document"><span class="icon">description</span><div><b>RUT</b><small>PDF, JPG o PNG · hasta 3 MB</small></div><span>＋</span></div>
+            <div class="document"><span class="icon">account_balance</span><div><b>Cuenta bancaria propia</b><small>PDF, JPG o PNG · hasta 3 MB</small></div><span>＋</span></div>
+            <div class="document"><span class="icon">photo_camera</span><div><b>Tu selfie</b><small>JPG o PNG · hasta 3 MB</small></div><span>＋</span></div>
+            <p class="document-note">Vista de diseño. Los adjuntos se integrarán tras aprobación.</p>
+          </div>
+        </div>
+      </article><p class="surface-note">Claro, cercano y con espacio para la marca del comercio.</p>
+    </section>
+    <section class="surface mobile-surface"><div class="surface-label"><h2>Rider</h2><span>CLARIDAD EN MOVIMIENTO</span></div>
+      <article class="phone rider" aria-label="Rider: propuesta de oferta R05">
+        <div class="statusbar"><b>9:41</b><span>● ▰</span></div>
+        <header class="appbar"><span class="wordmark">velzia<span class="product-tag">rider</span></span><span class="availability"><i></i> Disponible</span></header>
+        <div class="rider-content"><div class="rider-heading"><span class="overline">VAMOS A LO TUYO</span><h3>Hay una<br>nueva entrega.</h3><p>Revisa el recorrido antes de decidir.</p></div>
+          <div class="offer"><div class="offer-top"><span>PAGO OFRECIDO</span><span class="expiry"><span class="icon">timer</span> 00:38</span></div><strong class="payout">$5.000<span>COP</span></strong><p>Esto es lo que recibes por la entrega.</p><div class="offer-metrics"><div><b>1,5 <small>km</small></b><span>Recorrido estimado</span></div><div><b>12 <small>min</small></b><span>Tiempo estimado</span></div></div></div>
+          <div class="route-summary"><div class="route-point"><span class="point pickup"></span><div><small>RECOGE EN</small><b>Café La Esquina</b><span>Riosucio · comercio de muestra</span></div><span class="icon">storefront</span></div><div class="route-point"><span class="point destination"></span><div><small>ENTREGA EN</small><b>Zona centro</b><span>Ubicación de muestra</span></div><span class="icon">location_on</span></div></div>
+          <div class="rider-reassurance"><span class="icon">verified_user</span><p>Lo ofrecido es lo pagado.<br><span>Rechazar una oferta no te penaliza.</span></p></div>
+          <div id="rider-result" role="status" hidden></div>
+        </div>
+        <footer class="rider-action"><button class="primary" id="accept-offer">Aceptar entrega <span>↗</span></button><button class="decline" id="decline-offer">Ahora no</button><small>Oferta ficticia · no asigna una entrega real</small></footer>
+      </article><p class="surface-note">Grafito frío, cifras grandes y una sola decisión principal.</p>
+    </section>
+    <section class="surface control-surface"><div class="surface-label"><h2>Control</h2><span>MENOS RUIDO. MEJORES DECISIONES.</span></div>
+      <article class="control-window" aria-label="Control: propuesta de solicitudes O03 y revisión O04">
+        <aside class="sidebar"><span class="wordmark">velzia<span class="product-tag">control</span></span><div class="workspace"><span class="workspace-icon">V</span><div>Operación piloto<small>Riosucio, Caldas</small></div></div><span class="nav-label">ESPACIO DE TRABAJO</span><div class="nav-item"><span class="icon">grid_view</span>Resumen</div><div class="nav-item selected"><span class="icon">fact_check</span>Solicitudes <b>3</b></div><div class="nav-item"><span class="icon">support_agent</span>Reclamos</div><div class="nav-item"><span class="icon">bar_chart</span>Tablero del piloto</div><div class="sidebar-bottom"><span class="avatar">OP</span><div>Equipo Velzia<small>Sesión de muestra</small></div></div></aside>
+        <div class="control-main"><header class="control-top"><span>Operación <span class="slash">/</span> <b>Solicitudes</b></span><span class="pilot"><i></i> Piloto Riosucio</span></header>
+          <div class="control-content"><div class="control-heading"><div><span class="overline">CADA COMERCIO CUENTA</span><h3>Solicitudes</h3><p>Una buena revisión es el comienzo de una buena vitrina.</p></div><span class="queue-count">3 <small>por revisar</small></span></div>
+            <div class="queue-toolbar"><div><b>Comercios</b><span>3</span></div><label><span class="icon">search</span><input id="search" type="search" placeholder="Buscar en esta lista" aria-label="Buscar comercios de muestra"></label></div>
+            <div id="queue"><div class="table-scroll"><table><thead><tr><th>COMERCIO</th><th>ESTADO</th><th>RECIBIDA</th><th><span class="sr-only">Acción</span></th></tr></thead><tbody>
+              <tr data-name="cafe la esquina"><td><div class="merchant"><span class="merchant-avatar">CE</span><div><b>Café La Esquina</b><small>Cafetería · Riosucio</small></div></div></td><td><span class="state">Pendiente</span></td><td>Hoy, 09:14</td><td><button class="review-button" data-review="Café La Esquina">Revisar <span>↗</span></button></td></tr>
+              <tr data-name="mercado del parque"><td><div class="merchant"><span class="merchant-avatar">MP</span><div><b>Mercado del Parque</b><small>Supermercado · Riosucio</small></div></div></td><td><span class="state">Pendiente</span></td><td>Hoy, 08:52</td><td><button class="review-button" data-review="Mercado del Parque">Revisar <span>↗</span></button></td></tr>
+              <tr data-name="pan de casa"><td><div class="merchant"><span class="merchant-avatar">PC</span><div><b>Pan de Casa</b><small>Panadería · Riosucio</small></div></div></td><td><span class="state">Pendiente</span></td><td>Ayer, 17:30</td><td><button class="review-button" data-review="Pan de Casa">Revisar <span>↗</span></button></td></tr>
+            </tbody></table></div><p id="no-results" hidden>No hay coincidencias en la muestra.</p>
+            <div class="review-guidance"><span class="icon">verified_user</span><div><b>Primero la evidencia. Después la decisión.</b><p>Contrasta identidad, selfie, documentos y cuenta bancaria.<br>La activación siempre requiere revisión favorable durante el piloto.</p></div></div>
+            <div class="queue-bottom"><span>3 solicitudes de muestra</span><span>Última consulta · 09:41 UTC</span></div></div>
+            <section id="review-detail" hidden aria-label="Revisión de comercio de muestra"><button class="back" id="close-review">← Volver a solicitudes</button><h4 id="review-name"></h4><p class="review-intro">Expediente ficticio · sin documentos personales reales.</p><div class="review-checks"><label><input type="checkbox"> Identidad y datos coinciden</label><label><input type="checkbox"> Selfie contrastada con documento</label><label><input type="checkbox"> Documentos legibles y vigentes</label><label><input type="checkbox"> Cuenta bancaria a su nombre</label></div><label class="reason-label">Motivo de la revisión<textarea id="reason" rows="3" placeholder="Explica tu decisión"></textarea></label><button class="primary" id="preview-decision">Ver resultado propuesto <span>↗</span></button><p id="decision" role="status"></p></section>
+          </div><footer class="control-footer"><span><i></i> ENTORNO DE DISEÑO</span>Información ficticia · sin operaciones reales</footer>
+        </div>
+      </article><p class="surface-note">Navegación grafito y área de trabajo clara. El acento guía; los datos mandan.</p>
+    </section>
+  </main>
+  <footer class="presentation-footer"><span>PROPUESTA PARA REVISIÓN · 03 DIC 2026</span><span>GO conserva su diseño actual. No se han modificado las aplicaciones.</span></footer>
+</body>
+</html>

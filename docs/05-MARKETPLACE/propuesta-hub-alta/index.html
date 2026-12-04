@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Velzia Hub · Propuesta de alta</title>
+  <link rel="stylesheet" href="estilos.css?v=1">
+  <script src="maqueta.js?v=1" defer></script>
+</head>
+<body>
+  <aside class="review" aria-label="Controles de revisión de la maqueta">
+    <span class="eyebrow">PROPUESTA · 03 DIC 2026</span>
+    <h1>Así empieza<br>un nuevo comercio.</h1>
+    <p>Velzia Hub · Alta al marketplace.<br>Un recorrido, cinco pasos claros.</p>
+    <nav aria-label="Pantallas de la propuesta">
+      <button data-jump="0">M01 <span>Bienvenida</span></button>
+      <button data-jump="1">M02 <span>Tu negocio</span></button>
+      <button data-jump="2">M03 <span>Documentos</span></button>
+      <button data-jump="3">M04 <span>Acuerdo</span></button>
+      <button data-jump="4">M05 <span>Estado de solicitud</span></button>
+    </nav>
+    <label class="review-label" for="state">Inspeccionar estado</label>
+    <select id="state">
+      <option value="normal">Normal</option><option value="loading">Cargando</option>
+      <option value="empty">Sin solicitud</option><option value="error">Error</option>
+      <option value="offline">Sin conexión</option><option value="observed">Observada</option>
+      <option value="approved">Aprobada</option><option value="contract">Acuerdo no publicado</option>
+    </select>
+    <button class="review-fill" id="fill">Usar documentos de muestra</button>
+    <p class="disclaimer">Maqueta independiente, pendiente de aprobación. Todos los datos son ficticios. No crea cuentas, envía códigos, firma acuerdos ni activa comercios.</p>
+  </aside>
+  <main class="phone" aria-label="Propuesta móvil Velzia Hub">
+    <div class="demo-strip">MAQUETA · DATOS DE MUESTRA</div>
+    <header class="app-header">
+      <button class="icon-button" id="back" aria-label="Volver"><span class="icon" aria-hidden="true">arrow_back</span></button>
+      <a href="#bienvenida" class="brand" aria-label="Volver a bienvenida"><img src="../prototipo/assets/velzia-mark.svg" alt=""><span>velzia <b>HUB</b></span></a>
+      <span class="icon header-lock" aria-label="Proceso privado">lock</span>
+    </header>
+    <div id="notice" role="status" hidden></div>
+    <div class="viewport" id="viewport">
+      <section data-screen="0" aria-labelledby="welcome-title">
+        <div class="hero"><img src="../prototipo/assets/tienda.jpg" alt="Interior de un comercio de muestra"><span>HECHO PARA TU NEGOCIO</span></div>
+        <div class="screen-content welcome">
+          <span class="eyebrow">TU PRÓXIMO CAPÍTULO</span>
+          <h2 id="welcome-title" tabindex="-1">Tu negocio.<br>Más cerca de todos.</h2>
+          <p>Abre tu vitrina en Velzia y recibe a los clientes de tu zona.</p>
+          <div class="benefit"><span class="icon" aria-hidden="true">storefront</span><div><strong>Tu comercio sigue siendo tuyo</strong><p>Conserva tu identidad, tu catálogo y tu menú QR.</p></div></div>
+          <div class="benefit"><span class="icon" aria-hidden="true">verified_user</span><div><strong>Un registro, paso a paso</strong><p>Datos, documentos y acuerdo. Nuestro equipo revisa tu solicitud.</p></div></div>
+          <p class="quiet">Activar marketplace no exige una suscripción nueva.</p>
+        </div>
+      </section>
+      <section data-screen="1" hidden aria-labelledby="business-title">
+        <div class="screen-content">
+          <div class="progress"><span class="active"></span><span></span><span></span><small>01 / 03</small></div>
+          <span class="eyebrow">EMPECEMOS POR LO TUYO</span>
+          <h2 id="business-title" tabindex="-1">Cuéntanos de<br>tu negocio.</h2>
+          <p>Estos datos ayudan a tus clientes a encontrarte.</p>
+          <form id="business-form">
+            <label>Nombre del comercio<input name="store" required maxlength="120" value="Café La Esquina · muestra" autocomplete="organization"></label>
+            <label>Dirección<input name="address" required value="Dirección de muestra, Riosucio" autocomplete="street-address"></label>
+            <div class="location"><span class="icon" aria-hidden="true">location_on</span><div><strong>Ubicación del comercio</strong><small>Pin de muestra · no verifica cobertura</small></div><button type="button" id="pin">Ajustar</button></div>
+            <div id="coordinates" hidden class="coordinate-fields"><label>Latitud<input name="lat" type="number" step="any" min="-90" max="90" value="5.422"></label><label>Longitud<input name="lng" type="number" step="any" min="-180" max="180" value="-75.702"></label></div>
+            <fieldset><legend>¿Qué ofreces?</legend><div class="chips"><label><input type="checkbox" name="category" value="cafe" checked><span>Cafetería</span></label><label><input type="checkbox" name="category" value="pan"><span>Panadería</span></label><label><input type="checkbox" name="category" value="restaurante"><span>Restaurante</span></label></div></fieldset>
+            <fieldset><legend>Horario de muestra</legend><div class="hours"><span>Lunes a viernes</span><label class="sr-only" for="opens">Apertura</label><input id="opens" type="time" value="08:00" required><span>—</span><label class="sr-only" for="closes">Cierre</label><input id="closes" type="time" value="18:00" required></div></fieldset>
+          </form>
+          <p class="quiet">En la app se conservarán las categorías y horarios disponibles para tu comercio. Aquí se muestra un ejemplo.</p>
+        </div>
+      </section>
+      <section data-screen="2" hidden aria-labelledby="documents-title">
+        <div class="screen-content">
+          <div class="progress"><span class="active"></span><span class="active"></span><span></span><small>02 / 03</small></div>
+          <span class="eyebrow">SOLO PARA VERIFICARTE</span>
+          <h2 id="documents-title" tabindex="-1">Detrás del negocio,<br>estás tú.</h2>
+          <p>La revisión del piloto es manual. Los documentos no aparecen en tu vitrina pública.</p>
+          <label>Nombre legal<input id="legal-name" value="Persona de muestra" required minlength="2" maxlength="120" autocomplete="name"></label>
+          <label>Identificación<input id="document-id" value="DOCUMENTO-DE-MUESTRA" required minlength="3" maxlength="40"></label>
+          <div class="documents">
+            <label class="document"><span class="icon" aria-hidden="true">badge</span><span><strong>Documento de identidad</strong><small data-file="identity">PDF, JPG o PNG · hasta 3 MB</small></span><span class="icon" aria-hidden="true">add</span><input type="file" data-document="identity" aria-label="Adjuntar documento de identidad" accept="application/pdf,image/jpeg,image/png"></label>
+            <label class="document"><span class="icon" aria-hidden="true">description</span><span><strong>RUT</strong><small data-file="rut">PDF, JPG o PNG · hasta 3 MB</small></span><span class="icon" aria-hidden="true">add</span><input type="file" data-document="rut" aria-label="Adjuntar RUT" accept="application/pdf,image/jpeg,image/png"></label>
+            <label class="document"><span class="icon" aria-hidden="true">account_balance</span><span><strong>Cuenta bancaria propia</strong><small data-file="bank_account">PDF, JPG o PNG · hasta 3 MB</small></span><span class="icon" aria-hidden="true">add</span><input type="file" data-document="bank_account" aria-label="Adjuntar cuenta bancaria" accept="application/pdf,image/jpeg,image/png"></label>
+            <label class="document"><span class="icon" aria-hidden="true">photo_camera</span><span><strong>Tu selfie</strong><small data-file="selfie">JPG o PNG · hasta 3 MB</small></span><span class="icon" aria-hidden="true">add</span><input type="file" data-document="selfie" aria-label="Adjuntar selfie" accept="image/jpeg,image/png"></label>
+          </div>
+          <div class="privacy"><span class="icon" aria-hidden="true">lock</span><p>Solo el equipo autorizado revisa tu identidad y tus documentos.</p></div>
+        </div>
+      </section>
+      <section data-screen="3" hidden aria-labelledby="agreement-title">
+        <div class="screen-content">
+          <div class="progress"><span class="active"></span><span class="active"></span><span class="active"></span><small>03 / 03</small></div>
+          <span class="eyebrow">TODO CLARO, ANTES DE SEGUIR</span>
+          <h2 id="agreement-title" tabindex="-1">Tu acuerdo.<br>Sin letra escondida.</h2>
+          <p>Podrás leer el documento completo y conservar una constancia de tu aceptación.</p>
+          <article class="agreement"><span class="eyebrow">VISTA DE MUESTRA · SIN VALIDEZ LEGAL</span><h3>Acuerdo para comercios</h3><p>Este espacio mostrará el documento publicado por Velzia con su versión y condiciones definitivas.</p><p>No se inventan tarifas ni se aceptan condiciones legales desde esta maqueta.</p><p>En producción, si el acuerdo no está publicado, el registro se detiene y explica cómo continuar.</p></article>
+          <label class="check"><input id="consent" type="checkbox"><span>He revisado la <strong>muestra</strong> y quiero probar el siguiente paso.</span></label>
+          <button class="secondary" id="send-code">Probar envío de código</button>
+          <div id="otp-area" hidden><label>Código de muestra<input id="otp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="000000"></label><p class="quiet">Usa 000000. No enviamos mensajes ni correos.</p></div>
+        </div>
+      </section>
+      <section data-screen="4" hidden aria-labelledby="status-title">
+        <div class="screen-content status-screen">
+          <span class="status-mark icon" id="status-icon" aria-hidden="true">schedule</span>
+          <span class="eyebrow">CAFÉ LA ESQUINA · MUESTRA</span>
+          <h2 id="status-title" tabindex="-1">Ya estamos<br>revisando lo tuyo.</h2>
+          <p id="status-description">Recibimos tu solicitud. Nuestro equipo revisará los documentos antes de activar tu comercio.</p>
+          <div class="status-box"><div class="status-line"><span class="icon" aria-hidden="true">check</span><div><strong>Datos y documentos</strong><small>Recibidos · ejemplo</small></div></div><div class="status-line"><span class="icon" aria-hidden="true">check</span><div><strong>Aceptación electrónica</strong><small>Constancia de muestra disponible</small></div></div><div class="status-line"><span class="icon" id="review-icon" aria-hidden="true">schedule</span><div><strong id="review-title">Revisión del equipo</strong><small id="review-description">Pendiente · sin plazo prometido</small></div></div></div>
+          <button class="secondary" id="receipt"><span class="icon" aria-hidden="true">description</span> Ver constancia de muestra</button>
+          <p class="quiet" id="activation-note">Tu comercio todavía no es visible en marketplace. El menú QR existente continúa igual.</p>
+        </div>
+      </section>
+    </div>
+    <footer class="bottom-action"><span id="action-hint">Ya tienes tu cuenta de comercio.</span><button id="next" class="primary">Activar marketplace <span class="icon" aria-hidden="true">arrow_forward</span></button></footer>
+  </main>
+  <dialog id="receipt-dialog" aria-labelledby="receipt-title"><span class="eyebrow">MAQUETA · NO ES CONSTANCIA LEGAL</span><h2 id="receipt-title">Tu constancia,<br>siempre a mano.</h2><p>En la app, aquí se descargará el PDF del expediente aceptado. No se genera ni firma ningún documento en esta propuesta.</p><button id="close-receipt" class="primary">Entendido</button></dialog>
+  <noscript>Activa JavaScript para recorrer esta maqueta. No hay operaciones reales.</noscript>
+</body>
+</html>

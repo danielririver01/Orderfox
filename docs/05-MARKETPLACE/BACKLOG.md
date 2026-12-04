@@ -1,5 +1,14 @@
 # Backlog fino — Fases 1–5 (VLZ-45)
 
+> **Alta Hub · decisión posterior del 4 de diciembre de 2026:** para 1.8/1.9 mandan
+> las [decisiones de alta mínima](ALTA-HUB-MVP-2026-12-04.md): sin copia de RUT ni
+> certificado bancario, una autenticación y aceptación explícita desde sesión;
+> verificación automática real y operador para excepciones. Se sustituye la
+> revisión manual universal histórica; Truora solo está autorizado para preparación
+> sin cargos. Esta decisión no marca sus AC como implementados ni cambia GO.
+> Los [requisitos, costes pendientes y orden de integración de Truora](TRUORA-REQUISITOS-COSTES-2026-12-04.md)
+> quedan documentados para retomar sin contratar ni habilitar llamadas facturables.
+
 > Convierte las decisiones de la Fase 0 en trabajo construible. Cada tarea vive como subtarea en
 > Linear bajo su épico de fase, con el mismo código (`1.1`, `2.3`, `3.4`…) para cruzar documento ↔
 > tablero sin traducción. Tamaños relativos: **S** (días), **M** (±1 semana), **L** (2+ semanas o riesgo

@@ -1,0 +1,19 @@
+{
+  "checks": [
+    "Perfil obligatorio con coordenadas/categoría/horario persistido sin activar comercio",
+    "Selfie PDF rechazada antes de enviar datos",
+    "Respuesta perdida al subir recupera borrador único sin RUT ni certificado bancario",
+    "Recarga reanuda borrador y texto exacto del acuerdo guardado",
+    "Consentimiento explícito desde sesión autenticada sin segundo código ni correo; evidencia sellada sin publicar",
+    "Constancia PDF privada descargada desde el backend real de prueba",
+    "Excepción observada muestra motivo; corrección crea nuevo expediente sin borrar evidencia histórica",
+    "Resolución de excepción autorizada publica y Hub consulta estado persistido",
+    "Estado responsive sin desbordamiento en tres anchos",
+    "Cuenta nueva crea comercio solo marketplace y entra al formulario sin contratar web",
+    "Cuenta sin sesión no ve ni envía datos privados del comercio",
+    "Categorías vacías se distinguen de carga y bloquean un perfil incompleto",
+    "Consulta fallida no se presenta como solicitud vacía ni permite enviarla",
+    "Contrato no publicado impide crear expediente y nunca muestra aceptación jurídica falsa"
+  ],
+  "errors": []
+}

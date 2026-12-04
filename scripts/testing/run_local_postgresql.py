@@ -7,8 +7,9 @@ import subprocess
 import sys
 import tempfile
 import time
-import psycopg2
 from pathlib import Path
+
+import psycopg2
 
 from .pg_identity import IMAGE, checked_out_commit, inspect_service
 from .pg_process import clean_environment
@@ -18,6 +19,15 @@ from .provision_postgresql import main as provision
 def docker(*args, env=None, check=True):
     return subprocess.run(['docker', *args], env=env, check=check, capture_output=True,
                           text=True, encoding='utf-8', errors='replace', timeout=30)
+
+
+def wait_removed(container):
+    # --rm retira el contenedor de forma asíncrona después de docker stop.
+    for _ in range(50):
+        if docker('inspect', container, check=False).returncode != 0:
+            return
+        time.sleep(.1)
+    raise RuntimeError('Disposable container was not removed')
 
 
 def run(artifacts):
@@ -59,7 +69,7 @@ def run(artifacts):
                 raise RuntimeError('Disposable PostGIS did not become ready')
             time.sleep(1)
         print('Owned disposable service is ready on TCP; provisioning restricted target.', flush=True)
-        target, manifest = provision()
+        _target, manifest = provision()
         print(f'Local disposable PostGIS verified: image={image_id}, port={port}, nonce={nonce}', flush=True)
         os.environ.pop('PG_TEST_ADMIN_PASSWORD', None)
         child_env = clean_environment(os.environ)
@@ -69,7 +79,7 @@ def run(artifacts):
             [sys.executable, '-B', '-m', 'pytest', '-c', 'pytest-postgresql.ini', 'tests_postgresql',
              '--no-cov', '-p', 'no:cacheprovider', '--junitxml=' + str(artifacts / 'postgresql.xml')],
             cwd=root_repo, env=child_env, capture_output=True, text=True, encoding='utf-8',
-            errors='replace', timeout=180,
+            errors='replace', timeout=180, check=False,
         )
         (artifacts / 'postgresql.log').write_text(completed.stdout + completed.stderr, encoding='utf-8')
         print(completed.stdout[-14000:], flush=True)
@@ -83,8 +93,7 @@ def run(artifacts):
             # comprobar etiquetas, imagen, mounts anónimos y binding de loopback.
             inspect_service(container, int(os.environ['TEST_POSTGRESQL_PORT']), nonce)
             docker('stop', '--time', '10', container)
-            if docker('inspect', container, check=False).returncode == 0:
-                raise RuntimeError('Disposable container was not removed')
+            wait_removed(container)
             if not before <= set(docker('ps', '-q', '--no-trunc').stdout.split()):
                 raise RuntimeError('An existing container stopped during the test run')
             print('Cleanup verified: owned container removed; previous running containers preserved.', flush=True)
@@ -105,7 +114,7 @@ if __name__ == '__main__':
     args = parser.parse_args()
     try:
         raise SystemExit(run(args.artifacts))
-    except Exception as exc:
+    except Exception as exc:  # noqa: BLE001 - Evitar volcar credenciales de drivers o Docker.
         detail = ''
         if isinstance(exc, (psycopg2.OperationalError, ValueError)):
             detail = str(exc)

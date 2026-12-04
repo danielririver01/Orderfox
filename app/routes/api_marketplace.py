@@ -13,6 +13,7 @@ from app.routes.api_marketplace_support import (
     support_bp,
 )
 from app.routes.api_merchant_dossiers import DOSSIER_PATHS, dossiers_bp
+from app.routes.marketplace_control import control_bp
 from app.services.marketplace_delivery_context import (
     DeliveryContextError,
     parse_coordinates,
@@ -34,6 +35,7 @@ api_marketplace_bp.register_blueprint(dossiers_bp)
 api_marketplace_bp.register_blueprint(orders_bp)
 api_marketplace_bp.register_blueprint(support_bp)
 api_marketplace_bp.register_blueprint(checkout_bp)
+api_marketplace_bp.register_blueprint(control_bp)
 
 OPENAPI = {
     'openapi': '3.0.3',

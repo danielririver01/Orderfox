@@ -6,6 +6,7 @@
     "version": "1.0.0",
     "orientation": "portrait",
     "userInterfaceStyle": "dark",
+    "backgroundColor": "#15191e",
     "newArchEnabled": true,
     "ios": {
       "bundleIdentifier": "co.velzia.repartidores"

@@ -23,7 +23,7 @@ def render_receipt(row):
         f'Sello de evidencia: {row.seal}',
         f'Estado: {row.status}',
         f'Revisor: {row.reviewed_by or "Pendiente"}',
-        f'Motivo: {row.reason or "Pendiente de revisión manual"}',
+        f'Motivo: {row.reason or "Verificación pendiente"}',
         '', 'Texto aceptado', '', snapshot['contract']['text'],
     ]
     wrapped = []

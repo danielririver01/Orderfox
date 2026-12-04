@@ -1,9 +1,14 @@
-import { AppFrame, StatusNote } from '@velzia/ui';
+import { HubWelcome } from '@velzia/ui/src/hub-welcome';
+import { OperationsShell } from '@velzia/ui/src/operations-shell';
+import { useState } from 'react';
+import { HubOnboarding } from '../components/hub-onboarding';
+import { MerchantGate } from '../components/merchant-session';
 
 export default function HomeScreen() {
+  const [started, setStarted] = useState(false);
   return (
-    <AppFrame title="Velzia Hub">
-      <StatusNote>Base móvil de comercios. Estructura técnica lista; los flujos y pantallas finales se construirán con los diseños aprobados.</StatusNote>
-    </AppFrame>
+    <OperationsShell product="hub">{!started
+      ? <HubWelcome onActivate={() => setStarted(true)} />
+      : <MerchantGate><HubOnboarding onExit={() => setStarted(false)} /></MerchantGate>}</OperationsShell>
   );
 }

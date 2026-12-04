@@ -1,0 +1,8 @@
+{
+  "synthetic_auth": true,
+  "native_picker": true,
+  "multipart_persisted": true,
+  "authenticated_acceptance": true,
+  "unpublished_pending": true,
+  "share_sheet_opened_and_canceled": true
+}

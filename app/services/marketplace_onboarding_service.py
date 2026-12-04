@@ -1,21 +1,21 @@
-"""Alta gradual del comercio en marketplace (VLZ-54).
-
-La publicación se habilita automáticamente tras validar los datos mínimos.
-La moderación manual es una excepción y no forma parte de este endpoint.
-"""
+"""Opt-in del comercio: guarda datos, sin publicar antes de verificar (VLZ-54)."""
 from datetime import time
 
 from geoalchemy2.elements import WKTElement
 
 from app.models import (
-    BusinessHour, DeliveryZone, MarketplaceCategory, MarketplaceModerationEvent,
-    RestaurantMarketplaceCategory, db,
+    BusinessHour,
+    DeliveryZone,
+    MarketplaceCategory,
+    MarketplaceModerationEvent,
+    RestaurantMarketplaceCategory,
+    db,
 )
 
 
 def _parse_time(value):
     if not isinstance(value, str):
-        raise ValueError('Cada horario requiere horas en formato HH:MM')
+        raise ValueError('Cada horario requiere horas en formato HH:MM')  # noqa: TRY004 - contrato de validación HTTP 400
     try:
         return time.fromisoformat(value)
     except ValueError as exc:
@@ -25,7 +25,7 @@ def _parse_time(value):
 def validate_onboarding(data):
     """Valida completamente antes de modificar el restaurante."""
     if not isinstance(data, dict):
-        raise ValueError('Se requiere un objeto JSON')
+        raise ValueError('Se requiere un objeto JSON')  # noqa: TRY004 - contrato de validación HTTP 400
     address = data.get('address')
     if not isinstance(address, str) or not address.strip():
         raise ValueError('La dirección es obligatoria')
@@ -53,7 +53,7 @@ def validate_onboarding(data):
     seen = set()
     for row in hours_data:
         if not isinstance(row, dict):
-            raise ValueError('Formato de horario inválido')
+            raise ValueError('Formato de horario inválido')  # noqa: TRY004 - contrato de validación HTTP 400
         weekday = row.get('weekday')
         if type(weekday) is not int or not 0 <= weekday <= 6:
             raise ValueError('weekday debe ser un número de 0 (lunes) a 6 (domingo)')
@@ -72,6 +72,15 @@ def submit_store(owner, data):
     restaurant = owner.restaurant
     if restaurant is None:
         raise ValueError('La cuenta no tiene un comercio asociado')
+    # Mismo orden de bloqueo que creación/aceptación/revisión de expedientes.
+    # Un perfil bajo revisión no puede cambiar mediante otro cliente ni en carrera.
+    from app.models.merchant_dossier import MerchantDossier
+    restaurant = db.session.query(type(restaurant)).filter_by(id=restaurant.id).populate_existing().with_for_update().one()
+    if MerchantDossier.query.filter(
+        MerchantDossier.restaurant_id == restaurant.id,
+        MerchantDossier.status.in_(('draft', 'pending', 'approved')),
+    ).first():
+        raise ValueError('Descarta el borrador antes de editar; un expediente aceptado no se modifica durante la revisión')
     address, lat, lng, category_ids, hours = validate_onboarding(data)
     found = {c.id for c in MarketplaceCategory.query.filter(
         MarketplaceCategory.id.in_(category_ids)

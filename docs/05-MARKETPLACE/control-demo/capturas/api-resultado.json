@@ -1,0 +1,16 @@
+{
+  "isolated_api": true,
+  "pending": 3,
+  "exceptions": 2,
+  "responsive": [
+    320,
+    390,
+    768,
+    1024,
+    1440
+  ],
+  "rejection_persisted": true,
+  "uncertain_approval_reconciled": true,
+  "errors": [],
+  "real_provider": false
+}

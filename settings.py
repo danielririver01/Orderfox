@@ -161,6 +161,9 @@ class Config:
     MERCHANT_EVIDENCE_KEY = os.environ.get('MERCHANT_EVIDENCE_KEY')
     MERCHANT_CONTRACT_FILE = os.environ.get('MERCHANT_CONTRACT_FILE')
     MERCHANT_CONTRACT_VERSION = os.environ.get('MERCHANT_CONTRACT_VERSION')
+    # Preparación autorizada; habilitar solicitudes requiere aprobar cuenta/coste.
+    TRUORA_API_KEY = os.environ.get('TRUORA_API_KEY')
+    TRUORA_REQUESTS_ENABLED = _env_flag('TRUORA_REQUESTS_ENABLED', False)
 
     MAIL_SERVER = os.environ.get('MAIL_SERVER') or 'smtp.gmail.com'
     MAIL_PORT = int(os.environ.get('MAIL_PORT') or 587)

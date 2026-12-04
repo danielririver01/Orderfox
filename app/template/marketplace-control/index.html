@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="referrer" content="no-referrer">
+  <meta name="control-api-token" content="{{ api_token }}">
+  <title>Excepciones · Velzia Control</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='marketplace-control/control.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='marketplace-control/exception-cards.css') }}">
+  <script type="module" src="{{ url_for('static', filename='marketplace-control/control.js') }}"></script>
+</head>
+<body>
+  <aside class="sidebar"><span class="wordmark">velzia <span>control</span></span>
+    <div class="workspace"><b>V</b><div>Operación piloto<small>Riosucio, Caldas</small></div></div>
+    <span class="nav-label">ESPACIO DE TRABAJO</span><nav aria-label="Principal"><span class="nav-item unavailable">Resumen <small>Próximamente</small></span><a class="nav-item selected" href="#solicitudes" aria-current="page"><span class="icon" aria-hidden="true">fact_check</span>Excepciones <b id="nav-count">—</b></a><span class="nav-item unavailable">Reclamos <small>Próximamente</small></span><span class="nav-item unavailable">Tablero del piloto <small>Próximamente</small></span></nav>
+    <div class="operator"><span>OP</span><div>Equipo Velzia<small>Acceso de operador</small></div></div>
+  </aside>
+  <main><header class="top"><span>Operación <span class="slash">/</span> <b>Excepciones</b></span><span class="pilot"><i></i>Piloto Riosucio</span></header>
+    <div class="content" id="solicitudes"><header class="heading"><div><span class="eyebrow">CADA COMERCIO CUENTA</span><h1>Necesitan tu decisión</h1><p>Solo los casos que el sistema no pudo resolver.</p></div><div class="queue-count"><b id="count">—</b><span>por resolver</span></div></header>
+      <div id="message" role="status" aria-live="polite"></div>
+      <section id="list" aria-label="Excepciones de comercios"><div class="toolbar"><b>Excepciones</b><label><span class="icon" aria-hidden="true">search</span><input id="search" type="search" placeholder="Buscar comercio o hallazgo" aria-label="Buscar comercios en la consulta actual"></label></div>
+        <div id="list-state"><h2>Consultando excepciones…</h2><p>Buscando únicamente casos que necesitan una decisión humana.</p></div>
+        <div id="cards" role="list" aria-label="Casos por resolver" hidden></div>
+        <button class="secondary" id="refresh">Volver a consultar</button>
+        <p class="query-note">Hasta 100 excepciones abiertas por consulta. Las capturas por repetir y las verificaciones aún pendientes no entran en esta lista.</p>
+      </section>
+      <section id="detail" hidden aria-label="Revisión de comercio"><button class="back" id="back">← Volver a excepciones</button><h2 id="store-name"></h2>
+        <div class="exception-summary"><span class="eyebrow">POR QUÉ LLEGÓ A TI</span><h3 id="system-title"></h3><p id="system-finding"></p><strong>Qué debes resolver</strong><p id="to-resolve"></p><p class="help" id="verification-source"></p></div>
+        <div class="detail-grid"><div><h3>Comprobaciones del sistema</h3><ul id="system-checks"></ul><h3>Información del comercio</h3><dl id="profile"></dl><h3>Evidencia privada</h3><p class="help">Contrasta el hallazgo con estos documentos. Ciérralos al terminar.</p><div id="documents" class="documents"></div><iframe id="document-viewer" title="Documento privado del expediente" sandbox hidden></iframe><p id="pdf-notice" class="help" hidden>Documento PDF listo para descargar y revisar.</p><a id="download-document" class="back" hidden>Descargar documento</a><button class="back" id="close-document" hidden>Cerrar documento</button><h3>Datos declarados</h3><dl id="evidence"></dl></div>
+        <form id="review-form"><h3>Tu decisión</h3><p class="help" id="review-intent"></p><fieldset id="confirmations" aria-label="Confirmaciones necesarias para aprobar"></fieldset>
+          <label class="reason">Motivo de tu decisión<textarea id="reason" required maxlength="2000" rows="4" placeholder="Explica qué resolviste o por qué rechazas la solicitud"></textarea></label><p id="outcome" class="outcome" aria-live="polite"></p><div class="decision-actions"><button class="reject" id="reject" data-decision="reject" type="submit">Rechazar solicitud</button><button class="primary" id="approve" data-decision="approve" type="submit">Aprobar comercio</button></div>
+        </form></div>
+      </section>
+    </div><footer class="footer">Velzia Control · Revisión de excepciones <span>Identidad y documentos privados</span></footer>
+  </main>
+  <dialog id="confirmation" aria-labelledby="confirm-title"><h2 id="confirm-title">Confirmar revisión</h2><p id="confirm-description"></p><p id="confirm-reason"></p><div class="dialog-actions"><button class="secondary" id="cancel">Seguir revisando</button><button class="primary" id="confirm">Confirmar</button></div></dialog>
+  <noscript>Activa JavaScript para consultar y revisar solicitudes.</noscript>
+</body>
+</html>

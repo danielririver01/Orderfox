@@ -1,0 +1,23 @@
+#cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:24px}
+.exception-card{display:flex;flex-direction:column;min-width:0;border:1px solid #dce2e8;border-radius:18px;background:white;overflow:hidden}
+.case-open{display:block;flex:1;width:100%;padding:24px;background:transparent;text-align:left;color:var(--ink)}
+.case-open:hover{background:#fafcfd}.case-open:focus-visible{outline-offset:-4px}
+.case-header{display:flex;align-items:center;flex-wrap:wrap;gap:14px;padding-bottom:22px;border-bottom:1px solid var(--line);margin-bottom:24px}
+.case-header .merchant-avatar{width:50px;height:50px;font-size:14px;border-radius:13px}
+.case-identity{flex:1;min-width:130px}.case-name{display:block;font-size:20px;font-weight:800;line-height:1.4;letter-spacing:-.5px;overflow-wrap:anywhere}
+.case-date{display:block;font-size:11px;line-height:1.7;color:var(--muted);margin-top:5px}
+.case-badge{font-size:11px;font-weight:600;color:#874b10;background:#fff0d6;padding:8px 11px;border-radius:13px;line-height:1.5}
+.case-label{display:block;font-size:10px;font-weight:800;letter-spacing:1px;color:var(--muted);margin-bottom:9px}
+.case-copy{display:block;font-size:14px;line-height:1.8;overflow-wrap:anywhere;margin-bottom:24px}
+.case-details{display:block;font-weight:700;font-size:13px;padding-top:3px}
+.case-actions{display:flex;gap:14px;margin:0 24px;padding:22px 0 24px;border-top:1px solid var(--line)}
+.case-actions>button{flex:1;justify-content:center;min-height:52px;font-size:15px}
+.reject{display:flex;align-items:center;justify-content:center;min-height:48px;padding:14px 17px;border:1px solid #c65c66;border-radius:10px;color:#a52e3c;background:white;font-size:13px;font-weight:700}
+.exception-summary{border-left:3px solid #d8a748;padding:20px 24px;background:#fff9ed;border-radius:0 12px 12px 0;margin:24px 0}
+.exception-summary h3{margin:10px 0 12px;font-size:20px}.exception-summary p{line-height:1.8;margin:8px 0 18px;overflow-wrap:anywhere}.exception-summary strong{font-size:13px}.exception-summary .help{margin-bottom:0}
+#system-checks{list-style:none;padding:0;margin:0}#system-checks li{display:flex;align-items:flex-start;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:13px;line-height:1.8}
+.check-passed>span:first-child{color:#526b2b;font-weight:800}.check-attention>span:first-child{color:#874b10;font-weight:800}
+#confirmations{margin:20px 0;padding:0;border:0}#confirmations .check{align-items:flex-start;gap:12px;padding:12px 0}#confirmations input{margin-top:2px}
+.decision-actions{display:flex;gap:12px;flex-wrap:wrap}.decision-actions>button{flex:1;justify-content:center;min-width:150px}
+@media(max-width:1000px){#cards{grid-template-columns:1fr}.case-header{gap:12px}}
+@media(max-width:700px){.heading{align-items:flex-start}.heading h1{font-size:28px}.queue-count{min-width:48px;padding-left:10px}.queue-count span{max-width:65px}#cards{gap:18px;margin-top:20px}.case-open{padding:20px}.case-name{font-size:19px}.case-actions{margin:0 20px;gap:10px;padding-top:18px}.case-actions>button{font-size:14px;padding-left:10px;padding-right:10px}.exception-summary{padding:18px}.exception-summary h3{font-size:18px}.case-copy{font-size:14px}.case-badge{font-size:11px}#review-form .decision-actions{flex-direction:column}.case-date{font-size:11px}}

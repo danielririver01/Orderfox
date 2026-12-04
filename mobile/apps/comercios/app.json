@@ -5,7 +5,8 @@
     "scheme": "velzia-comercios",
     "version": "1.0.0",
     "orientation": "portrait",
-    "userInterfaceStyle": "dark",
+    "userInterfaceStyle": "light",
+    "backgroundColor": "#ffffff",
     "newArchEnabled": true,
     "ios": {
       "bundleIdentifier": "co.velzia.comercios"

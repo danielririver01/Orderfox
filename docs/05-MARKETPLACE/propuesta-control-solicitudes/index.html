@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Velzia Control · Propuesta de revisión</title>
+  <link rel="stylesheet" href="estilos.css?v=1">
+  <script src="maqueta.js?v=1" defer></script>
+</head>
+<body>
+  <div class="prototype-bar"><span>PROPUESTA · DATOS FICTICIOS · SIN CONEXIÓN AL BACKEND</span><label for="scenario">Revisar estado</label><select id="scenario"><option value="normal">Normal</option><option value="loading">Cargando</option><option value="empty">Sin solicitudes</option><option value="error">Error de consulta</option><option value="offline">Sin conexión</option><option value="forbidden">Acceso denegado</option><option value="incomplete">Perfil incompleto</option><option value="uncertain">Resultado incierto</option></select><button id="reset">Restablecer muestra</button></div>
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="#solicitudes" aria-label="Velzia Control, solicitudes"><img src="../prototipo/assets/velzia-mark.svg" alt=""><span>velzia <b>CONTROL</b></span></a>
+      <div class="workspace"><span class="icon" aria-hidden="true">location_on</span><div><strong>Marketplace</strong><small>Riosucio · piloto</small></div></div>
+      <span class="nav-label">OPERACIÓN</span>
+      <nav aria-label="Sección de Control"><button class="nav-active" id="nav-queue"><span class="icon" aria-hidden="true">fact_check</span>Solicitudes<span class="nav-count" id="nav-count">3</span></button></nav>
+      <div class="sidebar-note"><span class="icon" aria-hidden="true">shield</span><p>Información privada.<br>Solo para revisión autorizada.</p></div>
+      <div class="operator"><span class="avatar">OP</span><div><strong>Operador de muestra</strong><small>Rol operador · simulación</small></div></div>
+    </aside>
+    <main>
+      <header class="topbar"><div class="breadcrumb">Marketplace <span>/</span> Solicitudes <span id="detail-crumb" hidden>/ Revisión</span></div><span class="restricted"><span class="icon" aria-hidden="true">lock</span> Acceso restringido</span></header>
+      <div class="content">
+        <div id="feedback" role="status" hidden></div>
+        <section id="queue" aria-labelledby="queue-title">
+          <div class="page-heading"><div><span class="eyebrow">CADA COMERCIO, UNA REVISIÓN</span><h1 id="queue-title" tabindex="-1">Solicitudes</h1><p>Revisa la información antes de abrir una nueva vitrina.</p></div><span class="count-pill"><b id="pending-count">3</b> pendientes de muestra</span></div>
+          <div class="queue-panel">
+            <div class="table-toolbar"><div><span class="tab-dot"></span>Comercios pendientes</div><label class="search"><span class="icon" aria-hidden="true">search</span><input id="search" type="search" placeholder="Buscar en esta lista" aria-label="Buscar en la lista de muestra"></label></div>
+            <div id="queue-state" class="empty-state" hidden><span class="icon" id="queue-state-icon" aria-hidden="true">inbox</span><h2 id="queue-state-title">Todo al día.</h2><p id="queue-state-text">No hay solicitudes pendientes.</p><button class="secondary" id="retry">Volver a consultar muestra</button></div>
+            <div id="table-wrap" class="table-wrap"><table><thead><tr><th>Comercio</th><th>Expediente</th><th>Documentos</th><th>Estado</th><th><span class="sr-only">Acción</span></th></tr></thead><tbody id="rows"></tbody></table></div>
+            <footer class="table-footer"><span id="list-count">3 solicitudes de muestra</span><span>Consulta actual · hasta 100 expedientes</span></footer>
+          </div>
+          <div class="review-rule"><span class="icon" aria-hidden="true">verified_user</span><p><strong>La revisión del piloto es humana.</strong> Comprueba identidad, selfie, vigencia y titularidad de la cuenta. Cada decisión necesita un motivo.</p></div>
+        </section>
+        <section id="detail" hidden aria-labelledby="detail-title">
+          <button class="back-link" id="back"><span class="icon" aria-hidden="true">arrow_back</span>Volver a solicitudes</button>
+          <div class="page-heading"><div><span class="eyebrow" id="case-id">EXPEDIENTE DE MUESTRA</span><h1 id="detail-title" tabindex="-1">Café La Esquina</h1><p id="case-meta">Cafetería · Riosucio · Datos ficticios</p></div><span id="case-status" class="status pending">Pendiente</span></div>
+          <div class="review-layout">
+            <div class="evidence-column">
+              <section class="panel">
+                <div class="panel-heading"><div><span class="eyebrow">EVIDENCIA PRIVADA</span><h2>Documentos del comercio</h2></div><span class="icon muted" aria-hidden="true">lock</span></div>
+                <div class="document-tabs" role="group" aria-label="Documento de muestra"><button data-document="identity" aria-pressed="true">Identidad</button><button data-document="rut" aria-pressed="false">RUT</button><button data-document="bank_account" aria-pressed="false">Cuenta</button><button data-document="selfie" aria-pressed="false">Selfie</button></div>
+                <div class="document-preview"><div class="sample-stamp">DOCUMENTO FICTICIO</div><span class="icon" id="document-icon" aria-hidden="true">badge</span><h3 id="document-title">Documento de identidad</h3><p>No contiene imágenes ni datos personales.<br>La app abrirá únicamente la evidencia autorizada.</p><span class="document-reference" id="document-reference">Referencia de muestra · identity</span></div>
+                <p class="evidence-note"><span class="icon" aria-hidden="true">info</span>La integridad y los permisos se verifican en el servidor al consultar y guardar. Esta maqueta no realiza esas verificaciones.</p>
+              </section>
+              <section class="panel business-panel"><div class="panel-heading"><h2>Contexto de la solicitud</h2><span class="sample-label">MUESTRA</span></div><dl><div><dt>Titular</dt><dd>Persona de muestra</dd></div><div><dt>Contacto</dt><dd>cuenta@example.invalid</dd></div><div><dt>Acuerdo aceptado</dt><dd>Muestra · sin validez jurídica</dd></div><div><dt>Fecha de ejemplo</dt><dd>03 dic 2026 · 14:00 UTC</dd></div><div><dt>Perfil del negocio</dt><dd id="profile-status">Dirección, pin, categoría y horario de muestra</dd></div></dl></section>
+            </div>
+            <aside class="panel decision-panel" aria-labelledby="decision-title">
+              <span class="eyebrow">REVISIÓN MANUAL</span><h2 id="decision-title">Tu decisión,<br>con evidencia.</h2><p class="decision-intro">Registra el resultado de las cuatro comprobaciones.</p>
+              <form id="review-form">
+                <label for="identity_matches">Identidad y datos<select id="identity_matches" name="identity_matches" required><option value="">Sin revisar</option><option value="yes">Coinciden</option><option value="no">No coinciden</option></select></label>
+                <label for="selfie_matches">Selfie y documento<select id="selfie_matches" name="selfie_matches" required><option value="">Sin revisar</option><option value="yes">Coinciden</option><option value="no">No coinciden</option></select></label>
+                <label for="documents_valid">Documentos y vigencias<select id="documents_valid" name="documents_valid" required><option value="">Sin revisar</option><option value="yes">Válidos</option><option value="no">Requieren corrección</option></select></label>
+                <label for="bank_account_matches">Titularidad de la cuenta<select id="bank_account_matches" name="bank_account_matches" required><option value="">Sin revisar</option><option value="yes">Coincide</option><option value="no">No coincide</option></select></label>
+                <label for="reason">Motivo de la revisión <span>Obligatorio</span><textarea id="reason" name="reason" rows="3" maxlength="2000" required placeholder="Explica tu decisión con claridad."></textarea></label>
+                <div class="outcome" id="outcome" aria-live="polite"><span class="icon" aria-hidden="true">fact_check</span><div><strong>Completa la revisión</strong><small>Sin decisión automática</small></div></div>
+                <button class="primary" id="save" type="submit" disabled>Guardar revisión de muestra<span class="icon" aria-hidden="true">arrow_forward</span></button><p class="save-note">No activa comercios ni envía notificaciones. El resultado desaparece al restablecer.</p>
+              </form>
+              <div id="saved-review" hidden><span class="icon saved-icon" aria-hidden="true">check_circle</span><h3>Revisión de muestra guardada</h3><dl><div><dt>Operador</dt><dd>Operador de muestra</dd></div><div><dt>Resultado</dt><dd id="saved-decision"></dd></div><div><dt>Motivo</dt><dd id="saved-reason"></dd></div><div><dt>Fecha</dt><dd id="saved-at"></dd></div></dl><button class="secondary" id="done">Volver a la lista</button></div>
+            </aside>
+          </div>
+        </section>
+      </div>
+      <footer class="page-footer">Velzia Control · Propuesta O03/O04 pendiente de aprobación · Sin operaciones reales</footer>
+    </main>
+  </div>
+  <dialog id="confirmation" aria-labelledby="confirm-title"><span class="eyebrow">CONFIRMAR REVISIÓN · SIMULACIÓN</span><h2 id="confirm-title">¿Guardar esta revisión?</h2><p id="confirm-text"></p><div class="dialog-actions"><button id="cancel" class="secondary">Volver a revisar</button><button id="confirm" class="primary">Confirmar muestra</button></div></dialog>
+  <noscript>Activa JavaScript para recorrer la propuesta. No hay conexión al backend.</noscript>
+</body>
+</html>

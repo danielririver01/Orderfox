@@ -1,5 +1,25 @@
 # Etapa D · Diseño UX/UI (la maqueta) — antes de programar pantallas
 
+> **Control · 4 de diciembre de 2026:** Daniel aprobó las tarjetas de excepciones,
+> cuerpo para abrir detalles y botones Aprobar/Rechazar dentro del recuadro.
+> Ver [referencia, implementación y límites](CONTROL-EXCEPCIONES-2026-12-04.md).
+
+> **Alta Hub MVP · 4 de diciembre de 2026:** manda la
+> [decisión posterior de alta mínima y verificación automática](ALTA-HUB-MVP-2026-12-04.md).
+> No se exigen copias de RUT ni certificado bancario en el alta general. Los casos
+> favorables deberán activarse automáticamente y solo las excepciones pasan al
+> operador. Truora está autorizado para preparación sin cargos, todavía no habilitado.
+> Hub acepta el acuerdo explícitamente desde la sesión autenticada, sin segundo OTP.
+
+> **Instrucción de Daniel · 3 de diciembre de 2026:** retirar el tema café de
+> **Hub, Control y Rider** y presentar un reemplazo más moderno antes de implementar.
+> **GO conserva su diseño vigente**; la web SaaS existente queda fuera del rediseño.
+> Las menciones históricas de Warm-Dark/V dorada de este documento no obligan a
+> conservar ese tema en estas tres superficies. **Daniel aprobó después la
+> [referencia grafito/lima](propuesta-grafito-lima/README.md) para Hub, Control y Rider
+> y autorizó implementarla**, dejando GO intacto. Sus capturas constituyen la
+> referencia vigente de las vistas mostradas; no aprueban pantallas aún no propuestas.
+
 > **Decisión actual:** domicilio gratis desde $40.000 en productos, inclusive; Velzia cubre el 100% del pago ofrecido al repartidor. Por debajo, el cliente paga el domicilio completo. Sin cargo adicional obligatorio al comercio; el repartidor recibe íntegro lo ofrecido. Por debajo del umbral: zona de promesa $5.000 hasta 2 km + $700 por km adicional iniciado; cobertura extendida $6.500 hasta 2 km + $900 por km adicional iniciado. Mapa e integración y liquidación requieren validación. No reactivar tarifas históricas. Ver `TARIFAS-V1.md`.
 
 > **Decisión del fundador (2026-10-28):** ninguna pantalla del marketplace se programa sin
@@ -22,7 +42,7 @@ checkout con totales antes de pagar (productos + domicilio + total), dirección 
 ajustable, seguimiento en vivo, ayuda por estado, doble calificación al entregar.
 
 **App Comercios** — onboarding digital tipo iFood (datos, documentos, selfie, aceptación
-electrónica con OTP y constancia descargable), panel de pedidos (aceptar/preparando/listo),
+electrónica desde su sesión y constancia descargable), panel de pedidos (aceptar/preparando/listo),
 catálogo y horarios, conexión de su cuenta de Mercado Pago, sus reseñas y respuestas, su
 plata: productos vendidos y comisión en dos líneas (comisión + domicilio del fondo logístico).
 

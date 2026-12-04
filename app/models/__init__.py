@@ -27,3 +27,4 @@ from .marketplace import (DeliveryZone, MarketplaceCategory, RestaurantMarketpla
 from .support import SupportRequest  # noqa: F401, E402
 
 from .merchant_dossier import MerchantDossier, MerchantDossierDocument  # noqa: F401, E402
+from .merchant_exception import MerchantException  # noqa: F401

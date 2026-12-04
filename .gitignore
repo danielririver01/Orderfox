@@ -109,3 +109,6 @@ tests/security/reports/
 backups/mirror/
 *.dump
 *.sql.gz
+
+# QA local de Expo y pytest
+.pytest_cache/

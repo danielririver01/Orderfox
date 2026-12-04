@@ -1,9 +1,9 @@
-"""API privada de expedientes. La validación del piloto es manual."""
+"""Expedientes privados: aceptación, evidencia y resolución autorizada de excepciones."""
 import json
 from functools import wraps
 
 from flask import Blueprint, jsonify, make_response, request
-from flask_jwt_extended import jwt_required
+from flask_jwt_extended import get_jwt, jwt_required
 
 from app.models import db
 from app.models.merchant_dossier import MerchantDossier
@@ -13,7 +13,7 @@ from app.utils.jwt_auth import get_current_user_jwt
 dossiers_bp = Blueprint('merchant_dossiers', __name__)
 
 
-def _operation(summary, *, upload=False, body=False, binary=False):
+def _operation(summary, *, upload=False, body=False, binary=False, dossier=False, many=False):
     operation = {
         'summary': summary, 'security': [{'BearerAuth': []}],
         'responses': {
@@ -25,7 +25,7 @@ def _operation(summary, *, upload=False, body=False, binary=False):
     }
     if upload:
         operation['requestBody'] = {'required': True, 'content': {'multipart/form-data': {'schema': {
-            'type': 'object', 'required': ['legal_name', 'document_id', 'device', *service.KINDS],
+            'type': 'object', 'required': ['legal_name', 'document_id', 'device', *service.REQUIRED_KINDS],
             'properties': {
                 **{key: {'type': 'string'} for key in ('legal_name', 'document_id', 'device')},
                 **{key: {'type': 'string', 'format': 'binary'} for key in service.KINDS},
@@ -40,20 +40,45 @@ def _operation(summary, *, upload=False, body=False, binary=False):
         operation['responses']['200']['content'] = {'application/pdf': {
             'schema': {'type': 'string', 'format': 'binary'},
         }}
+    if dossier:
+        record = {
+            'type': 'object', 'required': ['id', 'restaurant_id', 'status'],
+            'properties': {
+                'id': {'type': 'integer'},
+                'restaurant_id': {
+                    'type': 'integer',
+                    'description': 'ID persistido del comercio; enlaza con id de /operator/pending. No se acepta del cliente.',
+                },
+                'status': {'type': 'string', 'enum': ['draft', 'pending', 'approved', 'observed']},
+            },
+        }
+        operation['responses']['201' if upload else '200']['content'] = {'application/json': {'schema': {
+            'type': 'object', 'required': ['success', 'data'], 'properties': {
+                'success': {'type': 'boolean', 'enum': [True]},
+                'data': {'type': 'array', 'items': record} if many else record,
+            },
+        }}}
     return operation
 
 
 DOSSIER_PATHS = {
+    '/merchant/register': {'post': {**_operation('Registro solo marketplace con identidad Clerk verificada', body=True),
+                                   'security': []}},
+    '/merchant/profile': {'get': _operation('Perfil privado del comercio propietario')},
+    '/merchant/dossiers/{dossier_id}': {'delete': _operation('Descartar únicamente borrador propio sin aceptación')},
     '/merchant/contract': {'get': _operation('Contrato definitivo vigente')},
     '/merchant/dossiers': {
-        'get': _operation('Expedientes propios'),
-        'post': _operation('Crear expediente privado con documentos de hasta 3 MB', upload=True),
+        'get': _operation('Expedientes propios', dossier=True, many=True),
+        'post': _operation('Crear expediente privado con documentos de hasta 3 MB', upload=True, dossier=True),
     },
     '/merchant/dossiers/{dossier_id}/otp': {'post': _operation('Enviar OTP al correo de la cuenta')},
-    '/merchant/dossiers/{dossier_id}/accept': {'post': _operation('Aceptar con accepted=true, code y contract_hash', body=True)},
+    '/merchant/dossiers/{dossier_id}/accept': {'post': _operation('Aceptación explícita con sesión autenticada y contract_hash; OTP legacy compatible', body=True, dossier=True)},
     '/merchant/dossiers/{dossier_id}/receipt': {'get': _operation('Constancia PDF del acuerdo aceptado', binary=True)},
-    '/operator/dossiers': {'get': _operation('Expedientes pendientes, hasta 100 por consulta')},
-    '/operator/dossiers/{dossier_id}/review': {'post': _operation('Registrar checks y reason de la revisión manual', body=True)},
+    '/operator/dossiers': {'get': _operation('Expedientes pendientes, hasta 100 por consulta', dossier=True, many=True)},
+    '/operator/exceptions': {'get': _operation('Solo excepciones humanas verificables, hasta 100 por consulta')},
+    '/operator/exceptions/{case_id}/resolve': {'post': {**_operation('Aprobar o rechazar excepción con motivo y confirmaciones', body=True),
+        'parameters': [{'name': 'case_id', 'in': 'path', 'required': True, 'schema': {'type': 'integer'}}]}},
+    '/operator/dossiers/{dossier_id}/review': {'post': _operation('Registrar checks y reason de la revisión manual', body=True, dossier=True)},
     '/operator/dossiers/{dossier_id}/documents/{kind}': {'get': _operation('Descargar documento privado')},
 }
 for _path, _item in DOSSIER_PATHS.items():
@@ -87,7 +112,7 @@ def endpoint(role):
 
 def _summary(row):
     return {
-        'id': row.id, 'status': row.status, 'reason': row.reason,
+        'id': row.id, 'restaurant_id': row.restaurant_id, 'status': row.status, 'reason': row.reason,
         'accepted_at': row.accepted_at.isoformat() if row.accepted_at else None,
         'reviewed_at': row.reviewed_at.isoformat() if row.reviewed_at else None,
         'evidence': json.loads(row.snapshot),
@@ -106,6 +131,33 @@ def private_response(response):
 @endpoint('owner')
 def contract(actor):
     return jsonify(success=True, data=service.contract())
+
+
+@dossiers_bp.get('/merchant/profile')
+@endpoint('owner')
+def profile(actor):
+    from app.services.merchant_profile_service import profile as read_profile
+    return jsonify(success=True, data=read_profile(actor))
+
+
+@dossiers_bp.post('/merchant/register')
+def register():
+    from app.services.merchant_registration_service import RegistrationError
+    from app.services.merchant_registration_service import register as register_merchant
+    try:
+        store, created = register_merchant(request.get_json(silent=True))
+    except RegistrationError as exc:
+        db.session.rollback()
+        return jsonify(success=False, message=str(exc)), exc.status
+    return jsonify(success=True, data={'store_id': store.id, 'created': created}), 201 if created else 200
+
+
+@dossiers_bp.delete('/merchant/dossiers/<int:dossier_id>')
+@endpoint('owner')
+def discard(actor, dossier_id):
+    from app.services.merchant_profile_service import discard_draft
+    discard_draft(actor, dossier_id)
+    return jsonify(success=True, data={'discarded': True})
 
 
 @dossiers_bp.post('/merchant/dossiers')
@@ -137,7 +189,13 @@ def accept(actor, dossier_id):
     body = request.get_json(silent=True)
     if not isinstance(body, dict) or body.get('accepted') is not True:
         raise ValueError('Confirma expresamente la aceptación del contrato')
-    row = service.accept(actor, dossier_id, str(body.get('code', '')), body.get('contract_hash'))
+    if body.get('acceptance_method') == 'authenticated_session':
+        row = service.accept_authenticated(actor, dossier_id, body.get('contract_hash'),
+                                           session_id=get_jwt().get('jti'), device=request.user_agent.string)
+    elif body.get('acceptance_method') is not None:
+        raise ValueError('Método de aceptación no reconocido')
+    else:
+        row = service.accept(actor, dossier_id, str(body.get('code', '')), body.get('contract_hash'))
     return jsonify(success=True, data=_summary(row))
 
 
@@ -146,6 +204,22 @@ def accept(actor, dossier_id):
 def queue(actor):
     rows = MerchantDossier.query.filter_by(status='pending').order_by(MerchantDossier.id).limit(100).all()
     return jsonify(success=True, data=[_summary(row) for row in rows])
+
+
+@dossiers_bp.get('/operator/exceptions')
+@endpoint('operator')
+def exceptions(actor):
+    if not actor.is_active:
+        return jsonify(success=False, message='Se requiere un operador activo'), 403
+    from app.services.merchant_exception_service import list_open
+    return jsonify(success=True, data=list_open())
+
+
+@dossiers_bp.post('/operator/exceptions/<int:case_id>/resolve')
+@endpoint('operator')
+def resolve_exception(actor, case_id):
+    from app.services.merchant_exception_service import resolve
+    return jsonify(success=True, data=resolve(actor, case_id, request.get_json(silent=True)))
 
 
 @dossiers_bp.get('/merchant/dossiers/<int:dossier_id>/receipt')

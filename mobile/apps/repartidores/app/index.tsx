@@ -1,9 +1,8 @@
-import { AppFrame, StatusNote } from '@velzia/ui';
+import { OperationsShell } from '@velzia/ui/src/operations-shell';
+import { RiderWaiting } from '@velzia/ui/src/rider-offer';
 
 export default function HomeScreen() {
   return (
-    <AppFrame title="Velzia Rider">
-      <StatusNote>Base móvil de repartidores. Estructura técnica lista; los flujos y pantallas finales se construirán con los diseños aprobados.</StatusNote>
-    </AppFrame>
+    <OperationsShell product="rider"><RiderWaiting /></OperationsShell>
   );
 }
