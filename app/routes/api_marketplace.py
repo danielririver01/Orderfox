@@ -6,6 +6,7 @@ from app.routes.api_marketplace_checkout import (
     CHECKOUT_SCHEMAS,
     checkout_bp,
 )
+from app.routes.api_marketplace_mp import MP_PATHS, mp_connect_bp
 from app.routes.api_marketplace_orders import ORDER_PATHS, ORDER_SCHEMAS, orders_bp
 from app.routes.api_marketplace_support import (
     SUPPORT_PATHS,
@@ -36,6 +37,7 @@ api_marketplace_bp.register_blueprint(orders_bp)
 api_marketplace_bp.register_blueprint(support_bp)
 api_marketplace_bp.register_blueprint(checkout_bp)
 api_marketplace_bp.register_blueprint(control_bp)
+api_marketplace_bp.register_blueprint(mp_connect_bp)
 
 OPENAPI = {
     'openapi': '3.0.3',
@@ -43,6 +45,7 @@ OPENAPI = {
     'servers': [{'url': '/api/v1/marketplace'}],
     'paths': {
         **DOSSIER_PATHS,
+        **MP_PATHS,
         **ORDER_PATHS,
         **SUPPORT_PATHS,
         **CHECKOUT_PATHS,

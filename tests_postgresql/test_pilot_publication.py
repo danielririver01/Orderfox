@@ -116,6 +116,29 @@ def test_old_signed_quote_requotes_and_confirmed_order_keeps_its_version(scenari
                                         {'id': order_id}).one()) == original
 
 
+def test_confirmed_order_freezes_published_commission(scenario):
+    """VLZ-61: al confirmar se congela la comisión publicada y su fee en pesos."""
+    publish(scenario, prepare(scenario))
+    with scenario.app.test_client() as client:
+        quote = client.post(ROOT + '/cart/quote', json=scenario.body,
+                            headers=scenario.headers).json['data']
+        created = client.post(ROOT + '/orders',
+                              json={**scenario.body, 'quote_token': quote['quote_token']},
+                              headers=scenario.headers)
+        assert created.status_code == 201, created.json
+    with scenario.observer.connect() as connection:
+        row = connection.execute(text(
+            'SELECT commission_percent, commission_amount, delivery_fee, '
+            "delivery_address_snapshot->'commission'->>'marketplace_fee' "
+            'FROM orders WHERE restaurant_id=:id'),
+            {'id': scenario.store_id}).one()
+    # Productos 24.000 al 12% y domicilio 5.000 cobrado al cliente.
+    assert str(row[0]) == '12.00'
+    assert row[1] == 2880
+    assert row[2] == 5000
+    assert row[3] == '7880'
+
+
 def test_unpublished_imported_zone_never_silently_uses_legacy_prices(scenario):
     from app.models import MarketplaceOperatingVersion, Restaurant, db
 

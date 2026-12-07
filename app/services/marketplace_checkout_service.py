@@ -11,6 +11,11 @@ from sqlalchemy.exc import IntegrityError
 
 from app.models import CustomerAddress, Order, OrderEvent, OrderItem, Restaurant, db
 from app.services.marketplace_cart_service import CartError, build_quote
+from app.services.marketplace_commission_service import (
+    CommissionError,
+    apply_snapshot,
+    snapshot_for_quote,
+)
 from app.services.marketplace_delivery_context import address_coordinates, resolve_store
 from app.services.order_service import OrderService
 
@@ -101,6 +106,13 @@ def checkout(customer, payload, raw_key):
     if not address_added_after_quote and accepted['address'] != address:
         raise CartError('CART_CHANGED', 'La dirección cambió. Cotiza de nuevo', 409)
     delivery = quote['delivery']
+    # [2.3] Congela la comisión publicada; sin versión publicada queda NULL.
+    try:
+        commission = snapshot_for_quote(store, quote)
+    except CommissionError:
+        current_app.logger.warning('Comisión no disponible al confirmar store_id=%s', store.id)
+        raise CartError('PRICING_UNAVAILABLE',
+                        'La tarifa de este pedido no está disponible; cotiza de nuevo', 503) from None
     now = datetime.now(timezone.utc)
     try:
         # Serializa la inicialización del contador diario de esta tienda.
@@ -114,9 +126,11 @@ def checkout(customer, payload, raw_key):
             zone_id=delivery.get('pricing_version', {}).get('zone_id', store.zone_id) if delivery['zone'] == 'promise' else None,
             expires_at=now + timedelta(hours=24),
             delivery_address_snapshot={**address, 'delivery': delivery,
-                                       'quote': quote, 'quoted_at': quoted_at.isoformat(),
+                                       'quote': quote, 'commission': commission,
+                                       'quoted_at': quoted_at.isoformat(),
                                        'tariff_version': delivery.get('pricing_version', {}).get('version', 'TARIFAS-V1')},
         )
+        apply_snapshot(order, commission)
         db.session.add(order)
         db.session.flush()
         for item in quote['items']:

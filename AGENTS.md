@@ -237,13 +237,13 @@ El usuario no puede revisar cada cambio: el agente es 100% responsable de que na
 
 - **Cero bugs escondidos.** Antes de dar una tarea por terminada: comprobar sintaxis de los archivos tocados (`py_compile`, `node --check`), y revisar manualmente los edge cases que los QA testers no cubren.
 
-  - **Dos niveles de tests (política vigente):** la web SaaS ya está cerrada; el desarrollo activo es el marketplace.
+  - **Pruebas por superficie e impacto real (obligatorio):** antes de ejecutar, consultar [la guía de selección](docs/02-GUIDES/GUIDE-TEST-SELECTION.md). Elegir archivos/casos del cambio, sus regresiones y dependencias demostradas. Móvil se valida como móvil; Control web y backend Marketplace con sus pruebas propias; SaaS solo cuando esté realmente afectado.
 
-    - **Día a día local → `/test` (suite rápida):** `pytest -m "marketplace or core" --no-cov` (~181 tests, <30 s). Cubre los tests del marketplace (marcados solos por nombre en `tests/conftest.py`) más los contratos core (modelos, órdenes, checkout, OpenAPI, health). **No correr la completa "por si acaso".**
+  - **Prohibido disparar la suite general por carpeta:** tocar `models`, `services`, `routes`, `migrations`, registrar un modelo/blueprint de Marketplace o añadir configuración no obliga por sí solo a probar toda la web SaaS. Antes de mergear tampoco se amplía automáticamente a toda la suite: se revisa el impacto final. La general local solo se ejecuta por solicitud explícita del propietario o impacto transversal demostrado que no cubran contratos focalizados; indicar antes el motivo y alcance. El CI existente no se modifica por esta regla ni se replica localmente por inercia.
 
-    - **Suite completa → `/test-full` (930 tests, ~4 min):** obligatoria antes de mergear y cuando el cambio toque archivos críticos compartidos (models, services, routes, utils, auth, init, settings, migrations o `tests/conftest.py`). El CI de GitHub siempre corre la completa en cada PR.
+  - **Alcance mínimo suficiente, con profundidad:** conservar pruebas negativas, permisos, concurrencia, rollback y persistencia real en PostgreSQL cuando correspondan. No quitar aserciones para acelerar. Ejecutar tipos/lint/sintaxis y validación visual de la superficie modificada, sin builds ajenos. No repetir comprobaciones aprobadas sin cambios, fallos o un riesgo nuevo que lo justifique.
 
-  - **Tests puntuales para cambios no críticos:** si se modifica un archivo JS/HTML/CSS específico, correr solo los tests que apliquen a ese archivo (si existen), no la suite completa.
+  - **Transparencia:** antes de una ejecución, indicar qué archivos/casos se correrán y por qué. No prometer cantidades o duraciones fijas sin medición actual. Distinguir pruebas aprobadas, fallidas e interrumpidas; una ejecución detenida nunca se informa como aprobada.
 
 - **No confiar ciegamente en pytest.** Un test en verde no es suficiente. Si una suite falla de forma intermitente, encontrar la causa raíz y arreglarla (ej. stubbear threads/hilos que pelean por recursos, mocks), nunca ignorarla ni asumir que "no volverá a pasar".
 
@@ -335,7 +335,7 @@ Astro (astro/)       → menú digital público (SSR, Tailwind v4)
 | Comando | Acción |
 |---------|--------|
 | `/build` | Build CSS (`npm run build:css`) |
-| `/check` | Lint + tests + build CSS (todo pre-commit) |
+| `/check` | Lint, pruebas y build de las superficies afectadas; sin comprobaciones ajenas |
 | `/clean` | Limpia `__pycache__`, `*.pyc`, `.pytest_cache` |
 | `/deploy` | Build CSS → `flask db upgrade` → inicia servidor |
 | `/fix` | Ruff --fix + formatea código |
@@ -345,8 +345,8 @@ Astro (astro/)       → menú digital público (SSR, Tailwind v4)
 | `/migrate` | Crea migración + upgrade |
 | `/status` | Git branch + status + últimos commits |
 | `/sync` | `git pull` → install deps → db upgrade → build CSS |
-| `/test` | Suite rápida: marketplace + contratos core (~181 tests, <30 s) |
-| `/test-full` | Suite completa con cobertura (930 tests, ~4 min — pre-merge / CI) |
+| `/test` | Pruebas por archivos/casos y dependencias del cambio; ver guía de selección |
+| `/test-full` | General local solo por solicitud explícita o impacto transversal justificado |
 | `/stress` | `npm run stress:suite` — ejecuta suite completa de estrés (k6) |
 | `/documentacion` | Documenta cambios recientes automáticamente |
 

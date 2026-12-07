@@ -293,49 +293,8 @@ def create_app(config=None):
 
 
 
-    @app.after_request
-    def add_header(response):
-        """
-        Inyectar cabeceras para prevenir que el navegador cachee páginas protegidas.
-        Esto evita que el botón 'Atrás' funcione después del logout.
-        No aplicar a archivos estáticos (CSS, JS, imágenes).
-        """
-        if not request.path.startswith('/static'):
-            response.headers['Cache-Control'] = 'no-cache, no-store, must-revalidate, post-check=0, pre-check=0'
-            response.headers['Pragma'] = 'no-cache'
-            response.headers['Expires'] = '-1'
-
-        # Security headers
-        response.headers['X-Frame-Options'] = 'DENY'
-        response.headers['X-Content-Type-Options'] = 'nosniff'
-        response.headers['X-XSS-Protection'] = '0'
-        response.headers['Referrer-Policy'] = 'strict-origin-when-cross-origin'
-        response.headers['Permissions-Policy'] = 'camera=(), microphone=(), geolocation=()'
-        response.headers['Content-Security-Policy'] = (
-            "default-src 'self'; "
-            "script-src 'self' 'unsafe-inline' 'unsafe-eval' "
-            "cdn.jsdelivr.net cdn.tailwindcss.com "
-            "oriented-tortoise-50.clerk.accounts.dev clerk.velzia.shop "
-            "challenges.cloudflare.com *.protect.clerk.com; "
-            "style-src 'self' 'unsafe-inline' "
-            "fonts.googleapis.com cdn.jsdelivr.net; "
-            "font-src 'self' fonts.gstatic.com data:; "
-            "img-src 'self' data: blob: res.cloudinary.com img.clerk.com images.unsplash.com; "
-            "connect-src 'self' cdn.jsdelivr.net oriented-tortoise-50.clerk.accounts.dev clerk.velzia.shop "
-            "challenges.cloudflare.com *.protect.clerk.com; "
-            "frame-src 'self' oriented-tortoise-50.clerk.accounts.dev clerk.velzia.shop "
-            "challenges.cloudflare.com *.protect.clerk.com; "
-            "worker-src 'self' blob:"
-        )
-
-        # HSTS solo si no está en debug
-        if not app.debug:
-            response.headers['Strict-Transport-Security'] = 'max-age=31536000; includeSubDomains'
-
-        # No leak server version
-        response.headers.pop('Server', None)
-
-        return response
+    from .security_headers import apply_security_headers
+    app.after_request(apply_security_headers)
 
     @app.template_global()
     def get_image_url(image_path):

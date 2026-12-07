@@ -314,13 +314,16 @@ Regla de la casa: cada bug encontrado se cubre con un test que lo reproduce.
 
 ```powershell
 $env:PYTHON_DOTENV_DISABLED = '1'
-.\.venv\Scripts\python.exe -m pytest -m "marketplace or core" --no-cov
-.\.venv\Scripts\python.exe -m pytest --no-cov      # suite completa aislada antes de merge
-.\.venv\Scripts\python.exe -B -m scripts.testing.run_local_postgresql --artifacts .pytest_cache/vlz57-postgresql
-cd mobile; npm run typecheck
+.\.venv\Scripts\python.exe -m pytest tests/test_marketplace_checkout.py tests/test_marketplace_order_checkout.py --no-cov
+.\.venv\Scripts\python.exe -B -m scripts.testing.run_local_postgresql --tests tests_postgresql/test_order_transactions.py tests_postgresql/test_delivery_quote.py --artifacts .pytest_cache/vlz57-postgresql
+cd mobile; npm run typecheck --workspace @velzia/clientes
 ```
 
 > Pytest usa SQLite aislado. El runner PostgreSQL exige Docker y verifica un contenedor PostGIS efímero exclusivo antes de migrar o borrar. No usar `.env`, el servicio PostgreSQL local ni bases comerciales para estas pruebas.
+
+Actualización del 7 de diciembre: seleccionar por cambio, sin suite SaaS ni todos
+los workspaces por defecto. Estos ejemplos corresponden al checkout; para otro
+flujo elegir sus archivos. Ver la [política vigente](../02-GUIDES/GUIDE-TEST-SELECTION.md).
 
 ---
 

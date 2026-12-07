@@ -80,6 +80,16 @@ class Config:
     MP_ACCESS_TOKEN = os.environ.get('MP_ACCESS_TOKEN')
     MP_PUBLIC_KEY = os.environ.get('MP_PUBLIC_KEY')
     MP_WEBHOOK_SECRET = os.environ.get('MP_WEBHOOK_SECRET')
+    # Marketplace Connect aislado del cobro SaaS; preparación sandbox deshabilitada.
+    MP_CONNECT_CLIENT_ID = os.environ.get('MP_CONNECT_CLIENT_ID')
+    MP_CONNECT_CLIENT_SECRET = os.environ.get('MP_CONNECT_CLIENT_SECRET')
+    MP_CONNECT_REDIRECT_URI = os.environ.get('MP_CONNECT_REDIRECT_URI')
+    MP_CONNECT_ENCRYPTION_KEY = os.environ.get('MP_CONNECT_ENCRYPTION_KEY')
+    MP_CONNECT_REQUESTS_ENABLED = _env_flag('MP_CONNECT_REQUESTS_ENABLED', False)
+    MP_CONNECT_WEBHOOK_SECRET = os.environ.get('MP_CONNECT_WEBHOOK_SECRET')
+    MP_CONNECT_CHECKOUT_SUCCESS_URL = os.environ.get('MP_CONNECT_CHECKOUT_SUCCESS_URL')
+    MP_CONNECT_CHECKOUT_PENDING_URL = os.environ.get('MP_CONNECT_CHECKOUT_PENDING_URL')
+    MP_CONNECT_CHECKOUT_FAILURE_URL = os.environ.get('MP_CONNECT_CHECKOUT_FAILURE_URL')
     
     # Soporte y Globales
     SUPPORT_EMAIL = os.environ.get('SUPPORT_EMAIL') or 'soporte@velzia.com'

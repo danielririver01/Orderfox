@@ -38,8 +38,12 @@ publicaron estos cambios.
 Solo se habilita mediante el lanzador explícito:
 
 ```powershell
-.\.venv\Scripts\python.exe -B -m scripts.testing.run_local_postgresql
+.\.venv\Scripts\python.exe -B -m scripts.testing.run_local_postgresql --tests tests_postgresql/test_m1_roundtrip.py tests_postgresql/test_order_transactions.py
 ```
+
+Elegir archivos o node IDs según el cambio; no se amplía la selección por defecto.
+`--all` habilita expresamente toda la suite PostGIS. Sin selección, el lanzador
+rechaza antes de contactar Docker. Ver la [política por superficie](../02-GUIDES/GUIDE-TEST-SELECTION.md).
 
 El lanzador rechaza motores Docker remotos, usa la imagen ya descargada
 (`--pull=never`), crea su propio ID con etiquetas de nonce/propósito, puerto

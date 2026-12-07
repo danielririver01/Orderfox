@@ -11,6 +11,7 @@ from sqlalchemy.exc import SQLAlchemyError
 ROOT = Path(__file__).resolve().parents[2]
 BASE = 'bc81e2f3a4b5'
 HEAD = 'de03a4b5c6d7'
+COMPATIBLE_HEADS = (HEAD, 'ef14b5c6d7e8', 'fa25c6d7e8f9', '0b36d7e8f9a0', '1c47e8f9a0b1', '2d58f9a0b1c2', '3e69a0b1c2d3')  # Aditivos.
 ACTOR_EMAIL = 'pilot-loader@local.velzia.invalid'
 
 
@@ -29,7 +30,7 @@ def verify(connection):
     if identity[0] != 'orderfox' or identity[1] not in {'127.0.0.1', '::1'} or identity[2] != 5432:
         raise ValueError('El servidor no corresponde al destino local esperado')
     versions = connection.execute(text('SELECT version_num FROM alembic_version')).scalars().all()
-    if versions not in ([BASE], [HEAD]):
+    if versions not in ([BASE], *([head] for head in COMPATIBLE_HEADS)):
         raise ValueError('Revisión local inesperada; no migrar automáticamente')
     return versions[0]
 
@@ -138,7 +139,7 @@ def main(argv=None):
             with db.engine.connect() as connection:
                 result['revision'] = verify(connection)
             if args.stage:
-                if result['revision'] != HEAD:
+                if result['revision'] not in COMPATIBLE_HEADS:
                     raise ValueError('Falta aplicar la migración aditiva local')
                 path = ROOT / 'docs/05-MARKETPLACE/datos/riosucio-piloto-v1-zona-v0.json'
                 manifest = json.loads(path.read_text(encoding='utf-8'))

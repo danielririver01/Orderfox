@@ -58,7 +58,13 @@ def test_prototipo_fuera_de_la_cadena_de_migraciones():
     scripts = ScriptDirectory(str(rehearsal.ROOT / 'migrations'))
     assert scripts.get_revision('cd92f3a4b5c6').down_revision == 'bc81e2f3a4b5'
     assert scripts.get_revision('de03a4b5c6d7').down_revision == 'cd92f3a4b5c6'
-    assert scripts.get_heads() == ['de03a4b5c6d7']
+    assert scripts.get_revision('ef14b5c6d7e8').down_revision == 'de03a4b5c6d7'
+    assert scripts.get_revision('fa25c6d7e8f9').down_revision == 'ef14b5c6d7e8'
+    assert scripts.get_revision('0b36d7e8f9a0').down_revision == 'fa25c6d7e8f9'
+    assert scripts.get_revision('1c47e8f9a0b1').down_revision == '0b36d7e8f9a0'
+    assert scripts.get_revision('2d58f9a0b1c2').down_revision == '1c47e8f9a0b1'
+    assert scripts.get_revision('3e69a0b1c2d3').down_revision == '2d58f9a0b1c2'
+    assert scripts.get_heads() == ['3e69a0b1c2d3']
     assert draft.__file__.startswith(str(rehearsal.ROOT / 'scripts'))
 
 

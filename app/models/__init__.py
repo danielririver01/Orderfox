@@ -30,3 +30,9 @@ from .merchant_dossier import MerchantDossier, MerchantDossierDocument  # noqa: 
 from .merchant_exception import MerchantException  # noqa: F401
 from .pilot_configuration import CommissionRule, DeliveryTariffRule, MarketplaceOperatingVersion  # noqa: F401
 from .pilot_configuration import OperatingPublication  # noqa: F401
+from .mp_connect import MPCredential, MPConnection, MPOAuthAttempt, MPConnectionEvent  # noqa: F401
+from .marketplace_payment import MarketplacePayment, PaymentEvent, LedgerEntry  # noqa: F401
+from .mp_payment_binding import MPPaymentBinding  # noqa: F401
+from .mp_preference import MPPreferenceAttempt  # noqa: F401
+from .mp_preference_recovery import MPPreferenceRecovery, MPPreferenceRecoveryEvent  # noqa: F401
+from .mp_preference_revocation import MPPreferenceRevocation, MPPreferenceRevocationEvent  # noqa: F401
