@@ -1,0 +1,19 @@
+{
+  "status": "executed_authorized_study",
+  "provider": "Google Maps - Routes API",
+  "travel_mode": "TWO_WHEELER",
+  "authorization": "Daniel, chat 2026-12-04: Autorizar el estudio acotado",
+  "plan_sha256": "eacb74c877a4c37622cb2db9a265a437136a88b4f67e2076900bca8e851df3ed",
+  "journal_sha256": "3b700558791f1d29c60f15643c6401ebf8c487d8cf6ad8ab586f269a584b3061",
+  "attempts": 50,
+  "successful_routes": 50,
+  "within_12_minutes": 48,
+  "min_duration_seconds": 137.0,
+  "max_duration_seconds": 827.0,
+  "utc_start": "2026-12-04T21:53:37.242221+00:00",
+  "utc_end": "2026-12-04T21:54:05.145934+00:00",
+  "estimated_list_usd_before_taxes_without_free_allowance": 0.75,
+  "actual_billed_amount": "not_verified",
+  "public_traffic_enabled": false,
+  "warning": "Estimaciones de rutas de moto beta; no acreditan tiempos reales de reparto, accesos seguros ni zona aprobada."
+}

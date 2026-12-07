@@ -14,6 +14,7 @@ import re
 
 from flask import current_app
 from sqlalchemy import func
+from sqlalchemy.exc import SQLAlchemyError
 
 from app.models import CustomerAddress, DeliveryZone, Restaurant, db
 from app.services import delivery_quote_service
@@ -24,6 +25,7 @@ from app.services.delivery_quote_service import (
 )
 
 COORDINATE_ERROR_MESSAGE = 'Coordenadas inválidas'
+_UNRESOLVED = object()
 
 
 class DeliveryContextError(RuntimeError):
@@ -107,7 +109,7 @@ def address_coordinates(address):
     return _coordinates(CustomerAddress, address.id, address.location)
 
 
-def store_promise_zone(store, lat, lng):
+def store_promise_zone(store, lat, lng, zone_id=None):
     """True/False si la zona de la tienda cubre el punto; None sin PostGIS.
 
     None deja que `quote_delivery` aplique su fallback por distancia (solo
@@ -115,13 +117,14 @@ def store_promise_zone(store, lat, lng):
     """
     if db.engine.dialect.name != 'postgresql':
         return None
-    if store.zone_id is None:
+    zone_id = store.zone_id if zone_id is None else zone_id
+    if zone_id is None:
         return False
     return bool(db.session.query(func.ST_Covers(
         DeliveryZone.polygon,
         func.ST_SetSRID(func.ST_MakePoint(float(lng), float(lat)), 4326),
     )).filter(
-        DeliveryZone.id == store.zone_id,
+        DeliveryZone.id == zone_id,
         DeliveryZone.is_active.is_(True),
     ).scalar())
 
@@ -138,7 +141,16 @@ def resolve_route_provider():
     raise DeliveryContextError('Cotización de rutas no disponible', 'ROUTE_UNAVAILABLE', 503)
 
 
-def resolve_delivery_quote(store, lat, lng):
+def resolve_pricing(store):
+    from app.services.pilot_publication_service import published_pricing
+    try:
+        return published_pricing(store.zone_id)
+    except (ValueError, SQLAlchemyError):
+        current_app.logger.warning('Configuración de precios no disponible para store_id=%s', store.id)
+        raise DeliveryContextError('La tarifa no está disponible; consulta de nuevo', 'PRICING_UNAVAILABLE', 503) from None
+
+
+def resolve_delivery_quote(store, lat, lng, *, pricing=_UNRESOLVED):
     """Cotización completa (zona, distancia, tarifa, ETA) para un punto.
 
     Lanza `DeliveryContextError` con el status HTTP que corresponde:
@@ -149,11 +161,16 @@ def resolve_delivery_quote(store, lat, lng):
     if origin is None:
         raise DeliveryContextError(
             'Ubicación de la tienda no disponible', 'STORE_LOCATION_MISSING', 422)
+    pricing = resolve_pricing(store) if pricing is _UNRESOLVED else pricing
     provider = resolve_route_provider()
-    promise_zone = store_promise_zone(store, lat, lng)
+    promise_zone = (False if pricing and pricing['force_extended'] else
+                    store_promise_zone(store, lat, lng, pricing['zone_id'] if pricing else None))
     try:
-        return quote_delivery(origin, (lat, lng), route_provider=provider,
-                             in_promise_zone=promise_zone)
+        quote = quote_delivery(origin, (lat, lng), route_provider=provider,
+                               in_promise_zone=promise_zone, tariffs=pricing['tariffs'] if pricing else None)
+        if pricing:
+            quote['pricing_version'] = pricing['pricing_version']
+        return quote
     except RouteProviderError:
         current_app.logger.warning('Google Routes no disponible al cotizar store_id=%s', store.id)
         raise DeliveryContextError(

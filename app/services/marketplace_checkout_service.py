@@ -111,11 +111,11 @@ def checkout(customer, payload, raw_key):
             customer_name=customer.name, customer_phone=customer.phone,
             status='pending', total=quote['total'], delivery_fee=delivery['charged_delivery_fee'],
             service_fee=0, notes=notes.strip(), idempotency_key=key,
-            zone_id=store.zone_id if delivery['zone'] == 'promise' else None,
+            zone_id=delivery.get('pricing_version', {}).get('zone_id', store.zone_id) if delivery['zone'] == 'promise' else None,
             expires_at=now + timedelta(hours=24),
             delivery_address_snapshot={**address, 'delivery': delivery,
                                        'quote': quote, 'quoted_at': quoted_at.isoformat(),
-                                       'tariff_version': 'TARIFAS-V1'},
+                                       'tariff_version': delivery.get('pricing_version', {}).get('version', 'TARIFAS-V1')},
         )
         db.session.add(order)
         db.session.flush()

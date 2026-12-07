@@ -1,0 +1,17 @@
+{
+  "status": "research_summary_not_promise",
+  "candidate_geometry_sha256": "7ef286e81a39ffb964c1ab653cf3917ca9257ed9e2ffd77b815f4fa7a090520e",
+  "journal_sha256": "3b700558791f1d29c60f15643c6401ebf8c487d8cf6ad8ab586f269a584b3061",
+  "sample_count": 50,
+  "new_provider_calls": 0,
+  "counts": {
+    "inside_under_or_equal_720s": 14,
+    "inside_over_720s": 0,
+    "outside_under_or_equal_720s": 34,
+    "outside_over_720s": 2
+  },
+  "limitations": [
+    "Membership uses polygon ray crossing on saved OSM sample points.",
+    "Times from saved study: single origin, no continuous isochrone or delivery guarantee."
+  ]
+}

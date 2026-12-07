@@ -228,7 +228,8 @@ OPENAPI = {
         'DeliveryQuoteResponse': {'type': 'object', 'properties': {'success': {'type': 'boolean'},
             'data': {'type': 'object', 'properties': {'zone': {'type': 'string', 'enum': ['promise', 'extended']},
                 'distance_km': {'type': 'number'}, 'delivery_fee': {'type': 'integer'},
-                'eta_min': {'type': 'integer'}, 'currency': {'type': 'string', 'enum': ['COP']}}}}},
+                'eta_min': {'type': 'integer'}, 'currency': {'type': 'string', 'enum': ['COP']},
+                'pricing_version': {'$ref': '#/components/schemas/MarketplacePricingVersion'}}}}},
     }},
 }
 

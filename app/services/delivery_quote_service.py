@@ -10,6 +10,7 @@ import math
 import time
 from collections import OrderedDict
 from dataclasses import dataclass
+from decimal import ROUND_CEILING, Decimal
 
 import requests
 
@@ -98,7 +99,8 @@ class GoogleRoutesProvider:
             'origin': {'location': {'latLng': {'latitude': lat1, 'longitude': lng1}}},
             'destination': {'location': {'latLng': {'latitude': lat2, 'longitude': lng2}}},
             'travelMode': 'DRIVE',
-            'routingPreference': 'TRAFFIC_AWARE',
+            # Presupuesto aprobado: Essentials. El tráfico activa SKU Pro.
+            'routingPreference': 'TRAFFIC_UNAWARE',
             'computeAlternativeRoutes': False,
             'languageCode': 'es-CO',
             'units': 'METRIC',
@@ -120,9 +122,9 @@ class GoogleRoutesProvider:
             meters = float(route['distanceMeters'])
             duration = route['duration']
             seconds = float(duration[:-1]) if isinstance(duration, str) and duration.endswith('s') else float(duration)
-            if meters <= 0 or seconds < 0:
+            if not math.isfinite(meters) or not math.isfinite(seconds) or meters <= 0 or seconds < 0:
                 raise ValueError('ruta inválida')
-            return RouteResult(distance_km=round(meters / 1000, 2),
+            return RouteResult(distance_km=meters / 1000,
                                duration_min=math.ceil(seconds / 60))
         except RouteProviderError:
             raise
@@ -137,7 +139,7 @@ def _fee(base, per_km, distance_km):
     return base + extra * per_km
 
 
-def quote_delivery(store_location, customer_location, route_provider=None, in_promise_zone=None):
+def quote_delivery(store_location, customer_location, route_provider=None, in_promise_zone=None, tariffs=None):
     """Cotiza entrega. Coordenadas (lat, lng).
 
     Producción pasa `in_promise_zone` calculado contra el polígono PostGIS.
@@ -148,7 +150,12 @@ def quote_delivery(store_location, customer_location, route_provider=None, in_pr
     promise = (route.distance_km <= PROMISE_MAX_KM
                if in_promise_zone is None else bool(in_promise_zone))
     zone = 'promise' if promise else 'extended'
-    if zone == 'promise':
+    if tariffs is not None:
+        rule = tariffs[zone]
+        extra = max(Decimal(0), Decimal(str(route.distance_km)) * 1000 - rule['included_meters'])
+        started_km = int((extra / 1000).to_integral_value(rounding=ROUND_CEILING))
+        fee = rule['base_cop'] + started_km * rule['per_started_km_cop']
+    elif zone == 'promise':
         fee = _fee(PROMISE_BASE_FEE, PROMISE_PER_KM, route.distance_km)
     else:
         fee = _fee(EXTENDED_BASE_FEE, EXTENDED_PER_KM, route.distance_km)

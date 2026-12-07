@@ -28,3 +28,5 @@ from .support import SupportRequest  # noqa: F401, E402
 
 from .merchant_dossier import MerchantDossier, MerchantDossierDocument  # noqa: F401, E402
 from .merchant_exception import MerchantException  # noqa: F401
+from .pilot_configuration import CommissionRule, DeliveryTariffRule, MarketplaceOperatingVersion  # noqa: F401
+from .pilot_configuration import OperatingPublication  # noqa: F401

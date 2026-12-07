@@ -1,0 +1,79 @@
+{
+  "status": "research_only",
+  "operational_approval": false,
+  "anchors": {
+    "parque": {
+      "label": "Plaza de la Candelaria",
+      "coordinates": [
+        -75.70267925,
+        5.421016310000001
+      ],
+      "source": "https://www.openstreetmap.org/way/508263502",
+      "location_scope": "representative_OSM_point_not_verified_entrance"
+    },
+    "hospital": {
+      "label": "Hospital San Juan de Dios",
+      "coordinates": [
+        -75.7029138875,
+        5.428886575
+      ],
+      "source": "https://www.openstreetmap.org/way/508295564",
+      "location_scope": "representative_OSM_point_not_verified_entrance"
+    },
+    "terminal": {
+      "label": "Terminal de Riosucio",
+      "coordinates": [
+        -75.704973,
+        5.4232505
+      ],
+      "source": "https://www.openstreetmap.org/node/10795731711",
+      "location_scope": "representative_OSM_point_not_verified_entrance"
+    },
+    "alcaldia": {
+      "label": "Alcaldía de Riosucio",
+      "coordinates": [
+        -75.702935825,
+        5.421217775000001
+      ],
+      "source": "https://www.openstreetmap.org/way/575290758",
+      "location_scope": "representative_OSM_point_not_verified_entrance"
+    },
+    "colegio_normal": {
+      "label": "Normal Superior Sagrado Corazón",
+      "coordinates": [
+        -75.7023239,
+        5.4220121
+      ],
+      "osm_node_id": 4975973663,
+      "address_reference": "Calle 11 No. 7-03",
+      "source": "https://www.normalsagradocorazon.edu.co/",
+      "location_scope": "approximate_street_intersection_not_verified_entrance"
+    },
+    "colegio_fundadores": {
+      "label": "Los Fundadores",
+      "coordinates": [
+        -75.7040929,
+        5.4225862
+      ],
+      "osm_node_id": 4975914027,
+      "address_reference": "Carrera 5 No. 11-25",
+      "source": "https://sineb.mineducacion.gov.co/bcol/app?service=direct%2F0%2FHome%2F%24DirectLink&sp=IDest%3D18228",
+      "location_scope": "approximate_street_intersection_not_verified_entrance"
+    },
+    "zona_comercial": {
+      "label": "Comerciantes temporalmente reubicados en Plaza de la Candelaria",
+      "coordinates": [
+        -75.70267925,
+        5.421016310000001
+      ],
+      "source": "https://riosucio-caldas.gov.co/wp/wp-content/uploads/2026/12/DECRETO-151-MODIFICA_DECRETO_ARTICULOS_PIROTECNICOS.pdf#page=4",
+      "source_date": "2026-12-04",
+      "location_scope": "representative_square_point_not_stall_or_verified_access",
+      "validity": "Reubicación temporal; revalidar mientras subsista, no asumir permanente."
+    }
+  },
+  "pending": [
+    "Revisar en campo accesos y posiciones aproximadas",
+    "Confirmar vigencia y puntos de recogida de comerciantes temporalmente reubicados"
+  ]
+}

@@ -140,10 +140,18 @@ _cart_delivery_schema = {
         'free_delivery': {'type': 'boolean'},
         'free_delivery_threshold': {'type': 'integer',
                                     'description': 'Umbral evaluado solo sobre productos'},
+        'pricing_version': {'$ref': '#/components/schemas/MarketplacePricingVersion'},
     },
 }
 
 CHECKOUT_SCHEMAS = {
+    'MarketplacePricingVersion': {
+        'type': 'object', 'description': 'Referencia opcional de reglas publicadas; no expone comisiones.',
+        'required': ['configuration_id', 'publication_id', 'version', 'manifest_sha256', 'zone_id'],
+        'properties': {'configuration_id': {'type': 'integer'}, 'publication_id': {'type': 'integer'},
+                       'version': {'type': 'string'}, 'manifest_sha256': {'type': 'string'},
+                       'zone_id': {'type': 'integer'}},
+    },
     'MarketplaceCartQuoteRequest': {
         'type': 'object',
         'required': ['store_id', 'items', 'delivery'],

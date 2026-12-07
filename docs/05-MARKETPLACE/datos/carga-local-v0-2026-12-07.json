@@ -1,0 +1,18 @@
+{
+  "environment": "local_orderfox_loopback_5432",
+  "revision": "de03a4b5c6d7",
+  "configuration_id": 1,
+  "version": "v1-zona-v0",
+  "manifest_sha256": "7e8367ef76d851b45ac348d8a8197e599e08d660d8b3a2f6543b829150fa7aae",
+  "zone_id": 3,
+  "geometry_matches_approved": true,
+  "zone_active": false,
+  "publications": 0,
+  "tariff_rules": 2,
+  "commission_rules": 2,
+  "status": "staged",
+  "public_traffic_enabled": false,
+  "replay_created": false,
+  "checked_independent_connection": true,
+  "backup_private": ".pytest_cache/before-pilot-20261207T150638Z.dump"
+}

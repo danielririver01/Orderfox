@@ -18,6 +18,7 @@ from app.services.marketplace_delivery_context import (
     address_coordinates,
     parse_coordinates,
     resolve_delivery_quote,
+    resolve_pricing,
 )
 from app.services.marketplace_discovery_service import is_open_now
 
@@ -178,23 +179,26 @@ def validate_and_price(store, items):
     return lines, subtotal, None
 
 
-def apply_delivery_rules(subtotal, quote):
+def apply_delivery_rules(subtotal, quote, *, threshold=FREE_DELIVERY_THRESHOLD):
     """Bloque de domicilio: congela la cotización y aplica el umbral de $40.000.
 
     El umbral mira únicamente el subtotal de PRODUCTOS: si la tienda está en
     zona extendida, el domicilio también es gratis desde el umbral.
     """
     quoted_delivery_fee = quote['delivery_fee']
-    free_delivery = subtotal >= FREE_DELIVERY_THRESHOLD
-    return {
+    free_delivery = subtotal >= threshold
+    block = {
         'zone': quote['zone'],
         'distance_km': quote['distance_km'],
         'eta_min': quote['eta_min'],
         'quoted_delivery_fee': quoted_delivery_fee,
         'charged_delivery_fee': 0 if free_delivery else quoted_delivery_fee,
         'free_delivery': free_delivery,
-        'free_delivery_threshold': FREE_DELIVERY_THRESHOLD,
+        'free_delivery_threshold': threshold,
     }
+    if 'pricing_version' in quote:
+        block['pricing_version'] = quote['pricing_version']
+    return block
 
 
 def _delivery_coordinates(customer, delivery):
@@ -253,17 +257,22 @@ def build_quote(store, customer, payload):
     except CartError as exc:
         return None, exc
 
-    minimum = _minimum_order(store)
+    try:
+        pricing = resolve_pricing(store)
+    except DeliveryContextError as exc:
+        return None, CartError(exc.code, exc.message, exc.status)
+    minimum = pricing['minimum_products_cop'] if pricing else _minimum_order(store)
     if minimum is not None and subtotal < minimum:
         return None, CartError(
             'MIN_ORDER_NOT_MET', f'El pedido mínimo de la tienda es {_prices(minimum)}')
 
     try:
-        quote = resolve_delivery_quote(store, lat, lng)
+        quote = resolve_delivery_quote(store, lat, lng, pricing=pricing)
     except DeliveryContextError as exc:
         return None, CartError(exc.code, exc.message, exc.status)
 
-    delivery_block = apply_delivery_rules(subtotal, quote)
+    delivery_block = apply_delivery_rules(subtotal, quote, threshold=(
+        pricing['free_delivery_threshold_cop'] if pricing else FREE_DELIVERY_THRESHOLD))
     total = subtotal + delivery_block['charged_delivery_fee'] + SERVICE_FEE
     return {
         'store': {'id': store.id, 'name': store.name, 'is_open': True},

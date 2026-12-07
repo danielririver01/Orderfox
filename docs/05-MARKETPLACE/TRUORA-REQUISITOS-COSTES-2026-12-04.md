@@ -146,3 +146,57 @@ Solo se añadió este informe; no se cambió código ejecutable ni configuració
 No corresponde repetir las suites funcionales por un cambio documental. La última
 validación de Control está registrada en `CONTROL-EXCEPCIONES-2026-12-04.md`;
 no prueba una integración real con Truora.
+
+## Avance técnico posterior · 7 de diciembre de 2026
+
+Se amplió el adaptador con consulta de resultados `face-recognition`, comprobando
+tipo, cuenta e identificador exactos. Se corrigió que la creación documental
+aceptara un identificador vacío o malformado. Se conservan únicamente causas
+estructuradas e intentos restantes; no mensajes libres, enlaces privados ni
+datos biométricos en el objeto normalizado. No clasifica automáticamente los
+fallos como fraude/excepción y no activa cuentas.
+
+Contratos revisados: [API facial](https://dev.truora.com/guides/face_validation_api/),
+[pasos de validación](https://dev.truora.com/guides/di_validations_steps/) y
+[documento/rostro combinado](https://dev.truora.com/guides/validations_sdk_document_face_combined_flow/).
+La consulta facial no crea sesión ni acredita por sí sola referencia documental,
+prueba de vida o consentimiento. No se usaron umbrales/intentos de ejemplo.
+
+19 pruebas específicas aprobadas con transporte simulado: asociación incorrecta,
+tipo/ID ajeno, identificadores malformados, datos contradictorios, motivos no
+estructurados, intentos inválidos, conexión deshabilitada y ausencia de reintento
+tras POST incierto. Primero se reprodujeron seis fallos del contrato faltante.
+Suite general ampliada: **1601 aprobadas**, 288,79s; evidencia
+`.pytest_cache/approved-pilot-truora-full.log`, sin regresiones conocidas.
+
+Hub usa actualmente Expo58 / React Native0.88.1. El
+[SDK oficial documenta](https://dev.truora.com/guides/validations_sdk_react_native/)
+código nativo, inicialización Android temprana y claves SDK temporales. La versión
+mínima publicada no demuestra compatibilidad completa con nuestro proyecto.
+No se instaló SDK, cambió la captura ni produjo una compilación biométrica.
+
+Siguen pendientes cotización y prueba sin cobro, consentimiento biométrico,
+dependencia/compilación nativa, ejecución persistida y autenticación de eventos,
+referencia facial verificada, decisión idempotente y validación real autorizada.
+`TRUORA_REQUESTS_ENABLED` sigue deshabilitado; no llamadas reales, contratos,
+validaciones reales ni gastos. No cerrar VLZ-54/80 por este adaptador.
+
+## Contacto comercial autorizado · 7 de diciembre de 2026
+
+El propietario autorizó enviar la solicitud y facilitó/confirmó datos de contacto,
+empresa, país, cargo e industria. El formulario oficial rechazó Gmail y Hotmail;
+no mostró confirmación de envío y se cerró. No usar correos desechables ni falsear
+un dominio corporativo para sortear esa validación.
+
+Autorizó un canal oficial alternativo y después confirmó explícitamente el
+destinatario `support@truora.com`, remitente/respuesta, datos personales y alcance
+técnico del mensaje. Este canal figura en la
+[documentación de soporte de Truora](https://dev.truora.com/guides/electronic_signature_resources/).
+Se envió correo solicitando derivación a ventas, con el cuestionario anterior,
+escenarios100/500/1000, precios completos y entorno sin cobro. Envío confirmado
+por Gmail como SENT; identificador y conversación `1a2511a67e505a44`.
+
+Los datos personales se compartieron solo con autorización expresa y no se
+duplican en el repositorio. Sin documentos, adjuntos, credenciales ni datos de
+comerciantes. No se contrató, aceptó precio ni habilitó saldo/servicios. Pendiente
+respuesta comercial: el envío no acredita coste, prueba gratuita o integración real.

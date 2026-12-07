@@ -56,7 +56,9 @@ def test_geometria_nullable_en_tienda_aunque_direccion_exija_ubicacion(monkeypat
 
 def test_prototipo_fuera_de_la_cadena_de_migraciones():
     scripts = ScriptDirectory(str(rehearsal.ROOT / 'migrations'))
-    assert scripts.get_heads() == ['bc81e2f3a4b5']
+    assert scripts.get_revision('cd92f3a4b5c6').down_revision == 'bc81e2f3a4b5'
+    assert scripts.get_revision('de03a4b5c6d7').down_revision == 'cd92f3a4b5c6'
+    assert scripts.get_heads() == ['de03a4b5c6d7']
     assert draft.__file__.startswith(str(rehearsal.ROOT / 'scripts'))
 
 

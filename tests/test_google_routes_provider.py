@@ -2,7 +2,8 @@
 import pytest
 
 from app.services.delivery_quote_service import (
-    GoogleRoutesProvider, RouteProviderError,
+    GoogleRoutesProvider,
+    RouteProviderError,
 )
 
 
@@ -40,6 +41,12 @@ def test_google_routes_sends_pin_and_returns_road_distance_and_eta():
         'latitude': 5.42, 'longitude': -75.73,
     }
     assert request['json']['travelMode'] == 'DRIVE'
+    # COTIZACIONES.md aprueba Essentials; tráfico dispara SKU Pro.
+    assert request['json']['routingPreference'] == 'TRAFFIC_UNAWARE'
+    assert set(request['json']) == {
+        'origin', 'destination', 'travelMode', 'routingPreference',
+        'computeAlternativeRoutes', 'languageCode', 'units',
+    }
     assert request['timeout'] <= 10
 
 
@@ -52,6 +59,24 @@ def test_google_routes_sin_resulto_devuelve_error_controlado():
 def test_google_routes_sin_api_key_falla_configuracion():
     with pytest.raises(RouteProviderError, match='no está configurada'):
         GoogleRoutesProvider(None)
+
+
+def test_google_routes_preserves_one_meter_over_the_included_kilometers():
+    from app.services.delivery_quote_service import clear_route_cache, quote_delivery
+
+    provider = GoogleRoutesProvider('synthetic', http_post=lambda *a, **k: FakeResponse({
+        'routes': [{'distanceMeters': 2001, 'duration': '300s'}],
+    }))
+    clear_route_cache()
+    try:
+        result = quote_delivery((5.42, -75.73), (5.43, -75.72), route_provider=provider,
+                                in_promise_zone=True, tariffs={
+                                    'promise': {'base_cop': 5000, 'included_meters': 2000, 'per_started_km_cop': 700},
+                                })
+        assert result['distance_km'] == 2.001
+        assert result['delivery_fee'] == 5700
+    finally:
+        clear_route_cache()
 
 
 def test_endpoint_usa_google_routes_si_hay_api_key(app, client, db, monkeypatch):

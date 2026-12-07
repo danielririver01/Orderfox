@@ -1,5 +1,8 @@
 # Orderfox / Velzia — AI Agent Guide
 
+> **Antes de retomar Marketplace:** leer [el relevo y punto de reanudación](docs/05-MARKETPLACE/RELEVO-VACACIONES-2026-12-04.md). Daniel reanudó el desarrollo el 7 de diciembre de 2026.
+> Conservar el trabajo local aún sin push, mantener GO y no tocar producción. Las **50 consultas de moto autorizadas ya se consumieron**: no repetirlas por cambiar de mes o limpiar cachés.
+
 > **Antes de tocar UI de Velzia Marketplace:** leer la sección «Protección de investigación y diseño» de este archivo y las decisiones aprobadas en `docs/05-MARKETPLACE/`. No reemplazar diseños aprobados por vistas genéricas. El rediseño desde cero sí está permitido cuando lo solicita/aprueba el propietario.
 
 

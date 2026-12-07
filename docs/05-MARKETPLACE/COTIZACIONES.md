@@ -1,5 +1,13 @@
 # Cotizaciones del piloto — mapas, push, tiendas, nube y mensajería (VLZ-42)
 
+> **Revisión técnica · 2026-12-04:** se conserva la decisión Essentials sin tráfico.
+> Se corrigió localmente el adaptador: solicitaba `TRAFFIC_AWARE` (SKU Pro) y ahora
+> solicita `TRAFFIC_UNAWARE`. No se desplegó ni se hicieron llamadas reales por esta
+> corrección. Daniel autorizó por separado un estudio aislado de 50 rutas de moto
+> (Enterprise); ya se ejecutó, sin cambiar a moto la cotización del producto ni
+> desplegar producción. Ver [alcance y resultado](datos/estudio-riosucio/README.md).
+> Las estimaciones de franquicias de este documento no acreditan el saldo de la cuenta.
+
 > Números con fuente oficial, consultados el 2026-10-28. Precios en USD (lista pública); conversión
 > de referencia **US$1 ≈ COP 4.000** (verificar TRM al pagar). Los topes gratuitos y precios se
 > revisan contra la página del proveedor al contratar: esto es presupuesto, no factura.

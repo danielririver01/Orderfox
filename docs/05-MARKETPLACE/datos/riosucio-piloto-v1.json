@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "city": "Riosucio, Caldas, Colombia",
+  "version": "v1",
+  "currency": "COP",
+  "approval_reference": "docs/05-MARKETPLACE/TARIFAS-V1.md",
+  "synthetic": false,
+  "activate": false,
+  "tariffs": {
+    "promise": {"base_cop": 5000, "included_meters": 2000, "per_started_km_cop": 700},
+    "extended": {"base_cop": 6500, "included_meters": 2000, "per_started_km_cop": 900}
+  },
+  "free_delivery_threshold_cop": 40000,
+  "free_delivery_funder": "velzia",
+  "minimum_products_cop": 10000,
+  "commissions_percent": {"default": 12, "supermarket": 10},
+  "incentive_percent_of_commission": 10,
+  "discount_threshold_policy": "pending",
+  "promise_zone": null
+}

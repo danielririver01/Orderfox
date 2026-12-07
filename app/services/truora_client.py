@@ -20,6 +20,9 @@ class Validation:
     account_id: str
     status: str
     kind: str
+    failure_status: str | None = None
+    reason: str | None = None
+    remaining_retries: int | None = None
 
 
 class TruoraClient:
@@ -50,14 +53,35 @@ class TruoraClient:
             raise ValueError('La validación requiere un identificador interno de comercio y expediente')
 
     @staticmethod
-    def _result(payload, account_id, validation_id=None):
+    def _valid_id(value):
+        return isinstance(value, str) and re.fullmatch(r'VLD[A-Za-z0-9_-]{6,120}', value) is not None
+
+    @staticmethod
+    def _code(value):
+        if value is not None and (not isinstance(value, str) or not re.fullmatch(r'[a-z0-9_-]{1,120}', value)):
+            raise TruoraUnavailable('Truora devolvió una causa no reconocida')
+        return value
+
+    @staticmethod
+    def _result(payload, account_id, validation_id=None, kind='document-validation'):
         if payload.get('account_id') != account_id or (validation_id and payload.get('validation_id') != validation_id):
             raise TruoraUnavailable('El resultado no corresponde al expediente solicitado')
         if payload.get('validation_status') not in ('pending', 'success', 'failure'):
             raise TruoraUnavailable('La validación no tiene un resultado concluyente reconocido')
-        if payload.get('type') != 'document-validation' or not isinstance(payload.get('validation_id'), str):
+        if payload.get('type') != kind or not TruoraClient._valid_id(payload.get('validation_id')):
             raise TruoraUnavailable('Tipo de validación no reconocido')
-        return Validation(payload['validation_id'], account_id, payload['validation_status'], payload['type'])
+        failure = TruoraClient._code(payload.get('failure_status'))
+        reason = TruoraClient._code(payload.get('declined_reason') if failure == 'declined'
+                                   else payload.get('expired_reason') if failure == 'expired' else None)
+        retries = payload.get('remaining_retries')
+        if retries is not None and (type(retries) is not int or not 0 <= retries <= 2_147_483_647):
+            raise TruoraUnavailable('Truora devolvió un número de intentos no reconocido')
+        if failure is not None and payload['validation_status'] != 'failure':
+            raise TruoraUnavailable('Truora devolvió estados contradictorios')
+        # Solo hechos estructurados: no conservar mensajes libres, URLs ni biometría.
+        # success facial no acredita por sí solo liveness, referencia ni consentimiento.
+        return Validation(payload['validation_id'], account_id, payload['validation_status'],
+                          payload['type'], failure, reason, retries)
 
     def create_document(self, account_id, *, user_authorized=False):
         self._account(account_id)
@@ -71,6 +95,18 @@ class TruoraClient:
 
     def read_validation(self, validation_id, account_id):
         self._account(account_id)
-        if not isinstance(validation_id, str) or not re.fullmatch(r'VLD[A-Za-z0-9_-]{6,120}', validation_id):
+        if not self._valid_id(validation_id):
             raise ValueError('Identificador de validación inválido')
         return self._result(self._request('GET', '/' + validation_id), account_id, validation_id)
+
+    def read_face_validation(self, validation_id, account_id):
+        """Consulta servidor; no crea sesiones faciales ni decide la activación.
+
+        Contrato: https://dev.truora.com/guides/face_validation_api/
+        El orquestador debe acreditar referencia documental y prueba de vida.
+        """
+        self._account(account_id)
+        if not self._valid_id(validation_id):
+            raise ValueError('Identificador de validación inválido')
+        return self._result(self._request('GET', '/' + validation_id), account_id,
+                            validation_id, kind='face-recognition')
