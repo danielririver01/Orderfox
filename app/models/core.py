@@ -60,7 +60,8 @@ class Restaurant(db.Model):
     subscription_expires_at = db.Column(AwareDateTime, nullable=True)
     is_active = db.Column(db.Boolean, default=False, nullable=False)
     # Ciclo de vida de suscripción SaaS:
-    # active | cancellation_pending | grace_period | dormant
+    # active | cancellation_pending | dormant
+    # (la gracia NO es un estado: se calcula con las fechas de vencimiento)
     # cancellation_pending = usuario pidió cancelar, acceso hasta vencimiento.
     # dormant = suspendido, pero CON todos los datos preservados.
     subscription_state = db.Column(db.String(20), default='active', server_default='active', nullable=False)

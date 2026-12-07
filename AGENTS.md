@@ -66,8 +66,11 @@
 
 
 ```bash
-
+# Windows (PowerShell)
 .\.venv\Scripts\Activate.ps1
+
+# Linux / macOS
+source .venv/bin/activate
 
 pip install -r requirements-dev.txt   # CI usa este, no requirements.txt
 
@@ -81,7 +84,9 @@ python run.py                         # http\://localhost:5000
 
 ```
 
-
+`FLASK_APP` debe apuntar a `run.py` (Linux/macOS: `export FLASK_APP=run.py`;
+PowerShell: `$env:FLASK_APP="run.py"`). Instalación completa para sistemas no
+Windows en `README.md` → *Sin Docker (Linux / macOS / Windows)*.
 
 Flask y Astro corren por separado. Astro (menú digital, `astro/`, puerto 4321) proxies `/menu/api` a Flask.
 
@@ -432,8 +437,9 @@ Model usa `AwareDateTime` (strips timezone al guardar, lo restaura al leer).
 ### Suscripción
 
 Única fuente de verdad: `get_subscription_status(restaurant)` en `app/utils/subscription.py`.
-
-Estados: `trial` → `active` → `grace_period` → `expired`. Frontend recibe objeto precalculado.
+Columna `restaurant.subscription_state` (persistida): `active` → `cancellation_pending` → `dormant`.
+`get_subscription_status()` deriva además estados calculados con fechas — `active`, `expiring_soon_*`,
+`grace_period` (gracia de `GRACE_PERIOD_DAYS` = 5 días), `expired` — y los devuelve precalculados al frontend.
 
 
 
@@ -500,8 +506,6 @@ Si tocas el menú público, editas `astro/src/`, no `app/template/`.
 
 
 ## Gotchas
-
-
 
 - Conexión local = **PostgreSQL** (`postgresql://…@localhost:5432/orderfox`, ver `DATABASE_URL` en `.env`). CI usa el servicio `postgres` de GitHub Actions (ver ADR-0003). Driver: `postgresql+psycopg2://user:pass\@host/db`. No usar MySQL/MariaDB (legacy) ni el contenedor Docker `orderfox-db`.
 

@@ -63,9 +63,21 @@ def run():
             # Si el servidor está detenido de verdad, la lectura ORM no puede
             # funcionar: comprobarla en los smokes sanos antes y después.
             if mode != 'database_offline':
-                restaurant = Restaurant.query.filter_by(slug='m1-prueba').one()
-                order = Order.query.filter_by(restaurant_id=restaurant.id, order_number='M1-FAKE-1').one()
-                if restaurant.name != 'M1 prueba' or order.total != 12500 or order.payment_method != 'cash':
+                # Columnas explícitas: como en el INSERT de test_m1_postgis.py,
+                # el ORM completo traería columnas M2 que el esquema base aún no
+                # tiene (mismo UndefinedColumn que rompía el alta del registro).
+                restaurant_id, restaurant_name = db.session.execute(
+                    Restaurant.__table__.select().with_only_columns(
+                        Restaurant.__table__.c.id, Restaurant.__table__.c.name
+                    ).where(Restaurant.__table__.c.slug == 'm1-prueba')
+                ).one()
+                order_total, order_payment = db.session.execute(
+                    Order.__table__.select().with_only_columns(
+                        Order.__table__.c.total, Order.__table__.c.payment_method
+                    ).where(Order.__table__.c.restaurant_id == restaurant_id,
+                            Order.__table__.c.order_number == 'M1-FAKE-1')
+                ).one()
+                if restaurant_name != 'M1 prueba' or order_total != 12500 or order_payment != 'cash':
                     raise RuntimeError('Datos sintéticos inesperados')
             client = application.test_client()
             if mode == 'db_failure':

@@ -5,8 +5,8 @@ from flask import Blueprint, abort, current_app, jsonify, redirect, request, ses
 from app.models import Table, db
 from app.services import reservation_service as rs
 from app.services.notification_service import notify_new_order
-from app.services.order_service import OrderService, log_event
-from app.services.public_menu_service import PublicMenuService
+from app.services.order_service import log_event
+from app.services.public_menu_service import CLIENT_CART_ERROR_CODES, PublicMenuService
 from app.services.reservation_service import ReservationServiceError
 from app.utils.checkout_token import (
     MIN_SECONDS,
@@ -198,6 +198,17 @@ def create_order():
     if not data or 'cart' not in data:
         return jsonify({'success': False, 'error': 'Carrito vacío'}), 400
 
+    # El carrito debe ser un objeto {product_id: {quantity, extras}} (R-20/
+    # VLZ-23). Se valida al entrar para responder 400 con un mensaje útil en
+    # vez de dejar que el error de formato explote como 500 más abajo.
+    if not isinstance(data['cart'], dict):
+        return jsonify({
+            'success': False,
+            'error': 'El carrito tiene un formato inválido.'
+        }), 400
+    if not data['cart']:
+        return jsonify({'success': False, 'error': 'Carrito vacío'}), 400
+
     # 1. Validación de Honeypot (Anti-Bots)
     if data.get('user_secondary_email'):
         return jsonify({'success': False, 'error': 'Actividad sospechosa detectada.'}), 403
@@ -250,7 +261,9 @@ def create_order():
             'retry_after': wait_time
         }), 429
 
-    order_number = OrderService.generate_order_number(restaurant.id)
+    # El número de pedido se genera DENTRO de create_order_from_cart, después
+    # de resolver la idempotencia (R-19/VLZ-23): generar aquí gastaba un
+    # número del contador diario en cada reintento y dejaba huecos.
 
     notes = data.get('notes', 'Pedido realizado desde el menú digital.')
     customer_name = data.get('customer_name', 'Cliente Web')
@@ -288,16 +301,20 @@ def create_order():
             notes=notes,
             table_id=table_id,
             ip_address=client_ip,
-            order_number=order_number,
             idempotency_key=idempotency_key,
         )
     )
 
     if order is None:
+        # R-20/VLZ-23: un carrito con formato incorrecto o vacío es un error
+        # del cliente (400), no del servidor (500). Sin esto, el ruido de
+        # peticiones malformadas contamina métricas y alertas de Sentry.
+        status_code = 400 if (total_or_error or {}).get(
+            'error_code') in CLIENT_CART_ERROR_CODES else 500
         return jsonify({
             'success': False,
             'error': total_or_error.get('message', 'Error al crear el pedido.')
-        }), 500
+        }), status_code
 
     # Traza y notificación solo para pedidos nuevos. En replay el pedido
     # original ya las tuvo: repetirlas duplicaría la cocina y el sonido.
@@ -311,8 +328,8 @@ def create_order():
 
     return jsonify({
         'success': True,
-        # order.order_number (no la variable pre-generada): en replay el
-        # pedido devuelto es el original, cuyo número es anterior.
+        # order.order_number: el número lo asignó el servicio (replay →
+        # el del pedido original).
         'order_number': order.order_number,
         'order_id': order_id,
         'total': total_or_error,

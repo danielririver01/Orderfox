@@ -16,7 +16,7 @@ import uuid
 
 import pytest
 
-from app.models import db, Order
+from app.models import db, Order, OrderCounter
 from app.services.order_service import OrderService
 from app.services.public_menu_service import PublicMenuService
 
@@ -149,6 +149,36 @@ class TestCreateOrderFromCartIdempotent:
         assert Order.query.filter_by(
             restaurant_id=sample_restaurant.id).count() == 1
 
+    def test_invalid_cart_shape_returns_invalid_cart(
+            self, db, sample_restaurant, sample_product):
+        """carrito con formato incorrecto → INVALID_CART, no una excepción."""
+        order, items, error, created = PublicMenuService.create_order_from_cart(
+            restaurant=sample_restaurant,
+            cart=[{'quantity': 1}],  # lista en vez de dict
+            customer_name='Cliente Web',
+            customer_phone='+573001234567',
+            notes='Nota',
+            table_id=None,
+            ip_address='127.0.0.1',
+        )
+        assert order is None and items is None and created is False
+        assert error['error_code'] == 'INVALID_CART'
+
+    def test_invalid_cart_item_returns_invalid_cart(
+            self, db, sample_restaurant, sample_product):
+        """ítem del carrito que no es objeto → INVALID_CART, no AttributeError."""
+        order, items, error, created = PublicMenuService.create_order_from_cart(
+            restaurant=sample_restaurant,
+            cart={str(sample_product.id): [1, 2]},
+            customer_name='Cliente Web',
+            customer_phone='+573001234567',
+            notes='Nota',
+            table_id=None,
+            ip_address='127.0.0.1',
+        )
+        assert order is None and items is None and created is False
+        assert error['error_code'] == 'INVALID_CART'
+
 
 # ── 3. Ruta pública /menu/api/order ──────────────────────────────────────
 
@@ -194,6 +224,53 @@ class TestPublicOrderRouteIdempotent:
         assert body['order_number'] == r1.get_json()['order_number']
         assert Order.query.filter_by(
             restaurant_id=public_open_restaurant.id).count() == 1
+
+    def test_replay_does_not_consume_order_number(
+            self, client, db, public_open_restaurant, sample_product,
+            checkout_ready):
+        """R-19 (VLZ-23): un reintento idempotente no gasta un número.
+
+        Antes el número se generaba ANTES de comprobar la idempotencia, así
+        que el contador del día quedaba por delante de los pedidos reales
+        (ORD-001, ORD-003, …) y parecía que faltaba un pedido.
+        """
+        key = str(uuid.uuid4())
+
+        with checkout_ready() as token:
+            r1 = self._post(client, public_open_restaurant, sample_product, key,
+                            token=token)
+            assert r1.status_code == 200, r1.get_data(as_text=True)
+            r2 = self._post(client, public_open_restaurant, sample_product, key,
+                            token=token)
+
+        assert r2.status_code == 200
+        counter = OrderCounter.query.filter_by(
+            restaurant_id=public_open_restaurant.id).first()
+        assert counter.counter == 1  # ni un número gastado de más
+        assert Order.query.filter_by(
+            restaurant_id=public_open_restaurant.id).count() == 1
+        assert r1.get_json()['order_number'] == 'ORD-001'
+        assert r2.get_json()['order_number'] == 'ORD-001'
+
+    def test_malformed_cart_returns_400_not_500(
+            self, client, public_open_restaurant, sample_product):
+        """R-20 (VLZ-23): carrito con formato incorrecto → 400, no 500."""
+        res = client.post('/menu/api/order', json={
+            'restaurant_id': public_open_restaurant.id,
+            'cart': [{'quantity': 1}],  # lista en vez de {id: {...}}
+        })
+        assert res.status_code == 400
+        assert res.get_json()['success'] is False
+
+    def test_empty_cart_returns_400_not_500(
+            self, client, public_open_restaurant, sample_product):
+        """R-20 (VLZ-23): carrito vacío → 400 (error de cliente)."""
+        res = client.post('/menu/api/order', json={
+            'restaurant_id': public_open_restaurant.id,
+            'cart': {},
+        })
+        assert res.status_code == 400
+        assert res.get_json()['success'] is False
 
 
 # ── 4. POS del empleado ──────────────────────────────────────────────────

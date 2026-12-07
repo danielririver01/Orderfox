@@ -10,9 +10,14 @@ Módulo con identidad propia (fuera del dashboard), enfocado en responder
 - Desglose por método de pago, pedidos pagados, pendientes sin pago.
 - Cierres de caja persistentes (con validación de solapamiento).
 
-Nota de roles: hoy NO existe sistema de roles en la app (todos los usuarios
-son dueños del restaurante). Cualquier usuario logueado del restaurante puede
-cerrar caja; `closed_by` se registra para soportar roles en el futuro.
+Nota de roles: el sistema de roles SÍ existe (`@require_role`). La matriz real
+de este blueprint es:
+
+- `/` (portada) y `/api/pending` → dueño y cajero.
+- `/api/summary`, `/api/orders`, `/api/closes`, `POST /close`, `/close/<id>/print`
+  → **solo dueño**. Un cajero recibe 403 y un mesero no llega al blueprint.
+
+`closed_by` se registra para poder ampliar el cierre a cajero/admin en el futuro.
 """
 
 import json

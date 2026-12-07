@@ -255,7 +255,13 @@ def _portal_user():
 
 
 @employee_portal_bp.route('/<slug>', methods=['GET', 'POST'])
-@limiter.limit("5 per minute; 20 per hour")
+# R-21 / VLZ-24: cuotas SEPARADAS por método. El anti-fuerza-bruta (5/min,
+# 20/h) cuenta solo los POST —donde se prueba un PIN—; antes el mismo
+# contador incluía los GET, así que un empleado que recargaba la página dos
+# veces podía recibir 429 sin haber fallado un PIN. La página (GET) tiene su
+# propia cuota amplia, pensada para uso normal en hora punta.
+@limiter.limit("5 per minute; 20 per hour", methods=["POST"])
+@limiter.limit("30 per minute; 200 per hour", methods=["GET"])
 def login(slug):
     """Login del empleado por PIN. Sin @require_auth (acceso público)."""
     restaurant = _get_restaurant_by_slug(slug)

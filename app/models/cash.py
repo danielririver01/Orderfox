@@ -8,8 +8,10 @@ restaurante, junto con el desglose por método de pago y el vuelto entregado.
 Reglas de negocio (ver CashRegisterService):
 - Un rango NO puede solaparse con otro cierre del mismo restaurante.
 - `period_start` es único por restaurante (red de seguridad anti-doble cierre).
-- `closed_by` queda registrado para soportar roles (cajero/admin) en el futuro;
-  hoy todos los usuarios del restaurante pueden cerrar caja.
+- `closed_by` registra quién cerró. Hoy **solo el dueño puede cerrar caja**:
+  `POST /cash-register/close` y `/cash-register/api/summary` exigen
+  `@require_role('owner')`; la portada `/cash-register/` admite dueño y cajero.
+  `closed_by` queda listo para ampliar el cierre a cajero/admin en el futuro.
 """
 
 from datetime import datetime, timezone
