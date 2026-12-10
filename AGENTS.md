@@ -3,6 +3,8 @@
 > **Antes de retomar Marketplace:** leer [el relevo y punto de reanudación](docs/05-MARKETPLACE/RELEVO-VACACIONES-2026-12-04.md). Daniel reanudó el desarrollo el 7 de diciembre de 2026.
 > Conservar el trabajo local aún sin push, mantener GO y no tocar producción. Las **50 consultas de moto autorizadas ya se consumieron**: no repetirlas por cambiar de mes o limpiar cachés.
 
+> **Control de costos (auditoría del 10 dic 2026, obligatorio):** máximo 2 tickets en curso en Linear. Copilot VZ (VLZ-85) está congelado hasta después del piloto. No añadir más protecciones a Mercado Pago hasta que funcione un pago básico (VLZ-112). Camino al piloto: VLZ-56 → 60 → 62 con alcance mínimo, y después la Fase 4. **Documentar con una nota corta en el ticket de Linear**; no crear informes largos nuevos en `docs/`. Hacer commit y push al cerrar cada sesión.
+
 > **Antes de tocar UI de Velzia Marketplace:** leer la sección «Protección de investigación y diseño» de este archivo y las decisiones aprobadas en `docs/05-MARKETPLACE/`. No reemplazar diseños aprobados por vistas genéricas. El rediseño desde cero sí está permitido cuando lo solicita/aprueba el propietario.
 
 
