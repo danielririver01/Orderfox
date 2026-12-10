@@ -3,6 +3,7 @@
 import threading
 import uuid
 from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timedelta, timezone
 from unittest.mock import Mock, patch
 
 import pytest
@@ -43,7 +44,7 @@ def provider_reply(payload, **changes):
                 "external_reference": payload["external_reference"],
                 "marketplace_fee": payload["marketplace_fee"],
                 "metadata": payload["metadata"],
-                "sandbox_init_point": "https://sandbox.mercadopago.com.co/checkout/v1/redirect?pref_id="
+                "init_point": "https://www.mercadopago.com.co/checkout/v1/redirect?pref_id="
                 + identifier,
                 "expires": True,
                 "expiration_date_to": payload["expiration_date_to"],
@@ -86,7 +87,7 @@ def test_creation_claim_is_durable_before_post_and_replays_return_same_url(
         new_key = begin(pg_app, case, uuid.uuid4().hex)
     assert first == repeated == new_key
     assert first["status"] == "ready" and first["environment"] == "sandbox"
-    assert first["checkout_url"].startswith("https://sandbox.mercadopago.com.co/")
+    assert first["checkout_url"].startswith("https://www.mercadopago.com.co/")
     assert provider.call_count == 1
     with pg_app.app_context():
         row = db.session.execute(
@@ -156,10 +157,10 @@ def test_uncertain_post_is_never_automatically_repeated(
         {"metadata": {}},
         {"external_reference": "99999"},
         {
-            "sandbox_init_point": "https://sandbox.mercadopago.com.co.attacker.invalid/?pref_id=123-synthetic-preference"
+            "init_point": "https://www.mercadopago.com.co.attacker.invalid/?pref_id=123-synthetic-preference"
         },
-        {"sandbox_init_point": "https://sandbox.mercadopago.com.co/?pref_id=another"},
-        {"live_mode": True},
+        {"init_point": "https://www.mercadopago.com.co/?pref_id=another"},
+        {"live_mode": "yes"},
     ],
 )
 def test_invalid_receipt_is_not_released_as_checkout(pg_app, preference_case, change):
@@ -235,6 +236,24 @@ def test_paid_order_and_other_customer_cannot_create_new_preference(
         result = begin(pg_app, case, uuid.uuid4().hex)
         assert result["status"] == "payment_recorded"
     provider.assert_not_called()
+
+
+def test_preference_starts_active_against_provider_clock(pg_app, preference_case):
+    captured = {}
+
+    def post(url, **kwargs):
+        captured["payload"] = kwargs["json"]
+        return provider_reply(kwargs["json"])
+
+    with patch("requests.post", side_effect=post):
+        result = begin(pg_app, preference_case, uuid.uuid4().hex)
+    assert result["status"] == "ready"
+    payload = captured["payload"]
+    start = datetime.fromisoformat(payload["expiration_date_from"])
+    end = datetime.fromisoformat(payload["expiration_date_to"])
+    # MP devuelve preference_expired=true si la vigencia aún no empezó.
+    assert start < end
+    assert datetime.now(timezone.utc) - start >= timedelta(minutes=4)
 
 
 def test_order_amount_changed_in_flight_never_releases_stale_checkout(

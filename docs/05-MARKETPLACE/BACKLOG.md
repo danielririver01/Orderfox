@@ -89,6 +89,13 @@
 
 \* Tarifas v1 ya aprobadas por el fundador en VLZ-37 (TARIFAS-V1.md); la tarifa exacta de MP de cada comercio se confirma al conectar su cuenta en [2.2], sin cambiar estas tarifas.
 
+> **Prueba de pago sandbox pendiente (10 dic 2026):** el AC de [2.3]/[2.4] con el
+> proveedor real no está cumplido. El checkout hospedado falló tras crear la
+> preferencia correctamente; se identificó la mezcla de las dos formas de probar
+> Mercado Pago y se aplicaron cambios **no verificados contra MP**. La prueba está
+> pausada por decisión del propietario. Ver
+> [MP-TEST-USUARIOS-PENDIENTE-2026-12-10.md](MP-TEST-USUARIOS-PENDIENTE-2026-12-10.md).
+
 ## Fase 3 · Despacho (épico VLZ-34)
 
 *Salida de la fase: **entrega de punta a punta en pruebas**, con concurrencia y baja conectividad superadas.

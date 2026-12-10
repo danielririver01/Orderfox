@@ -1,5 +1,9 @@
 # Revocación de preferencias al desconectar Mercado Pago
 
+> Continuación del 9 de diciembre: se implementó el [drenaje opt-in de la cola](MP-DRENAJE-REVOCACIONES-2026-12-09.md),
+> todavía deshabilitado. El límite de drenaje manual descrito abajo conserva
+> el contexto del corte del 7 de diciembre; no es el estado actual del código.
+
 7 de diciembre de 2026. Continuación backend de VLZ-58/61/59; tickets sin cerrar.
 Sin cambios visuales: GO sigue en desarrollo y las vistas nuevas requieren aprobación.
 Daniel autorizó después el commit y push del lote pendiente a la rama de trabajo;

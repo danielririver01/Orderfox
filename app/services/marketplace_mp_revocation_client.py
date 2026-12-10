@@ -26,13 +26,13 @@ def _verified(body, identifier, payload, tokens):
     return expiry
 
 
-def expire(identifier, payload, tokens):
+def expire(identifier, payload, tokens, *, deadline=None):
     common.enabled()
     if not isinstance(identifier, str) or not re.fullmatch(
         r"[A-Za-z0-9_-]{1,100}", identifier
     ):
         raise ValueError("Invalid preference ID")
-    deadline = time.monotonic() + 20
+    deadline = min(deadline, time.monotonic() + 20) if deadline is not None else time.monotonic() + 20
     reader = MPPreferenceReader()
     url = BASE + "/" + identifier
     try:
@@ -41,6 +41,9 @@ def expire(identifier, payload, tokens):
         if expiry <= common.now():
             return
         cutoff = common.now() - timedelta(seconds=1)
+        remaining = deadline - time.monotonic()
+        if remaining <= 0:
+            raise MPConnectError('Cierre remoto sin presupuesto de tiempo', uncertain=True)
         response = requests.put(
             url,
             json={
@@ -49,7 +52,7 @@ def expire(identifier, payload, tokens):
                 "expiration_date_to": cutoff.isoformat(),
             },
             headers={"Authorization": "Bearer " + tokens.access_token},
-            timeout=(3, 7),
+            timeout=(min(3, remaining / 2), min(7, remaining / 2)),
             allow_redirects=False,
         )
         if response.status_code != 200:

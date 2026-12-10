@@ -1,12 +1,14 @@
 """Contrato remoto de cierre: nunca confundir PUT aceptado con cierre confirmado."""
 
 from copy import deepcopy
+from datetime import timedelta
 from types import SimpleNamespace
 from unittest.mock import Mock, patch
 
 import pytest
 import requests
 
+from app.services import marketplace_mp_common as common
 from app.services.marketplace_mp_client import MPConnectError
 from app.services.marketplace_mp_revocation_client import expire
 from tests import test_marketplace_mp_preferences as preferences
@@ -16,6 +18,9 @@ frozen_payload = preferences.frozen_payload
 
 @pytest.fixture
 def close_case(app, db, monkeypatch, frozen_payload):
+    payload, body = frozen_payload
+    payload['expiration_date_to'] = (common.now() + timedelta(hours=1)).isoformat()
+    body['expiration_date_to'] = payload['expiration_date_to']
     monkeypatch.setitem(app.config, "MP_CONNECT_REQUESTS_ENABLED", True)
     monkeypatch.setitem(
         app.config, "MP_CONNECT_ENCRYPTION_KEY", "synthetic-key-at-least-32-characters"  # gitleaks:allow -- synthetic fixture
@@ -36,7 +41,7 @@ def close_case(app, db, monkeypatch, frozen_payload):
         {"items": []},
         {"external_reference": "other"},
         {"expires": False},
-        {"live_mode": True},
+        {"live_mode": "yes"},
         {"expiration_date_to": "2026-12-08T15:00:00"},
     ],
 )

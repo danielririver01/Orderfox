@@ -10,6 +10,7 @@ import requests
 from app.services.marketplace_mp_client import (
     MPConnectClient,
     MPConnectError,
+    persisted_scopes,
     pkce_pair,
 )
 
@@ -51,16 +52,24 @@ def test_token_calls_are_disabled_even_with_credentials(configured):
     network.assert_not_called()
 
 
-def test_exchange_uses_only_sandbox_and_explicit_pkce(configured):
-    response = Mock(status_code=200, json=lambda: tokens())
+def test_user(user_id=123, tags=('test_user', 'normal')):
+    return Mock(status_code=200, json=lambda: {'id': user_id, 'tags': list(tags)})
+
+
+def test_exchange_uses_only_test_users_and_explicit_pkce(configured):
+    response = Mock(status_code=200, json=lambda: tokens(access_token='APP_USR-synthetic-access'))
     with patch.dict(configured.config, MP_CONNECT_REQUESTS_ENABLED=True), \
-            patch('requests.post', return_value=response) as network:
+            patch('requests.post', return_value=response) as network, \
+            patch('requests.get', return_value=test_user()) as identity:
         result = MPConnectClient().exchange('synthetic-code', 'v' * 43)
     assert result.seller_id == 123 and result.expires_in == 3600
-    assert 'TEST-synthetic-access' not in repr(result) and 'synthetic-refresh' not in repr(result)
+    assert 'APP_USR-synthetic-access' not in repr(result) and 'synthetic-refresh' not in repr(result)
     args = network.call_args
     assert args.args == ('https://api.mercadopago.com/oauth/token',)
-    assert args.kwargs['json']['test_token'] is True
+    # Usuarios de prueba + credenciales de producción: sin token TEST- legado.
+    assert 'test_token' not in args.kwargs['json']
+    assert identity.call_args.args == ('https://api.mercadopago.com/users/me',)
+    assert identity.call_args.kwargs['headers'] == {'Authorization': 'Bearer APP_USR-synthetic-access'}
     assert args.kwargs['json']['code_verifier'] == 'v' * 43
     assert args.kwargs['json']['grant_type'] == 'authorization_code'
     assert args.kwargs['allow_redirects'] is False
@@ -78,9 +87,30 @@ def test_refresh_rotates_both_tokens_without_authorization_code(configured):
     assert 'code' not in network.call_args.kwargs['json']
 
 
+@pytest.mark.parametrize('identity', [
+    test_user(tags=('normal',)), test_user(tags=()), test_user(user_id=999),
+    Mock(status_code=401, json=dict), Mock(status_code=200, json=lambda: {'id': 123, 'tags': 'test_user'}),
+])
+def test_rejects_a_seller_that_is_not_the_same_test_user(configured, identity):
+    response = Mock(status_code=200, json=lambda: tokens(access_token='APP_USR-real-account'))
+    with patch.dict(configured.config, MP_CONNECT_REQUESTS_ENABLED=True), \
+            patch('requests.post', return_value=response), \
+            patch('requests.get', return_value=identity), pytest.raises(MPConnectError):
+        MPConnectClient().exchange('synthetic-code', 'v' * 43)
+
+
+def test_identity_timeout_rejects_the_connection(configured):
+    response = Mock(status_code=200, json=lambda: tokens())
+    with patch.dict(configured.config, MP_CONNECT_REQUESTS_ENABLED=True), \
+            patch('requests.post', return_value=response), \
+            patch('requests.get', side_effect=requests.Timeout), pytest.raises(MPConnectError):
+        MPConnectClient().exchange('synthetic-code', 'v' * 43)
+
+
 @pytest.mark.parametrize('changes', [
-    {'live_mode': True}, {'live_mode': None}, {'user_id': True}, {'user_id': 0},
-    {'scope': 'read'}, {'access_token': ''}, {'refresh_token': None},
+    {'user_id': True}, {'user_id': 0},
+    {'scope': 'read'}, {'access_token': ''}, {'access_token': 'OTHER-token'},
+    {'refresh_token': None},
     {'expires_in': -1}, {'expires_in': True}, {'expires_in': '3600'},
     {'token_type': 'unexpected'},
 ])
@@ -89,6 +119,32 @@ def test_rejects_live_or_incomplete_grants(configured, changes):
     with patch.dict(configured.config, MP_CONNECT_REQUESTS_ENABLED=True), \
             patch('requests.post', return_value=response), pytest.raises(MPConnectError):
         MPConnectClient().exchange('synthetic-code', 'v' * 43)
+
+
+def test_accepts_real_sandbox_shape_without_live_mode(configured):
+    # Mercado Pago devolvió token_type "Bearer" y omitió live_mode en sandbox.
+    response = Mock(status_code=200, json=lambda: tokens(live_mode=None, token_type='Bearer'))
+    with patch.dict(configured.config, MP_CONNECT_REQUESTS_ENABLED=True), \
+            patch('requests.post', return_value=response), \
+            patch('requests.get', return_value=test_user()):
+        result = MPConnectClient().exchange('synthetic-code', 'v' * 43)
+    assert result.seller_id == 123
+    assert result.access_token == 'TEST-synthetic-access'
+
+
+def test_test_user_production_token_may_report_live_mode(configured):
+    response = Mock(status_code=200, json=lambda: tokens(access_token='APP_USR-test-user', live_mode=True))
+    with patch.dict(configured.config, MP_CONNECT_REQUESTS_ENABLED=True), \
+            patch('requests.post', return_value=response), \
+            patch('requests.get', return_value=test_user()):
+        assert MPConnectClient().exchange('synthetic-code', 'v' * 43).seller_id == 123
+
+
+def test_persisted_scopes_fit_the_column_and_keep_the_required_ones():
+    granted = ['read', 'write', 'offline_access'] + [f'urn:mp:scope:{i}' for i in range(80)]
+    stored = persisted_scopes(granted)
+    assert stored == 'offline_access read write'
+    assert len(stored) <= 300
 
 
 def test_refresh_cannot_change_seller_identity(configured):

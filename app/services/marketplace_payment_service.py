@@ -14,6 +14,7 @@ from app.models.marketplace_payment import LedgerEntry, MarketplacePayment, Paym
 from app.models.mp_connect import MPCredential
 from app.services import marketplace_mp_common as common
 from app.services.marketplace_payment_observation import PaymentError, normalize
+from app.services.marketplace_payment_provenance import save_proof
 
 PROVIDER = "mercadopago"
 
@@ -114,7 +115,7 @@ def _reverse(payment, event):
         )
 
 
-def _process(credential_id, event_id, payload, preference_id):
+def _process(credential_id, event_id, payload, preference_id, preference_proof=None):
     data, at, digest = normalize(payload)
     if preference_id is not None and (
         not isinstance(preference_id, str)
@@ -164,6 +165,7 @@ def _process(credential_id, event_id, payload, preference_id):
             if payment.provider_preference_id not in (None, preference_id):
                 raise PaymentError("La preferencia no coincide con el pago")
             payment.provider_preference_id = preference_id
+        save_proof(payment, preference_proof)
         db.session.commit()
         return {"payment_id": prior.payment_id, "event_id": prior.id}
     payment = db.session.scalar(
@@ -203,6 +205,7 @@ def _process(credential_id, event_id, payload, preference_id):
         if payment.provider_preference_id not in (None, preference_id):
             raise PaymentError("La preferencia no coincide con el pago")
         payment.provider_preference_id = preference_id
+    save_proof(payment, preference_proof)
     if (payment.amount, payment.commission_amount, payment.delivery_amount) != (
         total,
         commission,
@@ -258,13 +261,13 @@ def _process(credential_id, event_id, payload, preference_id):
     return {"payment_id": payment.id, "event_id": event.id}
 
 
-def record_verified_event(credential_id, event_id, payload, *, preference_id=None):
+def record_verified_event(credential_id, event_id, payload, *, preference_id=None, preference_proof=None):
     """Atomicidad e idempotencia; sin requests, creación de preferencias ni cobros."""
     common.clean_session()
     if db.engine.dialect.name != "postgresql":
         raise PaymentError("El libro requiere PostgreSQL")
     try:
-        return _process(credential_id, event_id, payload, preference_id)
+        return _process(credential_id, event_id, payload, preference_id, preference_proof)
     except Exception:
         db.session.rollback()
         raise

@@ -9,10 +9,6 @@ from sqlalchemy import select
 from app.models import db
 from app.models.mp_payment_binding import MPPaymentBinding
 from app.models.mp_preference import MPPreferenceAttempt
-from app.models.mp_preference_recovery import (
-    MPPreferenceRecovery,
-    MPPreferenceRecoveryEvent,
-)
 from app.models.mp_preference_revocation import (
     MPPreferenceRevocation,
     MPPreferenceRevocationEvent,
@@ -21,6 +17,7 @@ from app.services import marketplace_mp_common as common
 from app.services import marketplace_mp_credentials as credentials
 from app.services.marketplace_mp_client import MPConnectError
 from app.services.marketplace_mp_flow import operation
+from app.services.marketplace_mp_preference_state import known_preference_ids
 from app.services.marketplace_mp_recovery import _actor, _context
 from app.services.marketplace_mp_revocation_client import expire
 
@@ -41,20 +38,7 @@ def enqueue_store(store_id, actor_id):
             )
 
 
-def _ids(row):
-    identifiers = {row.provider_preference_id} if row.provider_preference_id else set()
-    restored = db.session.get(MPPreferenceRecovery, row.id)
-    if restored:
-        identifiers.add(restored.provider_preference_id)
-    events = db.session.scalars(
-        select(MPPreferenceRecoveryEvent).where(
-            MPPreferenceRecoveryEvent.attempt_id == row.id,
-            MPPreferenceRecoveryEvent.outcome.in_(("ambiguous", "invalid")),
-        )
-    ).all()
-    for event in events:
-        identifiers.update(event.candidate_ids)
-    return identifiers
+_ids = known_preference_ids
 
 
 def _confirmed(identifier):
@@ -78,7 +62,7 @@ def _result(row, job):
 
 
 @operation
-def process(identifier):
+def process(identifier, *, scheduled=False, deadline=None):
     """Uso interno: solo trabaja sobre intención autorizada YA persistida.
 
     No recibe IDs de proveedor/credenciales del request ni crea preferencias.
@@ -87,15 +71,23 @@ def process(identifier):
     job = db.session.scalar(
         select(MPPreferenceRevocation)
         .where(MPPreferenceRevocation.attempt_id == identifier)
-        .with_for_update()
+        .with_for_update(skip_locked=scheduled)
+        .execution_options(populate_existing=True)
     )
     if job is None:
         db.session.rollback()
         return None
     row = db.session.get(MPPreferenceAttempt, identifier, populate_existing=True)
+    if scheduled and job.next_attempt_at and job.next_attempt_at > common.now():
+        db.session.rollback()
+        return None
     result = _result(row, job)
     if result["status"] in ("confirmed", "processing"):
-        db.session.rollback()
+        if scheduled and result["status"] == "confirmed":
+            job.next_attempt_at = common.now() + timedelta(days=1)
+            db.session.commit()
+        else:
+            db.session.rollback()
         return result
     tried = dict(
         db.session.execute(
@@ -113,10 +105,15 @@ def process(identifier):
         key=lambda value: (tried.get(value, 0), value),
     )
     if not ids:
-        db.session.rollback()
+        if scheduled:
+            job.next_attempt_at = common.now() + timedelta(minutes=15)
+            db.session.commit()
+        else:
+            db.session.rollback()
         return result
     claim = uuid.uuid4().hex
     job.claim_id, job.claimed_at = claim, common.now()
+    job.next_attempt_at = job.claimed_at + timedelta(minutes=2)
     binding = db.session.get(MPPaymentBinding, row.binding_id)
     credential_id, store_id, payload = (
         binding.credential_id,
@@ -133,7 +130,10 @@ def process(identifier):
     try:
         tokens = credentials.for_existing_payment(credential_id, store_id)
         db.session.rollback()
-        expire(identifier_remote, payload, tokens)
+        if deadline is None:
+            expire(identifier_remote, payload, tokens)
+        else:
+            expire(identifier_remote, payload, tokens, deadline=deadline)
         outcome = "confirmed"
     except MPConnectError:
         outcome = "unavailable"
@@ -155,6 +155,27 @@ def process(identifier):
             )
         )
         job.claim_id = job.claimed_at = None
+        if outcome == "confirmed":
+            job.retry_count = 0
+            # Un ID nuevo descubierto tarde vuelve a activarse vía process().
+            job.next_attempt_at = common.now() + (
+                timedelta(days=1)
+                if _ids(row) <= _confirmed(identifier) | {identifier_remote}
+                else timedelta()
+            )
+        else:
+            job.retry_count = min(job.retry_count + 1, 16)
+            seconds = (
+                3600
+                if outcome == "invalid"
+                else min(60 * 2 ** (job.retry_count - 1), 3600)
+            )
+            untried = (
+                _ids(row) - _confirmed(identifier) - {identifier_remote}
+            ) - tried.keys()
+            if untried:
+                seconds = 0  # Un candidato fallido no retrasa los aún no consultados.
+            job.next_attempt_at = common.now() + timedelta(seconds=seconds)
         db.session.commit()
     row = db.session.get(MPPreferenceAttempt, identifier, populate_existing=True)
     result = _result(row, job)

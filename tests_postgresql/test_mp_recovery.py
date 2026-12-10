@@ -142,7 +142,7 @@ def test_two_matching_preferences_need_review_not_arbitrary_selection(
     other = body(
         payload,
         id="456-synthetic",
-        sandbox_init_point="https://sandbox.mercadopago.com.co/checkout/v1/redirect?pref_id=456-synthetic",
+        init_point="https://www.mercadopago.com.co/checkout/v1/redirect?pref_id=456-synthetic",
     )
     with (
         patch(

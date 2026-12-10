@@ -1,9 +1,126 @@
 # Relevo del marketplace y punto de reanudación
 
 Corte original: 4 de diciembre de 2026. **Daniel reanudó el desarrollo el 7 de
-diciembre de 2026.** Conservar este contexto y revalidar código/Linear antes de actuar.
+diciembre de 2026.** Última actualización de este relevo: **9 de diciembre de 2026**.
+Conservar este contexto y revalidar código/Linear antes de actuar.
 
-## Último avance: revocación al desconectar (7 de diciembre)
+## Último avance: M09 nativa y trazabilidad financiera (9 de diciembre)
+
+**Aprobación visual M09 ya registrada.** Daniel: «Apruebo esas vistas». Cubre M09,
+sus estados y la confirmación de desconexión de
+`propuesta-hub-mp/capturas/propuesta-m09.png`, autorizando implementarlas en Hub
+con la identidad y composición presentadas. Está anotado en
+`propuesta-hub-mp/README.md`; **no volver a pedir esa aprobación** ni tratarla como
+pendiente aunque otro documento antiguo diga lo contrario. La aprobación **no**
+acredita conexión real con MP ni cierra VLZ-58.
+
+**M09 nativa validada visualmente en web (9 de diciembre).** Archivos nuevos:
+`mobile/apps/comercios/components/hub-mp.tsx`,
+`hub-mp-icons.tsx`, `lib/use-hub-mp.ts`, `lib/hub-mp-api.ts`,
+`lib/hub-mp-flow.ts`. Entrada desde el estado de un comercio aprobado mediante
+`components/application-status.tsx` y `components/hub-onboarding.tsx`. Incluye
+navegador externo, consulta al volver vía AppState/foco, confirmación de
+desconexión, estados alternativos y descarte de respuestas tras desmontar o
+cambiar de sesión. `npm run typecheck --workspace @velzia/comercios` **aprobado**
+el 9 de diciembre (tsc sin salida) tras corregir la firma del navegador inyectable
+en `use-hub-mp.ts`; `node tests/mobile/hub_mp.cjs` **aprobado** de nuevo tras el
+ajuste de iconos.
+
+**Harness de QA aislado operativo.** `scripts/testing/prepare_hub_mp_qa.cjs`
+genera `mobile/.pytest_cache/hub-mp-qa` (no toca configuraciones de producto),
+monta el componente real dentro de `OperationsShell product="hub"` con API y
+navegador simulados y se exporta a web offline con `expo export -p web`.
+Runner `tests/browser/hub_mp_m09.cjs`: **23 comprobaciones, 0 fallos, 9 capturas,
+0 solicitudes a proveedores** (`{"checks":23,"failed":0,"screenshots":9,
+"provider_requests":0}`). Las capturas y la app sintética se borraron tras la
+aprobación (D. pidió no dejar artefactos en disco); se regeneran con
+`node scripts/testing/prepare_hub_mp_qa.cjs` y el export web antes del runner.
+Comparado con las capturas aprobadas: estructura, copy, tipografía, tarjeta,
+botón lima y paleta `#526b2b` coinciden. Corrección aplicada: el modal de
+desconexión usaba `link` en vez de `link_off`; se añadió el icono nativo `unlink`
+en `hub-mp-icons.tsx`. La nota «Simulación de diseño» del prototipo no va al
+producto y se mantiene ausente. Detalle en `propuesta-hub-mp/README.md`.
+**Falta:** validación en emulador/dispositivo Android (áreas seguras y lector de
+pantalla) y la conexión real a MP, que sigue sin sandbox configurado. No hay
+emulador ni Metro arrancados para M09. AVD disponible `Pixel_10_Pro_XL`; SDK en
+`C:\Users\danie\AppData\Local\Android\Sdk`. Chromium y playwright-core ya están
+en caché: no instalar dependencias por inercia.
+
+**Trazabilidad financiera corregida con defecto reproducido.** Con varias
+preferencias candidatas, el webhook aceptaba el pago guardando
+`provider_preference_id = NULL`. La corrección consulta los recursos oficiales
+(pago, merchant order y preferencia), verifica el snapshot y guarda una prueba
+inmutable; no levanta bloqueos del checkout ni autoriza un segundo cobro.
+Archivos: `app/services/marketplace_payment_provenance.py`,
+`app/models/mp_payment_proof.py`,
+`migrations/versions/508bc2d3e4f5_mp_payment_proof.py`,
+`tests_postgresql/test_mp_payment_provenance.py`; también cambiaron el receptor
+de notificaciones, el procesador de pagos y la lectura compartida de preferencias.
+Validación: **103 pruebas PostgreSQL aprobadas** (32 s, sin fallos, errores ni
+omisiones) y **39 locales** de validación de pagos y cadena de migraciones.
+JUnit: `.pytest_cache/mp-provenance-final-postgresql/postgresql.xml`. Solo se
+simuló Mercado Pago; PostgreSQL y las transacciones fueron reales.
+
+**Migración `508bc2d3e4f5` aplicada en local (9 de diciembre).** El preflight
+daba `4f7ab1c2d3e4 → 508bc2d3e4f5, applied false`; tras revisar la evidencia se
+aplicó con el helper: revisión alcanzada, tabla `mp_payment_preference_proofs`
+creada y **vacía**, datos anteriores sin cambios (digests iguales), respaldo
+legible de 269.697 bytes y cero solicitudes a proveedores. Recibo
+`.pytest_cache/mp-payment-proof-local-migration.json`; respaldo
+`.pytest_cache/before-mp-payment-proof-20261209T153903Z.dump`. Reejecutar el
+`--plan payment-proof` responde `already_applied: true`: **no volver a aplicarla**.
+La base local queda en `508bc2d3e4f5`. No repetir la validación PostgreSQL del
+lote por inercia: 103 aprobadas siguen vigentes y no cambió código desde entonces.
+
+**Sandbox MP sigue sin configurar.** Faltan `MP_CONNECT_CLIENT_ID`,
+`MP_CONNECT_CLIENT_SECRET`, `MP_CONNECT_REDIRECT_URI` y
+`MP_CONNECT_ENCRYPTION_KEY` (solo nombres; nunca valores). No pedir secretos por
+el chat. Diagnóstico sin red:
+`python -m scripts.marketplace.check_mp_connect --hub-api-url https://URL-de-pruebas`.
+Flags de MP y del worker permanecen apagados hasta preparar y autorizar la prueba
+externa. No usar producción como callback ni declarar sandbox validado con
+fixtures. Guía: [contratos Hub](MP-HUB-CONTRATOS-2026-12-09.md).
+
+## Avance anterior: contratos Hub y propuesta M09 (9 de diciembre)
+
+Daniel confirmó que usará **una aplicación MP existente**; no crear otra ni
+reutilizar el token/webhook del SaaS por suposición. El diagnóstico local sigue
+informando ausencia de Client ID/Secret, redirect y clave de cifrado. La URL
+pública de Hub y el callback deben corresponder al mismo entorno de pruebas,
+nunca producción.
+
+Cliente tipado y controlador OAuth de Hub sin montarlos en una vista: JWT propio,
+validación del handoff, consulta al volver, single-flight, cancelación por cambio
+de sesión y errores sin datos sensibles; esquemas OpenAPI con errores de
+autorización conservados. **16 tests backend**, **11 de diagnóstico**, pruebas
+Node del cliente/controlador y typecheck de Hub aprobados.
+
+La [propuesta M09](propuesta-hub-mp/README.md) queda **aprobada** (ver arriba);
+sus 110 comprobaciones de navegador y las capturas de `propuesta-hub-mp/capturas/`
+siguen siendo del prototipo web, no de Expo ni de una cuenta MP real. No se
+cierra VLZ-58/61/59 por ella.
+
+## Avance anterior: drenaje de revocaciones (9 de diciembre)
+
+Objetivo continuo reactivado por Daniel: seguir dependencias de P-VLZ-7 y
+validar todos los AC antes de Done. **Nuevos cambios solo locales, sin commit,
+push ni producción autorizados.** HEAD sigue siendo `ca4985d`.
+
+Implementado drenaje opt-in en el scheduler existente: lote acotado, lease
+persistido, SKIP LOCKED, espera creciente, aislamiento de errores y GET antes
+de repetir un cierre incierto. No repite POST ni limpia contradicciones.
+Flags MP y worker siguen apagados. Nueva migración `4f7ab1c2d3e4`, aplicada
+solo en local con respaldo legible de 269.135 bytes y datos anteriores intactos;
+replay sin operaciones. Detalles, evidencia y límites:
+[drenaje](MP-DRENAJE-REVOCACIONES-2026-12-09.md).
+
+Validación focalizada: 70 locales iniciales y 16 casos finales del worker;
+22 PostGIS iniciales (incluidas 16 regresiones) y 11 casos finales del worker.
+Las ampliaciones se solapan: no sumar como casos distintos. GO sin cambios.
+VLZ-58/61/59 siguen In Progress: faltan sandbox externo, resolución operativa
+e integración con las superficies aprobadas. No ampliar a suite general.
+
+## Avance anterior: revocación al desconectar (7 de diciembre)
 
 Daniel autorizó expresamente subir los cambios pendientes de este chat después
 de pedir inicialmente conservarlos locales. El lote incluye la continuación de
@@ -32,11 +149,12 @@ VLZ-58/61/59 siguen In Progress. Flags MP apagados; sin gastos ni consultas moto
 
 ## Estado que hay que preservar
 
-- Rama `codex/velzia-hub-control-alta-20261204`; último push confirmado `75bed73`.
-  Ese era el respaldo previo al lote del 7 de diciembre. Daniel autorizó después
-  «Suba los cambios pendientes y despues continua con la tarea»: publicar el lote
-  en esta misma rama, sin merge a main ni producción. Verificar HEAD/remoto al retomar;
-  no asumir que el trabajo posterior a ese envío también quedó respaldado.
+- Rama `codex/velzia-hub-control-alta-20261204`; **último push confirmado
+  `ca4985d`** («persist MP checkout and revoke disconnected preferences»), ya
+  verificado en `origin` y autorizado en su momento. Todo lo posterior a ese
+  envío —drenaje de revocaciones, prueba inmutable de trazabilidad y M09 nativa—
+  está **solo en local, sin commit ni push**. No asumir que el trabajo posterior
+  quedó respaldado ni publicarlo sin autorización nueva. Sin merge a main ni producción.
 - GO conserva sus pantallas/diseño. Hub, Control y Rider usan grafito, blanco frío
   y lima aprobados. Conservar tarjetas de Control con Aprobar/Rechazar dentro.
 - Aclaración explícita de Daniel del 7 de diciembre: **GO no está pausado ni
@@ -68,6 +186,10 @@ Mandatos completos: [alta mínima](ALTA-HUB-MVP-2026-12-04.md),
 [tarifas](TARIFAS-V1.md), [Truora pendiente](TRUORA-REQUISITOS-COSTES-2026-12-04.md).
 
 ## Punto exacto del trabajo
+
+> **Sección histórica.** El head de código y la base local vigentes están en la
+> primera sección (push `ca4985d`, base local `508bc2d3e4f5`). Los heads citados
+> aquí describen cortes anteriores.
 
 **VLZ-77 sigue In Progress.** Dependencias VLZ-48/46/37 cumplidas. Implementados:
 preparación de tarifas/comisiones en BD, versiones inmutables, publicación con actor

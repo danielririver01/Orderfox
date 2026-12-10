@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Velzia GO · C10 · Propuesta por aprobar</title>
+  <link rel="stylesheet" href="propuesta.css">
+  <script src="propuesta.js" defer></script>
+</head>
+<body>
+  <header class="presentation">
+    <div>
+      <span class="eyebrow">VELZIA GO / C10 · PROPUESTA</span>
+      <h1>Pagar sin perder el pedido de vista.</h1>
+      <p>Pago y resultado del pedido con Mercado Pago. Conserva la identidad del
+        carrito aprobado el 12 de noviembre: lienzo cálido, tarjetas blancas,
+        Jakarta, naranja de acción y total siempre visible.</p>
+    </div>
+    <span class="review-badge">Pendiente de aprobación visual</span>
+  </header>
+
+  <main>
+    <div class="controls">
+      <label for="preview-state">Revisar estado</label>
+      <select id="preview-state">
+        <option value="ready">Por pagar</option>
+        <option value="opening">Abriendo Mercado Pago</option>
+        <option value="pending">Pago pendiente</option>
+        <option value="confirmed">Pago confirmado</option>
+        <option value="failure">Pago no completado</option>
+        <option value="uncertain">Resultado incierto</option>
+        <option value="unavailable">Pedido no disponible</option>
+      </select>
+      <div class="widths" role="group" aria-label="Ancho de pantalla">
+        <button type="button" data-width="360" aria-pressed="false">360</button>
+        <button type="button" data-width="390" aria-pressed="true">390</button>
+        <button type="button" data-width="448" aria-pressed="false">448</button>
+      </div>
+      <span class="controls-note">Maqueta · sin red ni cobros</span>
+    </div>
+
+    <div class="showcase">
+      <section class="surface">
+        <div class="surface-label">
+          <h2>01 · Pago del pedido</h2>
+          <span>C10 / ESTADOS</span>
+        </div>
+        <article class="phone" id="primary-phone" data-state="ready" data-tone="neutral" aria-label="Propuesta C10 interactiva"></article>
+        <p class="surface-note">Flujo enfocado: sin navegación inferior, para no abandonar
+          el cobro a medias. La salida es explícita (volver al carrito o a pedidos).</p>
+      </section>
+
+      <aside class="notes" aria-label="Decisiones de la propuesta">
+        <section>
+          <h2>Qué se conserva</h2>
+          <ul>
+            <li>Lienzo <code>#FAF9F6</code>, tarjetas blancas con radio 18 y sombra suave.</li>
+            <li>Plus Jakarta Sans regular/negrita y jerarquía del C09.</li>
+            <li>Total destacado, formato de pesos colombianos y CTA naranja del carrito aprobado.</li>
+            <li>Encabezado con regreso y candado; el pedido conserva su número real.</li>
+          </ul>
+        </section>
+        <section>
+          <h2>Qué se propone</h2>
+          <ul>
+            <li>Tarjeta de pedido con <strong>solo total y estado</strong>, como pide el mapa (C10).</li>
+            <li>Pago delegado a Mercado Pago: GO no captura tarjetas ni inventa medios.</li>
+            <li>Estados separados para <em>pendiente</em>, <em>confirmado</em>, <em>fallo</em> e <em>incierto</em>.</li>
+            <li>El incierto nunca reintenta el cobro: primero consulta el estado.</li>
+          </ul>
+        </section>
+        <section>
+          <h2>Estados y salida</h2>
+          <table>
+            <thead><tr><th>Estado</th><th>Salida</th></tr></thead>
+            <tbody>
+              <tr><td>Por pagar</td><td>Pagar con MP</td></tr>
+              <tr><td>Abriendo</td><td>Esperar</td></tr>
+              <tr><td>Pendiente</td><td>Consultar estado</td></tr>
+              <tr><td>Confirmado</td><td>Ver pedido (C11)</td></tr>
+              <tr><td>No completado</td><td>Reintentar (C09)</td></tr>
+              <tr><td>Incierto</td><td>Consultar estado</td></tr>
+              <tr><td>No disponible</td><td>Volver al carrito</td></tr>
+            </tbody>
+          </table>
+        </section>
+        <p class="notes-foot">Datos de muestra identificados. No se afirma ningún cobro,
+          no se muestran marcas de tarjeta ni saldos.</p>
+      </aside>
+    </div>
+
+    <p class="footnote">Propuesta de diseño con datos de muestra. No crea preferencias,
+      no abre Mercado Pago y no modifica ningún pedido.</p>
+  </main>
+
+  <template id="phone-template">
+    <div class="statusbar"><b>9:41</b><span aria-hidden="true">● ▰</span></div>
+
+    <header class="appbar">
+      <button class="back" type="button" data-action="back" aria-label="Volver al carrito">
+        <i class="icon" aria-hidden="true">arrow_back</i>
+      </button>
+      <div class="appbar-copy">
+        <span class="eyebrow">PEDIDO #VZ-1042</span>
+        <b>Pago</b>
+      </div>
+      <span class="secure"><i class="icon" aria-hidden="true">lock</i> Seguro</span>
+    </header>
+
+    <div class="content">
+      <div class="mark" data-field="mark">
+        <i class="icon" data-field="mark-icon" aria-hidden="true">receipt_long</i>
+      </div>
+
+      <div class="intro">
+        <span class="chip" data-field="chip">Por pagar</span>
+        <h3 data-field="title">Paga tu pedido.</h3>
+        <p data-field="intro">Te llevaremos a Mercado Pago para completar el pago.</p>
+      </div>
+
+      <section class="order" aria-label="Resumen del pago">
+        <div class="order-row">
+          <span>Pedido</span>
+          <b>#VZ-1042</b>
+        </div>
+        <div class="order-row">
+          <span>Comercio</span>
+          <b>Demo Burger</b>
+        </div>
+        <div class="order-total">
+          <span data-field="total-label">Total a pagar</span>
+          <strong>$40.700</strong>
+        </div>
+      </section>
+
+      <p class="notice" data-field="notice" aria-live="polite" hidden></p>
+
+      <div class="detail" data-detail>
+        <i class="icon" data-field="detail-icon" aria-hidden="true">shield</i>
+        <div><b data-field="detail-title">Pago procesado por Mercado Pago.</b>
+          <p data-field="detail-text">Tus datos de tarjeta se ingresan allá; GO no los guarda.</p></div>
+      </div>
+
+      <div class="detail" data-detail-secondary>
+        <i class="icon" aria-hidden="true">receipt_long</i>
+        <div><b>Tu pedido queda reservado.</b>
+          <p>El comercio lo prepara cuando el pago se confirme.</p></div>
+      </div>
+
+      <footer class="actions">
+        <button class="primary" type="button" data-action="main">
+          <span data-field="main">Pagar con Mercado Pago</span>
+          <i class="icon" aria-hidden="true" data-field="main-icon">open_in_new</i>
+        </button>
+        <p class="hint" data-field="hint">Se abrirá Mercado Pago en tu navegador.</p>
+        <button class="secondary" type="button" data-action="secondary">Volver al carrito</button>
+      </footer>
+    </div>
+
+    <div class="home-indicator" aria-hidden="true"></div>
+  </template>
+
+  <p id="preview-message" class="preview-message" aria-live="polite"></p>
+</body>
+</html>

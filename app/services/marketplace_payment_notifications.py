@@ -15,8 +15,8 @@ from app.services import marketplace_mp_common as common
 from app.services import marketplace_mp_credentials as credentials
 from app.services.marketplace_mp_client import MPConnectClient, MPConnectError
 from app.services.marketplace_mp_flow import operation
-from app.services.marketplace_mp_preference_state import preference_for_binding
 from app.services.marketplace_payment_observation import PaymentError, normalize
+from app.services.marketplace_payment_provenance import resolve
 from app.services.marketplace_payment_service import record_verified_event
 from app.services.marketplace_preference_service import build_preference
 from app.services.marketplace_webhook_signature import verify_signature
@@ -165,9 +165,10 @@ def receive(identifier, *, data_id, request_id, signature):
         # El ID de entrega del cuerpo no forma parte de la firma. La versión
         # oficial normalizada determina la deduplicación y no puede ser elegida
         # por quien envía el aviso. Nuevos estados producen versiones distintas.
-        preference_id = preference_for_binding(identifier)
+        preference_id, proof = resolve(identifier, payload, tokens)
         return record_verified_event(
-            credential_id, "mp-payment:" + digest, payload, preference_id=preference_id
+            credential_id, "mp-payment:" + digest, payload, preference_id=preference_id,
+            preference_proof=proof,
         )
     except PaymentError:
         raise MPConnectError(

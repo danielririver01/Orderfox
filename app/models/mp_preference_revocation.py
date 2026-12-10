@@ -13,6 +13,11 @@ class MPPreferenceRevocation(db.Model):
     created_at = db.Column(AwareDateTime(), nullable=False)
     claim_id = db.Column(db.String(32))
     claimed_at = db.Column(AwareDateTime())
+    next_attempt_at = db.Column(AwareDateTime(), index=True)
+    retry_count = db.Column(db.Integer, nullable=False, default=0, server_default="0")
+    __table_args__ = (
+        db.CheckConstraint("retry_count >= 0", name="ck_mp_revocation_retry_count"),
+    )
 
 
 class MPPreferenceRevocationEvent(db.Model):

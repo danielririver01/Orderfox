@@ -263,6 +263,9 @@ def _perform_reservation_reminders():
 
 
 def init_tasks(scheduler):
+    from app.services.marketplace_mp_revocation_worker import register
+
+    register(scheduler)
     # Gestionar ciclo de vida de suscripciones (sin borrado destructivo)
     if not scheduler.get_job('manage_subscription_lifecycle'):
         scheduler.add_job(

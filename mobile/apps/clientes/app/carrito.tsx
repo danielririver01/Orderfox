@@ -3,6 +3,7 @@ import { SectionState } from '../components/section-state';
 import { marketplaceCartApi } from '@velzia/api-client';
 import type { MarketplaceCartQuote } from '@velzia/api-client';
 import { useRouter } from 'expo-router';
+import type { Href } from 'expo-router';
 import { useEffect, useMemo, useState } from 'react';
 import { ScrollView, StatusBar, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -138,8 +139,10 @@ function CartContent() {
         setQuote({ key: quoteKey, data, refreshAt: Date.now() + quoteRefreshMs });
       }
       if (!session.id) return;
+      let orderId: number;
       try {
-        await confirm(session.id, { ...quoteInput!, quote_token: data.quote_token });
+        const result = await confirm(session.id, { ...quoteInput!, quote_token: data.quote_token });
+        orderId = result.order.id;
       } catch (failure) {
         if (checkoutRejected(failure)) {
           const refreshed = await marketplaceCartApi.quote(quoteInput!);
@@ -147,7 +150,8 @@ function CartContent() {
         }
         throw failure;
       }
-      router.dismissTo('/pedidos');
+      // C10: el pedido ya existe; el pago se resuelve en su propia pantalla.
+      router.replace(`/pago/${orderId}` as Href);
     } catch (failure) {
       setError(failure instanceof Error ? failure.message : 'Intenta de nuevo.');
     } finally {
@@ -195,7 +199,7 @@ function CartContent() {
           freeDelivery={!!currentQuote?.delivery.free_delivery} total={total} />
 
         <PaymentCard onPress={() => {
-          setPaymentNotice('El pago se habilitará próximamente.');
+          setPaymentNotice('Elegirás el medio de pago en Mercado Pago al confirmar el pedido.');
           setCouponNotice('');
         }} />
         {paymentNotice ? <CartNotice>{paymentNotice}</CartNotice> : null}

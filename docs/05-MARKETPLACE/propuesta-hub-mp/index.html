@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Velzia Hub · M09 · Propuesta por aprobar</title>
+  <link rel="stylesheet" href="propuesta.css">
+  <script src="propuesta.js" defer></script>
+</head>
+<body>
+  <header class="presentation">
+    <div><span class="eyebrow">VELZIA HUB / M09 · PROPUESTA</span><h1>El dinero, en tu cuenta.</h1><p>Conectar Mercado Pago, consultar y desconectar. Con la identidad aprobada de Hub.</p></div>
+    <span class="review-badge">Pendiente de aprobación visual</span>
+  </header>
+  <main>
+    <div class="states"><label for="preview-state">Revisar estado</label><select id="preview-state">
+      <option value="disconnected">Sin conectar</option><option value="loading">Consultando</option>
+      <option value="waiting">Autorización pendiente</option><option value="connected">Conectada</option>
+      <option value="reconnect_required">Requiere reconexión</option><option value="error">Error o sin conexión</option>
+    </select><span>Interacciones de muestra · sin red ni cobros</span></div>
+    <div class="showcase">
+      <section class="surface"><div class="surface-label"><h2>01 · Conectar y consultar</h2><span>M09 / ESTADOS</span></div><article class="phone" id="primary-phone" aria-label="Propuesta M09 interactiva"></article></section>
+      <section class="surface"><div class="surface-label"><h2>02 · Cuenta conectada</h2><span>M09 / DESCONEXIÓN</span></div><article class="phone" id="connected-phone" aria-label="Propuesta M09 conectada"></article></section>
+    </div>
+    <p class="footnote">Maqueta con datos de muestra. No representa una conexión real ni modifica ninguna cuenta.</p>
+  </main>
+  <template id="phone-template">
+    <div class="statusbar"><b>9:41</b><span aria-hidden="true">● ▰</span></div>
+    <header class="appbar"><span class="wordmark">velzia<span>hub</span></span><span class="private"><i class="icon" aria-hidden="true">lock</i> Privado</span></header>
+    <div class="content">
+      <button class="back" type="button"><i class="icon" aria-hidden="true">arrow_back</i> Volver a mi comercio</button>
+      <div class="intro"><span class="eyebrow">COBROS DE TU COMERCIO</span><h3 data-field="title">Conecta tu<br>Mercado Pago.</h3><p data-field="intro">Recibe los pagos directamente en la cuenta de tu comercio.</p></div>
+      <section class="connection" aria-label="Estado de Mercado Pago">
+        <div class="provider"><span>Mercado Pago</span><span class="test-label">Entorno de prueba</span></div>
+        <div class="connection-status"><span class="link-mark"><i class="icon" data-field="icon" aria-hidden="true">link</i></span><div><span class="card-label">ESTADO DE LA CUENTA</span><strong data-field="status">Sin conectar</strong></div></div>
+        <div class="connection-note" data-field="card-note">Conecta tu cuenta para habilitar los cobros en línea.</div>
+      </section>
+      <p class="notice" data-field="notice" aria-live="polite" hidden></p>
+      <div class="detail"><i class="icon" aria-hidden="true">shield</i><div><b>Tus claves, protegidas.</b><p>Autorizas en Mercado Pago. Tus claves no se guardan en este celular.</p></div></div>
+      <div class="detail"><i class="icon" aria-hidden="true">receipt_long</i><div><b>Tu historial se conserva.</b><p>Desconectar no elimina los pagos anteriores de tus pedidos.</p></div></div>
+      <footer class="actions"><button class="primary" data-action="main" type="button">Conectar cuenta <i class="icon" aria-hidden="true">north_east</i></button>
+        <p data-field="hint">Se abrirá Mercado Pago para autorizar el acceso.</p>
+        <button class="secondary" data-action="secondary" type="button">Consultar estado</button></footer>
+    </div>
+    <div class="home-indicator" aria-hidden="true"></div>
+  </template>
+  <dialog id="disconnect-dialog" aria-labelledby="disconnect-title">
+    <span class="dialog-icon icon" aria-hidden="true">link_off</span><h2 id="disconnect-title">¿Desconectar<br>Mercado Pago?</h2>
+    <p>Se bloquearán los cobros nuevos y se solicitará el cierre de los enlaces pendientes.</p>
+    <p class="dialog-safe">Tus pagos anteriores y su historial se conservan.</p>
+    <button class="primary" id="confirm-disconnect" type="button">Sí, desconectar</button>
+    <button class="secondary" id="cancel-disconnect" type="button">Mantener conectada</button>
+    <small>Simulación de diseño · sin cambios en Mercado Pago</small>
+  </dialog>
+  <p id="preview-message" class="preview-message" aria-live="polite"></p>
+</body>
+</html>

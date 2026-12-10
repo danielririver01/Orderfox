@@ -272,7 +272,7 @@ def test_original_response_conflict_stays_visible_to_operator(pg_app, preference
         return preferences.provider_reply(
             kwargs["json"],
             id=identifier,
-            sandbox_init_point="https://sandbox.mercadopago.com.co/checkout/v1/redirect?pref_id="
+            init_point="https://www.mercadopago.com.co/checkout/v1/redirect?pref_id="
             + identifier,
         )
 

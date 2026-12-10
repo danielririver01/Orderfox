@@ -14,6 +14,7 @@ from app.services import marketplace_mp_common as common
 from app.services.marketplace_mp_client import (
     MPConnectClient,
     MPConnectError,
+    persisted_scopes,
     pkce_pair,
 )
 
@@ -162,7 +163,7 @@ def finish(state, cookies, *, code=None, error=None):
         credential = MPCredential(id=credential_id, restaurant_id=store_id, seller_id=tokens.seller_id,
                                   access_ciphertext=common.seal(tokens.access_token, common.context(store_id, credential_id, 'access')),
                                   refresh_ciphertext=common.seal(tokens.refresh_token, common.context(store_id, credential_id, 'refresh')),
-                                  scopes=' '.join(sorted(tokens.scopes)), refresh_state='ready',
+                                  scopes=persisted_scopes(tokens.scopes), refresh_state='ready',
                                   created_at=common.now(), expires_at=common.now()+timedelta(seconds=tokens.expires_in))
         db.session.add(credential)
         db.session.flush()

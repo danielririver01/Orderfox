@@ -24,10 +24,23 @@ NEW = {
 BIN = Path("C:/Program Files/PostgreSQL/18/bin")
 RECEIPT = ROOT / ".pytest_cache/mp-preferences-local-migration.json"
 PLANS = {
+    "payment-proof": (
+        "4f7ab1c2d3e4", "508bc2d3e4f5", {"mp_payment_preference_proofs"},
+        ROOT / ".pytest_cache/mp-payment-proof-local-migration.json", "mp-payment-proof",
+    ),
+    "revocation-worker": (
+        "3e69a0b1c2d3",
+        "4f7ab1c2d3e4",
+        set(),
+        ROOT / ".pytest_cache/mp-revocation-worker-local-migration.json",
+        "mp-revocation-worker",
+    ),
     "revocation": (
-        "2d58f9a0b1c2", "3e69a0b1c2d3",
+        "2d58f9a0b1c2",
+        "3e69a0b1c2d3",
         {"mp_preference_revocations", "mp_preference_revocation_events"},
-        ROOT / ".pytest_cache/mp-revocation-local-migration.json", "mp-revocation",
+        ROOT / ".pytest_cache/mp-revocation-local-migration.json",
+        "mp-revocation",
     ),
     "preferences": (SOURCE, TARGET, NEW, RECEIPT, "mp-preferences"),
     "recovery": (
@@ -40,16 +53,19 @@ PLANS = {
 }
 
 
-def snapshots(connection, tables):
+def snapshots(connection, tables, *, exclude_retry=False):
     result = {}
     for name in tables:
         if name == "alembic_version":
             continue
         quoted = connection.dialect.identifier_preparer.quote(name)
+        value = "to_jsonb(t)"
+        if exclude_retry and name == "mp_preference_revocations":
+            value = "(to_jsonb(t) - 'next_attempt_at' - 'retry_count')"
         row = connection.execute(
             text(
-                f"SELECT count(*),md5(coalesce(string_agg(to_jsonb(t)::text, "
-                f"'' ORDER BY to_jsonb(t)::text),'')) FROM public.{quoted} t"
+                f"SELECT count(*),md5(coalesce(string_agg({value}::text, "
+                f"'' ORDER BY {value}::text),'')) FROM public.{quoted} t"
             )
         ).one()
         result[name] = {"rows": row[0], "digest": row[1]}
@@ -60,6 +76,7 @@ def run(apply=False, plan="preferences"):
     source_revision, target_revision, new_tables, receipt_path, backup_prefix = PLANS[
         plan
     ]
+    schedule = plan == "revocation-worker"
     values = dotenv_values(ROOT / ".env")
     url = checked_url(values.get("DATABASE_URL"))
     engine = create_engine(url, connect_args={"connect_timeout": 5})
@@ -81,10 +98,17 @@ def run(apply=False, plan="preferences"):
             if already:
                 if not new_tables <= tables:
                     raise RuntimeError("Target revision without expected tables")
+                if schedule and not {"retry_count", "next_attempt_at"} <= {
+                    c["name"]
+                    for c in inspect(connection).get_columns(
+                        "mp_preference_revocations"
+                    )
+                }:
+                    raise RuntimeError("Target revision without scheduling columns")
                 return {"revision": revision, "already_applied": True}
             if revision != source_revision or new_tables & tables:
                 raise RuntimeError("Unexpected source schema; do not migrate")
-            before = snapshots(connection, sorted(tables))
+            before = snapshots(connection, sorted(tables), exclude_retry=schedule)
         if not apply:
             return {
                 "source": source_revision,
@@ -160,10 +184,27 @@ def run(apply=False, plan="preferences"):
                     )
                     if after_tables - tables != new_tables or tables - after_tables:
                         raise RuntimeError("Unexpected table changes")
-                    if snapshots(connection, sorted(tables)) != before:
+                    if (
+                        snapshots(connection, sorted(tables), exclude_retry=schedule)
+                        != before
+                    ):
                         raise RuntimeError(
                             "Existing data changed; inspect before claiming success"
                         )
+                    if schedule:
+                        if not {"retry_count", "next_attempt_at"} <= {
+                            c["name"]
+                            for c in inspect(connection).get_columns(
+                                "mp_preference_revocations"
+                            )
+                        }:
+                            raise RuntimeError("Missing scheduling columns")
+                        if connection.execute(
+                            text(
+                                "SELECT count(*) FROM mp_preference_revocations WHERE retry_count<>0 OR next_attempt_at IS NOT NULL"
+                            )
+                        ).scalar_one():
+                            raise RuntimeError("Unexpected retry metadata at migration")
                     counts = {
                         name: connection.execute(
                             text("SELECT count(*) FROM " + name)

@@ -2,6 +2,7 @@
 
 import hashlib
 import json
+import re
 
 from sqlalchemy import select
 
@@ -43,6 +44,28 @@ def recovered(row):
     if result and result.request_sha256 != row.request_sha256:
         raise ValueError("La recuperación no coincide con el snapshot")
     return result
+
+
+def known_preference_ids(row):
+    values = [row.provider_preference_id] if row.provider_preference_id else []
+    receipt = recovered(row)
+    if receipt:
+        values.append(receipt.provider_preference_id)
+    for event in db.session.scalars(
+        select(MPPreferenceRecoveryEvent).where(
+            MPPreferenceRecoveryEvent.attempt_id == row.id,
+            MPPreferenceRecoveryEvent.outcome.in_(("ambiguous", "invalid")),
+        )
+    ):
+        if not isinstance(event.candidate_ids, list):
+            raise ValueError("Candidatos no verificables")  # noqa: TRY004 -- Valor persistido inválido, error de dominio.
+        values.extend(event.candidate_ids)
+    if any(
+        not isinstance(value, str) or not re.fullmatch(r"[A-Za-z0-9_-]{1,100}", value)
+        for value in values
+    ):
+        raise ValueError("Referencia de preferencia no verificable")
+    return set(values)
 
 
 def public_result(row):

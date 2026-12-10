@@ -119,7 +119,8 @@ export const marketplaceOrdersApi = {
       `/api/v1/marketplace/orders${query}`,
     );
   },
-  get: (orderId: number) => apiRequest<MarketplaceOrder>(`/api/v1/marketplace/orders/${orderId}`),
+  get: (orderId: number, signal?: AbortSignal) =>
+    apiRequest<MarketplaceOrder>(`/api/v1/marketplace/orders/${orderId}`, { signal }),
 };
 
 export const marketplaceSupportApi = {
@@ -198,6 +199,46 @@ export const marketplaceCheckoutApi = {
       method: 'POST', headers: { 'Content-Type': 'application/json', 'Idempotency-Key': idempotencyKey },
       body: JSON.stringify(payload),
     }),
+};
+
+/** Estados que el servidor puede devolver para la preferencia de pago (C10). */
+export type MarketplacePaymentStatus =
+  | 'not_started'
+  | 'processing'
+  | 'ready'
+  | 'uncertain'
+  | 'failed'
+  | 'blocked'
+  | 'expired'
+  | 'payment_recorded';
+
+export type MarketplacePaymentPreference = {
+  status: MarketplacePaymentStatus;
+  environment: 'sandbox';
+  attempt_id?: string;
+  expires_at?: string;
+  /** Solo lo entrega el POST; el GET de estado nunca lo revela. */
+  checkout_url?: string;
+  preference_id?: string;
+  payment_status?: string;
+  reason_code?: string;
+};
+
+export const marketplacePaymentApi = {
+  begin: (orderId: number, idempotencyKey: string, signal?: AbortSignal) =>
+    apiRequest<MarketplacePaymentPreference>(
+      `/api/v1/marketplace/orders/${orderId}/payment-preference`,
+      {
+        method: 'POST', signal, cache: 'no-store',
+        headers: { 'Content-Type': 'application/json', 'Idempotency-Key': idempotencyKey },
+        body: '{}',
+      },
+    ),
+  status: (orderId: number, signal?: AbortSignal) =>
+    apiRequest<MarketplacePaymentPreference>(
+      `/api/v1/marketplace/orders/${orderId}/payment-preference`,
+      { signal, cache: 'no-store' },
+    ),
 };
 
 /** Clave de app que el backend reconoce (VLZ-53 [1.6]). */

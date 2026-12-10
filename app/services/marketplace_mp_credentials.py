@@ -10,6 +10,7 @@ from app.services.marketplace_mp_client import (
     MPConnectClient,
     MPConnectError,
     OAuthTokens,
+    persisted_scopes,
 )
 from app.services.marketplace_mp_flow import cancel_attempts, connection, operation
 
@@ -122,7 +123,7 @@ def _rotate(identifier, store_id, actor_id):
         credential.access_ciphertext = common.seal(tokens.access_token, common.context(store_id, identifier, 'access'))
         credential.refresh_ciphertext = common.seal(tokens.refresh_token, common.context(store_id, identifier, 'refresh'))
         credential.expires_at = common.now()+timedelta(seconds=tokens.expires_in)
-        credential.scopes, credential.refresh_state = ' '.join(sorted(tokens.scopes)), 'ready'
+        credential.scopes, credential.refresh_state = persisted_scopes(tokens.scopes), 'ready'
         common.audit(store_id, actor_id, 'refreshed')
     # Actualizar el historial no vuelve a conectar una cuenta desconectada en vuelo.
     db.session.commit()

@@ -26,6 +26,10 @@ from app.services.marketplace_preference_service import build_preference
 
 ACTIVE = ("processing", "ready", "uncertain", "blocked")
 
+# MP marca `preference_expired` si la vigencia aún no empezó (reloj del proveedor).
+# La preferencia debe nacer activa: el inicio se fija con margen hacia atrás.
+VALIDITY_START_GRACE = timedelta(minutes=5)
+
 
 class PreferenceConflict(ValueError):
     pass
@@ -244,7 +248,7 @@ def begin(order_id, *, customer_id, idempotency_key):
     expiry = order.expires_at or created + timedelta(hours=24)
     payload.update(
         expires=True,
-        expiration_date_from=created.isoformat(),
+        expiration_date_from=(created - VALIDITY_START_GRACE).isoformat(),
         expiration_date_to=expiry.isoformat(),
     )
     digest = preference_state.payload_digest(payload)

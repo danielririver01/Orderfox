@@ -11,7 +11,7 @@ from sqlalchemy.exc import SQLAlchemyError
 ROOT = Path(__file__).resolve().parents[2]
 BASE = 'bc81e2f3a4b5'
 HEAD = 'de03a4b5c6d7'
-COMPATIBLE_HEADS = (HEAD, 'ef14b5c6d7e8', 'fa25c6d7e8f9', '0b36d7e8f9a0', '1c47e8f9a0b1', '2d58f9a0b1c2', '3e69a0b1c2d3')  # Aditivos.
+COMPATIBLE_HEADS = (HEAD, 'ef14b5c6d7e8', 'fa25c6d7e8f9', '0b36d7e8f9a0', '1c47e8f9a0b1', '2d58f9a0b1c2', '3e69a0b1c2d3', '4f7ab1c2d3e4', '508bc2d3e4f5')  # Aditivos.
 ACTOR_EMAIL = 'pilot-loader@local.velzia.invalid'
 
 

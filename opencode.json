@@ -30,15 +30,15 @@
         "CLERK_SECRET_KEY": "{env:CLERK_SECRET_KEY}"
       }
     },
-    "supabase": {
-      "type": "remote",
-      "url": "https://mcp.supabase.com/mcp?project_ref=ryjeybgvbfszifzjvwxv&features=docs%2Caccount%2Cdatabase%2Cdebugging%2Cdevelopment%2Cfunctions%2Cbranching",
-      "enabled": true
-    },
-    "vercel": {
-      "type": "local",
-      "command": ["npx", "-y", "vercel-mcp", "--token", "{env:VERCEL_TOKEN}"],
-      "enabled": true
+    "servers": {
+      "mercadopago": {
+        "type": "remote",
+        "url": "https://mcp.mercadopago.com/mcp"
+      },
+      "linear": {
+        "type": "remote",
+        "url": "https://mcp.linear.app/mcp"
+      }
     }
   }
 }

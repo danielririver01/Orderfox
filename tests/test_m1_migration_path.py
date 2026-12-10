@@ -28,4 +28,6 @@ def test_m1_path_from_reported_mirror_revision():
     assert scripts.get_revision('1c47e8f9a0b1').down_revision == '0b36d7e8f9a0'
     assert scripts.get_revision('2d58f9a0b1c2').down_revision == '1c47e8f9a0b1'
     assert scripts.get_revision('3e69a0b1c2d3').down_revision == '2d58f9a0b1c2'
-    assert scripts.get_heads() == ['3e69a0b1c2d3']
+    assert scripts.get_revision('4f7ab1c2d3e4').down_revision == '3e69a0b1c2d3'
+    assert scripts.get_revision('508bc2d3e4f5').down_revision == '4f7ab1c2d3e4'
+    assert scripts.get_heads() == ['508bc2d3e4f5']

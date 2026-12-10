@@ -23,7 +23,8 @@ def _receipt(body, payload, seller_id, *, allow_expired=False):
     if not isinstance(body, dict):
         raise TypeError("Invalid receipt")
     identifier = body.get("id")
-    url = body.get("sandbox_init_point")
+    # Vendedor y comprador son usuarios de prueba: se abre `init_point`.
+    url = body.get("init_point")
     if (
         not isinstance(identifier, str)
         or not re.fullmatch(r"[A-Za-z0-9_-]{1,100}", identifier)
@@ -36,7 +37,7 @@ def _receipt(body, payload, seller_id, *, allow_expired=False):
     if (
         parsed.scheme != "https"
         or parsed.hostname
-        not in {"sandbox.mercadopago.com", "sandbox.mercadopago.com.co"}
+        not in {"www.mercadopago.com.co", "sandbox.mercadopago.com", "sandbox.mercadopago.com.co"}
         or parsed.port not in (None, 443)
         or parsed.username
         or parsed.password
@@ -52,12 +53,16 @@ def _receipt(body, payload, seller_id, *, allow_expired=False):
         or not isinstance(body.get("metadata"), dict)
         or body["metadata"].get("velzia_checkout_id")
         != payload["metadata"]["velzia_checkout_id"]
-        or ("live_mode" in body and body["live_mode"] is not False)
+        or body.get("live_mode") not in (None, True, False)
         or type(body.get("preference_expired", False)) is not bool
         or (body.get("preference_expired", False) and not allow_expired)
         or body.get("expires") is not True
-        or datetime.fromisoformat(body["expiration_date_to"].replace("Z", "+00:00"))
-        != datetime.fromisoformat(payload["expiration_date_to"])
+        or abs(
+            (
+                datetime.fromisoformat(body["expiration_date_to"].replace("Z", "+00:00"))
+                - datetime.fromisoformat(payload["expiration_date_to"])
+            ).total_seconds()
+        ) > 1
     ):
         raise ValueError("Preference does not match the frozen request")
     rows = body.get("items")

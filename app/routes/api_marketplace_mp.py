@@ -7,6 +7,11 @@ from flask_jwt_extended import jwt_required
 from sqlalchemy.exc import SQLAlchemyError
 
 from app.models import db
+from app.routes.marketplace_mp_contract import (
+    AUTHORIZATION_SCHEMA,
+    CONNECTION_SCHEMA,
+    envelope,
+)
 from app.services import marketplace_mp_credentials as credentials
 from app.services import marketplace_mp_flow as flow
 from app.services.marketplace_mp_client import MPConnectError
@@ -215,12 +220,17 @@ def callback():
     return response
 
 
-def _description(summary, *, public=False):
-    return {'summary': summary, 'security': [] if public else [{'BearerAuth': []}],
+def _description(summary, *, public=False, data_schema=None, success='200'):
+    result = {'summary': summary, 'security': [] if public else [{'BearerAuth': []}],
             'responses': {'200': {'description': 'Estado Connect sin credenciales'},
                           '400': {'description': 'Intento inválido, consumido o vencido'},
                           '401': {'description': 'JWT requerido'}, '403': {'description': 'Propietario no autorizado'},
                           '503': {'description': 'Connect no configurado o no disponible'}}}
+    if data_schema is not None:
+        result['responses'].pop('200', None)
+        result['responses'][success] = {'description': 'Respuesta Connect sin credenciales',
+            'content': {'application/json': {'schema': envelope(data_schema)}}}
+    return result
 
 
 MP_PATHS = {
@@ -267,11 +277,10 @@ MP_PATHS = {
                       '401': {'description': 'Firma no verificable'},
                       '503': {'description': 'Reintentar; proveedor o conciliación pendientes'}},
     }},
-    '/merchant/mp': {'get': _description('Estado de conexión sandbox'),
-                     'delete': _description('Desconectar nuevos cobros, conservando historial')},
-    '/merchant/mp/authorizations': {'post': {**_description('Crear intento OAuth de un solo uso'),
-                                           'responses': {'201': {'description': 'Enlace temporal de inicio en navegador'}}}},
-    '/merchant/mp/refresh': {'post': _description('Renovar credenciales cifradas en servidor')},
+    '/merchant/mp': {'get': _description('Estado de conexión sandbox', data_schema=CONNECTION_SCHEMA),
+                     'delete': _description('Desconectar nuevos cobros, conservando historial', data_schema=CONNECTION_SCHEMA)},
+    '/merchant/mp/authorizations': {'post': _description('Crear intento OAuth de un solo uso', data_schema=AUTHORIZATION_SCHEMA, success='201')},
+    '/merchant/mp/refresh': {'post': _description('Renovar credenciales cifradas en servidor', data_schema=CONNECTION_SCHEMA)},
     '/merchant/mp/browser': {'get': _description('Handoff de un solo uso al navegador', public=True)},
     '/merchant/mp/callback': {'get': _description('Retorno OAuth vinculado a state y cookie del navegador', public=True)},
 }

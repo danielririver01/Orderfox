@@ -9,9 +9,10 @@ import { ApplicationStatus } from './application-status';
 import { BusinessForm } from './business-form';
 import { DocumentsStep } from './documents-step';
 import { HubButton, HubNotice, s } from './hub-ui';
+import { HubMPConnection } from './hub-mp';
 import { useMerchantSession } from './merchant-session';
 
-type Phase = 'loading' | 'error' | 'business' | 'documents' | 'agreement' | 'status';
+type Phase = 'loading' | 'error' | 'business' | 'documents' | 'agreement' | 'status' | 'payments';
 const failure = (error: unknown) => error instanceof Error ? error.message : 'No pudimos completar la operación';
 
 export function HubOnboarding({ onExit }: { onExit: () => void }) {
@@ -108,6 +109,7 @@ export function HubOnboarding({ onExit }: { onExit: () => void }) {
     });
   }
   const notices = <View style={s.content}>{!!error && <HubNotice error>{error}</HubNotice>}{!!notice && <HubNotice>{notice}</HubNotice>}</View>;
+  if (phase === 'payments') return <HubMPConnection onBack={() => setPhase('status')} />;
   return <>
     {phase === 'loading' && <View style={s.content}><HubNotice>Cargando tu solicitud…</HubNotice></View>}
     {phase === 'error' && <View style={s.content}><HubNotice error>{error}</HubNotice><HubButton onPress={() => void load()}>Reintentar consulta</HubButton></View>}
@@ -122,6 +124,7 @@ export function HubOnboarding({ onExit }: { onExit: () => void }) {
     {phase === 'agreement' && dossier && <AgreementStep key={dossier.id} dossier={dossier} busy={busy} uncertain={uncertain}
       onAccept={() => void accept()} onDiscard={() => void discard()} onRefresh={() => void load()} />}
     {phase === 'status' && profile && <ApplicationStatus profile={profile} dossier={dossier} busy={busy}
+      onPayments={() => setPhase('payments')}
       onRefresh={() => void load()} onCorrect={() => { setPhase('business'); setError(''); }}
       onReceipt={() => dossier && void run(() => saveReceipt(dossier.id, session.getToken))} />}
     {phase !== 'error' && notices}

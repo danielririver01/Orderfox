@@ -3,8 +3,9 @@ import type { Dossier, MerchantProfile } from '../lib/hub-api';
 import { HubButton, HubNotice, HubTitle, s } from './hub-ui';
 import { operationsColors as c, operationsType as t } from '@velzia/ui/src/operations-theme';
 
-export function ApplicationStatus({ dossier, profile, busy, onRefresh, onCorrect, onReceipt }: {
+export function ApplicationStatus({ dossier, profile, busy, onRefresh, onCorrect, onReceipt, onPayments }: {
   dossier: Dossier | null; profile: MerchantProfile; busy: boolean; onRefresh: () => void; onCorrect: () => void; onReceipt: () => void;
+  onPayments: () => void;
 }) {
   const approved = profile.published && dossier?.status === 'approved';
   const observed = dossier?.status === 'observed';
@@ -20,6 +21,7 @@ export function ApplicationStatus({ dossier, profile, busy, onRefresh, onCorrect
       <Text style={[s.label, { marginTop: 20 }]}>Verificación</Text><Text style={s.body}>{approved ? 'Aprobada' : observed ? 'Requiere corrección' : 'Pendiente de completar'}</Text></View>
     {!approved && !observed && <HubNotice>Tu comercio todavía no es visible en marketplace. No se activa únicamente por adjuntar archivos.</HubNotice>}
     {observed && <HubButton busy={busy} onPress={onCorrect}>Corregir y reenviar</HubButton>}
+    {approved && <HubButton busy={busy} onPress={onPayments}>Conectar Mercado Pago</HubButton>}
     <HubButton secondary busy={busy} onPress={onRefresh}>Consultar estado actualizado</HubButton>
     {!!dossier?.accepted_at && <HubButton secondary busy={busy} onPress={onReceipt}>Descargar mi constancia</HubButton>}
   </View>;

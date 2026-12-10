@@ -36,3 +36,4 @@ from .mp_payment_binding import MPPaymentBinding  # noqa: F401
 from .mp_preference import MPPreferenceAttempt  # noqa: F401
 from .mp_preference_recovery import MPPreferenceRecovery, MPPreferenceRecoveryEvent  # noqa: F401
 from .mp_preference_revocation import MPPreferenceRevocation, MPPreferenceRevocationEvent  # noqa: F401
+from .mp_payment_proof import MPPaymentPreferenceProof  # noqa: F401
