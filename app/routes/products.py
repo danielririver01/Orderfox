@@ -3,7 +3,7 @@ from app.forms import ProductForm
 from app.models import Category, Product
 from app.utils.auth import require_auth, require_active, require_role_check
 
-from app.utils.restaurant import get_current_restaurant
+from app.utils.auth import _get_restaurant_unified as get_current_restaurant
 from app.utils.subscription import check_feature_access, get_plan_limits
 from app.services.product_service import ProductService
 from app.services.category_service import CategoryService
@@ -15,7 +15,7 @@ products_bp = Blueprint('products', __name__, url_prefix='/products')
 @products_bp.before_request
 def _require_dashboard_owner():
     """Todas las rutas de productos son del dueño: bloquea empleados (v2.1.1)."""
-    return require_role_check('owner')
+    return require_role_check('owner', match_session=True)
 
 
 @products_bp.route('/')

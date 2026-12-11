@@ -195,3 +195,32 @@ def test_service_resource_resolution_and_invalid_relations_are_scoped(catalog):
     modifier, error = ProductService.create_modifier(a['store'], b['product'], 'Rejected')
     assert modifier is None and error == 'Producto no encontrado'
     assert catalog.observe() == before
+
+
+@pytest.mark.parametrize('case', [case for case in WEB_CASES if case.resource], ids=lambda case: case.name)
+def test_web_bearer_cannot_use_a_different_owner_cookie(catalog, case):
+    from flask_jwt_extended import create_access_token
+    catalog.authorize(team='b')
+    catalog.headers['Authorization'] = 'Bearer ' + create_access_token(identity=str(catalog.teams['a']['owner']))
+    before = catalog.observe()
+    catalog.expect_rejected(catalog.request(case, target='b'), 403, before)
+
+
+@pytest.mark.parametrize('path', ['/products/', '/categories/'])
+def test_web_bearer_rejects_different_owner_cookie_before_render(catalog, path):
+    from flask_jwt_extended import create_access_token
+    catalog.authorize(team='b')
+    catalog.headers['Authorization'] = 'Bearer ' + create_access_token(identity=str(catalog.teams['a']['owner']))
+    before = catalog.observe()
+    catalog.expect_rejected(catalog.client.get(path, headers=catalog.headers), 403, before)
+
+
+def test_web_bearer_with_matching_owner_cookie_is_allowed(catalog):
+    from flask_jwt_extended import create_access_token
+    catalog.authorize(team='a')
+    catalog.headers['Authorization'] = 'Bearer ' + create_access_token(identity=str(catalog.teams['a']['owner']))
+    before = catalog.observe()
+    response = catalog.client.get('/products/', headers=catalog.headers)
+    assert response.status_code == 200
+    assert 'PUBLIC-PRODUCT-A' in response.get_data(as_text=True)
+    assert catalog.observe() == before

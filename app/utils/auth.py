@@ -26,7 +26,6 @@ def require_auth(f):
             from flask_jwt_extended import verify_jwt_in_request
             try:
                 verify_jwt_in_request()
-                return f(*args, **kwargs)
             except Exception as e:
                 logger.warning(f"JWT verification failed in require_auth: {e}")
                 return jsonify({
@@ -34,6 +33,16 @@ def require_auth(f):
                     'error': 'unauthorized',
                     'message': 'Token inválido o expirado. Por favor inicia sesión nuevamente.'
                 }), 401
+            # Las vistas web y sus plantillas usan también la cookie. No mezclar
+            # el rol del token con el comercio o actor de otra sesión.
+            if not request.path.startswith('/api/'):
+                from flask_jwt_extended import get_jwt_identity
+                identity = resolve_user_from_identity(get_jwt_identity())
+                session_id = session.get('user_id') or session.get('employee_id')
+                if session_id and (not identity or str(identity.id) != str(session_id)):
+                    return jsonify({'success': False, 'error': 'forbidden',
+                                    'message': 'Las credenciales no corresponden al mismo usuario.'}), 403
+            return f(*args, **kwargs)
         elif 'user_id' in session or 'employee_id' in session:
             # user_id = dueño; employee_id = empleado (portal PIN).
             return f(*args, **kwargs)
@@ -82,6 +91,20 @@ def require_active(f):
         if request.endpoint and 'subscription' in request.endpoint:
             return f(*args, **kwargs)
 
+        # Cuenta activa y restaurante activo son comprobaciones distintas.
+        # Se revalida en cada petición para invalidar sesiones ya desactivadas.
+        if request.headers.get('Authorization', '').startswith('Bearer '):
+            from flask_jwt_extended import get_jwt_identity, verify_jwt_in_request
+            try:
+                verify_jwt_in_request()
+                user = resolve_user_from_identity(get_jwt_identity())
+            except Exception:
+                user = None
+            if user is None:
+                return jsonify({'success': False, 'error': 'unauthorized'}), 401
+        denied = require_role_check('owner', 'cashier', 'waiter', 'operator', api=True)
+        if denied is not None:
+            return denied
         restaurant = _get_restaurant_unified()
 
         def return_error(message, code=401, redirect_to='auth.login'):
@@ -158,7 +181,7 @@ def require_feature(feature_name):
     return decorator
 
 
-def require_role_check(*roles):
+def require_role_check(*roles, api=False, match_session=False):
     """
     Chequeo de rol reutilizable (v2.1.0). Verifica que el usuario autenticado
     tiene uno de los roles permitidos y está activo.
@@ -184,7 +207,9 @@ def require_role_check(*roles):
             user = resolve_user_from_identity(get_jwt_identity())
         except Exception:
             user = None
-        if not user or user.role not in roles or not user.is_active:
+        session_id = session.get('user_id') or session.get('employee_id')
+        if (not user or user.role not in roles or not user.is_active or
+                (match_session and session_id and str(user.id) != str(session_id))):
             return jsonify({
                 'success': False,
                 'error': 'forbidden',
@@ -204,7 +229,7 @@ def require_role_check(*roles):
     elif employee_id:
         user = User.query.get(employee_id)
     if not user or user.role not in roles or not user.is_active:
-        if request.is_json or request.headers.get('X-Requested-With') == 'XMLHttpRequest':
+        if api or request.is_json or request.headers.get('X-Requested-With') == 'XMLHttpRequest':
             return jsonify({
                 'success': False,
                 'error': 'forbidden',

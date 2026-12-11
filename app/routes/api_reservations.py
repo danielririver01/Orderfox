@@ -23,7 +23,7 @@ from app.services.notification_service import (
     notify_reservation_rejected,
 )
 from app.services.reservation_service import ReservationServiceError
-from app.utils.auth import require_active, require_auth
+from app.utils.auth import require_active, require_auth, require_role
 from app.utils.jwt_auth import get_current_restaurant_jwt
 from app.utils.rate_limiter import ReservationRateLimiter
 from app.utils.timezone import COLOMBIA_TZ
@@ -116,6 +116,7 @@ def create_reservation(slug):
 
 @api_reservations_bp.route('', methods=['GET'])
 @require_auth
+@require_role('owner')
 @require_active
 def list_reservations():
     restaurant = get_current_restaurant_jwt()
@@ -154,6 +155,7 @@ def list_reservations():
 
 @api_reservations_bp.route('/calendar', methods=['GET'])
 @require_auth
+@require_role('owner')
 @require_active
 def day_calendar():
     """Vista calendario de ocupación de un día (default: hoy en Colombia)."""
@@ -184,6 +186,7 @@ def day_calendar():
 
 @api_reservations_bp.route('/<int:reservation_id>/confirm', methods=['PATCH'])
 @require_auth
+@require_role('owner')
 @require_active
 def confirm_reservation(reservation_id):
     restaurant = get_current_restaurant_jwt()
@@ -201,6 +204,7 @@ def confirm_reservation(reservation_id):
 
 @api_reservations_bp.route('/<int:reservation_id>/reject', methods=['PATCH'])
 @require_auth
+@require_role('owner')
 @require_active
 def reject_reservation(reservation_id):
     restaurant = get_current_restaurant_jwt()
@@ -220,6 +224,7 @@ def reject_reservation(reservation_id):
 
 @api_reservations_bp.route('/<int:reservation_id>/complete', methods=['PATCH'])
 @require_auth
+@require_role('owner')
 @require_active
 def complete_reservation(reservation_id):
     restaurant = get_current_restaurant_jwt()
@@ -235,6 +240,7 @@ def complete_reservation(reservation_id):
 
 @api_reservations_bp.route('/<int:reservation_id>/no-show', methods=['PATCH'])
 @require_auth
+@require_role('owner')
 @require_active
 def mark_no_show(reservation_id):
     restaurant = get_current_restaurant_jwt()
@@ -250,6 +256,7 @@ def mark_no_show(reservation_id):
 
 @api_reservations_bp.route('/settings', methods=['GET', 'PATCH'])
 @require_auth
+@require_role('owner')
 @require_active
 def reservation_settings():
     restaurant = get_current_restaurant_jwt()

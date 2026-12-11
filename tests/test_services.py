@@ -412,7 +412,7 @@ class TestPublicMenuService:
         )
         assert order is None
         assert items is None
-        assert error == {'error_code': 'EMPTY_CART', 'message': 'Los productos seleccionados ya no están disponibles.'}
+        assert error == {'error_code': 'PRODUCT_UNAVAILABLE', 'message': 'Un producto ya no está disponible. Actualiza el menú.'}
         assert created is False
 
     def test_create_order_valid_items_ok(self, db, sample_restaurant, sample_product):

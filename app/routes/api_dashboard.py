@@ -1,6 +1,6 @@
 from flask import Blueprint, jsonify, request, current_app
 from app.models import Restaurant, User, db
-from app.utils.auth import require_auth, require_active, require_feature
+from app.utils.auth import require_auth, require_active, require_feature, require_role
 from app.utils.jwt_auth import get_current_restaurant_jwt, get_current_user_jwt
 from app.utils.subscription import get_plan_limits, AI_TOKEN_LIMITS, get_subscription_status
 from datetime import datetime, timezone
@@ -14,6 +14,7 @@ api_dashboard_bp = Blueprint('api_dashboard', __name__, url_prefix='/api/dashboa
 
 @api_dashboard_bp.route('/overview')
 @require_auth
+@require_role('owner')
 @require_active
 def overview():
     restaurant = get_current_restaurant_jwt()
@@ -40,6 +41,7 @@ def overview():
 
 @api_dashboard_bp.route('/toggle-status', methods=['POST'])
 @require_auth
+@require_role('owner')
 @require_active
 @require_feature('has_status_management')
 def toggle_status():
@@ -57,6 +59,7 @@ def toggle_status():
 
 @api_dashboard_bp.route('/check-orders')
 @require_auth
+@require_role('owner')
 @require_active
 def check_orders():
     restaurant = get_current_restaurant_jwt()
@@ -69,6 +72,7 @@ def check_orders():
 
 @api_dashboard_bp.route('/stats')
 @require_auth
+@require_role('owner')
 @require_active
 def stats():
     restaurant = get_current_restaurant_jwt()
@@ -83,6 +87,7 @@ def stats():
 
 @api_dashboard_bp.route('/settings')
 @require_auth
+@require_role('owner')
 @require_active
 def settings():
     user = get_current_user_jwt()
@@ -119,6 +124,7 @@ def settings():
 
 @api_dashboard_bp.route('/subscription')
 @require_auth
+@require_role('owner')
 @require_active
 def subscription():
     restaurant = get_current_restaurant_jwt()
@@ -159,6 +165,7 @@ def subscription():
 
 @api_dashboard_bp.route('/profile', methods=['PUT'])
 @require_auth
+@require_role('owner')
 @require_active
 def update_profile():
     restaurant = get_current_restaurant_jwt()
@@ -199,6 +206,7 @@ def update_profile():
 
 @api_dashboard_bp.route('/cancel-account', methods=['POST'])
 @require_auth
+@require_role('owner')
 def cancel_account():
     restaurant = get_current_restaurant_jwt()
     if not restaurant:
@@ -238,6 +246,7 @@ def cancel_account():
 
 @api_dashboard_bp.route('/ai-scan/token', methods=['POST'])
 @require_auth
+@require_role('owner')
 @require_active
 def ai_scan_token():
     user = get_current_user_jwt()

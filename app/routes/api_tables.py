@@ -3,13 +3,14 @@ import uuid
 from flask import Blueprint, jsonify, request
 
 from app.services.table_service import TableService
-from app.utils.auth import require_active, require_auth, require_feature
+from app.utils.auth import require_active, require_auth, require_feature, require_role
 from app.utils.jwt_auth import get_current_restaurant_jwt
 
 api_tables_bp = Blueprint('api_tables', __name__, url_prefix='/api/tables')
 
 @api_tables_bp.route('', methods=['GET'])
 @require_auth
+@require_role('owner')
 @require_active
 def list_tables():
     restaurant = get_current_restaurant_jwt()
@@ -37,6 +38,7 @@ def list_tables():
 
 @api_tables_bp.route('', methods=['POST'])
 @require_auth
+@require_role('owner')
 @require_active
 @require_feature('has_table_qr')
 def create_table():
@@ -72,6 +74,7 @@ def create_table():
 
 @api_tables_bp.route('/<int:id>/capacity', methods=['PATCH'])
 @require_auth
+@require_role('owner')
 @require_active
 def update_capacity(id):
     """Capacidad de la mesa (reservas v1.5). Sin @require_feature: la
@@ -94,6 +97,7 @@ def update_capacity(id):
 
 @api_tables_bp.route('/<int:id>', methods=['DELETE'])
 @require_auth
+@require_role('owner')
 @require_active
 @require_feature('has_table_qr')
 def delete_table(id):

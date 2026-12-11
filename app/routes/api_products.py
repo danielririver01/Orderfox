@@ -1,10 +1,26 @@
 from flask import Blueprint, jsonify, request, current_app
-from app.utils.auth import require_auth, require_active, require_feature
+from app.utils.auth import require_auth, require_active, require_feature, require_role_check
 from app.utils.jwt_auth import get_current_restaurant_jwt
 from app.services.product_service import ProductService
 from app.services.auto_photo_service import AutoPhotoService
 
 api_products_bp = Blueprint('api_products', __name__, url_prefix='/api/products')
+
+
+@require_auth
+def _authorize_catalog_owner():
+    # El catálogo administrativo (incluidas lecturas ocultas) es exclusivo
+    # del dueño activo; la autenticación por sí sola no concede permisos.
+    return require_role_check('owner', api=True)
+
+
+@api_products_bp.before_request
+def _require_catalog_owner():
+    # El preflight automático no ejecuta operaciones ni expone el catálogo.
+    if request.method == 'OPTIONS':
+        return None
+    return _authorize_catalog_owner()
+
 
 
 @api_products_bp.route('', methods=['GET'])

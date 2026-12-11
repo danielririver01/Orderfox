@@ -47,6 +47,7 @@ dashboard_bp = Blueprint('dashboard', __name__, url_prefix='/dashboard')
 
 @dashboard_bp.route('/ai-scan')
 @require_auth
+@require_role('owner')
 def ai_scan_redirect():
     """
     Redirige al Scanner IA con un token JWT firmado para autenticación automática.
@@ -132,6 +133,7 @@ def index():
 
 @dashboard_bp.route('/toggle-status', methods=['POST'])
 @require_auth
+@require_role('owner')
 @require_active
 def toggle_status():
     restaurant = get_current_restaurant()
@@ -154,6 +156,7 @@ def toggle_status():
 
 @dashboard_bp.route('/api/check-orders')
 @require_auth
+@require_role('owner')
 @require_active
 def api_check_orders():
     """
@@ -299,6 +302,7 @@ def api_revenue_trend():
 
 @dashboard_bp.route('/Productos')
 @require_auth
+@require_role('owner')
 @require_active
 def productos():
     # La página canónica de productos vive en /products/ (blueprint products),
@@ -307,6 +311,7 @@ def productos():
 
 @dashboard_bp.route('/settings')
 @require_auth
+@require_role('owner')
 @require_active
 def settings():
     try:
@@ -356,6 +361,7 @@ def settings():
 
 @dashboard_bp.route('/menu/<slug>/qr')
 @require_auth
+@require_role('owner')
 @require_active
 def menu_qr(slug):
     restaurant = get_current_restaurant()
@@ -386,6 +392,7 @@ def menu_qr_image(slug):
 
 @dashboard_bp.route('/menu/<slug>/qr/download')
 @require_auth
+@require_role('owner')
 @require_active
 def menu_qr_download(slug):
     restaurant = get_current_restaurant()
@@ -416,6 +423,7 @@ def menu_qr_download(slug):
 
 @dashboard_bp.route('/subscription')
 @require_auth
+@require_role('owner')
 @require_active
 def subscription():
     """
@@ -475,6 +483,7 @@ def subscription():
 
 @dashboard_bp.route('/cancel-account', methods=['POST'])
 @require_auth
+@require_role('owner')
 def cancel_account():
     restaurant = get_current_restaurant()
     if not restaurant:
@@ -510,6 +519,7 @@ def cancel_account():
 
 @dashboard_bp.route('/resume-subscription', methods=['POST'])
 @require_auth
+@require_role('owner')
 def resume_subscription():
     restaurant = get_current_restaurant()
     if not restaurant:
@@ -533,6 +543,7 @@ def resume_subscription():
 
 @dashboard_bp.route('/profile', methods=['GET', 'POST'])
 @require_auth
+@require_role('owner')
 @require_active
 def profile():
     restaurant = get_current_restaurant()
@@ -580,6 +591,7 @@ def profile():
 
 @dashboard_bp.route('/change-email', methods=['GET', 'POST'])
 @require_auth
+@require_role('owner')
 @require_active
 def change_email():
     user = DashboardService.get_user(session['user_id'])
@@ -613,6 +625,7 @@ def change_email():
 
 @dashboard_bp.route('/notifications')
 @require_auth
+@require_role('owner')
 @require_active
 def notifications():
     restaurant = get_current_restaurant()
@@ -634,6 +647,7 @@ def notifications():
 
 @dashboard_bp.route('/logros')
 @require_auth
+@require_role('owner')
 @require_active
 def achievements():
     restaurant = get_current_restaurant()

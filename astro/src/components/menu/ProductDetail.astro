@@ -8,6 +8,10 @@ const { ordering } = Astro.props;
 
 <div
   id="product-detail"
+  inert
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="detail-name"
   class="fixed right-0 top-0 z-40 h-full w-full max-w-md translate-x-full transform bg-card shadow-2xl transition-transform duration-300"
 >
   <div class="flex h-full flex-col">
@@ -44,11 +48,13 @@ const { ordering } = Astro.props;
       <div class="mt-6 flex items-center gap-4" id="detail-qty-section">
         <button
           id="qty-minus"
+          aria-label="Reducir cantidad"
           class="flex h-10 w-10 items-center justify-center rounded-full border border-border-subtle text-lg text-ink transition hover:bg-card-hover"
         >−</button>
         <span id="qty-display" class="w-8 text-center text-lg font-semibold text-ink">1</span>
         <button
           id="qty-plus"
+          aria-label="Aumentar cantidad"
           class="flex h-10 w-10 items-center justify-center rounded-full border border-border-subtle text-lg text-ink transition hover:bg-card-hover"
         >+</button>
       </div>

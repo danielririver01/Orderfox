@@ -4,9 +4,10 @@ export interface Props {
   cuisineType?: string | null;
   isOpen: boolean;
   estimatedTime?: number | null;
+  orderingDisabled?: boolean;
 }
 
-const { restaurantName, cuisineType, isOpen, estimatedTime } = Astro.props;
+const { restaurantName, cuisineType, isOpen, estimatedTime, orderingDisabled = false } = Astro.props;
 const initial = (restaurantName || 'V').trim().charAt(0).toUpperCase();
 ---
 
@@ -30,13 +31,13 @@ const initial = (restaurantName || 'V').trim().charAt(0).toUpperCase();
     <span class="ml-auto flex shrink-0 items-center gap-1.5">
       <span
         class:list={[
-          'mr-1 hidden items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-semibold sm:flex',
-          isOpen ? 'bg-veg/[0.12] text-veg' : 'bg-danger/[0.12] text-danger',
+          'mr-1 flex items-center gap-1.5 rounded-full px-2 py-1 text-[11px] font-semibold',
+          isOpen && !orderingDisabled ? 'bg-veg/[0.12] text-veg' : 'bg-danger/[0.12] text-danger',
         ]}
       >
-        <span class:list={['h-1.5 w-1.5 rounded-full', isOpen ? 'bg-veg' : 'bg-danger']}></span>
-        {isOpen ? 'Abierto' : 'Cerrado'}
-        {estimatedTime != null && estimatedTime > 0 && <span class="font-medium opacity-80">· ≈ {estimatedTime} min</span>}
+        <span class:list={['h-1.5 w-1.5 rounded-full', isOpen && !orderingDisabled ? 'bg-veg' : 'bg-danger']}></span>
+        {!isOpen ? 'Cerrado' : orderingDisabled ? 'Pedidos desactivados' : 'Abierto'}
+        {isOpen && !orderingDisabled && estimatedTime != null && estimatedTime > 0 && <span class="hidden font-medium opacity-80 sm:inline">· ≈ {estimatedTime} min</span>}
       </span>
       <button
         id="btn-search-focus"

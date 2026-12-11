@@ -1,11 +1,27 @@
 from flask import Blueprint, jsonify, request, session as flask_session, current_app
 from flask_jwt_extended import verify_jwt_in_request
-from app.utils.auth import require_auth, require_active
+from app.utils.auth import require_auth, require_active, require_role_check
 from app.utils.jwt_auth import get_current_restaurant_jwt
 from app.utils.restaurant import get_current_restaurant
 from app.services.category_service import CategoryService
 
 api_categories_bp = Blueprint('api_categories', __name__, url_prefix='/api/categories')
+
+
+@require_auth
+def _authorize_catalog_owner():
+    # El catálogo administrativo (incluidas lecturas ocultas) es exclusivo
+    # del dueño activo; la autenticación por sí sola no concede permisos.
+    return require_role_check('owner', api=True)
+
+
+@api_categories_bp.before_request
+def _require_catalog_owner():
+    # El preflight automático no ejecuta operaciones ni expone el catálogo.
+    if request.method == 'OPTIONS':
+        return None
+    return _authorize_catalog_owner()
+
 
 def _get_restaurant():
     try:

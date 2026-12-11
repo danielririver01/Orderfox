@@ -71,3 +71,80 @@ def test_owner_without_modifier_feature_cannot_create_extras(catalog, surface):
     case = next(case for case in (API_CASES if surface == 'api' else WEB_CASES) if case.name == 'modifier_create')
     before = catalog.observe()
     catalog.expect_rejected(catalog.request(case), 403, before)
+
+
+@pytest.mark.parametrize('role', ['waiter', 'cashier'])
+@pytest.mark.parametrize('transport', ['session', 'jwt'])
+@pytest.mark.parametrize('case', API_CASES, ids=lambda case: case.name)
+def test_employee_cannot_access_any_administrative_api(catalog, case, role, transport):
+    # Las listas también contienen elementos inactivos, no son el menú público.
+    catalog.authorize(role, transport=transport)
+    before = catalog.observe()
+    catalog.expect_rejected(catalog.request(case), 403, before)
+
+
+@pytest.mark.parametrize('role', ['waiter', 'cashier'])
+@pytest.mark.parametrize('transport', ['session', 'jwt'])
+@pytest.mark.parametrize('method', ['POST', 'PATCH'])
+def test_swap_photo_is_owner_only(catalog, monkeypatch, role, transport, method):
+    from app.services.auto_photo_service import AutoPhotoService
+    called = []
+    monkeypatch.setattr(AutoPhotoService, 'swap_suggested', lambda *args: called.append(args))
+    catalog.authorize(role, transport=transport)
+    before = catalog.observe()
+    for prefix in ('/api/products/', '/products/'):
+        response = catalog.client.open(f"{prefix}{catalog.teams['a']['product']}/swap-photo",
+                                       method=method, headers=catalog.headers)
+        catalog.expect_rejected(response, 403, before)
+    assert not called
+
+
+@pytest.mark.parametrize('transport', ['session', 'jwt'])
+@pytest.mark.parametrize('role', ['owner', 'waiter', 'cashier'])
+def test_deactivated_identity_cannot_access_catalog(catalog, transport, role):
+    from app.models import User
+    catalog.authorize(role, transport=transport)
+    identity = catalog.teams['a']['owner'] if role == 'owner' else catalog.employees[role]
+    catalog.db.session.get(User, identity).is_active = False
+    catalog.db.session.commit()
+    before = catalog.observe()
+    for path in ('/api/products', '/api/categories'):
+        catalog.expect_rejected(catalog.client.get(path, headers=catalog.headers), 403, before)
+
+
+def test_employee_bearer_cannot_borrow_owner_session(catalog):
+    from flask_jwt_extended import create_access_token
+    employee = catalog.employee('waiter')
+    catalog.authorize('owner')
+    catalog.headers['Authorization'] = 'Bearer ' + create_access_token(identity=str(employee))
+    before = catalog.observe()
+    for path in ('/api/products', '/api/categories'):
+        catalog.expect_rejected(catalog.client.get(path, headers=catalog.headers), 403, before)
+
+
+def test_operator_and_marketplace_token_cannot_access_merchant_catalog(catalog):
+    from app.models import User
+    from flask_jwt_extended import create_access_token
+    operator = User(username='Synthetic operator', email='operator@example.test',
+                    password='not-a-real-password', role='operator', restaurant_id=None)
+    catalog.db.session.add(operator)
+    catalog.db.session.commit()
+    before = catalog.observe()
+    catalog.authorize('owner')  # ningún token puede recurrir a la cookie del dueño
+    for identity in (str(operator.id), 'customer:1', '9999999'):
+        catalog.headers['Authorization'] = 'Bearer ' + create_access_token(identity=identity)
+        for path in ('/api/products', '/api/categories'):
+            catalog.expect_rejected(catalog.client.get(path, headers=catalog.headers), 403, before)
+
+
+@pytest.mark.parametrize('path', ['/api/products', '/api/categories'])
+def test_cors_preflight_does_not_require_credentials(catalog, path):
+    catalog.authorize('anonymous')
+    before = catalog.observe()
+    response = catalog.client.options(path, headers={
+        'Origin': 'http://localhost:3000', 'Access-Control-Request-Method': 'POST',
+        'Access-Control-Request-Headers': 'authorization,content-type',
+    })
+    assert response.status_code == 200
+    assert response.headers['Access-Control-Allow-Origin'] == 'http://localhost:3000'
+    assert catalog.observe() == before

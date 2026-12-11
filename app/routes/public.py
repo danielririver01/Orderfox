@@ -263,8 +263,10 @@ def create_order():
     table_name = None
     if table_id:
         table = Table.query.get(table_id)
-        if table and table.restaurant_id == restaurant.id:
-            table_name = table.name
+        if not table or table.restaurant_id != restaurant.id:
+            db.session.rollback()
+            return jsonify({'success': False, 'error': 'Mesa no encontrada.'}), 400
+        table_name = table.name
 
     # Construir notas del pedido
     notes = PublicMenuService.build_order_notes(
@@ -290,6 +292,7 @@ def create_order():
             ip_address=client_ip,
             order_number=order_number,
             idempotency_key=idempotency_key,
+            expected_total=data.get('total') if isinstance(data['cart'], list) else None,
         )
     )
 
@@ -297,7 +300,7 @@ def create_order():
         return jsonify({
             'success': False,
             'error': total_or_error.get('message', 'Error al crear el pedido.')
-        }), 500
+        }), 500 if total_or_error.get('error_code') == 'ORDER_CREATION_ERROR' else 400
 
     # Traza y notificación solo para pedidos nuevos. En replay el pedido
     # original ya las tuvo: repetirlas duplicaría la cocina y el sonido.

@@ -3,6 +3,7 @@
  * Se invoca desde [slug]/index.astro con los datos incrustados en #page-data.
  */
 import type { Product } from '../lib/types';
+import { createPanel } from '../lib/panel';
 import { loadCart as loadStoredCart } from '../lib/cart';
 
 export interface PageData {
@@ -47,6 +48,7 @@ export function initMenuPage(data: PageData): void {
   const qtyMinus = document.getElementById('qty-minus');
   const qtyPlus = document.getElementById('qty-plus');
 
+  const detail = createPanel(detailPanel, () => closeDetail());
   let currentProductId: number | null = null;
   let currentQty = 1;
 
@@ -158,14 +160,15 @@ export function initMenuPage(data: PageData): void {
       }
     }
 
-    if (detailPanel) detailPanel.classList.remove('translate-x-full');
-    document.getElementById('cart-sidebar')?.classList.add('translate-x-full');
+    detail.open(closeBtn);
+    const cartSidebar = document.getElementById('cart-sidebar');
+    if (cartSidebar) { cartSidebar.inert = true; cartSidebar.classList.add('translate-x-full'); }
     document.getElementById('cart-overlay')?.classList.add('hidden');
     document.body.style.overflow = 'hidden';
   }
 
   function closeDetail(): void {
-    if (detailPanel) detailPanel.classList.add('translate-x-full');
+    detail.close();
     document.body.style.overflow = '';
     currentProductId = null;
   }
@@ -271,6 +274,7 @@ export function initMenuPage(data: PageData): void {
   const menuSections = Array.from(document.querySelectorAll<HTMLElement>('section[data-category-id]'));
   let activeFilter = 'all';
   let searchQuery = '';
+  const normalizeSearch = (value: string): string => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase('es').trim();
 
   function applyMenuFilter(): void {
     let totalVisible = 0;
@@ -278,8 +282,8 @@ export function initMenuPage(data: PageData): void {
       const matchSection = activeFilter === 'all' || section.getAttribute('data-category-id') === activeFilter;
       let visibleCount = 0;
       section.querySelectorAll<HTMLElement>('[data-product-id]').forEach((card) => {
-        const name = (card.querySelector('h3') as HTMLElement)?.textContent?.toLowerCase() || '';
-        const desc = (card.querySelector('p') as HTMLElement)?.textContent?.toLowerCase() || '';
+        const name = normalizeSearch((card.querySelector('h3') as HTMLElement)?.textContent || '');
+        const desc = normalizeSearch((card.querySelector('p') as HTMLElement)?.textContent || '');
         const matchSearch = !searchQuery || name.includes(searchQuery) || desc.includes(searchQuery);
         const show = matchSection && matchSearch;
         card.style.display = show ? '' : 'none';
@@ -312,7 +316,7 @@ export function initMenuPage(data: PageData): void {
   const searchInputs = Array.from(document.querySelectorAll<HTMLInputElement>('.search-input'));
   searchInputs.forEach((input) => {
     input.addEventListener('input', (e) => {
-      searchQuery = (e.target as HTMLInputElement).value.toLowerCase().trim();
+      searchQuery = normalizeSearch((e.target as HTMLInputElement).value);
       applyMenuFilter();
     });
   });

@@ -11,12 +11,16 @@ const { restaurantId, whatsappPhone } = Astro.props;
 
 <div
   id="cart-sidebar"
+  inert
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="cart-title"
   class="fixed right-0 top-0 z-40 flex h-full w-full max-w-sm translate-x-full transform flex-col bg-card shadow-2xl transition-transform duration-300"
   data-restaurant-id={restaurantId}
   data-whatsapp={whatsappPhone}
 >
   <div class="flex items-center justify-between border-b border-border-subtle p-4">
-    <h2 class="font-display text-lg font-semibold text-ink">Tu pedido</h2>
+    <h2 id="cart-title" class="font-display text-lg font-semibold text-ink">Tu pedido</h2>
     <button id="cart-close" class="rounded-full p-2 text-ink-muted transition hover:bg-card-hover" aria-label="Cerrar carrito">
       <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
@@ -48,6 +52,7 @@ const { restaurantId, whatsappPhone } = Astro.props;
 
 <script>
   import { loadCart } from '../../lib/cart';
+  import { createPanel } from '../../lib/panel';
 
   const sidebar = document.getElementById('cart-sidebar');
   const restaurantIdNum = parseInt(sidebar?.getAttribute('data-restaurant-id') || '0', 10);
@@ -64,22 +69,25 @@ const { restaurantId, whatsappPhone } = Astro.props;
   }
 
   let detailWasOpen = false;
+  const cartPanel = createPanel(sidebar, () => closeCart());
 
   function openCart(): void {
     const detail = document.getElementById('product-detail');
     detailWasOpen = !!(detail && !detail.classList.contains('translate-x-full'));
-    document.getElementById('cart-sidebar')?.classList.remove('translate-x-full');
+    if (detail) { detail.inert = true; detail.classList.add('translate-x-full'); }
+    cartPanel.open(document.getElementById('cart-close'));
     document.getElementById('cart-overlay')?.classList.remove('hidden');
-    if (detail) detail.classList.add('translate-x-full');
     renderCart();
   }
 
   function closeCart(): void {
-    document.getElementById('cart-sidebar')?.classList.add('translate-x-full');
+    cartPanel.close(!detailWasOpen);
     document.getElementById('cart-overlay')?.classList.add('hidden');
     const detail = document.getElementById('product-detail');
     if (detailWasOpen && detail) {
+      detail.inert = false;
       detail.classList.remove('translate-x-full');
+      document.getElementById('close-detail')?.focus();
     } else {
       document.body.style.overflow = '';
     }
@@ -116,11 +124,11 @@ const { restaurantId, whatsappPhone } = Astro.props;
           </div>
           <div class="mt-3 flex items-center justify-between">
             <div class="flex items-center gap-3 rounded-full border border-border-subtle px-2 py-1">
-              <button class="qty-minus flex h-6 w-6 items-center justify-center text-ink transition hover:text-accent" data-index="${i}">
+              <button aria-label="Reducir cantidad" class="qty-minus flex h-6 w-6 items-center justify-center text-ink transition hover:text-accent" data-index="${i}">
                 <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/></svg>
               </button>
               <span class="min-w-5 text-center text-sm font-semibold text-ink">${item.quantity}</span>
-              <button class="qty-plus flex h-6 w-6 items-center justify-center text-ink transition hover:text-accent" data-index="${i}">
+              <button aria-label="Aumentar cantidad" class="qty-plus flex h-6 w-6 items-center justify-center text-ink transition hover:text-accent" data-index="${i}">
                 <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
               </button>
             </div>

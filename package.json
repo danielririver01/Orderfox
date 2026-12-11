@@ -35,7 +35,8 @@
     "audit:secrets": "gitleaks detect --source . --config .gitleaks.toml --redact",
     "audit:trivy": "powershell -ExecutionPolicy Bypass -File tests/security/run-trivy.ps1",
     "audit:trivy:config": "powershell -ExecutionPolicy Bypass -File tests/security/run-trivy.ps1 -Quick",
-    "audit:trivy:json": "powershell -ExecutionPolicy Bypass -File tests/security/run-trivy.ps1 -Json"
+    "audit:trivy:json": "powershell -ExecutionPolicy Bypass -File tests/security/run-trivy.ps1 -Json",
+    "test:menu-browser": "playwright test --config tests/playwright-menu.config.cjs"
   },
   "repository": {
     "type": "git",
@@ -53,5 +54,8 @@
   "dependencies": {
     "@tailwindcss/cli": "^4.2.4",
     "tailwindcss": "^4.2.4"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.0"
   }
 }

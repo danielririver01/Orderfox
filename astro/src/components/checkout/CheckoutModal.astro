@@ -13,6 +13,10 @@ const isTableOrder = tableId !== null && tableId !== undefined && tableId !== ''
 
 <div
   id="checkout-modal"
+  inert
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="checkout-title"
   class="fixed inset-0 z-50 mx-auto my-auto hidden h-fit max-h-[90vh] w-full max-w-md translate-y-8 transform overflow-y-auto rounded-2xl border border-border-subtle bg-card p-6 shadow-2xl transition-all duration-300"
   data-restaurant-id={restaurantId}
   data-restaurant-slug={restaurantSlug}
@@ -20,7 +24,7 @@ const isTableOrder = tableId !== null && tableId !== undefined && tableId !== ''
   data-api-base="https://velzia.shop"
 >
   <div class="mb-6 flex items-center justify-between">
-    <h2 class="font-display text-lg font-semibold text-ink">Confirmar pedido</h2>
+    <h2 id="checkout-title" class="font-display text-lg font-semibold text-ink">Confirmar pedido</h2>
     <button id="checkout-close" class="rounded-full p-2 text-ink-muted transition hover:bg-card-hover" aria-label="Cerrar">
       <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
@@ -32,20 +36,20 @@ const isTableOrder = tableId !== null && tableId !== undefined && tableId !== ''
     {!tableId ? (
       <>
     <div>
-      <label class="mb-1 block text-sm font-medium text-ink-muted">Tu nombre</label>
-      <input type="text" name="customer_name" required
+      <label for="checkout-name" class="mb-1 block text-sm font-medium text-ink-muted">Tu nombre</label>
+      <input id="checkout-name" type="text" name="customer_name" required
         class="w-full rounded-xl border border-border-subtle bg-card-hover px-4 py-2.5 text-sm text-ink placeholder-ink-faint outline-none transition focus:border-accent/60 focus:ring-2 focus:ring-accent/15"
       />
     </div>
     <div>
-      <label class="mb-1 block text-sm font-medium text-ink-muted">WhatsApp / Teléfono</label>
-      <input type="tel" name="customer_phone" required
+      <label for="checkout-phone" class="mb-1 block text-sm font-medium text-ink-muted">WhatsApp / Teléfono</label>
+      <input id="checkout-phone" type="tel" name="customer_phone" required
         class="w-full rounded-xl border border-border-subtle bg-card-hover px-4 py-2.5 text-sm text-ink placeholder-ink-faint outline-none transition focus:border-accent/60 focus:ring-2 focus:ring-accent/15"
       />
     </div>
     <div>
-      <label class="mb-1 block text-sm font-medium text-ink-muted">Dirección de entrega</label>
-      <input type="text" name="address"
+      <label for="checkout-address" class="mb-1 block text-sm font-medium text-ink-muted">Dirección de entrega</label>
+      <input id="checkout-address" type="text" name="address"
         class="w-full rounded-xl border border-border-subtle bg-card-hover px-4 py-2.5 text-sm text-ink placeholder-ink-faint outline-none transition focus:border-accent/60 focus:ring-2 focus:ring-accent/15"
       />
     </div>
@@ -53,20 +57,22 @@ const isTableOrder = tableId !== null && tableId !== undefined && tableId !== ''
     ) : (
       <p class="text-center text-sm text-ink-muted">Pedido de mesa — solo confirma para enviar</p>
     )}
-    <input type="text" name="user_secondary_email" class="absolute -left-[9999px]" tabindex="-1" autocomplete="off" />
+    <input type="text" name="user_secondary_email" aria-hidden="true" class="absolute -left-[9999px]" tabindex="-1" autocomplete="off" />
     <button type="submit" id="checkout-submit"
       class="btn-primary w-full rounded-xl py-3 text-sm font-semibold shadow-lg disabled:opacity-50"
     >
       Confirmar y pedir
     </button>
   </form>
-  <div id="checkout-error" class="mt-3 hidden text-center text-sm text-red-400"></div>
+  <div id="checkout-error" role="alert" class="mt-3 hidden text-center text-sm text-red-400"></div>
 </div>
 
 <script>
   import { loadCart } from '../../lib/cart';
+  import { createModal } from '../../lib/panel';
 
   const checkoutModal = document.getElementById('checkout-modal');
+  const checkoutDialog = createModal(checkoutModal, () => closeCheckout());
   const slugs = checkoutModal?.getAttribute('data-restaurant-slug') || '';
   const rId = parseInt(checkoutModal?.getAttribute('data-restaurant-id') || '0', 10);
   const tIdRaw = checkoutModal?.getAttribute('data-table-id');
@@ -94,7 +100,7 @@ const isTableOrder = tableId !== null && tableId !== undefined && tableId !== ''
   }
 
   document.addEventListener('open-checkout', () => {
-    document.getElementById('checkout-modal')?.classList.remove('hidden', 'translate-y-8');
+    checkoutDialog.open(document.getElementById('checkout-close'));
     document.getElementById('checkout-overlay')?.classList.remove('hidden');
     resetSubmitState();
     void requestCheckoutToken();
@@ -133,7 +139,7 @@ const isTableOrder = tableId !== null && tableId !== undefined && tableId !== ''
   document.getElementById('checkout-overlay')?.addEventListener('click', closeCheckout);
 
   function closeCheckout(): void {
-    document.getElementById('checkout-modal')?.classList.add('hidden', 'translate-y-8');
+    checkoutDialog.close();
     document.getElementById('checkout-overlay')?.classList.add('hidden');
   }
 
@@ -212,13 +218,12 @@ const isTableOrder = tableId !== null && tableId !== undefined && tableId !== ''
       return;
     }
 
-    const cart: Record<number, { quantity: number; extras: { id: number }[] }> = {};
-    for (const item of storedItems) {
-      cart[item.product.id] = {
-        quantity: item.quantity,
-        extras: (item.selectedModifiers || []).map((m: any) => ({ id: m.id })),
-      };
-    }
+    // Cada combinación de modificadores es una línea independiente.
+    const cart = storedItems.map((item: any) => ({
+      product_id: item.product.id,
+      quantity: item.quantity,
+      extras: (item.selectedModifiers || []).map((m: any) => ({ id: m.id })),
+    }));
 
     // En pedidos desde mesa los campos de contacto son opcionales; usamos defaults.
     const isTableOrder = tableId !== null && tableId !== undefined && tableId !== '';

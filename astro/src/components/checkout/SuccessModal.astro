@@ -9,6 +9,10 @@ const { whatsappPhone } = Astro.props;
 
 <div
   id="success-modal"
+  inert
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="success-title"
   class="fixed inset-0 z-50 mx-auto my-auto hidden h-fit w-full max-w-md translate-y-8 transform overflow-hidden rounded-2xl border border-border-subtle bg-card shadow-2xl transition-all duration-300"
   data-whatsapp={whatsappPhone}
 >
@@ -18,7 +22,7 @@ const { whatsappPhone } = Astro.props;
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
       </svg>
     </div>
-    <h2 class="font-display text-xl font-bold">Pedido confirmado</h2>
+    <h2 id="success-title" class="font-display text-xl font-bold">Pedido confirmado</h2>
     <p class="mt-1 text-sm text-cta-ink/80">Tu pedido ha sido recibido</p>
   </div>
   <div class="p-6 text-center">
@@ -42,7 +46,9 @@ const { whatsappPhone } = Astro.props;
 </div>
 
 <script>
+  import { createModal } from '../../lib/panel';
   const successModal = document.getElementById('success-modal');
+  const successDialog = createModal(successModal, () => closeSuccess());
   const wpPhone = successModal?.getAttribute('data-whatsapp') || '';
   let lastResult: any = null;
   let isTableOrder = false;
@@ -62,7 +68,7 @@ const { whatsappPhone } = Astro.props;
     if (whatsappBtn) {
       whatsappBtn.hidden = isTableOrder;
     }
-    document.getElementById('success-modal')?.classList.remove('hidden', 'translate-y-8');
+    successDialog.open(document.getElementById('success-close'));
     document.getElementById('success-overlay')?.classList.remove('hidden');
   }) as EventListener);
 
@@ -74,9 +80,10 @@ const { whatsappPhone } = Astro.props;
     window.open(`https://wa.me/${wpPhone}?text=${encodeURIComponent(text)}`, '_blank');
   });
 
-  document.getElementById('success-close')?.addEventListener('click', () => {
-    document.getElementById('success-modal')?.classList.add('hidden', 'translate-y-8');
+  function closeSuccess(): void {
+    successDialog.close();
     document.getElementById('success-overlay')?.classList.add('hidden');
     location.reload();
-  });
+  }
+  document.getElementById('success-close')?.addEventListener('click', closeSuccess);
 </script>

@@ -164,11 +164,12 @@ class PublicMenuService:
     @staticmethod
     def create_order_from_cart(restaurant, cart, customer_name, customer_phone,
                                 notes, table_id, ip_address, order_number,
-                                idempotency_key=None):
+                                idempotency_key=None, expected_total=None):
         """
         Create an order and its items from a public cart payload.
 
-        ``cart`` format: {product_id: {quantity: int, extras: [{id: int, ...}]}}
+        ``cart``: lista de líneas con product_id, quantity y extras; también
+        acepta el diccionario histórico {product_id: {quantity, extras}}.
 
         Idempotencia (v1.5): ``idempotency_key`` es la clave de reintento del
         cliente. Si ya existe un pedido con esa clave para el restaurante, se
@@ -194,113 +195,99 @@ class PublicMenuService:
                         {
                             'name': it.product_name,
                             'qty': it.quantity,
-                            'extras': [],
+                            'extras': [m['name'] for m in json.loads(it.modifiers_snapshot or '[]')],
                         }
                         for it in existing.items
                     ]
                     return existing, validated, existing.total, False
 
-            order = Order(
-                restaurant_id=restaurant.id,
-                order_number=order_number,
-                status='pending',
-                total=0,
-                customer_name=customer_name,
-                customer_phone=customer_phone,
-                notes=notes,
-                table_id=table_id,
-                ip_address=ip_address,
-                idempotency_key=idempotency_key or None,
-            )
-            db.session.add(order)
-            db.session.flush()
+            # El formato antiguo por ID sigue aceptándose para clientes desplegados.
+            # El nuevo formato conserva varias líneas del mismo producto.
+            if isinstance(cart, dict):
+                lines = [(pid, item) for pid, item in cart.items()]
+            elif isinstance(cart, list):
+                lines = [(item.get('product_id'), item) if isinstance(item, dict)
+                         else (None, item) for item in cart]
+            else:
+                lines = []
+            if not lines or len(lines) > 200:
+                return None, None, {'error_code': 'INVALID_CART',
+                                    'message': 'El carrito no es válido.'}, False
 
-            order_total = 0
-            validated_items = []
-
-            # Las claves del carrito llegan como strings (JSON) y los ids de
-            # producto son enteros: normalizar para que el lookup siempre acierte.
-            product_ids = []
-            for raw_pid in cart.keys():
-                if raw_pid is None:
-                    continue
-                try:
-                    product_ids.append(int(raw_pid))
-                except (TypeError, ValueError):
-                    continue
+            normalized = []
+            try:
+                for pid, item in lines:
+                    if not isinstance(item, dict) or isinstance(pid, bool):
+                        raise ValueError
+                    product_id = int(pid)
+                    quantity = item.get('quantity')
+                    extras = item.get('extras', [])
+                    if (product_id <= 0 or type(quantity) is not int or
+                            not 1 <= quantity <= 99 or not isinstance(extras, list)):
+                        raise ValueError
+                    extra_ids = []
+                    for extra in extras:
+                        if not isinstance(extra, dict) or type(extra.get('id')) is not int or extra['id'] <= 0:
+                            raise ValueError
+                        extra_ids.append(extra['id'])
+                    if len(extra_ids) != len(set(extra_ids)):
+                        raise ValueError
+                    normalized.append((product_id, quantity, extra_ids))
+            except (TypeError, ValueError, OverflowError):
+                return None, None, {'error_code': 'INVALID_CART',
+                                    'message': 'El carrito no es válido.'}, False
 
             products = Product.query.filter(
-                Product.id.in_(product_ids),
+                Product.id.in_([line[0] for line in normalized]),
                 Product.restaurant_id == restaurant.id,
                 Product.is_active == True
             ).all()
             products_map = {p.id: p for p in products}
+            modifier_ids = {mid for _, _, mids in normalized for mid in mids}
+            modifiers_map = {m.id: m for m in Modifier.query.filter(
+                Modifier.id.in_(modifier_ids), Modifier.restaurant_id == restaurant.id,
+                Modifier.is_active == True
+            ).all()} if modifier_ids else {}
 
-            all_modifier_ids = []
-            for item in cart.values():
-                for extra in item.get('extras', []):
-                    mid = extra.get('id')
-                    if mid:
-                        all_modifier_ids.append(mid)
-
-            modifiers_map = {}
-            if all_modifier_ids:
-                modifiers = Modifier.query.filter(
-                    Modifier.id.in_(all_modifier_ids),
-                    Modifier.is_active == True
-                ).all()
-                modifiers_map = {m.id: m for m in modifiers}
-
-            for product_id, item in cart.items():
-                try:
-                    product_id = int(product_id)
-                except (TypeError, ValueError):
-                    continue
+            # Validar todas las líneas antes de guardar: nunca crear un pedido parcial.
+            prepared = []
+            order_total = 0
+            for product_id, quantity, extra_ids in normalized:
                 product = products_map.get(product_id)
-                if not product:
-                    continue
-
-                item_price = product.price
-                extras_price = 0
-                modifiers_data = []
-
-                for extra in item.get('extras', []):
-                    modifier_id = extra.get('id')
-                    if not modifier_id:
-                        continue
-                    modifier = modifiers_map.get(modifier_id)
-                    if modifier and modifier.product_id == product.id:
-                        extras_price += modifier.extra_price
-                        modifiers_data.append({
-                            'name': modifier.name,
-                            'price': modifier.extra_price
-                        })
-
-                subtotal = (item_price + extras_price) * item['quantity']
+                if not product or product.is_sold_out:
+                    return None, None, {'error_code': 'PRODUCT_UNAVAILABLE',
+                                        'message': 'Un producto ya no está disponible. Actualiza el menú.'}, False
+                mods = [modifiers_map.get(mid) for mid in extra_ids]
+                if any(mod is None or mod.product_id != product.id for mod in mods):
+                    return None, None, {'error_code': 'MODIFIER_UNAVAILABLE',
+                                        'message': 'Una opción ya no está disponible. Actualiza el menú.'}, False
+                modifiers_data = [{'name': mod.name, 'price': mod.extra_price} for mod in mods]
+                subtotal = (product.price + sum(mod.extra_price for mod in mods)) * quantity
                 order_total += subtotal
+                prepared.append((product, quantity, modifiers_data, subtotal))
 
-                order_item = OrderItem(
-                    order_id=order.id,
-                    restaurant_id=restaurant.id,
-                    product_id=product.id,
-                    product_name=product.name,
-                    product_price=item_price,
-                    quantity=item['quantity'],
-                    modifiers_snapshot=json.dumps(modifiers_data),
-                    subtotal=subtotal
-                )
-                db.session.add(order_item)
+            if expected_total is not None and (type(expected_total) is not int or expected_total != order_total):
+                return None, None, {'error_code': 'TOTAL_CHANGED',
+                                    'message': 'El total cambió. Vacía el carrito y vuelve a agregar los productos para ver los precios actuales.'}, False
 
-                validated_items.append({
-                    'name': product.name,
-                    'qty': item['quantity'],
-                    'extras': [m['name'] for m in modifiers_data]
-                })
-
-            if not validated_items:
-                db.session.rollback()
-                return None, None, {'error_code': 'EMPTY_CART',
-                                    'message': 'Los productos seleccionados ya no están disponibles.'}, False
+            order = Order(
+                restaurant_id=restaurant.id, order_number=order_number,
+                status='pending', total=0, customer_name=customer_name,
+                customer_phone=customer_phone, notes=notes, table_id=table_id,
+                ip_address=ip_address, idempotency_key=idempotency_key or None,
+            )
+            db.session.add(order)
+            db.session.flush()
+            validated_items = []
+            for product, quantity, modifiers_data, subtotal in prepared:
+                db.session.add(OrderItem(
+                    order_id=order.id, restaurant_id=restaurant.id,
+                    product_id=product.id, product_name=product.name,
+                    product_price=product.price, quantity=quantity,
+                    modifiers_snapshot=json.dumps(modifiers_data), subtotal=subtotal,
+                ))
+                validated_items.append({'name': product.name, 'qty': quantity,
+                                        'extras': [m['name'] for m in modifiers_data]})
 
             order.total = order_total
             db.session.commit()
@@ -316,7 +303,8 @@ class PublicMenuService:
                     restaurant.id, idempotency_key)
                 if existing:
                     validated = [
-                        {'name': it.product_name, 'qty': it.quantity, 'extras': []}
+                        {'name': it.product_name, 'qty': it.quantity,
+                         'extras': [m['name'] for m in json.loads(it.modifiers_snapshot or '[]')]}
                         for it in existing.items
                     ]
                     return existing, validated, existing.total, False
